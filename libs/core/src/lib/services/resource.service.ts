@@ -256,12 +256,22 @@ export function createHttpResource<T>(
 
   // Reload wrapper — updates _lastData BEFORE triggering a new fetch,
   // so snapshot.data always has the previous value during the in-flight period.
+  //
+  // Angular 22.2.4 (commit fe02c34c3c, "avoid reloading a resource when params
+  // is unchanged") made `resource()` compare the *returned* params value and
+  // skip the loader when it is unchanged. Bumping `retryCounter` reads a signal
+  // inside the params callback but does NOT change the returned URL string, so
+  // on >=22.2.4 that no longer re-fires the loader. The canonical force-reload
+  // is `ref.reload()`, which always re-runs the loader regardless of params.
+  // We keep the retryCounter bump for defence-in-depth (harmless no-op on the
+  // params value) and call `ref.reload()` as the authoritative trigger.
   const reload = () => {
     const current = ref.value();
     if (current !== undefined) {
       _lastData.set(current);
     }
     retryCounter.update((n) => n + 1);
+    ref.reload();
   };
 
   return {
