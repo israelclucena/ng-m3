@@ -47,6 +47,13 @@ export class SliderComponent implements AfterViewInit {
   /** Disabled state */
   disabled = input<boolean>(false);
 
+  /**
+   * Accessible name. md-slider has no visible text label, so without this
+   * the accessible name falls back to the raw numeric value (e.g. "50"),
+   * which doesn't say what the slider controls (WCAG 4.1.2).
+   */
+  ariaLabel = input<string>('');
+
   /** Range mode: two thumbs */
   range = input<boolean>(false);
 
