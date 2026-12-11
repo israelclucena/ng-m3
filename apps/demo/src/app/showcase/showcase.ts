@@ -43,9 +43,9 @@ export const SHOWCASE_ITEMS: readonly ShowcaseItem[] = [
     id: 'icon-button',
     title: 'Icon Button',
     description: 'Botão de ícone standalone com variantes filled/tonal/outlined.',
-    code: `<iu-icon-button icon="favorite" variant="filled"></iu-icon-button>
-<iu-icon-button icon="favorite" variant="tonal"></iu-icon-button>
-<iu-icon-button icon="delete" variant="standard" [disabled]="true"></iu-icon-button>`,
+    code: `<iu-icon-button icon="favorite" variant="filled" ariaLabel="Favoritar"></iu-icon-button>
+<iu-icon-button icon="favorite" variant="tonal" ariaLabel="Favoritar"></iu-icon-button>
+<iu-icon-button icon="delete" variant="standard" ariaLabel="Excluir" [disabled]="true"></iu-icon-button>`,
   },
   {
     id: 'card',

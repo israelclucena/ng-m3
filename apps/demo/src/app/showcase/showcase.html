@@ -18,9 +18,9 @@
             <iu-button variant="primary" label="Loading" [loading]="true"></iu-button>
           }
           @case ('icon-button') {
-            <iu-icon-button icon="favorite" variant="filled"></iu-icon-button>
-            <iu-icon-button icon="favorite" variant="tonal"></iu-icon-button>
-            <iu-icon-button icon="delete" variant="standard" [disabled]="true"></iu-icon-button>
+            <iu-icon-button icon="favorite" variant="filled" ariaLabel="Favoritar"></iu-icon-button>
+            <iu-icon-button icon="favorite" variant="tonal" ariaLabel="Favoritar"></iu-icon-button>
+            <iu-icon-button icon="delete" variant="standard" ariaLabel="Excluir" [disabled]="true"></iu-icon-button>
           }
           @case ('card') {
             <iu-card variant="elevated" title="Elevated Card" subtitle="Default elevation">
