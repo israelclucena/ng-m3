@@ -44,6 +44,8 @@ import {
   // Sprint 010
   PropertyCardComponent,
   PropertyData,
+  // Estudo Onda 9c (opção A) — <iu-card> genérico, comparado lado a lado
+  CardComponent,
   // Sprint 011
   PropertyDetailComponent,
   PropertyResourceService,
@@ -247,6 +249,7 @@ const SEARCH_DATA: SearchResult[] = [
   imports: [
     CommonModule,
     RouterLink,
+    CardComponent,
     DataTableComponent,
     SearchComponent,
     EmptyStateComponent,
@@ -853,6 +856,43 @@ const SEARCH_DATA: SearchResult[] = [
               </div>
             </div>
           }
+
+          <!-- ═══ ESTUDO Onda 9c (opção A, sem push) — <iu-card> vs iu-property-card bespoke ═══ -->
+          @if (!selectedProperty() && filteredProperties().length > 0) {
+            <div class="demo-block" style="margin-top: 24px; border-top: 1px dashed var(--md-sys-color-outline-variant, #ccc); padding-top: 20px;">
+              <h4 style="margin: 0 0 8px;">🔬 Estudo — <code>&lt;iu-card&gt;</code> em vez de <code>iu-property-card</code> bespoke</h4>
+              <p class="desc" style="margin: 0 0 12px; font-size: 13px;">
+                Mesmo imóvel, duas implementações lado a lado: a bespoke (como já existia) vs. o módulo genérico
+                <code>&lt;iu-card kind="action"&gt;</code> (slots <code>media</code>/<code>header</code>/<code>footer</code>). Comparação apenas — a bespoke continua intacta.
+              </p>
+              <div style="display:flex; gap:20px; flex-wrap:wrap; align-items:flex-start;">
+                <div style="width:280px;">
+                  <p style="font-size:11px; font-weight:600; text-transform:uppercase; opacity:.6; margin:0 0 6px;">Bespoke — iu-property-card</p>
+                  <iu-property-card [property]="filteredProperties()[0]" />
+                </div>
+                <div style="width:280px;">
+                  <p style="font-size:11px; font-weight:600; text-transform:uppercase; opacity:.6; margin:0 0 6px;">Estudo — iu-card</p>
+                  <iu-card
+                    kind="action"
+                    [title]="filteredProperties()[0].title"
+                    [subtitle]="filteredProperties()[0].location"
+                    [mediaSrc]="filteredProperties()[0].imageUrl || ''"
+                    [mediaAlt]="filteredProperties()[0].title"
+                    [clickable]="true"
+                    (cardClick)="onPropertyClick(filteredProperties()[0])"
+                  >
+                    <div style="font-size: 16px; font-weight: 700; color: var(--md-sys-color-primary);">
+                      {{ filteredProperties()[0].priceMonthly | currency:'EUR':'symbol':'1.0-0' }}<span style="font-size:11px;font-weight:400;"> /mês</span>
+                    </div>
+                    <div slot="footer" style="display:flex; gap:12px; font-size:12px; color: var(--md-sys-color-on-surface-variant); padding: 0 16px 12px;">
+                      <span>{{ filteredProperties()[0].bedrooms }} quartos</span>
+                      <span>{{ filteredProperties()[0].areaSqm }} m²</span>
+                    </div>
+                  </iu-card>
+                </div>
+              </div>
+            </div>
+          }
         </section>
       }
 
@@ -1366,6 +1406,42 @@ const SEARCH_DATA: SearchResult[] = [
               />
             }
           </div>
+
+          <!-- ═══ ESTUDO Onda 9c (opção A, sem push) — <iu-card> vs iu-listing-stats-card bespoke ═══ -->
+          @if (analyticsListings.length > 0) {
+            <div class="demo-block" style="margin-top: 24px; border-top: 1px dashed var(--md-sys-color-outline-variant, #ccc); padding-top: 20px;">
+              <h4 style="margin: 0 0 8px;">🔬 Estudo — <code>&lt;iu-card&gt;</code> em vez de <code>iu-listing-stats-card</code> bespoke</h4>
+              <p class="desc" style="margin: 0 0 12px; font-size: 13px;">
+                Mesmo listing, duas implementações lado a lado: a bespoke (como já existia) vs. o módulo genérico
+                <code>&lt;iu-card kind="stat"&gt;</code> com slot <code>footer</code> para as ações. A bespoke continua intacta.
+              </p>
+              <div style="display:flex; gap:20px; flex-wrap:wrap; align-items:flex-start;">
+                <div style="width:280px;">
+                  <p style="font-size:11px; font-weight:600; text-transform:uppercase; opacity:.6; margin:0 0 6px;">Bespoke — iu-listing-stats-card</p>
+                  <iu-listing-stats-card [stats]="analyticsListings[0]" />
+                </div>
+                <div style="width:280px;">
+                  <p style="font-size:11px; font-weight:600; text-transform:uppercase; opacity:.6; margin:0 0 6px;">Estudo — iu-card</p>
+                  <iu-card kind="stat" [title]="analyticsListings[0].propertyTitle" [subtitle]="analyticsListings[0].propertyAddress">
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                      <div>
+                        <div style="font-size:10px; color: var(--md-sys-color-on-surface-variant);">Renda mensal</div>
+                        <div style="font-size:16px; font-weight:700; color: var(--md-sys-color-primary);">{{ analyticsListings[0].monthlyRent | currency:analyticsListings[0].currency:'symbol':'1.0-0' }}</div>
+                      </div>
+                      <div>
+                        <div style="font-size:10px; color: var(--md-sys-color-on-surface-variant);">Ocupação</div>
+                        <div style="font-size:16px; font-weight:700; color: var(--md-sys-color-primary);">{{ analyticsListings[0].occupancyRate }}%</div>
+                      </div>
+                    </div>
+                    <div slot="footer" style="display:flex; gap:8px; font-size:12px; color: var(--md-sys-color-on-surface-variant); padding: 0 16px 12px;">
+                      <span>{{ analyticsListings[0].totalViews }} visualizações</span>
+                      <span>{{ analyticsListings[0].totalInquiries }} contactos</span>
+                    </div>
+                  </iu-card>
+                </div>
+              </div>
+            </div>
+          }
         </section>
       }
 
