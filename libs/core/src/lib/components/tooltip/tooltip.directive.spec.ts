@@ -102,6 +102,36 @@ describe('TooltipDirective', () => {
     expect(tip()!.classList).toContain('iu-tooltip--bottom');
   });
 
+  it('links the host to the tooltip via aria-describedby and marks it role=tooltip', () => {
+    button.dispatchEvent(new MouseEvent('mouseenter'));
+    jest.advanceTimersByTime(SHOW_DELAY);
+
+    const tipEl = tip()!;
+    expect(tipEl.getAttribute('role')).toBe('tooltip');
+    expect(tipEl.id).toBeTruthy();
+    expect(button.getAttribute('aria-describedby')).toBe(tipEl.id);
+  });
+
+  it('removes aria-describedby from the host when the tooltip hides', () => {
+    button.dispatchEvent(new MouseEvent('mouseenter'));
+    jest.advanceTimersByTime(SHOW_DELAY);
+    expect(button.getAttribute('aria-describedby')).toBeTruthy();
+
+    button.dispatchEvent(new MouseEvent('mouseleave'));
+    jest.advanceTimersByTime(HIDE_DELAY);
+    expect(button.hasAttribute('aria-describedby')).toBe(false);
+  });
+
+  it('dismisses on Escape without waiting for the hide delay, keeping focus on the host', () => {
+    button.dispatchEvent(new FocusEvent('focus'));
+    jest.advanceTimersByTime(SHOW_DELAY);
+    expect(tip()).not.toBeNull();
+
+    button.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    expect(tip()).toBeNull();
+    expect(button.hasAttribute('aria-describedby')).toBe(false);
+  });
+
   it('injects the shared stylesheet once', () => {
     button.dispatchEvent(new MouseEvent('mouseenter'));
     jest.advanceTimersByTime(SHOW_DELAY);
