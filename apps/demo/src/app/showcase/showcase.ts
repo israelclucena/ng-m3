@@ -1,0 +1,163 @@
+import {
+  Component,
+  ChangeDetectionStrategy,
+  CUSTOM_ELEMENTS_SCHEMA,
+  signal,
+} from '@angular/core';
+import { RouterLink } from '@angular/router';
+import {
+  ButtonComponent,
+  IconButtonComponent,
+  CardComponent,
+  CheckboxComponent,
+  SwitchComponent,
+  InputComponent,
+  SelectComponent,
+  TabsComponent,
+  ListComponent,
+  ListItemComponent,
+  DialogComponent,
+} from '@israel-ui/core';
+
+export interface ShowcaseItem {
+  readonly id: string;
+  readonly title: string;
+  readonly description: string;
+  readonly code: string;
+}
+
+/**
+ * Os 10 componentes mais prontos da lib: os mesmos já provados no catálogo
+ * estático acima (variantes + estados cobertos, usados noutras apps).
+ */
+export const SHOWCASE_ITEMS: readonly ShowcaseItem[] = [
+  {
+    id: 'button',
+    title: 'Button',
+    description: 'Variantes M3, ícone opcional e estados (loading, disabled).',
+    code: `<iu-button variant="primary" label="Primary"></iu-button>
+<iu-button variant="outlined" label="Download" icon="download"></iu-button>
+<iu-button variant="primary" label="Loading" [loading]="true"></iu-button>`,
+  },
+  {
+    id: 'icon-button',
+    title: 'Icon Button',
+    description: 'Botão de ícone standalone com variantes filled/tonal/outlined.',
+    code: `<iu-icon-button icon="favorite" variant="filled"></iu-icon-button>
+<iu-icon-button icon="favorite" variant="tonal"></iu-icon-button>
+<iu-icon-button icon="delete" variant="standard" [disabled]="true"></iu-icon-button>`,
+  },
+  {
+    id: 'card',
+    title: 'Card',
+    description: 'Elevated/filled/outlined, com avatar e estado clicável.',
+    code: `<iu-card variant="elevated" title="Elevated Card" subtitle="Default elevation">
+  <p>Card content goes here.</p>
+</iu-card>`,
+  },
+  {
+    id: 'checkbox',
+    title: 'Checkbox',
+    description: 'Checked, indeterminate e disabled.',
+    code: `<iu-checkbox label="Default"></iu-checkbox>
+<iu-checkbox label="Checked" [checked]="true"></iu-checkbox>
+<iu-checkbox label="Indeterminate" [indeterminate]="true"></iu-checkbox>`,
+  },
+  {
+    id: 'switch',
+    title: 'Switch',
+    description: 'On/off com ícones opcionais.',
+    code: `<iu-switch label="Off"></iu-switch>
+<iu-switch label="On" [selected]="true"></iu-switch>
+<iu-switch label="With Icons" [icons]="true"></iu-switch>`,
+  },
+  {
+    id: 'input',
+    title: 'Input',
+    description: 'Outlined/filled, ícones de prefixo/sufixo, erro e required.',
+    code: `<iu-input
+  variant="outlined"
+  label="Email"
+  type="email"
+  prefixIcon="mail"
+  placeholder="email@example.com"
+></iu-input>`,
+  },
+  {
+    id: 'select',
+    title: 'Select',
+    description: 'Outlined/filled com md-select-option.',
+    code: `<iu-select variant="outlined" label="Country">
+  <md-select-option value="pt"><div slot="headline">Portugal</div></md-select-option>
+  <md-select-option value="es"><div slot="headline">Spain</div></md-select-option>
+</iu-select>`,
+  },
+  {
+    id: 'tabs',
+    title: 'Tabs',
+    description: 'Primary e secondary tabs.',
+    code: `<iu-tabs variant="primary">
+  <md-primary-tab>Home</md-primary-tab>
+  <md-primary-tab>Explore</md-primary-tab>
+  <md-primary-tab>Library</md-primary-tab>
+</iu-tabs>`,
+  },
+  {
+    id: 'list',
+    title: 'List',
+    description: 'Lista com supportingText e item disabled.',
+    code: `<iu-list>
+  <iu-list-item headline="Inbox" supportingText="5 new messages"></iu-list-item>
+  <iu-list-item headline="Drafts" supportingText="2 drafts"></iu-list-item>
+  <iu-list-item headline="Disabled Item" [disabled]="true"></iu-list-item>
+</iu-list>`,
+  },
+  {
+    id: 'dialog',
+    title: 'Dialog',
+    description: 'Modal M3 aberto/fechado por estado do host.',
+    code: `<iu-button variant="outlined" label="Open Dialog" (clicked)="showDialog = true"></iu-button>
+<iu-dialog [open]="showDialog" headline="Example Dialog" (closed)="showDialog = false">
+  <p>This is a dialog with some content.</p>
+</iu-dialog>`,
+  },
+] as const;
+
+@Component({
+  selector: 'app-showcase',
+  standalone: true,
+  imports: [
+    RouterLink,
+    ButtonComponent,
+    IconButtonComponent,
+    CardComponent,
+    CheckboxComponent,
+    SwitchComponent,
+    InputComponent,
+    SelectComponent,
+    TabsComponent,
+    ListComponent,
+    ListItemComponent,
+    DialogComponent,
+  ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  templateUrl: './showcase.html',
+  styleUrl: './showcase.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+export class ShowcaseComponent {
+  readonly items = SHOWCASE_ITEMS;
+  readonly copiedId = signal<string | null>(null);
+
+  showDialog = false;
+
+  async copy(item: ShowcaseItem): Promise<void> {
+    await navigator.clipboard.writeText(item.code);
+    this.copiedId.set(item.id);
+    setTimeout(() => {
+      if (this.copiedId() === item.id) {
+        this.copiedId.set(null);
+      }
+    }, 1500);
+  }
+}
