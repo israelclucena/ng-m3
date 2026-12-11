@@ -58,6 +58,26 @@ describe('SliderComponent', () => {
     expect(el?.getAttribute('class')).toContain('iu-slider--disabled');
   });
 
+  it('does not set aria-label on md-slider when ariaLabel is not provided', () => {
+    const el = fixture.nativeElement.querySelector('md-slider');
+    expect(el?.hasAttribute('aria-label')).toBe(false);
+  });
+
+  it('sets aria-label on md-slider from the ariaLabel input (single mode)', () => {
+    fixture.componentRef.setInput('ariaLabel', 'Volume');
+    fixture.detectChanges();
+    const el = fixture.nativeElement.querySelector('md-slider');
+    expect(el?.getAttribute('aria-label')).toBe('Volume');
+  });
+
+  it('sets aria-label on md-slider from the ariaLabel input (range mode)', () => {
+    fixture.componentRef.setInput('range', true);
+    fixture.componentRef.setInput('ariaLabel', 'Price range');
+    fixture.detectChanges();
+    const el = fixture.nativeElement.querySelector('md-slider');
+    expect(el?.getAttribute('aria-label')).toBe('Price range');
+  });
+
   it('exposes default input values', () => {
     expect(component.value()).toBe(50);
     expect(component.min()).toBe(0);
