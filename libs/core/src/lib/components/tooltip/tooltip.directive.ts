@@ -25,6 +25,9 @@ export class TooltipDirective implements OnDestroy {
   private el = inject(ElementRef);
   private renderer = inject(Renderer2);
 
+  private static nextId = 0;
+  private readonly id = `iu-tooltip-${++TooltipDirective.nextId}`;
+
   /** Tooltip text */
   iuTooltip = input.required<string>();
 
@@ -42,6 +45,12 @@ export class TooltipDirective implements OnDestroy {
   private onMouseLeave = () => this.hide();
   private onFocus = () => this.show();
   private onBlur = () => this.hide();
+  // WCAG 1.4.13: Escape dismisses without moving pointer or focus elsewhere.
+  private onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'Escape' && this.tooltipEl) {
+      this.removeTooltip();
+    }
+  };
 
   constructor() {
     const native = this.el.nativeElement;
@@ -49,6 +58,7 @@ export class TooltipDirective implements OnDestroy {
     native.addEventListener('mouseleave', this.onMouseLeave);
     native.addEventListener('focus', this.onFocus);
     native.addEventListener('blur', this.onBlur);
+    native.addEventListener('keydown', this.onKeyDown);
   }
 
   ngOnDestroy(): void {
@@ -58,6 +68,7 @@ export class TooltipDirective implements OnDestroy {
     native.removeEventListener('mouseleave', this.onMouseLeave);
     native.removeEventListener('focus', this.onFocus);
     native.removeEventListener('blur', this.onBlur);
+    native.removeEventListener('keydown', this.onKeyDown);
   }
 
   private show(): void {
@@ -90,8 +101,14 @@ export class TooltipDirective implements OnDestroy {
     const position = this.tooltipPosition();
 
     this.tooltipEl = this.renderer.createElement('div');
+    this.tooltipEl!.id = this.id;
+    this.tooltipEl!.setAttribute('role', 'tooltip');
     this.tooltipEl!.className = `iu-tooltip iu-tooltip--${variant} iu-tooltip--${position}`;
     this.tooltipEl!.textContent = text;
+
+    // Accessible name/description for the trigger (WCAG 4.1.2) — without this,
+    // the tooltip text only exists visually and assistive tech never hears it.
+    this.el.nativeElement.setAttribute('aria-describedby', this.id);
 
     // Inject styles if not present
     this.ensureStyles();
@@ -139,6 +156,7 @@ export class TooltipDirective implements OnDestroy {
     if (this.tooltipEl) {
       this.tooltipEl.remove();
       this.tooltipEl = null;
+      this.el.nativeElement.removeAttribute('aria-describedby');
     }
   }
 
