@@ -5,7 +5,7 @@
   <img src="https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/design_services/default/48px.svg" alt="israel-ui logo" width="64" height="64">
 </p>
 
-<h1 align="center">@israel-ui/core</h1>
+<h1 align="center">@israelclucena/core</h1>
 
 <p align="center">
   <strong>Angular Design System · Material Design 3 · @material/web</strong>
@@ -23,7 +23,7 @@
 
 ## ✨ Overview
 
-**@israel-ui/core** is a professional Angular design system built on top of [Material Design 3](https://m3.material.io/) and Google's [`@material/web`](https://github.com/nickmccurdy/material-web) web components. It provides 20+ production-ready components with full Signal-based APIs, Storybook documentation, and M3 token theming.
+**@israelclucena/core** is a professional Angular design system built on top of [Material Design 3](https://m3.material.io/) and Google's [`@material/web`](https://github.com/nickmccurdy/material-web) web components. It provides 20+ production-ready components with full Signal-based APIs, Storybook documentation, and M3 token theming.
 
 ## 🏆 Portfolio — deep-module `card`
 
@@ -118,10 +118,10 @@ presentational kinds, it *drives the real lifecycle machine* on confirm:
 
 ```bash
 # Install
-npm install @israel-ui/core
+npm install @israelclucena/core
 
 # Import in your Angular component
-import { ButtonComponent, CardComponent } from '@israel-ui/core';
+import { ButtonComponent, CardComponent } from '@israelclucena/core';
 
 @Component({
   imports: [ButtonComponent, CardComponent],
@@ -172,7 +172,7 @@ israel-ui/
 ├── apps/
 │   └── demo/              # Demo Angular app
 ├── libs/
-│   └── core/              # @israel-ui/core library
+│   └── core/              # @israelclucena/core library
 │       └── src/lib/
 │           ├── components/ # All UI components
 │           ├── core/       # Core module & config
