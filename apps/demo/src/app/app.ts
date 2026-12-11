@@ -1,4 +1,5 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA, ChangeDetectionStrategy } from '@angular/core';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import {
   ButtonComponent,
   CardComponent,
@@ -27,6 +28,8 @@ import {
   selector: 'app-root',
   standalone: true,
   imports: [
+    RouterLink,
+    RouterOutlet,
     ButtonComponent,
     CardComponent,
     CheckboxComponent,

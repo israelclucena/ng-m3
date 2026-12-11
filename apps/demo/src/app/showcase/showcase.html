@@ -1,0 +1,88 @@
+<div class="showcase">
+  <a routerLink="/" class="back-link">&larr; Catálogo completo</a>
+  <h1>Vitrine — 10 componentes mais prontos</h1>
+  <p class="subtitle">Exemplo ao vivo + código copiável de cada um.</p>
+
+  @for (item of items; track item.id) {
+    <section class="showcase-item">
+      <header>
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.description }}</p>
+      </header>
+
+      <div class="preview">
+        @switch (item.id) {
+          @case ('button') {
+            <iu-button variant="primary" label="Primary"></iu-button>
+            <iu-button variant="outlined" label="Download" icon="download"></iu-button>
+            <iu-button variant="primary" label="Loading" [loading]="true"></iu-button>
+          }
+          @case ('icon-button') {
+            <iu-icon-button icon="favorite" variant="filled"></iu-icon-button>
+            <iu-icon-button icon="favorite" variant="tonal"></iu-icon-button>
+            <iu-icon-button icon="delete" variant="standard" [disabled]="true"></iu-icon-button>
+          }
+          @case ('card') {
+            <iu-card variant="elevated" title="Elevated Card" subtitle="Default elevation">
+              <p>Card content goes here.</p>
+            </iu-card>
+          }
+          @case ('checkbox') {
+            <iu-checkbox label="Default"></iu-checkbox>
+            <iu-checkbox label="Checked" [checked]="true"></iu-checkbox>
+            <iu-checkbox label="Indeterminate" [indeterminate]="true"></iu-checkbox>
+          }
+          @case ('switch') {
+            <iu-switch label="Off"></iu-switch>
+            <iu-switch label="On" [selected]="true"></iu-switch>
+            <iu-switch label="With Icons" [icons]="true"></iu-switch>
+          }
+          @case ('input') {
+            <iu-input
+              variant="outlined"
+              label="Email"
+              type="email"
+              prefixIcon="mail"
+              placeholder="email@example.com"
+            ></iu-input>
+          }
+          @case ('select') {
+            <iu-select variant="outlined" label="Country">
+              <md-select-option value="pt"><div slot="headline">Portugal</div></md-select-option>
+              <md-select-option value="es"><div slot="headline">Spain</div></md-select-option>
+            </iu-select>
+          }
+          @case ('tabs') {
+            <iu-tabs variant="primary">
+              <md-primary-tab>Home</md-primary-tab>
+              <md-primary-tab>Explore</md-primary-tab>
+              <md-primary-tab>Library</md-primary-tab>
+            </iu-tabs>
+          }
+          @case ('list') {
+            <div class="list-wrap">
+              <iu-list>
+                <iu-list-item headline="Inbox" supportingText="5 new messages"></iu-list-item>
+                <iu-list-item headline="Drafts" supportingText="2 drafts"></iu-list-item>
+                <iu-list-item headline="Disabled Item" [disabled]="true"></iu-list-item>
+              </iu-list>
+            </div>
+          }
+          @case ('dialog') {
+            <iu-button variant="outlined" label="Open Dialog" (clicked)="showDialog = true"></iu-button>
+            <iu-dialog [open]="showDialog" headline="Example Dialog" (closed)="showDialog = false">
+              <p>This is a dialog with some content.</p>
+            </iu-dialog>
+          }
+        }
+      </div>
+
+      <div class="code-box">
+        <button type="button" class="copy-btn" (click)="copy(item)">
+          {{ copiedId() === item.id ? 'Copiado!' : 'Copiar código' }}
+        </button>
+        <pre><code>{{ item.code }}</code></pre>
+      </div>
+    </section>
+  }
+</div>
