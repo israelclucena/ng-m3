@@ -1,5 +1,12 @@
 # Publicar @israelclucena/core no GitHub Packages
 
+> ⚠️ **Desatualizado.** Este fluxo manual (GitHub Packages via PAT) foi
+> substituído por `.github/workflows/release.yml`, que publica
+> automaticamente em `registry.npmjs.org` a cada push de tag `vX.Y.Z`
+> (Nx Release + npm provenance). Ver `PUBLISH_CHECKLIST.md` na raiz do
+> repo para o estado real da publicação e o que falta. Este arquivo fica
+> só como histórico do fluxo antigo — não seguir.
+
 ## Pré-requisitos
 
 Precisas de um **Personal Access Token (PAT)** do GitHub com permissão `write:packages`.
