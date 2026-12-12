@@ -1,0 +1,111 @@
+.readme-showcase {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  background: var(--md-sys-color-surface, #fffbfe);
+  color: var(--md-sys-color-on-surface, #1d1b20);
+  border-radius: 16px;
+  transition: background 0.2s ease, color 0.2s ease;
+
+  &.theme-dark {
+    --md-sys-color-primary: #d0bcff;
+    --md-sys-color-on-primary: #381e72;
+    --md-sys-color-surface: #141218;
+    --md-sys-color-on-surface: #e6e0e9;
+    --md-sys-color-on-surface-variant: #cac4d0;
+    --md-sys-color-surface-container-lowest: #0f0d13;
+    --md-sys-color-surface-container-low: #1d1b20;
+    --md-sys-color-surface-container: #211f26;
+    --md-sys-color-surface-container-high: #2b2930;
+    --md-sys-color-surface-container-highest: #36343b;
+    --md-sys-color-outline: #938f99;
+    --md-sys-color-outline-variant: #49454f;
+    background: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+  }
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--md-sys-color-primary, #6750a4);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.heading-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.subtitle {
+  opacity: 0.75;
+  margin: 4px 0 0;
+}
+
+.theme-toggle {
+  flex-shrink: 0;
+  border: 1px solid var(--md-sys-color-outline, #79747e);
+  background: transparent;
+  color: inherit;
+  border-radius: 20px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+  padding: 20px 0;
+  border-top: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--md-sys-color-surface-container, #f3edf7);
+}
+
+.list-wrap {
+  max-width: 280px;
+  width: 100%;
+}
+
+.code {
+  margin: 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--md-sys-color-surface-container-high, #ece6f0);
+  overflow-x: auto;
+  font-size: 12px;
+  line-height: 1.5;
+
+  code {
+    font-family: 'Roboto Mono', monospace;
+    white-space: pre-wrap;
+  }
+}
