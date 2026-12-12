@@ -12,6 +12,9 @@
     "jest.config.ts",
     "src/**/*.test.ts",
     "src/**/*.spec.ts",
-    "src/**/*.d.ts"
+    "src/**/*.d.ts",
+    "map/src/**/*.test.ts",
+    "map/src/**/*.spec.ts",
+    "map/src/**/*.d.ts"
   ]
 }

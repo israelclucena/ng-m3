@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/angular';
-import { PropertyMapComponent, MOCK_MAP_MARKERS } from '@israel-ui/core';
+import { PropertyMapComponent, MOCK_MAP_MARKERS } from '@israel-ui/core/map';
 
 const meta: Meta<PropertyMapComponent> = {
   title: 'LisboaRent/PropertyMap',

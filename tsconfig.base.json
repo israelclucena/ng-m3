@@ -16,7 +16,10 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@israel-ui/core": ["libs/core/src/index.ts"]
+      "@israel-ui/core": ["libs/core/src/index.ts"],
+      "@israel-ui/core/map": ["libs/core/map/src/index.ts"],
+      "@israelclucena/core": ["libs/core/src/index.ts"],
+      "@israelclucena/core/map": ["libs/core/map/src/index.ts"]
     },
     "strict": false,
     "noUncheckedSideEffectImports": false,

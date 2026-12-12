@@ -125,7 +125,8 @@ export * from './lib/components/property-filter/property-filter.component';
 export * from './lib/services/favourites.service';
 
 // Sprint 013 — Night Shift 2026-03-09
-export * from './lib/components/property-map/property-map.component';
+// PropertyMapComponent NÃO é exportado aqui: mora no entry point secundário
+// '@israelclucena/core/map' para quem não usa mapa não carregar leaflet.
 export * from './lib/components/property-comparison/property-comparison.component';
 export * from './lib/components/paginator/paginator.component';
 

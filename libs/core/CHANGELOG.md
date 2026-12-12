@@ -1,5 +1,22 @@
 # Changelog — `@israelclucena/core`
 
+## Unreleased
+
+### 🚀 Features
+
+- **core:** `PropertyMapComponent` (e `PropertyMapMarker`, `MapCenter`,
+  `MOCK_MAP_MARKERS`) mudou-se para o entry point secundário
+  `@israelclucena/core/map`. Quem não importa o mapa não carrega mais o
+  `leaflet` — nem como peer dependency obrigatória (agora opcional em
+  `peerDependenciesMeta`), nem no bundle principal. Quem usa o mapa continua
+  a importar normalmente, só que de `@israelclucena/core/map` em vez de
+  `@israelclucena/core`.
+
+  ```diff
+  - import { PropertyMapComponent } from '@israelclucena/core';
+  + import { PropertyMapComponent } from '@israelclucena/core/map';
+  ```
+
 ## 0.1.0 (2026-12-12) — primeira publicação
 
 Primeira versão deste pacote preparada para publicação real no npm. Não há

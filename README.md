@@ -174,6 +174,13 @@ import { ButtonComponent, CardComponent } from '@israelclucena/core';
 export class MyComponent {}
 ```
 
+`PropertyMapComponent` mora num entry point secundário — só instala/carrega
+`leaflet` quem realmente importa o mapa:
+
+```ts
+import { PropertyMapComponent } from '@israelclucena/core/map';
+```
+
 ## 📖 Storybook
 
 ```bash

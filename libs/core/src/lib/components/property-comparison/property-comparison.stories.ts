@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { PropertyComparisonComponent } from '@israel-ui/core';
-import { MOCK_MAP_MARKERS } from '@israel-ui/core';
+import { MOCK_MAP_MARKERS } from '@israel-ui/core/map';
 
 const MOCK_PROPS = MOCK_MAP_MARKERS.map(m => m.property);
 

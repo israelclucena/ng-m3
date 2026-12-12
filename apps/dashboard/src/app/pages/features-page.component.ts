@@ -54,9 +54,6 @@ import {
   PropertyFilterState,
   FavouritesService,
   // Sprint 013
-  PropertyMapComponent,
-  PropertyMapMarker,
-  MOCK_MAP_MARKERS,
   PropertyComparisonComponent,
   PaginatorComponent,
   PaginatorPageEvent,
@@ -203,6 +200,7 @@ import {
   TenantApplicationSignalFormComponent,
 } from '@israel-ui/core';
 import type { PaymentStatus, Invoice } from '@israel-ui/core';
+import { PropertyMapComponent, PropertyMapMarker, MOCK_MAP_MARKERS } from '@israel-ui/core/map';
 import { FeatureFlags } from '../feature-flags';
 
 // ─── Sample Data ───────────────────────────────────────────────────

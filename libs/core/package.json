@@ -36,6 +36,9 @@
   "peerDependenciesMeta": {
     "@material/web": {
       "optional": true
+    },
+    "leaflet": {
+      "optional": true
     }
   }
 }
