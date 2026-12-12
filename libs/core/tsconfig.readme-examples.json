@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../../dist/out-tsc/readme-examples",
+    "noEmit": true,
+    "types": ["jest", "node"]
+  },
+  "include": ["src/lib/readme-examples/**/*.ts"]
+}

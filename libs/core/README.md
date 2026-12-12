@@ -24,7 +24,7 @@ npm install @israelclucena/core
 ### Sprint 001 — Foundation
 | Component | Description |
 |-----------|-------------|
-| 🔘 `ButtonComponent` | M3-compliant button with filled, outlined, text, elevated, and tonal variants |
+| 🔘 `ButtonComponent` | M3-compliant button with primary, secondary, outlined, elevated, text, danger, selected, and ghost variants |
 | 📝 `InputComponent` | Text input with M3 styling and validation states |
 | 🃏 `CardComponent` | Surface card with elevation support |
 | 💬 `DialogComponent` | Modal dialog with M3 motion |
@@ -119,6 +119,7 @@ npm install @israelclucena/core
 
 ### 1. Import a component
 
+<!-- readme-example:id=quick-start-component -->
 ```typescript
 import { Component } from '@angular/core';
 import { ButtonComponent, CardComponent, DataTableComponent } from '@israelclucena/core';
@@ -128,17 +129,17 @@ import { ButtonComponent, CardComponent, DataTableComponent } from '@israelcluce
   standalone: true,
   imports: [ButtonComponent, CardComponent, DataTableComponent],
   template: `
-    <lib-card>
+    <iu-card>
       <h2>Welcome to Israel UI</h2>
 
-      <lib-button variant="filled" (click)="onAction()">
+      <iu-button variant="primary" (clicked)="onAction()">
         Get Started
-      </lib-button>
+      </iu-button>
 
-      <lib-button variant="outlined">
+      <iu-button variant="outlined">
         Learn More
-      </lib-button>
-    </lib-card>
+      </iu-button>
+    </iu-card>
   `
 })
 export class ExampleComponent {
@@ -150,8 +151,9 @@ export class ExampleComponent {
 
 ### 2. DataTable example
 
+<!-- readme-example:id=quick-start-datatable -->
 ```typescript
-import { DataTableComponent } from '@israelclucena/core';
+import { DataTableComponent, DataTableColumn } from '@israelclucena/core';
 
 interface User {
   id: number;
@@ -163,10 +165,10 @@ interface User {
   standalone: true,
   imports: [DataTableComponent],
   template: `
-    <lib-data-table
+    <iu-data-table
       [data]="users"
       [columns]="columns"
-      [pageSizeOptions]="[10, 25, 50]"
+      [pageSize]="10"
     />
   `
 })
@@ -176,7 +178,7 @@ export class UsersComponent {
     { id: 2, name: 'Jane Doe', email: 'jane@example.com' },
   ];
 
-  columns = [
+  columns: DataTableColumn<User>[] = [
     { key: 'id', label: 'ID', sortable: true },
     { key: 'name', label: 'Name', sortable: true },
     { key: 'email', label: 'Email' },
@@ -186,6 +188,7 @@ export class UsersComponent {
 
 ### 3. Named imports
 
+<!-- readme-example:id=quick-start-named-imports -->
 ```typescript
 import {
   ButtonComponent,
@@ -242,6 +245,7 @@ Explore all components with live examples:
 | `debouncedSignal(source, ms)` | Creates a debounced read-only signal — emits only after `ms` ms of inactivity |
 | `debouncedSignalWithImmediate(source, ms)` | Leading-edge debounce — first emission is immediate, subsequent ones are debounced |
 
+<!-- readme-example:id=utilities-debounced-signal -->
 ```ts
 import { debouncedSignal } from '@israelclucena/core';
 
