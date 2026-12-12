@@ -9,6 +9,21 @@
 
 ---
 
+## 📸 Demo
+
+Os 6 componentes mais usados (`iu-button`, `iu-select`, `iu-card`, `iu-list`, `iu-chip`,
+`iu-input`) numa página só, código ao lado de cada exemplo ao vivo — tema claro e escuro:
+
+| Claro | Escuro |
+|---|---|
+| ![Vitrine tema claro](https://raw.githubusercontent.com/israelclucena/ng-m3/main/docs/screenshots/readme-demo-claro.png) | ![Vitrine tema escuro](https://raw.githubusercontent.com/israelclucena/ng-m3/main/docs/screenshots/readme-demo-escuro.png) |
+
+Vitrine ao vivo em `apps/demo` (rota `/readme-demo`); os screenshots não vão dentro do
+pacote publicado (ver `docs/screenshots/`, fora de `libs/core/`) — só a URL do GitHub,
+pra não inflar o tarball do `npm pack`.
+
+---
+
 ## 📦 Installation
 
 ```bash
