@@ -114,6 +114,28 @@ presentational kinds, it *drives the real lifecycle machine* on confirm:
 | `iu-ripple` | Touch ripple effect | ✅ |
 | `iu-focus-ring` | Keyboard focus indicator | ✅ |
 
+## 🧪 Estável vs Experimental
+
+Esta é a primeira versão publicável (`0.1.0` — ver [`libs/core/CHANGELOG.md`](libs/core/CHANGELOG.md)).
+Enquanto o pacote estiver em `0.x`, a API pode mudar sem aviso, mas nem tudo
+que o barrel (`src/index.ts`) exporta tem o mesmo nível de maturidade:
+
+- **Estável — a biblioteca M3.** Os componentes da tabela acima (`iu-button`,
+  `iu-card`, `iu-input`, `iu-dialog`, `iu-tabs`, etc.) e os dois deep-modules
+  de portfólio (`iu-card` kinds, `iu-payment` state machine) são a parte
+  genérica do design system: sem dependência do domínio LisboaRent, cobertos
+  por spec + story, e o foco real de manutenção.
+- **Experimental — módulos de portfólio LisboaRent.** O barrel também exporta
+  dezenas de componentes/serviços específicos do app de demonstração
+  LisboaRent (reservas, mensagens, calculadoras fiscais PT — IMI/IMT/AIMI/IRS,
+  gestão de arrendamento, assinatura eletrónica, etc.). Eles existem e
+  funcionam, mas são superfície de um produto de portfólio, não do design
+  system — podem ser reestruturados, renomeados ou retirados do barrel sem
+  o mesmo cuidado de compatibilidade dado à parte estável.
+
+Se vais consumir este pacote fora do próprio repositório, trata qualquer
+coisa fora da tabela "📦 Components" como experimental.
+
 ## 🚀 Quick Start
 
 ```bash

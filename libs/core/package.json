@@ -1,6 +1,6 @@
 {
   "name": "@israelclucena/core",
-  "version": "1.0.1",
+  "version": "0.1.0",
   "description": "Israel UI — Angular 17+ Material 3 component library. Signal-based, standalone components, M3 design tokens.",
   "keywords": [
     "angular",
