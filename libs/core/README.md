@@ -1,26 +1,30 @@
 # @israelclucena/core
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/israelclucena/ng-m3/packages)
+[![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)](https://github.com/israelclucena/ng-m3/blob/main/libs/core/CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Angular](https://img.shields.io/badge/Angular-21%2B-red.svg)](https://angular.dev)
+[![Angular](https://img.shields.io/badge/Angular-17%2B-red.svg)](https://angular.dev)
 [![Material 3](https://img.shields.io/badge/Material%203-Design%20Tokens-purple.svg)](https://m3.material.io)
 
 **Israel UI** — A comprehensive Angular component library built on Material Design 3 (M3) tokens. Standalone components, Angular Signals only, zero NgModule.
+
+> 🇧🇷 Prefere português? Veja o guia **"Comece em 5 minutos"** em
+> [`docs/comece-em-5-minutos.md`](https://github.com/israelclucena/ng-m3/blob/main/docs/comece-em-5-minutos.md)
+> no repositório — cobre os mesmos passos (instalar, tema, componente, entry point `/map`).
 
 ---
 
 ## 📸 Demo
 
-Os 6 componentes mais usados (`iu-button`, `iu-select`, `iu-card`, `iu-list`, `iu-chip`,
-`iu-input`) numa página só, código ao lado de cada exemplo ao vivo — tema claro e escuro:
+The 6 most-used components (`iu-button`, `iu-select`, `iu-card`, `iu-list`, `iu-chip`,
+`iu-input`) on a single page, code shown next to each live example — light and dark theme:
 
-| Claro | Escuro |
+| Light | Dark |
 |---|---|
-| ![Vitrine tema claro](https://raw.githubusercontent.com/israelclucena/ng-m3/main/docs/screenshots/readme-demo-claro.png) | ![Vitrine tema escuro](https://raw.githubusercontent.com/israelclucena/ng-m3/main/docs/screenshots/readme-demo-escuro.png) |
+| ![Light theme showcase](https://raw.githubusercontent.com/israelclucena/ng-m3/main/docs/screenshots/readme-demo-claro.png) | ![Dark theme showcase](https://raw.githubusercontent.com/israelclucena/ng-m3/main/docs/screenshots/readme-demo-escuro.png) |
 
-Vitrine ao vivo em `apps/demo` (rota `/readme-demo`); os screenshots não vão dentro do
-pacote publicado (ver `docs/screenshots/`, fora de `libs/core/`) — só a URL do GitHub,
-pra não inflar o tarball do `npm pack`.
+Live showcase in `apps/demo` (route `/readme-demo`); the screenshots don't ship inside
+the published package (they live in `docs/screenshots/`, outside `libs/core/`) — only
+the GitHub URL is referenced here, to avoid inflating the `npm pack` tarball.
 
 ---
 
@@ -217,6 +221,24 @@ import {
 
 ---
 
+## 🗺️ Secondary entry point: `@israelclucena/core/map`
+
+`PropertyMapComponent` lives in a secondary entry point, `@israelclucena/core/map`,
+so projects that don't use the map never pull in `leaflet` (an optional peer
+dependency, isolated in its own lazy chunk):
+
+```typescript
+import { PropertyMapComponent } from '@israelclucena/core/map';
+```
+
+```bash
+npm install leaflet   # only needed if you import from '@israelclucena/core/map'
+```
+
+See the full step-by-step (step 4, "Entry point `/map`") in [`docs/comece-em-5-minutos.md`](https://github.com/israelclucena/ng-m3/blob/main/docs/comece-em-5-minutos.md) and the entry's own note in [`CHANGELOG.md`](https://github.com/israelclucena/ng-m3/blob/main/libs/core/CHANGELOG.md).
+
+---
+
 ## 🎨 M3 Design Tokens
 
 This library uses CSS custom properties from Material Design 3. Add the token stylesheet to your `angular.json` or `styles.scss`:
@@ -272,20 +294,10 @@ readonly results = computed(() => this.search(this.query()));
 
 ---
 
-## 📋 Requirements
+## 📝 Changelog
 
-- **Angular 17+** (tested on Angular 21)
-- **Angular Signals** (used internally — no RxJS)
-- **Standalone components** (no NgModules)
-- **M3 CSS tokens** (`--md-sys-*` variables configured in your project)
-
----
-
-## 📖 Storybook
-
-Explore all components with live examples:
-
-👉 [Open Storybook](/storybook)
+See [`CHANGELOG.md`](https://github.com/israelclucena/ng-m3/blob/main/libs/core/CHANGELOG.md)
+for release history, including breaking changes between `0.x` pre-1.0 versions.
 
 ---
 
