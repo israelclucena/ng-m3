@@ -1,3 +1,27 @@
+# Changelog — `@israelclucena/core`
+
+## 0.1.0 (2026-12-12) — primeira publicação
+
+Primeira versão deste pacote preparada para publicação real no npm. Não há
+release anterior real: a numeração `1.0.0`/`1.0.1` que aparecia aqui antes
+desta entrada nunca chegou a ser publicada — era gerada automaticamente pelo
+`nx release` a partir de conventional commits (configuração
+`release.changelog.projectChangelogs` em `nx.json`), mas o pacote nunca saiu
+deste repositório. A partir de `0.1.0` a numeração segue semver pre-1.0:
+**API pode mudar ou quebrar sem aviso entre versões `0.x`.** Ver a secção
+"🧪 Estável vs Experimental" no `README.md` para o que já está consolidado
+versus o que é superfície de portfólio ainda em movimento.
+
+O histórico de construção real é extenso — 286 commits entre 2026-01-03 e
+2026-12-11 tocaram `libs/core` (biblioteca M3 base: botões, cards, inputs,
+etc.; os deep-modules `iu-card`/`iu-payment`; acessibilidade; migração para
+Signal Forms; e o módulo de portfólio LisboaRent — reservas, mensagens,
+calculadoras fiscais PT). Fica no `git log -- libs/core` do repositório, não
+repetido commit a commit aqui.
+
+<details>
+<summary>Histórico pré-publicação gerado automaticamente (parcial, só até 2026-03-27 — mantido como registo, não representa o estado atual)</summary>
+
 ## 1.0.1 (2026-03-27)
 
 ### 🚀 Features
@@ -33,3 +57,5 @@
 ### ❤️ Thank You
 
 - Israel Lucena @israelclucena
+
+</details>

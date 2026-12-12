@@ -12,11 +12,14 @@ Nada foi publicado nem pushed — só build + dry-run, provado abaixo.
   `@israelclucena:registry=https://npm.pkg.github.com` foi removida (commit
   `c8a895c` nesta branch) — sem isso, `nx release publish` resolvia o scope
   pro GitHub Packages em vez do npmjs.com configurado no workflow.
-- **`npm pack --dry-run` limpo:** `@israelclucena/core@1.0.1`, 873 ficheiros,
-  1.4 MB empacotado, sem spec/test leak, exit 0.
-- **`npm publish --dry-run` passa:** exit 0, `+ @israelclucena/core@1.0.1`.
+- **`npm pack --dry-run` limpo:** `@israelclucena/core@0.1.0`, sem spec/test
+  leak, exit 0.
+- **`npm publish --dry-run` passa:** exit 0, `+ @israelclucena/core@0.1.0`.
   Único aviso é o esperado em dry-run ("requires you to be logged in... ") —
   não é erro, dry-run nunca autentica de verdade.
+- **Versão inicial coerente:** `1.0.1` (nunca publicado) virou `0.1.0` —
+  card `ng-m3-changelog-e-versao-inicial`. Ver `libs/core/CHANGELOG.md` e a
+  secção "🧪 Estável vs Experimental" no `README.md`.
 - **`repository.url` normalizado** (`git+https://...`) — eliminou o warning
   de auto-correção que o `npm publish` dava antes.
 - **README com instalação/exemplo reais:** corrigido o nome do pacote
@@ -43,7 +46,7 @@ Nada foi publicado nem pushed — só build + dry-run, provado abaixo.
    `ng-m3` está classificado como portfolio/showcase técnico, não produto —
    publicar `@israelclucena/core` publicamente é escolha de visibilidade,
    não obrigação técnica.
-4. **Aplicar esta branch local + dar push de uma tag** (`v1.0.2` ou o que
+4. **Aplicar esta branch local + dar push de uma tag** (`v0.1.0` ou o que
    fizer sentido) — único jeito de testar o workflow fim-a-fim de verdade.
    Fora do mandato deste card (sem push, sem publish).
 5. **`PUBLISH_INSTRUCTIONS.md`** documenta um fluxo antigo (GitHub Packages
