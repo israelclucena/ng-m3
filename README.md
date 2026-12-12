@@ -181,6 +181,9 @@ export class MyComponent {}
 import { PropertyMapComponent } from '@israelclucena/core/map';
 ```
 
+Guia passo a passo testado de ponta a ponta (instalar, tema, primeiro
+componente, entry point `/map`): [`docs/comece-em-5-minutos.md`](./docs/comece-em-5-minutos.md).
+
 ## 📖 Storybook
 
 ```bash
