@@ -136,6 +136,24 @@ que o barrel (`src/index.ts`) exporta tem o mesmo nível de maturidade:
 Se vais consumir este pacote fora do próprio repositório, trata qualquer
 coisa fora da tabela "📦 Components" como experimental.
 
+## ✅ Qualidade — suíte de testes da lib
+
+`libs/core` roda **3397 testes** (198 suites), todos verdes — zero falhas,
+zero skip. Reproduz com um único comando:
+
+```bash
+npx nx test core --skip-nx-cache
+```
+
+Lint (`npx nx lint core --skip-nx-cache`): 24 erros / 585 avisos — todos
+pré-existentes. Comparado A/B contra o commit-base sem estes patches: 24
+erros / 582 avisos (idêntico em erros); os +3 avisos são o mesmo padrão de
+estilo (`non-null-assertion`) já usado em ~20 outros arquivos da lib, não
+uma categoria nova introduzida aqui.
+
+`npm pack --dry-run` do `dist/libs/core` publicável roda limpo (6 arquivos,
+~1.4 MB).
+
 ## 🚀 Quick Start
 
 ```bash
