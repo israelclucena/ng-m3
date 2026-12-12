@@ -1,0 +1,51 @@
+<div class="readme-showcase" [class.theme-dark]="dark()">
+  <a routerLink="/" class="back-link">&larr; Catálogo completo</a>
+  <div class="heading-row">
+    <div>
+      <h1>Os 6 componentes mais usados</h1>
+      <p class="subtitle">Vitrine de 1 página para o README de npm — exemplo ao vivo + código.</p>
+    </div>
+    <button type="button" class="theme-toggle" (click)="toggleTheme()">
+      {{ dark() ? '☀ Claro' : '🌙 Escuro' }}
+    </button>
+  </div>
+
+  @for (item of items; track item.id) {
+    <section class="pair">
+      <div class="preview">
+        <span class="label">{{ item.title }}</span>
+        <div class="stage">
+          @switch (item.id) {
+            @case ('button') {
+              <iu-button variant="primary" label="Primary"></iu-button>
+            }
+            @case ('select') {
+              <iu-select variant="outlined" label="Country">
+                <md-select-option value="pt"><div slot="headline">Portugal</div></md-select-option>
+              </iu-select>
+            }
+            @case ('card') {
+              <iu-card variant="elevated" title="Card" subtitle="Elevated">
+                <p>Card content.</p>
+              </iu-card>
+            }
+            @case ('list') {
+              <div class="list-wrap">
+                <iu-list>
+                  <iu-list-item headline="Inbox" supportingText="5 new messages"></iu-list-item>
+                </iu-list>
+              </div>
+            }
+            @case ('chip') {
+              <iu-chip variant="filter" label="Filter" [selected]="true"></iu-chip>
+            }
+            @case ('input') {
+              <iu-input variant="outlined" label="Email" type="email" placeholder="email@example.com"></iu-input>
+            }
+          }
+        </div>
+      </div>
+      <pre class="code"><code>{{ item.code }}</code></pre>
+    </section>
+  }
+</div>
