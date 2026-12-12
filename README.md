@@ -184,6 +184,10 @@ import { PropertyMapComponent } from '@israelclucena/core/map';
 Guia passo a passo testado de ponta a ponta (instalar, tema, primeiro
 componente, entry point `/map`): [`docs/comece-em-5-minutos.md`](./docs/comece-em-5-minutos.md).
 
+App de exemplo mínimo, standalone, copiável (um formulário com `iu-input` +
+`iu-checkbox` + `iu-button`, que compila contra o pacote local empacotado via
+`npm pack`, sem depender do workspace Nx): [`examples/formulario-minimo`](./examples/formulario-minimo).
+
 ## 📖 Storybook
 
 ```bash

@@ -1,0 +1,29 @@
+<main class="exemplo">
+  <h1>Formulário mínimo — ng-m3</h1>
+
+  <form (submit)="onSubmit($event)">
+    <iu-input
+      label="O seu nome"
+      placeholder="Digite aqui"
+      [(value)]="nome"
+      [required]="true"
+    />
+
+    <iu-checkbox
+      label="Aceito os termos"
+      [checked]="aceitaTermos()"
+      (change)="onAceitaTermosChange($event)"
+    />
+
+    <iu-button
+      variant="primary"
+      type="submit"
+      [disabled]="!aceitaTermos()"
+      [label]="'Enviar ' + (nome() || '...')"
+    />
+  </form>
+
+  @if (enviado()) {
+    <p class="exemplo__confirmacao">Enviado, {{ nome() }}!</p>
+  }
+</main>

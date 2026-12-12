@@ -1,0 +1,6 @@
+# Gerados por `npm run pack-and-install` / `npm install` — nunca comitar.
+/node_modules
+/dist
+/.angular
+/package-lock.json
+*.tgz
