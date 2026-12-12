@@ -15,7 +15,7 @@ import {
 } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import type * as L from 'leaflet';
-import type { PropertyData } from '../property-card/property-card.component';
+import type { PropertyData } from '@israelclucena/core';
 
 // Leaflet evaluates `window` at module load, which crashes SSR/prerender route
 // extraction. Keep the import type-only and load the runtime module lazily in the

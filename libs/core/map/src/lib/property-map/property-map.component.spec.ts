@@ -5,7 +5,7 @@ import {
   MOCK_MAP_MARKERS,
   type PropertyMapMarker,
 } from './property-map.component';
-import type { PropertyData } from '../property-card/property-card.component';
+import type { PropertyData } from '@israel-ui/core';
 
 // ── Leaflet mock ──────────────────────────────────────────────────────────────
 // jsdom can't drive a real Leaflet map, so we stub the module and assert that the
