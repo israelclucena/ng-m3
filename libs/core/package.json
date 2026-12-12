@@ -30,7 +30,8 @@
   "peerDependencies": {
     "@angular/core": ">=17.0.0",
     "@angular/common": ">=17.0.0",
-    "@material/web": ">=2.0.0"
+    "@material/web": ">=2.0.0",
+    "leaflet": ">=1.9.0"
   },
   "peerDependenciesMeta": {
     "@material/web": {
