@@ -52,6 +52,22 @@ describe('CardComponent', () => {
     expect(el?.textContent?.trim()).toBe('T2 Alfama');
   });
 
+  it('should expose the title as aria-level 3 (role=heading) by default', () => {
+    fixture.componentRef.setInput('title', 'T2 Alfama');
+    fixture.detectChanges();
+    const el = fixture.nativeElement.querySelector('.iu-card__title');
+    expect(el?.getAttribute('role')).toBe('heading');
+    expect(el?.getAttribute('aria-level')).toBe('3');
+  });
+
+  it('should let callers override the title aria-level to keep heading order sequential', () => {
+    fixture.componentRef.setInput('title', 'T2 Alfama');
+    fixture.componentRef.setInput('titleLevel', 2);
+    fixture.detectChanges();
+    const el = fixture.nativeElement.querySelector('.iu-card__title');
+    expect(el?.getAttribute('aria-level')).toBe('2');
+  });
+
   it('should apply elevated variant by default', () => {
     expect(fixture.nativeElement.querySelector('.iu-card--elevated')).toBeTruthy();
   });

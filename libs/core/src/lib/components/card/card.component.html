@@ -49,7 +49,7 @@
         }
         <div class="iu-card__header-text">
           @if (hasTitle()) {
-            <h3 class="iu-card__title">{{ title() }}</h3>
+            <div class="iu-card__title" role="heading" [attr.aria-level]="titleLevel()">{{ title() }}</div>
           }
           @if (hasSubtitle()) {
             <p class="iu-card__subtitle">{{ subtitle() }}</p>

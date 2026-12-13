@@ -62,6 +62,14 @@ export class CardComponent {
   /** Semantic shape of the card — adjusts host layout classes only. */
   kind       = input<CardKind>('plain');
   title      = input<string>('');
+  /**
+   * `aria-level` of the title (rendered with `role="heading"`, not a native
+   * `h3`, so the level can match wherever the card sits in the caller's
+   * heading tree). Default 3 preserves the prior hardcoded `<h3>` behavior —
+   * pass the level that keeps the page's headings sequential (WCAG 1.3.1 /
+   * axe `heading-order`) when the card follows an `<h2>` or sits deeper.
+   */
+  titleLevel = input<2 | 3 | 4 | 5 | 6>(3);
   subtitle   = input<string>('');
   avatar     = input<string>('');   // Material icon name, e.g. 'home'
   clickable  = input<boolean>(false);
