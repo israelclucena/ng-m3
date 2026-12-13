@@ -138,7 +138,7 @@ coisa fora da tabela "📦 Components" como experimental.
 
 ## ✅ Qualidade — suíte de testes da lib
 
-`libs/core` roda **3397 testes** (198 suites), todos verdes — zero falhas,
+`libs/core` roda **3405 testes** (202 suites), todos verdes — zero falhas,
 zero skip. Reproduz com um único comando:
 
 ```bash
