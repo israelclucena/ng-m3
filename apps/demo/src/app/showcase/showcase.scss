@@ -70,6 +70,19 @@ h1 {
   margin: 32px 0;
   padding-bottom: 24px;
   border-bottom: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
+  scroll-margin-top: 16px;
+
+  &:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary, #6750a4);
+    outline-offset: 4px;
+  }
+
+  header .heading-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
 
   header h2 {
     font-size: 1.5rem;
@@ -82,6 +95,20 @@ h1 {
     font-size: 0.875rem;
     color: var(--md-sys-color-on-surface-variant, #49454f);
     margin-bottom: 16px;
+  }
+}
+
+.anchor-copy-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--md-sys-color-outline, #79747e);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--md-sys-color-primary, #6750a4);
+  font-size: 0.75rem;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--md-sys-color-surface-container, #f3edf7);
   }
 }
 

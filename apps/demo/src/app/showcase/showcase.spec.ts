@@ -152,4 +152,69 @@ describe('ShowcaseComponent', () => {
     );
     expect(titles).toEqual(['Select']);
   });
+
+  describe('âncora/link direto por componente', () => {
+    const originalHash = window.location.hash;
+
+    beforeEach(() => {
+      Element.prototype.scrollIntoView = jest.fn();
+    });
+
+    afterEach(() => {
+      window.location.hash = originalHash;
+    });
+
+    it('cada seção ganha id igual ao id do item, usável como âncora', async () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      await fixture.whenStable();
+      const compiled = fixture.nativeElement as HTMLElement;
+
+      for (const item of SHOWCASE_ITEMS) {
+        const section = compiled.querySelector(`.showcase-item#${item.id}`);
+        expect(section).toBeTruthy();
+      }
+    });
+
+    it('botão "Copiar link" escreve a URL com a âncora do item na clipboard', async () => {
+      const writeText = jest.fn().mockResolvedValue(undefined);
+      Object.assign(navigator, { clipboard: { writeText } });
+
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      await fixture.whenStable();
+      const instance = fixture.componentInstance;
+
+      const item = SHOWCASE_ITEMS.find((i) => i.id === 'select')!;
+      await instance.copyLink(item);
+
+      expect(writeText).toHaveBeenCalledWith(
+        `${window.location.origin}${window.location.pathname}#select`,
+      );
+      expect(instance.copiedLinkId()).toBe('select');
+    });
+
+    it('abrir a página com #<id> na URL rola até a seção e move o foco pra ela', async () => {
+      window.location.hash = '#select';
+
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      await fixture.whenStable();
+      const compiled = fixture.nativeElement as HTMLElement;
+
+      const target = compiled.querySelector<HTMLElement>('.showcase-item#select')!;
+      expect(target).toBeTruthy();
+      expect(target.scrollIntoView).toHaveBeenCalled();
+      expect(target.getAttribute('tabindex')).toBe('-1');
+      expect(document.activeElement).toBe(target);
+    });
+
+    it('sem âncora na URL, não mexe no foco', async () => {
+      window.location.hash = '';
+
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      await fixture.whenStable();
+
+      expect(document.activeElement).not.toBe(
+        (fixture.nativeElement as HTMLElement).querySelector('.showcase-item#button'),
+      );
+    });
+  });
 });

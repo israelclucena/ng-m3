@@ -28,9 +28,14 @@
   </div>
 
   @for (item of filteredItems(); track item.id) {
-    <section class="showcase-item">
+    <section class="showcase-item" [id]="item.id">
       <header>
-        <h2>{{ item.title }}</h2>
+        <div class="heading-row">
+          <h2>{{ item.title }}</h2>
+          <button type="button" class="anchor-copy-btn" (click)="copyLink(item)">
+            {{ copiedLinkId() === item.id ? 'Link copiado!' : 'Copiar link: ' + item.title }}
+          </button>
+        </div>
         <p>{{ item.description }}</p>
       </header>
 
