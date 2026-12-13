@@ -1,7 +1,7 @@
 # Exemplo mínimo — formulário com 3 componentes
 
 App Angular standalone, independente do monorepo, que usa 3 componentes do
-`@israelclucena/core` (`iu-input`, `iu-checkbox`, `iu-button`) num formulário
+`ng-m3` (`iu-input`, `iu-checkbox`, `iu-button`) num formulário
 simples. Serve como "StackBlitz local": uma pasta copiável que qualquer
 consumidor abre, builda e lê para entender o padrão de uso real — sem depender
 do Nx nem do workspace do monorepo.
@@ -40,16 +40,16 @@ Saída esperada: `Application bundle generation complete.`, sem erro, em
 - `src/app/app.ts` / `app.html`: formulário com `iu-input` (two-way binding via
   `[(value)]`), `iu-checkbox` (estado via `signal` + `(change)`) e `iu-button`
   (`type="submit"`, `[disabled]` ligado ao estado do checkbox).
-- `package.json`: dependência `@israelclucena/core` por **caminho de arquivo**
-  para o tarball (`file:./israelclucena-core-0.1.0.tgz`) — o mesmo artefacto
+- `package.json`: dependência `ng-m3` por **caminho de arquivo**
+  para o tarball (`file:./ng-m3-0.1.0.tgz`) — o mesmo artefacto
   que seria publicado no npm, não os fontes do monorepo.
 - `@angular/forms` e `@angular/router` **não** aparecem nas dependências
   deste `package.json`, mesmo o bundle principal da lib
-  (`israelclucena-core.mjs`) importando os dois (usados por outros
+  (`ng-m3.mjs`) importando os dois (usados por outros
   componentes do mesmo entry point, ex. signal forms e páginas de erro) —
   desde que `libs/core/package.json` passou a declará-los como
   `peerDependencies`, o `npm install` auto-instala ambos junto com
-  `@israelclucena/core` (peer dep, npm 7+), sem passo manual.
+  `ng-m3` (peer dep, npm 7+), sem passo manual.
 
 ## O que NÃO está aqui (por design, fica fora do git)
 

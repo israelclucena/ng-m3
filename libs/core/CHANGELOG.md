@@ -1,6 +1,20 @@
-# Changelog — `@israelclucena/core`
+# Changelog — `ng-m3`
 
 ## Unreleased
+
+### ⚠️ BREAKING CHANGE
+
+- **core:** o pacote passa a chamar-se `ng-m3` (antes `@israelclucena/core`).
+  Decisão do Israel em 2026-12-12: nome livre no npm (sem escopo),
+  confirmado com `npm view ng-m3`. O entry point secundário também mudou,
+  de `@israelclucena/core/map` para `ng-m3/map`. Nunca chegou a ser
+  publicado sob o nome antigo, então não há quebra real de consumidores —
+  é troca de nome antes da primeira publicação.
+
+  ```diff
+  - import { ButtonComponent } from '@israelclucena/core';
+  + import { ButtonComponent } from 'ng-m3';
+  ```
 
 ### 🐛 Fixes
 

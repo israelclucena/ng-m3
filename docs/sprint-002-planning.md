@@ -60,7 +60,7 @@
 
 ## Publishing Notes (as of 2026-03-10)
 
-The package `@israelclucena/core@1.0.0` is registered in `package.json` and configured for GitHub Packages:
+The package `ng-m3@1.0.0` is registered in `package.json` and configured for GitHub Packages:
 
 ```json
 "publishConfig": {
@@ -69,7 +69,7 @@ The package `@israelclucena/core@1.0.0` is registered in `package.json` and conf
 ```
 
 **npm publish dry-run** validated on 2026-03-10:
-- Package: `@israelclucena/core@1.0.0`
+- Package: `ng-m3@1.0.0`
 - Size: 377.1 kB (packed), 2.4 MB (unpacked)
 - Files: 6 (README, FESM bundle, types, package.json)
 - Target: `https://npm.pkg.github.com`

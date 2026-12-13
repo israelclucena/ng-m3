@@ -5,7 +5,7 @@
   <img src="https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/design_services/default/48px.svg" alt="israel-ui logo" width="64" height="64">
 </p>
 
-<h1 align="center">@israelclucena/core</h1>
+<h1 align="center">ng-m3</h1>
 
 <p align="center">
   <strong>Angular Design System · Material Design 3 · @material/web</strong>
@@ -23,7 +23,7 @@
 
 ## ✨ Overview
 
-**@israelclucena/core** is a professional Angular design system built on top of [Material Design 3](https://m3.material.io/) and Google's [`@material/web`](https://github.com/nickmccurdy/material-web) web components. It provides 20+ production-ready components with full Signal-based APIs, Storybook documentation, and M3 token theming.
+**ng-m3** is a professional Angular design system built on top of [Material Design 3](https://m3.material.io/) and Google's [`@material/web`](https://github.com/nickmccurdy/material-web) web components. It provides 20+ production-ready components with full Signal-based APIs, Storybook documentation, and M3 token theming.
 
 ## 🏆 Portfolio — deep-module `card`
 
@@ -158,10 +158,10 @@ uma categoria nova introduzida aqui.
 
 ```bash
 # Install
-npm install @israelclucena/core
+npm install ng-m3
 
 # Import in your Angular component
-import { ButtonComponent, CardComponent } from '@israelclucena/core';
+import { ButtonComponent, CardComponent } from 'ng-m3';
 
 @Component({
   imports: [ButtonComponent, CardComponent],
@@ -178,7 +178,7 @@ export class MyComponent {}
 `leaflet` quem realmente importa o mapa:
 
 ```ts
-import { PropertyMapComponent } from '@israelclucena/core/map';
+import { PropertyMapComponent } from 'ng-m3/map';
 ```
 
 Guia passo a passo testado de ponta a ponta (instalar, tema, primeiro
@@ -226,7 +226,7 @@ israel-ui/
 ├── apps/
 │   └── demo/              # Demo Angular app
 ├── libs/
-│   └── core/              # @israelclucena/core library
+│   └── core/              # ng-m3 library
 │       └── src/lib/
 │           ├── components/ # All UI components
 │           ├── core/       # Core module & config

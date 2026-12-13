@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { ButtonComponent, CheckboxComponent, InputComponent } from '@israelclucena/core';
+import { ButtonComponent, CheckboxComponent, InputComponent } from 'ng-m3';
 
 @Component({
   imports: [ButtonComponent, CheckboxComponent, InputComponent],

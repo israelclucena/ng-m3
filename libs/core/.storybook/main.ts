@@ -1,5 +1,5 @@
 /**
- * Storybook main configuration — @israelclucena/core
+ * Storybook main configuration — ng-m3
  *
  * Upgraded to 10.4.0-alpha.5 in Sprint 033 (Night Shift 2026-03-28).
  * Enables the `changeDetection` feature flag introduced in 10.4.0-alpha:

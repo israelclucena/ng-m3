@@ -1,4 +1,4 @@
-# Publicar @israelclucena/core no GitHub Packages
+# Publicar ng-m3 no GitHub Packages
 
 > ⚠️ **Desatualizado.** Este fluxo manual (GitHub Packages via PAT) foi
 > substituído por `.github/workflows/release.yml`, que publica
@@ -53,9 +53,9 @@ bash scripts/publish-github.sh
 ```
 
 O script vai:
-1. Fazer build de `@israelclucena/core`
+1. Fazer build de `ng-m3`
 2. Criar `.npmrc` temporário com autenticação
-3. Publicar em `https://npm.pkg.github.com/@israelclucena/core`
+3. Publicar em `https://npm.pkg.github.com/ng-m3`
 4. Limpar o `.npmrc` com o token
 
 ---
@@ -72,7 +72,7 @@ Para instalar em outro projecto:
 echo "@israelclucena:registry=https://npm.pkg.github.com" >> .npmrc
 
 # Instala
-npm install @israelclucena/core
+npm install ng-m3
 ```
 
 ---

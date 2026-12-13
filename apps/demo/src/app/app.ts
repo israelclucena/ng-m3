@@ -22,7 +22,7 @@ import {
   SliderComponent,
   SwitchComponent,
   TabsComponent,
-} from '@israel-ui/core';
+} from 'ng-m3';
 
 @Component({
   selector: 'app-root',
