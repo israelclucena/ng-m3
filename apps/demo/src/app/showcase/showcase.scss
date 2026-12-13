@@ -51,6 +51,21 @@ h1 {
   color: var(--md-sys-color-on-surface-variant, #49454f);
 }
 
+.clear-search-btn {
+  margin-top: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--md-sys-color-outline, #79747e);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--md-sys-color-primary, #6750a4);
+  font-size: 0.8125rem;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--md-sys-color-surface-container, #f3edf7);
+  }
+}
+
 .showcase-item {
   margin: 32px 0;
   padding-bottom: 24px;

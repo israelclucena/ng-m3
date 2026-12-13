@@ -90,6 +90,42 @@ describe('ShowcaseComponent', () => {
     expect(instance.filteredItems()).toEqual(SHOWCASE_ITEMS);
   });
 
+  it('sem correspondência, mostra o botão "Limpar busca"; com resultados, o botão some', async () => {
+    const fixture = TestBed.createComponent(ShowcaseComponent);
+    const instance = fixture.componentInstance;
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    instance.onQueryChange('zzz-nao-existe');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(compiled.querySelector('.clear-search-btn')).toBeTruthy();
+
+    instance.onQueryChange('button');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(compiled.querySelector('.clear-search-btn')).toBeFalsy();
+  });
+
+  it('clicar em "Limpar busca" zera a query e volta a mostrar todos os componentes', async () => {
+    const fixture = TestBed.createComponent(ShowcaseComponent);
+    const instance = fixture.componentInstance;
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    instance.onQueryChange('zzz-nao-existe');
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const clearBtn = compiled.querySelector<HTMLButtonElement>('.clear-search-btn');
+    expect(clearBtn).toBeTruthy();
+    clearBtn!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(instance.query()).toBe('');
+    expect(instance.filteredItems()).toEqual(SHOWCASE_ITEMS);
+    expect(compiled.querySelector('.clear-search-btn')).toBeFalsy();
+  });
+
   it('a busca é acessível por teclado: input nativo com label, sem handlers de mouse-only', async () => {
     const fixture = TestBed.createComponent(ShowcaseComponent);
     await fixture.whenStable();
