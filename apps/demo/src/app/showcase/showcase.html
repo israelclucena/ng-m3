@@ -20,6 +20,11 @@
         {{ filteredItems().length }} de {{ items.length }} componentes.
       }
     </p>
+    @if (filteredItems().length === 0) {
+      <button type="button" class="clear-search-btn" (click)="clearQuery()">
+        Limpar busca
+      </button>
+    }
   </div>
 
   @for (item of filteredItems(); track item.id) {

@@ -162,6 +162,10 @@ export class ShowcaseComponent {
     this.query.set(value);
   }
 
+  clearQuery(): void {
+    this.query.set('');
+  }
+
   async copy(item: ShowcaseItem): Promise<void> {
     await navigator.clipboard.writeText(item.code);
     this.copiedId.set(item.id);
