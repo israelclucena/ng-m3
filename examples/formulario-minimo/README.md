@@ -43,11 +43,13 @@ Saída esperada: `Application bundle generation complete.`, sem erro, em
 - `package.json`: dependência `@israelclucena/core` por **caminho de arquivo**
   para o tarball (`file:./israelclucena-core-0.1.0.tgz`) — o mesmo artefacto
   que seria publicado no npm, não os fontes do monorepo.
-- `@angular/forms` e `@angular/router` aparecem como dependências diretas
-  porque o bundle principal da lib (`israelclucena-core.mjs`) os importa
-  (usados por outros componentes do mesmo entry point, ex. signal forms) —
-  um consumidor real precisa deles mesmo usando só `iu-input`/`iu-checkbox`/
-  `iu-button`.
+- `@angular/forms` e `@angular/router` **não** aparecem nas dependências
+  deste `package.json`, mesmo o bundle principal da lib
+  (`israelclucena-core.mjs`) importando os dois (usados por outros
+  componentes do mesmo entry point, ex. signal forms e páginas de erro) —
+  desde que `libs/core/package.json` passou a declará-los como
+  `peerDependencies`, o `npm install` auto-instala ambos junto com
+  `@israelclucena/core` (peer dep, npm 7+), sem passo manual.
 
 ## O que NÃO está aqui (por design, fica fora do git)
 

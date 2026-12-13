@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### 🐛 Fixes
+
+- **core:** `@angular/forms` e `@angular/router` passam a ser
+  `peerDependencies` reais de `libs/core`. O bundle principal já usa os
+  dois (Signal Forms nos componentes `*-signal-form`, `Router`/`RouterLink`
+  nas páginas de erro e no `AuthGuard`), mas não estavam declarados — quem
+  instalava `@israelclucena/core` sem já ter `@angular/forms`/`@angular/router`
+  no projeto tinha o build quebrado com `Could not resolve "@angular/forms"`
+  (ou `"@angular/router"`), mesmo sem usar nenhum componente de formulário.
+  Agora o `npm install` auto-instala os dois (peer dep, npm 7+) junto com
+  `@israelclucena/core`.
+
 ### 🚀 Features
 
 - **core:** `PropertyMapComponent` (e `PropertyMapMarker`, `MapCenter`,
