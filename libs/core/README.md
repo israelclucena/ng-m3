@@ -1,4 +1,4 @@
-# @israelclucena/core
+# ng-m3
 
 [![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)](https://github.com/israelclucena/ng-m3/blob/main/libs/core/CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -31,7 +31,7 @@ the GitHub URL is referenced here, to avoid inflating the `npm pack` tarball.
 ## 📦 Installation
 
 ```bash
-npm install @israelclucena/core
+npm install ng-m3
 ```
 
 > Requires Angular 17+ and a project configured with M3 CSS design tokens (`--md-sys-*` variables).
@@ -141,7 +141,7 @@ npm install @israelclucena/core
 <!-- readme-example:id=quick-start-component -->
 ```typescript
 import { Component } from '@angular/core';
-import { ButtonComponent, CardComponent, DataTableComponent } from '@israelclucena/core';
+import { ButtonComponent, CardComponent, DataTableComponent } from 'ng-m3';
 
 @Component({
   selector: 'app-example',
@@ -172,7 +172,7 @@ export class ExampleComponent {
 
 <!-- readme-example:id=quick-start-datatable -->
 ```typescript
-import { DataTableComponent, DataTableColumn } from '@israelclucena/core';
+import { DataTableComponent, DataTableColumn } from 'ng-m3';
 
 interface User {
   id: number;
@@ -216,23 +216,23 @@ import {
   SearchComponent,
   ThemeService,
   SnackbarService,
-} from '@israelclucena/core';
+} from 'ng-m3';
 ```
 
 ---
 
-## 🗺️ Secondary entry point: `@israelclucena/core/map`
+## 🗺️ Secondary entry point: `ng-m3/map`
 
-`PropertyMapComponent` lives in a secondary entry point, `@israelclucena/core/map`,
+`PropertyMapComponent` lives in a secondary entry point, `ng-m3/map`,
 so projects that don't use the map never pull in `leaflet` (an optional peer
 dependency, isolated in its own lazy chunk):
 
 ```typescript
-import { PropertyMapComponent } from '@israelclucena/core/map';
+import { PropertyMapComponent } from 'ng-m3/map';
 ```
 
 ```bash
-npm install leaflet   # only needed if you import from '@israelclucena/core/map'
+npm install leaflet   # only needed if you import from 'ng-m3/map'
 ```
 
 See the full step-by-step (step 4, "Entry point `/map`") in [`docs/comece-em-5-minutos.md`](https://github.com/israelclucena/ng-m3/blob/main/docs/comece-em-5-minutos.md) and the entry's own note in [`CHANGELOG.md`](https://github.com/israelclucena/ng-m3/blob/main/libs/core/CHANGELOG.md).
@@ -284,7 +284,7 @@ Explore all components with live examples:
 
 <!-- readme-example:id=utilities-debounced-signal -->
 ```ts
-import { debouncedSignal } from '@israelclucena/core';
+import { debouncedSignal } from 'ng-m3';
 
 // In a component or service (injection context required)
 readonly rawQuery = signal('');

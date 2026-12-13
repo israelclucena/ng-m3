@@ -9,7 +9,7 @@ ROOT="$(cd "$SELF_DIR/../.." && pwd)"
 cd "$ROOT"
 npx nx run core:build-publishable
 
-rm -f "$SELF_DIR"/israelclucena-core-*.tgz
+rm -f "$SELF_DIR"/ng-m3-*.tgz
 (cd "$ROOT/dist/libs/core" && npm pack --pack-destination "$SELF_DIR")
 
 cd "$SELF_DIR"

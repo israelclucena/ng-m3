@@ -8,7 +8,7 @@ on:
 
 jobs:
   publish:
-    name: Publish @israelclucena/core to npm
+    name: Publish ng-m3 to npm
     runs-on: ubuntu-latest
     permissions:
       contents: read

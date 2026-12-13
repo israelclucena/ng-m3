@@ -10,7 +10,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 /* eslint-disable @nx/enforce-module-boundaries, @angular-eslint/component-selector -- mirrors how an external consumer (not this library) imports and names things */
 // README-EXAMPLE:START
 import { Component } from '@angular/core';
-import { ButtonComponent, CardComponent, DataTableComponent } from '@israelclucena/core';
+import { ButtonComponent, CardComponent, DataTableComponent } from 'ng-m3';
 
 @Component({
   selector: 'app-example',

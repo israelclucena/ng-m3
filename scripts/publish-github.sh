@@ -1,5 +1,5 @@
 #!/bin/bash
-# Publicar @israelclucena/core no GitHub Packages
+# Publicar ng-m3 no GitHub Packages
 # Requer: NODE_AUTH_TOKEN=<github_personal_access_token> com scope packages:write
 set -e
 
@@ -10,7 +10,7 @@ if [ -z "$NODE_AUTH_TOKEN" ]; then
   exit 1
 fi
 
-echo "🔨 Building @israelclucena/core..."
+echo "🔨 Building ng-m3..."
 cd "$(dirname "$0")/.."
 npx nx build core
 
@@ -31,5 +31,5 @@ npm publish --ignore-scripts
 rm -f .npmrc
 
 echo ""
-echo "✅ Done! Package publicado: @israelclucena/core@1.0.0"
+echo "✅ Done! Package publicado: ng-m3@1.0.0"
 echo "   Ver em: https://github.com/israelclucena/ng-m3/packages"

@@ -6,7 +6,7 @@ export const appRoutes: Route[] = [
     path: 'showcase',
     loadComponent: () =>
       import('./showcase/showcase').then((m) => m.ShowcaseComponent),
-    title: 'Showcase — @israel-ui/core',
+    title: 'Showcase — ng-m3',
   },
   // Vitrine de 1 página com os 6 componentes mais usados — screenshot
   // claro/escuro para o README de npm.
@@ -16,6 +16,6 @@ export const appRoutes: Route[] = [
       import('./readme-showcase/readme-showcase').then(
         (m) => m.ReadmeShowcaseComponent,
       ),
-    title: 'README Demo — @israel-ui/core',
+    title: 'README Demo — ng-m3',
   },
 ];

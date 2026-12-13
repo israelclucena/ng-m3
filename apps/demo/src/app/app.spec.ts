@@ -15,7 +15,7 @@ describe('App', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain(
-      '@israel-ui/core — Component Catalog',
+      'ng-m3 — Component Catalog',
     );
   });
 });

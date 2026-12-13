@@ -15,12 +15,12 @@ import {
   SearchComponent,
   ThemeService,
   SnackbarService,
-} from '@israelclucena/core';
+} from 'ng-m3';
 // README-EXAMPLE:END
 /* eslint-enable @nx/enforce-module-boundaries */
 
 describe('README example: quick-start-named-imports', () => {
-  it('compiles: every name is a real export of @israelclucena/core', () => {
+  it('compiles: every name is a real export of ng-m3', () => {
     expect(ButtonComponent).toBeTruthy();
     expect(CardComponent).toBeTruthy();
     expect(DataTableComponent).toBeTruthy();

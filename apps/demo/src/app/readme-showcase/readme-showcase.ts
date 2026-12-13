@@ -13,7 +13,7 @@ import {
   ListComponent,
   ListItemComponent,
   SelectComponent,
-} from '@israel-ui/core';
+} from 'ng-m3';
 
 export interface ReadmeShowcaseItem {
   readonly id: string;

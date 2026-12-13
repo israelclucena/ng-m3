@@ -8,7 +8,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 /* eslint-disable @nx/enforce-module-boundaries -- mirrors how an external consumer (not this library) imports from the package */
 // README-EXAMPLE:START
-import { DataTableComponent, DataTableColumn } from '@israelclucena/core';
+import { DataTableComponent, DataTableColumn } from 'ng-m3';
 
 interface User {
   id: number;

@@ -17,7 +17,7 @@ import {
   ListComponent,
   ListItemComponent,
   DialogComponent,
-} from '@israel-ui/core';
+} from 'ng-m3';
 
 export interface ShowcaseItem {
   readonly id: string;

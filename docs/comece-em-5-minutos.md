@@ -1,4 +1,4 @@
-# Comece em 5 minutos — @israelclucena/core
+# Comece em 5 minutos — ng-m3
 
 Guia prático: instalar, aplicar o tema M3, usar o primeiro componente e ligar
 o entry point secundário `/map`. Cada bloco de código abaixo é **exatamente**
@@ -6,7 +6,7 @@ o que o eval (`coding/ng-m3-audits/comece-em-5-minutos/eval.sh`, na árvore
 `claude-projects`) extrai e executa — se este guia e o eval divergirem, o
 eval fica vermelho.
 
-> **Honestidade do estado atual:** `@israelclucena/core` ainda **não** está
+> **Honestidade do estado atual:** `ng-m3` ainda **não** está
 > publicado no npm (ver `PUBLISH_CHECKLIST.md`). Os passos abaixo usam o
 > pacote gerado localmente (`npm pack`) e instalado por caminho de arquivo —
 > é o mesmo pacote que subiria ao registry, só que instalado sem passar pelo
@@ -59,7 +59,7 @@ Três componentes do entry point principal: `iu-card`, `iu-input`, `iu-button`.
 <!-- quickstart:id=passo-3-componente-ts lang=typescript file=src/app/app.ts -->
 ```typescript
 import { Component, signal } from '@angular/core';
-import { ButtonComponent, CardComponent, InputComponent } from '@israelclucena/core';
+import { ButtonComponent, CardComponent, InputComponent } from 'ng-m3';
 
 @Component({
   imports: [ButtonComponent, CardComponent, InputComponent],
@@ -87,15 +87,15 @@ export class App {
 ## Passo 4 — Entry point `/map`
 
 `PropertyMapComponent` vive num entry point secundário,
-`@israelclucena/core/map`, para isolar a dependência pesada (`leaflet`) de
+`ng-m3/map`, para isolar a dependência pesada (`leaflet`) de
 quem só usa `iu-button`/`iu-card`/`iu-input`. Importar de `/map` troca os
 ficheiros do Passo 3 por esta versão, que acrescenta `<iu-property-map>`:
 
 <!-- quickstart:id=passo-4-mapa-ts lang=typescript file=src/app/app.ts -->
 ```typescript
 import { Component, signal } from '@angular/core';
-import { ButtonComponent, CardComponent, InputComponent } from '@israelclucena/core';
-import { PropertyMapComponent } from '@israelclucena/core/map';
+import { ButtonComponent, CardComponent, InputComponent } from 'ng-m3';
+import { PropertyMapComponent } from 'ng-m3/map';
 
 @Component({
   imports: [ButtonComponent, CardComponent, InputComponent, PropertyMapComponent],
