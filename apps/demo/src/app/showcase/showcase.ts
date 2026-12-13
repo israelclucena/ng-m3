@@ -2,6 +2,7 @@ import {
   Component,
   ChangeDetectionStrategy,
   CUSTOM_ELEMENTS_SCHEMA,
+  computed,
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -148,8 +149,18 @@ export const SHOWCASE_ITEMS: readonly ShowcaseItem[] = [
 export class ShowcaseComponent {
   readonly items = SHOWCASE_ITEMS;
   readonly copiedId = signal<string | null>(null);
+  readonly query = signal('');
+  readonly filteredItems = computed(() => {
+    const q = this.query().trim().toLowerCase();
+    if (!q) return this.items;
+    return this.items.filter((item) => item.title.toLowerCase().includes(q));
+  });
 
   showDialog = false;
+
+  onQueryChange(value: string): void {
+    this.query.set(value);
+  }
 
   async copy(item: ShowcaseItem): Promise<void> {
     await navigator.clipboard.writeText(item.code);
