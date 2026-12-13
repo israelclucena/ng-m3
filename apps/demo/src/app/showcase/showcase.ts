@@ -2,9 +2,12 @@ import {
   Component,
   ChangeDetectionStrategy,
   CUSTOM_ELEMENTS_SCHEMA,
+  afterNextRender,
   computed,
+  inject,
   signal,
 } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import {
   ButtonComponent,
@@ -147,8 +150,11 @@ export const SHOWCASE_ITEMS: readonly ShowcaseItem[] = [
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ShowcaseComponent {
+  private readonly document = inject(DOCUMENT);
+
   readonly items = SHOWCASE_ITEMS;
   readonly copiedId = signal<string | null>(null);
+  readonly copiedLinkId = signal<string | null>(null);
   readonly query = signal('');
   readonly filteredItems = computed(() => {
     const q = this.query().trim().toLowerCase();
@@ -157,6 +163,10 @@ export class ShowcaseComponent {
   });
 
   showDialog = false;
+
+  constructor() {
+    afterNextRender(() => this.scrollToFragment());
+  }
 
   onQueryChange(value: string): void {
     this.query.set(value);
@@ -174,5 +184,36 @@ export class ShowcaseComponent {
         this.copiedId.set(null);
       }
     }, 1500);
+  }
+
+  async copyLink(item: ShowcaseItem): Promise<void> {
+    const { origin, pathname } = this.document.location;
+    await navigator.clipboard.writeText(`${origin}${pathname}#${item.id}`);
+    this.copiedLinkId.set(item.id);
+    setTimeout(() => {
+      if (this.copiedLinkId() === item.id) {
+        this.copiedLinkId.set(null);
+      }
+    }, 1500);
+  }
+
+  /**
+   * Chamada só no browser (afterNextRender): abrir a URL com âncora
+   * (ex.: /showcase#select) rola até o card do componente e move o foco
+   * pra ele, pra quem navega por teclado ou leitor de tela chegar direto
+   * no conteúdo em vez de no topo da página.
+   */
+  private scrollToFragment(): void {
+    const hash = this.document.location.hash.replace(/^#/, '');
+    if (!hash) return;
+
+    const target = this.document.getElementById(hash);
+    if (!target) return;
+
+    target.scrollIntoView?.({ block: 'start' });
+    if (!target.hasAttribute('tabindex')) {
+      target.setAttribute('tabindex', '-1');
+    }
+    target.focus({ preventScroll: true });
   }
 }
