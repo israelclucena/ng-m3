@@ -36,6 +36,21 @@ h1 {
   margin-bottom: 24px;
 }
 
+.search-bar {
+  margin-bottom: 24px;
+
+  iu-input {
+    display: block;
+    max-width: 360px;
+  }
+}
+
+.search-result-count {
+  margin: 8px 0 0;
+  font-size: 0.8125rem;
+  color: var(--md-sys-color-on-surface-variant, #49454f);
+}
+
 .showcase-item {
   margin: 32px 0;
   padding-bottom: 24px;

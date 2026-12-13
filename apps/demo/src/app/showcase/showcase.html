@@ -3,7 +3,26 @@
   <h1>Vitrine — 10 componentes mais prontos</h1>
   <p class="subtitle">Exemplo ao vivo + código copiável de cada um.</p>
 
-  @for (item of items; track item.id) {
+  <div class="search-bar">
+    <iu-input
+      type="search"
+      variant="outlined"
+      label="Buscar componente"
+      placeholder="Ex.: button, card, select..."
+      prefixIcon="search"
+      [value]="query()"
+      (valueChange)="onQueryChange($event)"
+    ></iu-input>
+    <p class="search-result-count" aria-live="polite">
+      @if (filteredItems().length === 0) {
+        Nenhum componente encontrado para "{{ query() }}".
+      } @else {
+        {{ filteredItems().length }} de {{ items.length }} componentes.
+      }
+    </p>
+  </div>
+
+  @for (item of filteredItems(); track item.id) {
     <section class="showcase-item">
       <header>
         <h2>{{ item.title }}</h2>

@@ -53,4 +53,67 @@ describe('ShowcaseComponent', () => {
     expect(writeText).toHaveBeenCalledWith(first.code);
     expect(instance.copiedId()).toBe(first.id);
   });
+
+  it('sem busca, filteredItems mostra todos os componentes', () => {
+    const fixture = TestBed.createComponent(ShowcaseComponent);
+    const instance = fixture.componentInstance;
+
+    expect(instance.filteredItems()).toEqual(SHOWCASE_ITEMS);
+  });
+
+  it('busca filtra por título, sem diferenciar maiúsculas/minúsculas', () => {
+    const fixture = TestBed.createComponent(ShowcaseComponent);
+    const instance = fixture.componentInstance;
+
+    instance.onQueryChange('BUTT');
+
+    expect(instance.filteredItems().map((i) => i.id)).toEqual(['button', 'icon-button']);
+  });
+
+  it('busca sem correspondência retorna lista vazia', () => {
+    const fixture = TestBed.createComponent(ShowcaseComponent);
+    const instance = fixture.componentInstance;
+
+    instance.onQueryChange('zzz-nao-existe');
+
+    expect(instance.filteredItems()).toEqual([]);
+  });
+
+  it('limpar a busca (string vazia ou só espaços) volta a mostrar todos', () => {
+    const fixture = TestBed.createComponent(ShowcaseComponent);
+    const instance = fixture.componentInstance;
+
+    instance.onQueryChange('card');
+    expect(instance.filteredItems().length).toBe(1);
+
+    instance.onQueryChange('   ');
+    expect(instance.filteredItems()).toEqual(SHOWCASE_ITEMS);
+  });
+
+  it('a busca é acessível por teclado: input nativo com label, sem handlers de mouse-only', async () => {
+    const fixture = TestBed.createComponent(ShowcaseComponent);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    const searchField = compiled.querySelector('.search-bar iu-input');
+    expect(searchField).toBeTruthy();
+    expect(searchField?.getAttribute('label')).toBe('Buscar componente');
+    expect(searchField?.getAttribute('type')).toBe('search');
+  });
+
+  it('digitar na busca atualiza a seção renderizada (@for ligado a filteredItems)', async () => {
+    const fixture = TestBed.createComponent(ShowcaseComponent);
+    await fixture.whenStable();
+    const instance = fixture.componentInstance;
+
+    instance.onQueryChange('select');
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    const titles = Array.from(compiled.querySelectorAll('.showcase-item h2')).map((el) =>
+      el.textContent?.trim(),
+    );
+    expect(titles).toEqual(['Select']);
+  });
 });
