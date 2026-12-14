@@ -155,6 +155,7 @@ export class ShowcaseComponent {
   readonly items = SHOWCASE_ITEMS;
   readonly copiedId = signal<string | null>(null);
   readonly copiedLinkId = signal<string | null>(null);
+  readonly copyAnnouncement = signal('');
   readonly query = signal('');
   readonly filteredItems = computed(() => {
     const q = this.query().trim().toLowerCase();
@@ -179,11 +180,13 @@ export class ShowcaseComponent {
   async copy(item: ShowcaseItem): Promise<void> {
     await navigator.clipboard.writeText(item.code);
     this.copiedId.set(item.id);
+    this.copyAnnouncement.set(`Código do componente ${item.title} copiado.`);
     setTimeout(() => {
       if (this.copiedId() === item.id) {
         this.copiedId.set(null);
+        this.copyAnnouncement.set('');
       }
-    }, 1500);
+    }, 2000);
   }
 
   async copyLink(item: ShowcaseItem): Promise<void> {

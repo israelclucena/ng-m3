@@ -153,6 +153,75 @@ describe('ShowcaseComponent', () => {
     expect(titles).toEqual(['Select']);
   });
 
+  describe('botão "Copiar código": acessível e com retorno', () => {
+    afterEach(() => {
+      jest.useRealTimers();
+    });
+
+    it('cada botão de copiar tem nome acessível distinto por componente', async () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      await fixture.whenStable();
+      const compiled = fixture.nativeElement as HTMLElement;
+
+      const buttons = Array.from(compiled.querySelectorAll<HTMLButtonElement>('.copy-btn'));
+      expect(buttons.length).toBe(SHOWCASE_ITEMS.length);
+
+      const names = buttons.map((b) => b.textContent?.trim());
+      for (const item of SHOWCASE_ITEMS) {
+        expect(names).toContain(`Copiar código: ${item.title}`);
+      }
+      expect(new Set(names).size).toBe(names.length);
+    });
+
+    it('copiar anuncia a ação via aria-live e troca o texto do botão', async () => {
+      const writeText = jest.fn().mockResolvedValue(undefined);
+      Object.assign(navigator, { clipboard: { writeText } });
+
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      await fixture.whenStable();
+      const instance = fixture.componentInstance;
+      const compiled = fixture.nativeElement as HTMLElement;
+
+      const item = SHOWCASE_ITEMS[0];
+      await instance.copy(item);
+      fixture.detectChanges();
+
+      const live = compiled.querySelector('[aria-live="polite"].visually-hidden');
+      expect(live).toBeTruthy();
+      expect(live?.textContent).toContain(item.title);
+      expect(live?.textContent).toContain('copiado');
+
+      const btn = Array.from(compiled.querySelectorAll('.copy-btn')).find((b) =>
+        b.textContent?.includes(item.title),
+      );
+      expect(btn?.textContent?.trim()).toBe(`Copiado: ${item.title}!`);
+    });
+
+    it('volta ao estado inicial (texto e anúncio) em 2s, não antes', () => {
+      jest.useFakeTimers();
+      const writeText = jest.fn().mockResolvedValue(undefined);
+      Object.assign(navigator, { clipboard: { writeText } });
+
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      const instance = fixture.componentInstance;
+      const item = SHOWCASE_ITEMS[0];
+
+      instance.copy(item);
+
+      return Promise.resolve().then(() => {
+        expect(instance.copiedId()).toBe(item.id);
+
+        jest.advanceTimersByTime(1999);
+        expect(instance.copiedId()).toBe(item.id);
+        expect(instance.copyAnnouncement()).not.toBe('');
+
+        jest.advanceTimersByTime(1);
+        expect(instance.copiedId()).toBeNull();
+        expect(instance.copyAnnouncement()).toBe('');
+      });
+    });
+  });
+
   describe('âncora/link direto por componente', () => {
     const originalHash = window.location.hash;
 
