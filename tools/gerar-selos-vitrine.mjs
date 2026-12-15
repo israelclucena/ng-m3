@@ -1,0 +1,190 @@
+#!/usr/bin/env node
+// Gera apps/demo/src/app/showcase/showcase-selos.generated.ts a partir de
+// dados reais do repo — nenhum selo é escrito à mão no componente.
+//
+// Para cada item da vitrine (SHOWCASE_ITEMS, id === nome do diretório em
+// libs/core/src/lib/components/<id>):
+//   - temTeste:   existe *.spec.ts no diretório do componente
+//   - temExemplo: existe *.stories.ts no diretório do componente (demo real
+//                 usado no Storybook, não o snippet de código da própria
+//                 vitrine)
+//   - passaAxe / violacoesAxe: axe-core (via @axe-core/playwright) rodado
+//     de verdade contra a seção `#<id>` da página /showcase, servida por
+//     `nx serve demo` nesta mesma execução.
+//
+// Uso:
+//   node tools/gerar-selos-vitrine.mjs [--port 4358] [--skip-axe]
+//
+// Zero-serving: sobe `nx serve demo`, espera health-check, roda o axe por
+// componente, e mata o servidor (grupo do processo) antes de sair — sempre,
+// mesmo em erro (--skip-axe pula essa parte inteira, útil pra iterar rápido
+// na parte de fs).
+import { execSync, spawn } from 'node:child_process';
+import { readdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const COMPONENTS_DIR = join(ROOT, 'libs/core/src/lib/components');
+const OUT_FILE = join(
+  ROOT,
+  'apps/demo/src/app/showcase/showcase-selos.generated.ts',
+);
+const SHOWCASE_URL_PATH = '/showcase';
+
+const args = process.argv.slice(2);
+const portIdx = args.indexOf('--port');
+const PORT = portIdx >= 0 ? args[portIdx + 1] : '4358';
+const SKIP_AXE = args.includes('--skip-axe');
+
+// Mesma lista de ids que apps/demo/src/app/showcase/showcase.ts exporta em
+// SHOWCASE_ITEMS. Mantida aqui como lista simples (não importa o .ts, pra
+// este script não depender de build/ts-node) — se a vitrine ganhar/perder
+// um componente, atualizar esta lista junto.
+const SHOWCASE_IDS = [
+  'button',
+  'icon-button',
+  'card',
+  'checkbox',
+  'switch',
+  'input',
+  'select',
+  'tabs',
+  'list',
+  'dialog',
+];
+
+function temArquivoComSufixo(dir, sufixo) {
+  let entradas;
+  try {
+    entradas = readdirSync(dir);
+  } catch {
+    return false;
+  }
+  return entradas.some((f) => f.endsWith(sufixo));
+}
+
+function computarFsSelos(id) {
+  const dir = join(COMPONENTS_DIR, id);
+  return {
+    temTeste: temArquivoComSufixo(dir, '.spec.ts'),
+    temExemplo: temArquivoComSufixo(dir, '.stories.ts'),
+  };
+}
+
+async function aguardarServidor(url, tentativas = 40) {
+  for (let i = 0; i < tentativas; i++) {
+    try {
+      const res = await fetch(url);
+      if (res.status === 200) return true;
+    } catch {
+      // ainda subindo
+    }
+    await new Promise((r) => setTimeout(r, 3000));
+  }
+  return false;
+}
+
+async function rodarAxePorItem(ids, baseUrl) {
+  const { chromium } = await import('@playwright/test');
+  const AxeBuilder = (await import('@axe-core/playwright')).default;
+  const browser = await chromium.launch();
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.goto(`${baseUrl}${SHOWCASE_URL_PATH}`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('.showcase-item', { timeout: 15000 });
+
+  const resultado = {};
+  for (const id of ids) {
+    const results = await new AxeBuilder({ page }).include(`#${id}`).analyze();
+    resultado[id] = {
+      passaAxe: results.violations.length === 0,
+      violacoesAxe: results.violations.length,
+    };
+  }
+  await browser.close();
+  return resultado;
+}
+
+function matarServidor(child) {
+  if (!child || child.killed) return;
+  try {
+    process.kill(-child.pid, 'SIGKILL');
+  } catch {
+    try {
+      child.kill('SIGKILL');
+    } catch {
+      // já morto
+    }
+  }
+}
+
+async function main() {
+  const fsSelos = Object.fromEntries(SHOWCASE_IDS.map((id) => [id, computarFsSelos(id)]));
+
+  let axeSelos = Object.fromEntries(
+    SHOWCASE_IDS.map((id) => [id, { passaAxe: null, violacoesAxe: null }]),
+  );
+
+  if (!SKIP_AXE) {
+    const serverProc = spawn(
+      'npx',
+      ['nx', 'serve', 'demo', '--port', PORT],
+      { cwd: ROOT, detached: true, stdio: 'ignore' },
+    );
+    try {
+      const up = await aguardarServidor(`http://localhost:${PORT}${SHOWCASE_URL_PATH}`);
+      if (!up) {
+        throw new Error(`servidor não respondeu em http://localhost:${PORT} a tempo`);
+      }
+      axeSelos = await rodarAxePorItem(SHOWCASE_IDS, `http://localhost:${PORT}`);
+    } finally {
+      matarServidor(serverProc);
+      try {
+        execSync(`pkill -9 -f "nx serve demo --port ${PORT}"`, { stdio: 'ignore' });
+      } catch {
+        // sem processo sobrando, ok
+      }
+    }
+  }
+
+  const geradoEm = new Date().toISOString();
+  const linhas = SHOWCASE_IDS.map((id) => {
+    const fs = fsSelos[id];
+    const axe = axeSelos[id];
+    return `  ${JSON.stringify(id)}: { temTeste: ${fs.temTeste}, temExemplo: ${fs.temExemplo}, passaAxe: ${axe.passaAxe}, violacoesAxe: ${axe.violacoesAxe} },`;
+  });
+
+  const conteudo = `// GERADO por tools/gerar-selos-vitrine.mjs — não editar à mão.
+// Para regenerar: node tools/gerar-selos-vitrine.mjs
+// Última geração: ${geradoEm}
+//
+// Cada selo vem de dados reais do repo (arquivo .spec.ts/.stories.ts
+// existe no diretório do componente; axe-core rodado contra a seção do
+// componente na /showcase servida de verdade) — nenhum valor aqui é
+// digitado à mão por componente.
+export interface SeloComponente {
+  readonly temTeste: boolean;
+  readonly temExemplo: boolean;
+  readonly passaAxe: boolean | null;
+  readonly violacoesAxe: number | null;
+}
+
+export const SHOWCASE_SELOS: Readonly<Record<string, SeloComponente>> = {
+${linhas.join('\n')}
+};
+`;
+
+  writeFileSync(OUT_FILE, conteudo);
+  console.log(`escrito: ${OUT_FILE}`);
+  for (const id of SHOWCASE_IDS) {
+    console.log(
+      `  ${id}: temTeste=${fsSelos[id].temTeste} temExemplo=${fsSelos[id].temExemplo} passaAxe=${axeSelos[id].passaAxe} violacoesAxe=${axeSelos[id].violacoesAxe}`,
+    );
+  }
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

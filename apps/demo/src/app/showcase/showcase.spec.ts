@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { ShowcaseComponent, SHOWCASE_ITEMS } from './showcase';
+import { SHOWCASE_SELOS } from './showcase-selos.generated';
 
 describe('ShowcaseComponent', () => {
   beforeEach(async () => {
@@ -284,6 +285,54 @@ describe('ShowcaseComponent', () => {
       expect(document.activeElement).not.toBe(
         (fixture.nativeElement as HTMLElement).querySelector('.showcase-item#button'),
       );
+    });
+  });
+
+  describe('selos por componente (gerados de dados reais do repo)', () => {
+    it('todo item da vitrine tem um selo gerado, com os 3 campos tipados', () => {
+      for (const item of SHOWCASE_ITEMS) {
+        const selo = SHOWCASE_SELOS[item.id];
+        expect(selo).toBeTruthy();
+        expect(typeof selo.temTeste).toBe('boolean');
+        expect(typeof selo.temExemplo).toBe('boolean');
+        expect(typeof selo.passaAxe === 'boolean' || selo.passaAxe === null).toBe(true);
+      }
+    });
+
+    it('renderiza 3 selos por componente, refletindo seloDe(item.id)', async () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      await fixture.whenStable();
+      const instance = fixture.componentInstance;
+      const compiled = fixture.nativeElement as HTMLElement;
+
+      for (const item of SHOWCASE_ITEMS) {
+        const section = compiled.querySelector(`.showcase-item#${item.id}`)!;
+        const selos = section.querySelectorAll('.selo');
+        expect(selos.length).toBe(3);
+
+        const selo = instance.seloDe(item.id);
+        const textos = Array.from(selos).map((el) => el.textContent?.trim());
+        expect(textos.some((t) => t?.includes('Tem teste automatizado'))).toBe(true);
+        expect(textos.some((t) => t?.includes('Passa no teste de acessibilidade'))).toBe(true);
+        expect(textos.some((t) => t?.includes('Tem exemplo de uso'))).toBe(true);
+
+        const [teste, acessibilidade, exemplo] = Array.from(selos);
+        expect(teste.classList.contains('selo-ok')).toBe(selo.temTeste);
+        expect(acessibilidade.classList.contains('selo-ok')).toBe(selo.passaAxe === true);
+        expect(exemplo.classList.contains('selo-ok')).toBe(selo.temExemplo);
+      }
+    });
+
+    it('seloDe retorna selo neutro (sem quebrar) pra um id desconhecido', () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      const instance = fixture.componentInstance;
+
+      expect(instance.seloDe('componente-que-nao-existe')).toEqual({
+        temTeste: false,
+        temExemplo: false,
+        passaAxe: null,
+        violacoesAxe: null,
+      });
     });
   });
 });

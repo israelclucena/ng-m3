@@ -37,6 +37,18 @@
           </button>
         </div>
         <p>{{ item.description }}</p>
+
+        <ul class="selos" [attr.aria-label]="'O que o componente ' + item.title + ' já tem'">
+          <li class="selo" [class.selo-ok]="seloDe(item.id).temTeste" [class.selo-falta]="!seloDe(item.id).temTeste">
+            {{ seloDe(item.id).temTeste ? '✓' : '✗' }} Tem teste automatizado
+          </li>
+          <li class="selo" [class.selo-ok]="seloDe(item.id).passaAxe" [class.selo-falta]="!seloDe(item.id).passaAxe">
+            {{ seloDe(item.id).passaAxe ? '✓' : '✗' }} Passa no teste de acessibilidade
+          </li>
+          <li class="selo" [class.selo-ok]="seloDe(item.id).temExemplo" [class.selo-falta]="!seloDe(item.id).temExemplo">
+            {{ seloDe(item.id).temExemplo ? '✓' : '✗' }} Tem exemplo de uso
+          </li>
+        </ul>
       </header>
 
       <div class="preview">
