@@ -22,6 +22,7 @@ import {
   ListItemComponent,
   DialogComponent,
 } from 'ng-m3';
+import { SHOWCASE_SELOS, type SeloComponente } from './showcase-selos.generated';
 
 export interface ShowcaseItem {
   readonly id: string;
@@ -167,6 +168,22 @@ export class ShowcaseComponent {
 
   constructor() {
     afterNextRender(() => this.scrollToFragment());
+  }
+
+  /**
+   * Selos vêm de SHOWCASE_SELOS (gerado por tools/gerar-selos-vitrine.mjs a
+   * partir do repo real — arquivo .spec.ts/.stories.ts e axe-core), nunca
+   * digitados à mão aqui.
+   */
+  seloDe(id: string): SeloComponente {
+    return (
+      SHOWCASE_SELOS[id] ?? {
+        temTeste: false,
+        temExemplo: false,
+        passaAxe: null,
+        violacoesAxe: null,
+      }
+    );
   }
 
   onQueryChange(value: string): void {
