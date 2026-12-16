@@ -2,6 +2,7 @@ import {
   Component,
   ChangeDetectionStrategy,
   CUSTOM_ELEMENTS_SCHEMA,
+  DestroyRef,
   afterNextRender,
   computed,
   inject,
@@ -152,6 +153,7 @@ export const SHOWCASE_ITEMS: readonly ShowcaseItem[] = [
 })
 export class ShowcaseComponent {
   private readonly document = inject(DOCUMENT);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly items = SHOWCASE_ITEMS;
   readonly copiedId = signal<string | null>(null);
@@ -193,7 +195,16 @@ export class ShowcaseComponent {
   showDialog = false;
 
   constructor() {
-    afterNextRender(() => this.scrollToFragment());
+    this.restoreBuscaEFiltrosDaUrl();
+
+    afterNextRender(() => {
+      this.scrollToFragment();
+      const view = this.document.defaultView;
+      if (!view) return;
+      const onPopstate = () => this.restoreBuscaEFiltrosDaUrl();
+      view.addEventListener('popstate', onPopstate);
+      this.destroyRef.onDestroy(() => view.removeEventListener('popstate', onPopstate));
+    });
   }
 
   /**
@@ -214,18 +225,22 @@ export class ShowcaseComponent {
 
   onQueryChange(value: string): void {
     this.query.set(value);
+    this.syncBuscaEFiltrosNaUrl();
   }
 
   toggleFiltroTeste(): void {
     this.filtroTeste.update((v) => !v);
+    this.syncBuscaEFiltrosNaUrl();
   }
 
   toggleFiltroAxe(): void {
     this.filtroAxe.update((v) => !v);
+    this.syncBuscaEFiltrosNaUrl();
   }
 
   toggleFiltroExemplo(): void {
     this.filtroExemplo.update((v) => !v);
+    this.syncBuscaEFiltrosNaUrl();
   }
 
   limparBuscaEFiltros(): void {
@@ -233,6 +248,42 @@ export class ShowcaseComponent {
     this.filtroTeste.set(false);
     this.filtroAxe.set(false);
     this.filtroExemplo.set(false);
+    this.syncBuscaEFiltrosNaUrl();
+  }
+
+  /**
+   * Lê busca e filtros da query string (?q=&teste=1&axe=1&exemplo=1) pra
+   * dentro dos signals — chamado na construção (link aberto direto/SSR) e
+   * no popstate (voltar no navegador), nunca dispara escrita de volta na URL.
+   */
+  private restoreBuscaEFiltrosDaUrl(): void {
+    const params = new URLSearchParams(this.document.location.search);
+    this.query.set(params.get('q') ?? '');
+    this.filtroTeste.set(params.get('teste') === '1');
+    this.filtroAxe.set(params.get('axe') === '1');
+    this.filtroExemplo.set(params.get('exemplo') === '1');
+  }
+
+  /**
+   * Espelha os signals na query string via replaceState (não empilha
+   * histórico a cada tecla/clique) preservando a âncora (#id) existente;
+   * sem busca/filtro ativo a URL fica limpa (sem "?").
+   */
+  private syncBuscaEFiltrosNaUrl(): void {
+    const view = this.document.defaultView;
+    if (!view) return;
+
+    const params = new URLSearchParams();
+    const q = this.query().trim();
+    if (q) params.set('q', q);
+    if (this.filtroTeste()) params.set('teste', '1');
+    if (this.filtroAxe()) params.set('axe', '1');
+    if (this.filtroExemplo()) params.set('exemplo', '1');
+
+    const qs = params.toString();
+    const { pathname, hash } = this.document.location;
+    const url = `${pathname}${qs ? `?${qs}` : ''}${hash}`;
+    view.history.replaceState(view.history.state, '', url);
   }
 
   async copy(item: ShowcaseItem): Promise<void> {
