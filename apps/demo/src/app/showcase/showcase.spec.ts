@@ -288,6 +288,192 @@ describe('ShowcaseComponent', () => {
     });
   });
 
+  describe('filtro de vitrine por selo', () => {
+    function stubSelos(instance: ShowcaseComponent, overrides: Record<string, Partial<ReturnType<ShowcaseComponent['seloDe']>>>) {
+      const original = instance.seloDe.bind(instance);
+      jest.spyOn(instance, 'seloDe').mockImplementation((id: string) => ({
+        ...original(id),
+        ...(overrides[id] ?? {}),
+      }));
+    }
+
+    it('sem filtro ativo, filteredItems mostra todos os componentes', () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      const instance = fixture.componentInstance;
+
+      expect(instance.filtroTeste()).toBe(false);
+      expect(instance.filtroAxe()).toBe(false);
+      expect(instance.filtroExemplo()).toBe(false);
+      expect(instance.filteredItems()).toEqual(SHOWCASE_ITEMS);
+    });
+
+    it('filtro "tem teste" sozinho restringe aos itens com temTeste=true', () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      const instance = fixture.componentInstance;
+      stubSelos(instance, {
+        button: { temTeste: true },
+        card: { temTeste: true },
+        select: { temTeste: false },
+      });
+
+      instance.toggleFiltroTeste();
+
+      const ids = instance.filteredItems().map((i) => i.id);
+      expect(ids).toContain('button');
+      expect(ids).toContain('card');
+      expect(ids).not.toContain('select');
+    });
+
+    it('filtro "passa axe" usa passaAxe === true (null não conta como passa)', () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      const instance = fixture.componentInstance;
+      stubSelos(instance, {
+        button: { passaAxe: true },
+        card: { passaAxe: null },
+        select: { passaAxe: false },
+      });
+
+      instance.toggleFiltroAxe();
+
+      const ids = instance.filteredItems().map((i) => i.id);
+      expect(ids).toContain('button');
+      expect(ids).not.toContain('card');
+      expect(ids).not.toContain('select');
+    });
+
+    it('os 3 filtros são combináveis entre si (AND, não OR)', () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      const instance = fixture.componentInstance;
+      jest.spyOn(instance, 'seloDe').mockImplementation((id: string) => ({
+        temTeste: id === 'button' || id === 'card',
+        temExemplo: id === 'button' || id === 'select',
+        passaAxe: true,
+        violacoesAxe: 0,
+      }));
+
+      instance.toggleFiltroTeste();
+      instance.toggleFiltroExemplo();
+
+      expect(instance.filteredItems().map((i) => i.id)).toEqual(['button']);
+    });
+
+    it('filtro de selo é combinável com a busca por texto (AND)', () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      const instance = fixture.componentInstance;
+      stubSelos(instance, {
+        button: { temTeste: true },
+        'icon-button': { temTeste: false },
+      });
+
+      instance.onQueryChange('butt');
+      instance.toggleFiltroTeste();
+
+      expect(instance.filteredItems().map((i) => i.id)).toEqual(['button']);
+    });
+
+    it('filtro sem correspondência nenhuma retorna lista vazia e mensagem de estado vazio sem citar a busca', () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      const instance = fixture.componentInstance;
+      jest.spyOn(instance, 'seloDe').mockReturnValue({
+        temTeste: false,
+        temExemplo: false,
+        passaAxe: false,
+        violacoesAxe: 1,
+      });
+
+      instance.toggleFiltroTeste();
+
+      expect(instance.filteredItems()).toEqual([]);
+      expect(instance.emptyStateMessage()).toBe('Nenhum componente encontrado com os filtros selecionados.');
+      expect(instance.emptyStateMessage()).not.toContain('"');
+    });
+
+    it('estado vazio combinando busca + filtro menciona ambos na mensagem', () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      const instance = fixture.componentInstance;
+      jest.spyOn(instance, 'seloDe').mockReturnValue({
+        temTeste: false,
+        temExemplo: false,
+        passaAxe: false,
+        violacoesAxe: 1,
+      });
+
+      instance.onQueryChange('button');
+      instance.toggleFiltroTeste();
+
+      expect(instance.filteredItems()).toEqual([]);
+      expect(instance.emptyStateMessage()).toBe(
+        'Nenhum componente encontrado para "button" com os filtros selecionados.',
+      );
+    });
+
+    it('os 3 botões de filtro são <button> nativos com aria-pressed refletindo o estado (operáveis por teclado)', async () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      await fixture.whenStable();
+      fixture.detectChanges();
+      const compiled = fixture.nativeElement as HTMLElement;
+
+      const buttons = Array.from(compiled.querySelectorAll<HTMLButtonElement>('.filter-bar .filter-btn'));
+      expect(buttons.length).toBe(3);
+      for (const btn of buttons) {
+        expect(btn.tagName).toBe('BUTTON');
+        expect(btn.getAttribute('type')).toBe('button');
+        expect(btn.getAttribute('aria-pressed')).toBe('false');
+      }
+
+      buttons[0].click();
+      fixture.detectChanges();
+      await fixture.whenStable();
+
+      expect(buttons[0].getAttribute('aria-pressed')).toBe('true');
+    });
+
+    it('a contagem anunciada (aria-live) reflete o filtro aplicado via clique no DOM', async () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      const instance = fixture.componentInstance;
+      jest.spyOn(instance, 'seloDe').mockReturnValue({
+        temTeste: false,
+        temExemplo: false,
+        passaAxe: false,
+        violacoesAxe: 1,
+      });
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const compiled = fixture.nativeElement as HTMLElement;
+
+      const btn = compiled.querySelector<HTMLButtonElement>('.filter-bar .filter-btn')!;
+      btn.click();
+      fixture.detectChanges();
+      await fixture.whenStable();
+
+      const live = compiled.querySelector('.search-result-count[aria-live="polite"]');
+      expect(live?.textContent?.trim()).toBe('Nenhum componente encontrado com os filtros selecionados.');
+    });
+
+    it('"Limpar busca e filtros" zera a query e os 3 filtros, volta a mostrar todos', async () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      const instance = fixture.componentInstance;
+      instance.onQueryChange('zzz-nao-existe');
+      instance.toggleFiltroTeste();
+      instance.toggleFiltroAxe();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const compiled = fixture.nativeElement as HTMLElement;
+
+      const clearBtn = compiled.querySelector<HTMLButtonElement>('.clear-search-btn');
+      expect(clearBtn).toBeTruthy();
+      clearBtn!.click();
+      fixture.detectChanges();
+      await fixture.whenStable();
+
+      expect(instance.query()).toBe('');
+      expect(instance.filtroTeste()).toBe(false);
+      expect(instance.filtroAxe()).toBe(false);
+      expect(instance.filtroExemplo()).toBe(false);
+      expect(instance.filteredItems()).toEqual(SHOWCASE_ITEMS);
+    });
+  });
+
   describe('selos por componente (gerados de dados reais do repo)', () => {
     it('todo item da vitrine tem um selo gerado, com os 3 campos tipados', () => {
       for (const item of SHOWCASE_ITEMS) {
