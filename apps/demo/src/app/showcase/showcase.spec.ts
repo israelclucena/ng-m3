@@ -4,11 +4,21 @@ import { ShowcaseComponent, SHOWCASE_ITEMS } from './showcase';
 import { SHOWCASE_SELOS } from './showcase-selos.generated';
 
 describe('ShowcaseComponent', () => {
+  const ORIGINAL_URL = '/showcase';
+
   beforeEach(async () => {
+    // A busca/filtro agora espelha na URL real (replaceState) — sem isso,
+    // um teste que digita na busca vazaria query string pro próximo teste,
+    // que lê a URL na construção.
+    window.history.replaceState(null, '', ORIGINAL_URL);
     await TestBed.configureTestingModule({
       imports: [ShowcaseComponent],
       providers: [provideRouter([])],
     }).compileComponents();
+  });
+
+  afterEach(() => {
+    window.history.replaceState(null, '', ORIGINAL_URL);
   });
 
   it('exibe exatamente 10 componentes na vitrine', () => {
@@ -471,6 +481,128 @@ describe('ShowcaseComponent', () => {
       expect(instance.filtroAxe()).toBe(false);
       expect(instance.filtroExemplo()).toBe(false);
       expect(instance.filteredItems()).toEqual(SHOWCASE_ITEMS);
+    });
+  });
+
+  describe('busca e filtros persistidos na query string (link com ida e volta)', () => {
+    it('sem busca/filtro, a URL fica limpa (sem "?")', () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      const instance = fixture.componentInstance;
+
+      expect(instance.query()).toBe('');
+      expect(window.location.search).toBe('');
+    });
+
+    it('digitar na busca escreve "?q=" na URL via replaceState', () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      const instance = fixture.componentInstance;
+
+      instance.onQueryChange('button');
+
+      expect(window.location.search).toBe('?q=button');
+    });
+
+    it('ligar um filtro de selo escreve o seu parâmetro na URL, combinável com a busca', () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      const instance = fixture.componentInstance;
+
+      instance.onQueryChange('card');
+      instance.toggleFiltroTeste();
+      instance.toggleFiltroAxe();
+
+      const params = new URLSearchParams(window.location.search);
+      expect(params.get('q')).toBe('card');
+      expect(params.get('teste')).toBe('1');
+      expect(params.get('axe')).toBe('1');
+      expect(params.has('exemplo')).toBe(false);
+    });
+
+    it('limpar busca e filtros devolve a URL ao estado limpo (sem "?")', () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      const instance = fixture.componentInstance;
+
+      instance.onQueryChange('zzz-nao-existe');
+      instance.toggleFiltroTeste();
+      expect(window.location.search).not.toBe('');
+
+      instance.limparBuscaEFiltros();
+
+      expect(window.location.search).toBe('');
+    });
+
+    it('preserva a âncora (#id) existente na URL ao sincronizar busca/filtro', () => {
+      window.history.replaceState(null, '', '/showcase#select');
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      const instance = fixture.componentInstance;
+
+      instance.toggleFiltroAxe();
+
+      expect(window.location.hash).toBe('#select');
+      expect(window.location.search).toBe('?axe=1');
+    });
+
+    it('abrir a página com "?q=&teste=1" na URL restaura a busca e o filtro nos signals (abrir o link)', () => {
+      window.history.replaceState(null, '', '/showcase?q=select&teste=1');
+
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      const instance = fixture.componentInstance;
+
+      expect(instance.query()).toBe('select');
+      expect(instance.filtroTeste()).toBe(true);
+      expect(instance.filtroAxe()).toBe(false);
+      expect(instance.filteredItems().map((i) => i.id)).toEqual(
+        SHOWCASE_ITEMS.filter((i) => i.id === 'select').map((i) => i.id),
+      );
+    });
+
+    it('abrir a página com "?exemplo=1" restaura só esse filtro, os outros ficam desligados', () => {
+      window.history.replaceState(null, '', '/showcase?exemplo=1');
+
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      const instance = fixture.componentInstance;
+
+      expect(instance.query()).toBe('');
+      expect(instance.filtroTeste()).toBe(false);
+      expect(instance.filtroAxe()).toBe(false);
+      expect(instance.filtroExemplo()).toBe(true);
+    });
+
+    it('voltar no navegador (popstate) restaura busca/filtros a partir da URL já alterada pelo browser', async () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      const instance = fixture.componentInstance;
+      await fixture.whenStable();
+
+      instance.onQueryChange('button');
+      expect(window.location.search).toBe('?q=button');
+
+      // O browser já restaurou a URL anterior antes de disparar popstate;
+      // o componente só precisa reler e refletir o que já está lá.
+      window.history.replaceState(null, '', '/showcase?teste=1');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      await fixture.whenStable();
+
+      expect(instance.query()).toBe('');
+      expect(instance.filtroTeste()).toBe(true);
+      expect(instance.filtroAxe()).toBe(false);
+    });
+
+    it('popstate pra uma URL limpa zera busca e filtros', async () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      const instance = fixture.componentInstance;
+      await fixture.whenStable();
+
+      instance.onQueryChange('card');
+      instance.toggleFiltroExemplo();
+      expect(instance.query()).toBe('card');
+
+      window.history.replaceState(null, '', '/showcase');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      await fixture.whenStable();
+
+      expect(instance.query()).toBe('');
+      expect(instance.filtroTeste()).toBe(false);
+      expect(instance.filtroAxe()).toBe(false);
+      expect(instance.filtroExemplo()).toBe(false);
     });
   });
 
