@@ -114,6 +114,32 @@ presentational kinds, it *drives the real lifecycle machine* on confirm:
 | `iu-ripple` | Touch ripple effect | ✅ |
 | `iu-focus-ring` | Keyboard focus indicator | ✅ |
 
+### 🪞 Vitrine `/showcase` — tabela gerada
+
+Os 10 componentes servidos ao vivo em **`/showcase`** (`apps/demo`), com 3
+selos tirados de dados reais do repo (não digitados à mão): `.spec.ts`
+existe (**Teste**), `axe-core` roda sem violação contra a seção do
+componente na página servida de verdade (**Acessibilidade**), `.stories.ts`
+existe (**Exemplo**). Gerado por
+[`tools/gerar-tabela-componentes-readme.mjs`](tools/gerar-tabela-componentes-readme.mjs)
+a partir da mesma fonte da vitrine — rode o script para atualizar se algum
+selo mudar; `--check` falha se esta tabela ficar desatualizada.
+
+<!-- TABELA-VITRINE:INICIO (gerado por tools/gerar-tabela-componentes-readme.mjs — não editar à mão) -->
+| Seletor | Componente | Teste | Acessibilidade | Exemplo |
+|---|---|---|---|---|
+| `iu-button` | Button | ✅ | ✅ | ✅ |
+| `iu-icon-button` | Icon Button | ✅ | ✅ | ✅ |
+| `iu-card` | Card | ✅ | ✅ | ✅ |
+| `iu-checkbox` | Checkbox | ✅ | ✅ | ✅ |
+| `iu-switch` | Switch | ✅ | ✅ | ✅ |
+| `iu-input` | Input | ✅ | ✅ | ✅ |
+| `iu-select` | Select | ✅ | ✅ | ✅ |
+| `iu-tabs` | Tabs | ✅ | ✅ | ✅ |
+| `iu-list` | List | ✅ | ✅ | ✅ |
+| `iu-dialog` | Dialog | ✅ | ✅ | ✅ |
+<!-- TABELA-VITRINE:FIM -->
+
 ## 🧪 Estável vs Experimental
 
 Esta é a primeira versão publicável (`0.1.0` — ver [`libs/core/CHANGELOG.md`](libs/core/CHANGELOG.md)).

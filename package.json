@@ -4,7 +4,8 @@
   "license": "MIT",
   "scripts": {
     "audit:lockfile": "node scripts/audit-lockfile.mjs",
-    "check:readme-examples": "node scripts/check-readme-examples.mjs"
+    "check:readme-examples": "node scripts/check-readme-examples.mjs",
+    "check:readme-componentes": "node tools/gerar-tabela-componentes-readme.mjs --check"
   },
   "private": true,
   "packageManager": "pnpm@10.33.2",
