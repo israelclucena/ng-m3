@@ -158,10 +158,36 @@ export class ShowcaseComponent {
   readonly copiedLinkId = signal<string | null>(null);
   readonly copyAnnouncement = signal('');
   readonly query = signal('');
+  readonly filtroTeste = signal(false);
+  readonly filtroAxe = signal(false);
+  readonly filtroExemplo = signal(false);
+
   readonly filteredItems = computed(() => {
     const q = this.query().trim().toLowerCase();
-    if (!q) return this.items;
-    return this.items.filter((item) => item.title.toLowerCase().includes(q));
+    const teste = this.filtroTeste();
+    const axe = this.filtroAxe();
+    const exemplo = this.filtroExemplo();
+    return this.items.filter((item) => {
+      if (q && !item.title.toLowerCase().includes(q)) return false;
+      if (!teste && !axe && !exemplo) return true;
+      const selo = this.seloDe(item.id);
+      if (teste && !selo.temTeste) return false;
+      if (axe && selo.passaAxe !== true) return false;
+      if (exemplo && !selo.temExemplo) return false;
+      return true;
+    });
+  });
+
+  /**
+   * Mensagem do estado vazio: busca e filtros podem ficar sem resultado
+   * juntos ou sozinhos, então a frase muda conforme o que está ativo.
+   */
+  readonly emptyStateMessage = computed(() => {
+    const q = this.query().trim();
+    const temFiltro = this.filtroTeste() || this.filtroAxe() || this.filtroExemplo();
+    if (q && temFiltro) return `Nenhum componente encontrado para "${q}" com os filtros selecionados.`;
+    if (q) return `Nenhum componente encontrado para "${q}".`;
+    return 'Nenhum componente encontrado com os filtros selecionados.';
   });
 
   showDialog = false;
@@ -190,8 +216,23 @@ export class ShowcaseComponent {
     this.query.set(value);
   }
 
-  clearQuery(): void {
+  toggleFiltroTeste(): void {
+    this.filtroTeste.update((v) => !v);
+  }
+
+  toggleFiltroAxe(): void {
+    this.filtroAxe.update((v) => !v);
+  }
+
+  toggleFiltroExemplo(): void {
+    this.filtroExemplo.update((v) => !v);
+  }
+
+  limparBuscaEFiltros(): void {
     this.query.set('');
+    this.filtroTeste.set(false);
+    this.filtroAxe.set(false);
+    this.filtroExemplo.set(false);
   }
 
   async copy(item: ShowcaseItem): Promise<void> {

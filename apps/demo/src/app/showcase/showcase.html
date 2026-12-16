@@ -13,16 +13,46 @@
       [value]="query()"
       (valueChange)="onQueryChange($event)"
     ></iu-input>
+    <div class="filter-bar" role="group" aria-label="Filtrar vitrine por selo">
+      <button
+        type="button"
+        class="filter-btn"
+        [class.filter-btn-ativo]="filtroTeste()"
+        [attr.aria-pressed]="filtroTeste()"
+        (click)="toggleFiltroTeste()"
+      >
+        Tem teste automatizado
+      </button>
+      <button
+        type="button"
+        class="filter-btn"
+        [class.filter-btn-ativo]="filtroAxe()"
+        [attr.aria-pressed]="filtroAxe()"
+        (click)="toggleFiltroAxe()"
+      >
+        Passa no teste de acessibilidade
+      </button>
+      <button
+        type="button"
+        class="filter-btn"
+        [class.filter-btn-ativo]="filtroExemplo()"
+        [attr.aria-pressed]="filtroExemplo()"
+        (click)="toggleFiltroExemplo()"
+      >
+        Tem exemplo de uso
+      </button>
+    </div>
+
     <p class="search-result-count" aria-live="polite">
       @if (filteredItems().length === 0) {
-        Nenhum componente encontrado para "{{ query() }}".
+        {{ emptyStateMessage() }}
       } @else {
         {{ filteredItems().length }} de {{ items.length }} componentes.
       }
     </p>
     @if (filteredItems().length === 0) {
-      <button type="button" class="clear-search-btn" (click)="clearQuery()">
-        Limpar busca
+      <button type="button" class="clear-search-btn" (click)="limparBuscaEFiltros()">
+        Limpar busca e filtros
       </button>
     }
   </div>

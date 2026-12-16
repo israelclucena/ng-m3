@@ -45,6 +45,38 @@ h1 {
   }
 }
 
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.filter-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--md-sys-color-outline, #79747e);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant, #49454f);
+  font-size: 0.8125rem;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--md-sys-color-surface-container, #f3edf7);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary, #6750a4);
+    outline-offset: 2px;
+  }
+}
+
+.filter-btn-ativo {
+  border-color: var(--md-sys-color-primary, #6750a4);
+  background: var(--md-sys-color-tertiary-container, #ffd8e4);
+  color: var(--md-sys-color-on-tertiary-container, #31111d);
+}
+
 .search-result-count {
   margin: 8px 0 0;
   font-size: 0.8125rem;
