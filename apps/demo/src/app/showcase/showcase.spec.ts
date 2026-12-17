@@ -606,6 +606,119 @@ describe('ShowcaseComponent', () => {
     });
   });
 
+  describe('atalho de teclado "/" foca a busca, Esc limpa', () => {
+    // Dispara o keydown a partir de um elemento real (nunca "document" puro:
+    // na vida real toda tecla parte de algum elemento focado, no mínimo o body),
+    // pra event.target chegar como um Node de verdade no handler do componente.
+    function pressKey(key: string, target: HTMLElement = document.body): void {
+      const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+      target.dispatchEvent(event);
+    }
+
+    function searchField(compiled: HTMLElement): HTMLElement {
+      return compiled.querySelector(
+        '.search-bar iu-input md-outlined-text-field, .search-bar iu-input md-filled-text-field',
+      )!;
+    }
+
+    it('contagem "N de M componentes" fica sempre visível, sem busca/filtro', async () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      await fixture.whenStable();
+      fixture.detectChanges();
+      const compiled = fixture.nativeElement as HTMLElement;
+
+      const live = compiled.querySelector('.search-result-count[aria-live="polite"]');
+      expect(live?.textContent?.trim()).toBe(`${SHOWCASE_ITEMS.length} de ${SHOWCASE_ITEMS.length} componentes.`);
+    });
+
+    it('"/" foca o campo de busca quando o foco está em outro lugar (ex.: body)', async () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      await fixture.whenStable();
+      fixture.detectChanges();
+      const compiled = fixture.nativeElement as HTMLElement;
+      const focusSpy = jest.spyOn(searchField(compiled), 'focus');
+
+      pressKey('/', document.body);
+
+      expect(focusSpy).toHaveBeenCalled();
+    });
+
+    it('"/" NÃO rouba o foco quando já se está digitando num campo (input nativo)', async () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      await fixture.whenStable();
+      fixture.detectChanges();
+      const compiled = fixture.nativeElement as HTMLElement;
+      const focusSpy = jest.spyOn(searchField(compiled), 'focus');
+
+      const fakeInput = document.createElement('input');
+      document.body.appendChild(fakeInput);
+
+      pressKey('/', fakeInput);
+
+      expect(focusSpy).not.toHaveBeenCalled();
+      fakeInput.remove();
+    });
+
+    it('"/" NÃO rouba o foco quando já se está digitando dentro do próprio campo de busca', async () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      await fixture.whenStable();
+      fixture.detectChanges();
+      const compiled = fixture.nativeElement as HTMLElement;
+      const field = searchField(compiled);
+      const focusSpy = jest.spyOn(field, 'focus');
+
+      pressKey('/', field);
+
+      expect(focusSpy).not.toHaveBeenCalled();
+    });
+
+    it('instance.focusSearch() chama focus() no campo de busca real do template', async () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      await fixture.whenStable();
+      fixture.detectChanges();
+      const instance = fixture.componentInstance;
+      const compiled = fixture.nativeElement as HTMLElement;
+      const focusSpy = jest.spyOn(searchField(compiled), 'focus');
+
+      instance.focusSearch();
+
+      expect(focusSpy).toHaveBeenCalledTimes(1);
+    });
+
+    it('Esc limpa a busca e os filtros quando a tecla parte de dentro do campo de busca', async () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      await fixture.whenStable();
+      const instance = fixture.componentInstance;
+      instance.onQueryChange('button');
+      instance.toggleFiltroTeste();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const compiled = fixture.nativeElement as HTMLElement;
+
+      pressKey('Escape', searchField(compiled));
+
+      expect(instance.query()).toBe('');
+      expect(instance.filtroTeste()).toBe(false);
+    });
+
+    it('Esc NÃO limpa a busca quando a tecla parte de fora do campo de busca', async () => {
+      const fixture = TestBed.createComponent(ShowcaseComponent);
+      await fixture.whenStable();
+      const instance = fixture.componentInstance;
+      instance.onQueryChange('button');
+      fixture.detectChanges();
+      await fixture.whenStable();
+
+      const outside = document.createElement('button');
+      document.body.appendChild(outside);
+
+      pressKey('Escape', outside);
+
+      expect(instance.query()).toBe('button');
+      outside.remove();
+    });
+  });
+
   describe('selos por componente (gerados de dados reais do repo)', () => {
     it('todo item da vitrine tem um selo gerado, com os 3 campos tipados', () => {
       for (const item of SHOWCASE_ITEMS) {

@@ -3,6 +3,9 @@ import {
   ChangeDetectionStrategy,
   CUSTOM_ELEMENTS_SCHEMA,
   DestroyRef,
+  ElementRef,
+  HostListener,
+  ViewChild,
   afterNextRender,
   computed,
   inject,
@@ -155,6 +158,9 @@ export class ShowcaseComponent {
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
 
+  @ViewChild('searchInput', { read: ElementRef })
+  private readonly searchInputRef?: ElementRef<HTMLElement>;
+
   readonly items = SHOWCASE_ITEMS;
   readonly copiedId = signal<string | null>(null);
   readonly copiedLinkId = signal<string | null>(null);
@@ -221,6 +227,46 @@ export class ShowcaseComponent {
         violacoesAxe: null,
       }
     );
+  }
+
+  /**
+   * "/" foca a busca, exceto quando o foco já está num campo editável
+   * (senão digitar "/" em qualquer outro input da página roubaria o foco).
+   * Esc limpa busca+filtros, só quando a tecla partiu de dentro da própria
+   * busca (checa event.target, não document.activeElement — funciona mesmo
+   * com foco delegado por shadow DOM, onde o target já vem retargetado pro
+   * host do campo).
+   */
+  @HostListener('document:keydown', ['$event'])
+  onGlobalKeydown(event: KeyboardEvent): void {
+    if (event.key === '/' && !this.isEditableTarget(event.target)) {
+      event.preventDefault();
+      this.focusSearch();
+      return;
+    }
+    if (event.key === 'Escape' && this.isSearchTarget(event.target)) {
+      event.preventDefault();
+      this.limparBuscaEFiltros();
+    }
+  }
+
+  focusSearch(): void {
+    this.searchInputRef?.nativeElement
+      .querySelector<HTMLElement & { focus(): void }>('md-outlined-text-field, md-filled-text-field')
+      ?.focus();
+  }
+
+  private isEditableTarget(target: EventTarget | null): boolean {
+    const el = target as HTMLElement | null;
+    if (!el) return false;
+    if (el.isContentEditable) return true;
+    const tag = el.tagName ?? '';
+    return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag.startsWith('MD-');
+  }
+
+  private isSearchTarget(target: EventTarget | null): boolean {
+    const host = this.searchInputRef?.nativeElement;
+    return !!host && target instanceof Node && host.contains(target);
   }
 
   onQueryChange(value: string): void {
