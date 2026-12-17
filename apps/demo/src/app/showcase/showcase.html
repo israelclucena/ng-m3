@@ -5,6 +5,7 @@
 
   <div class="search-bar">
     <iu-input
+      #searchInput
       type="search"
       variant="outlined"
       label="Buscar componente"
@@ -13,6 +14,7 @@
       [value]="query()"
       (valueChange)="onQueryChange($event)"
     ></iu-input>
+    <p class="search-shortcut-hint">Atalho: tecla <kbd>/</kbd> foca a busca · <kbd>Esc</kbd> limpa</p>
     <div class="filter-bar" role="group" aria-label="Filtrar vitrine por selo">
       <button
         type="button"
