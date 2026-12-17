@@ -56,5 +56,5 @@ Nada foi publicado nem pushed — só build + dry-run, provado abaixo.
 ## Prova reproduzível
 
 ```bash
-bash coding/ng-m3-audits/npm-publish-ready-eval.sh --root /home/claude/claude-projects/coding/repo/ng-m3
+bash npm-publish-ready-eval.sh --root .
 ```
