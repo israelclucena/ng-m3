@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 0.1.1 — 2026-12-19
+
+### Fixed
+
+- **packaging:** the package is now built with the publishable Angular
+  Package Format (flat `fesm2022` bundles and `types/`). `0.1.0` shipped
+  unflattened `esm2022` output with extensionless imports: it worked with
+  the Angular application builder, but strict ESM consumers (Node, Vitest)
+  could not resolve it. No API changes.
+
 ### ⚠️ BREAKING CHANGE
 
 - **core:** o pacote passa a chamar-se `ng-m3` (antes `@israelclucena/core`).
