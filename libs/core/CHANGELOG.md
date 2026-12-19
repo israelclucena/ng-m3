@@ -43,14 +43,17 @@
   + import { PropertyMapComponent } from '@israelclucena/core/map';
   ```
 
-## 0.1.0 (2026-12-12) — primeira publicação
+## 0.1.0 (2026-12-17) — primeira publicação
 
-Primeira versão deste pacote preparada para publicação real no npm. Não há
-release anterior real: a numeração `1.0.0`/`1.0.1` que aparecia aqui antes
-desta entrada nunca chegou a ser publicada — era gerada automaticamente pelo
-`nx release` a partir de conventional commits (configuração
-`release.changelog.projectChangelogs` em `nx.json`), mas o pacote nunca saiu
-deste repositório. A partir de `0.1.0` a numeração segue semver pre-1.0:
+Primeira versão deste pacote publicada de verdade no npm
+(`npm view ng-m3 time` confirma `2026-12-17T13:27:14.139Z`; a entrada tinha
+ficado registada com a data de preparação, 2026-12-12, cinco dias antes do
+`npm publish` real). Não há release anterior real: a numeração
+`1.0.0`/`1.0.1` que aparecia aqui antes desta entrada nunca chegou a ser
+publicada — era gerada automaticamente pelo `nx release` a partir de
+conventional commits (configuração `release.changelog.projectChangelogs` em
+`nx.json`), mas o pacote nunca saiu deste repositório. A partir de `0.1.0` a
+numeração segue semver pre-1.0:
 **API pode mudar ou quebrar sem aviso entre versões `0.x`.** Ver a secção
 "🧪 Estável vs Experimental" no `README.md` para o que já está consolidado
 versus o que é superfície de portfólio ainda em movimento.
