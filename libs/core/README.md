@@ -1,6 +1,6 @@
 # ng-m3
 
-[![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)](https://github.com/israelclucena/ng-m3/blob/main/libs/core/CHANGELOG.md)
+[![npm](https://img.shields.io/npm/v/ng-m3.svg)](https://www.npmjs.com/package/ng-m3)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Angular](https://img.shields.io/badge/Angular-17%2B-red.svg)](https://angular.dev)
 [![Material 3](https://img.shields.io/badge/Material%203-Design%20Tokens-purple.svg)](https://m3.material.io)
@@ -31,10 +31,13 @@ the GitHub URL is referenced here, to avoid inflating the `npm pack` tarball.
 ## 📦 Installation
 
 ```bash
-npm install ng-m3
+npm install ng-m3 @material/web
 ```
 
 > Requires Angular 17+ and a project configured with M3 CSS design tokens (`--md-sys-*` variables).
+> `@material/web` is an optional peer dependency in `package.json` (so projects that only need
+> the TypeScript types aren't forced to install it), but it is **required at build time** for
+> every component that renders real M3 web components — install it alongside `ng-m3`.
 
 ---
 
