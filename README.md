@@ -1,5 +1,6 @@
 [![CI](https://github.com/israelclucena/ng-m3/actions/workflows/ci.yml/badge.svg)](https://github.com/israelclucena/ng-m3/actions/workflows/ci.yml)
 [![Storybook](https://github.com/israelclucena/ng-m3/actions/workflows/storybook.yml/badge.svg)](https://github.com/israelclucena/ng-m3/actions/workflows/storybook.yml)
+[![npm](https://img.shields.io/npm/v/ng-m3.svg)](https://www.npmjs.com/package/ng-m3)
 
 <p align="center">
   <img src="https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/design_services/default/48px.svg" alt="israel-ui logo" width="64" height="64">
@@ -183,8 +184,8 @@ uma categoria nova introduzida aqui.
 ## 🚀 Quick Start
 
 ```bash
-# Install
-npm install ng-m3
+# Install (ng-m3 + @material/web — peer dependency the components render against)
+npm install ng-m3 @material/web
 
 # Import in your Angular component
 import { ButtonComponent, CardComponent } from 'ng-m3';
@@ -193,7 +194,7 @@ import { ButtonComponent, CardComponent } from 'ng-m3';
   imports: [ButtonComponent, CardComponent],
   template: `
     <iu-card variant="elevated">
-      <iu-button variant="filled" label="Click me" />
+      <iu-button variant="primary" label="Click me" />
     </iu-card>
   `,
 })
@@ -211,8 +212,8 @@ Guia passo a passo testado de ponta a ponta (instalar, tema, primeiro
 componente, entry point `/map`): [`docs/comece-em-5-minutos.md`](./docs/comece-em-5-minutos.md).
 
 App de exemplo mínimo, standalone, copiável (um formulário com `iu-input` +
-`iu-checkbox` + `iu-button`, que compila contra o pacote local empacotado via
-`npm pack`, sem depender do workspace Nx): [`examples/formulario-minimo`](./examples/formulario-minimo).
+`iu-checkbox` + `iu-button`, que instala `ng-m3` direto do registro npm via
+`npm install`, sem depender do workspace Nx): [`examples/formulario-minimo`](./examples/formulario-minimo).
 
 ## 📖 Storybook
 
