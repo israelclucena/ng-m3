@@ -8,7 +8,9 @@
   "targets": {
     "build": {
       "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/libs/core"],
+      "outputs": [
+        "{workspaceRoot}/dist/libs/core"
+      ],
       "options": {
         "project": "libs/core/ng-package.json",
         "tsConfig": "libs/core/tsconfig.lib.json"
@@ -22,11 +24,19 @@
     },
     "build-publishable": {
       "executor": "@nx/angular:package",
-      "outputs": ["{workspaceRoot}/dist/libs/core-publish"],
+      "outputs": [
+        "{workspaceRoot}/dist/libs/core"
+      ],
       "options": {
         "project": "libs/core/ng-package.json",
         "tsConfig": "libs/core/tsconfig.lib.json"
-      }
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/core/tsconfig.lib.prod.json"
+        }
+      },
+      "defaultConfiguration": "production"
     },
     "storybook": {
       "executor": "nx:run-commands",
@@ -36,7 +46,9 @@
     },
     "build-storybook": {
       "executor": "nx:run-commands",
-      "outputs": ["{workspaceRoot}/dist/storybook/core"],
+      "outputs": [
+        "{workspaceRoot}/dist/storybook/core"
+      ],
       "options": {
         "command": "storybook build -c libs/core/.storybook -o dist/storybook/core"
       }

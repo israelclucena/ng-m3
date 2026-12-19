@@ -12,7 +12,7 @@ fi
 
 echo "🔨 Building ng-m3..."
 cd "$(dirname "$0")/.."
-npx nx build core
+npx nx run core:build-publishable:production
 
 echo ""
 echo "📦 Publishing to GitHub Packages..."
