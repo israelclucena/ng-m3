@@ -121,7 +121,7 @@ presentational kinds, it *drives the real lifecycle machine* on confirm:
 
 ### 🪞 Vitrine `/showcase` — tabela gerada
 
-Os 10 componentes servidos ao vivo em **`/showcase`** (`apps/demo`), com 3
+Os 11 componentes servidos ao vivo em **`/showcase`** (`apps/demo`), com 3
 selos tirados de dados reais do repo (não digitados à mão): `.spec.ts`
 existe (**Teste**), `axe-core` roda sem violação contra a seção do
 componente na página servida de verdade (**Acessibilidade**), `.stories.ts`
@@ -141,6 +141,7 @@ selo mudar; `--check` falha se esta tabela ficar desatualizada.
 | `iu-input` | Input | ✅ | ✅ | ✅ |
 | `iu-select` | Select | ✅ | ✅ | ✅ |
 | `iu-tabs` | Tabs | ✅ | ✅ | ✅ |
+| `iu-chip` | Chip | ✅ | ✅ | ✅ |
 | `iu-list` | List | ✅ | ✅ | ✅ |
 | `iu-dialog` | Dialog | ✅ | ✅ | ✅ |
 <!-- TABELA-VITRINE:FIM -->

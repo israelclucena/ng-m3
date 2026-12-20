@@ -1,7 +1,7 @@
 import { Route } from '@angular/router';
 
 export const appRoutes: Route[] = [
-  // Vitrine com os 10 componentes mais prontos da lib + exemplos copiáveis.
+  // Vitrine com os 11 componentes mais prontos da lib + exemplos copiáveis.
   {
     path: 'showcase',
     loadComponent: () =>
