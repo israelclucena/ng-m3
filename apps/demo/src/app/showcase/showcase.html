@@ -1,6 +1,6 @@
 <div class="showcase">
   <a routerLink="/" class="back-link">&larr; Catálogo completo</a>
-  <h1>Vitrine — 10 componentes mais prontos</h1>
+  <h1>Vitrine — 11 componentes mais prontos</h1>
   <p class="subtitle">Exemplo ao vivo + código copiável de cada um.</p>
 
   <div class="search-bar">
@@ -131,6 +131,11 @@
               <md-primary-tab>Explore</md-primary-tab>
               <md-primary-tab>Library</md-primary-tab>
             </iu-tabs>
+          }
+          @case ('chip') {
+            <iu-chip variant="assist" label="Help"></iu-chip>
+            <iu-chip variant="filter" label="Vegetarian" [selected]="true"></iu-chip>
+            <iu-chip variant="input" label="John" [removable]="true"></iu-chip>
           }
           @case ('list') {
             <div class="list-wrap">

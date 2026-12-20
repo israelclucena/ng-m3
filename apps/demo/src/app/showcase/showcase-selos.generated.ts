@@ -1,6 +1,6 @@
 // GERADO por tools/gerar-selos-vitrine.mjs — não editar à mão.
 // Para regenerar: node tools/gerar-selos-vitrine.mjs
-// Última geração: 2026-12-15T05:33:52.121Z
+// Última geração: 2026-12-20T15:33:45.716Z
 //
 // Cada selo vem de dados reais do repo (arquivo .spec.ts/.stories.ts
 // existe no diretório do componente; axe-core rodado contra a seção do
@@ -22,6 +22,7 @@ export const SHOWCASE_SELOS: Readonly<Record<string, SeloComponente>> = {
   "input": { temTeste: true, temExemplo: true, passaAxe: true, violacoesAxe: 0 },
   "select": { temTeste: true, temExemplo: true, passaAxe: true, violacoesAxe: 0 },
   "tabs": { temTeste: true, temExemplo: true, passaAxe: true, violacoesAxe: 0 },
+  "chip": { temTeste: true, temExemplo: true, passaAxe: true, violacoesAxe: 0 },
   "list": { temTeste: true, temExemplo: true, passaAxe: true, violacoesAxe: 0 },
   "dialog": { temTeste: true, temExemplo: true, passaAxe: true, violacoesAxe: 0 },
 };
