@@ -1,0 +1,66 @@
+name: Deploy Demo to Pages
+
+# Publica o app `demo` (showcase dos componentes) como site estático no
+# GitHub Pages, com base-href "/ng-m3/" (nome do repo). Só funciona depois
+# de Settings → Pages → Source = "GitHub Actions" ser ligado manualmente
+# (fora do escopo deste workflow).
+#
+# ATENÇÃO: este job usa o mesmo concurrency group "pages" e o mesmo
+# environment "github-pages" que .github/workflows/storybook.yml. Os dois
+# publicam no MESMO site do GitHub Pages — cada deploy substitui o anterior
+# por inteiro. Enquanto os dois workflows existirem lado a lado com o mesmo
+# trigger (push em main), o conteúdo visível no Pages vai alternar entre
+# Storybook e esta demo conforme qual rodou por último. Decidir (fundir num
+# artefacto só, ou escolher um dos dois) antes de ativar Pages nas Settings.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build demo (produção, base-href do Pages)
+        run: pnpm exec nx build demo --configuration=production --base-href=/ng-m3/ --deploy-url=/ng-m3/
+      - name: Garantir index.html na raiz do estático
+        # O build SSR com hidratação gera index.csr.html na raiz (shell
+        # client-only) em vez de index.html; o GitHub Pages só serve "/"
+        # se existir um index.html literal.
+        run: |
+          cd dist/apps/demo/browser
+          if [ ! -f index.html ] && [ -f index.csr.html ]; then
+            cp index.csr.html index.html
+          fi
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/apps/demo/browser
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
