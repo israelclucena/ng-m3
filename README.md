@@ -20,6 +20,10 @@
   <img src="https://img.shields.io/badge/components-20+-blue" alt="20+ components">
 </p>
 
+<p align="center">
+  <a href="https://israelclucena.github.io/ng-m3/"><strong>🔗 Live demo</strong></a>
+</p>
+
 ---
 
 ## ✨ Overview
