@@ -1,7 +1,13 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { ShowcaseComponent, SHOWCASE_ITEMS } from './showcase';
 import { SHOWCASE_SELOS } from './showcase-selos.generated';
+import { SHOWCASE_CODIGO } from './showcase-codigo.generated';
+import { extrairBlocoCase } from './vitrine-codigo-extrator.mjs';
+
+const SHOWCASE_HTML_PATH = join(__dirname, 'showcase.html');
 
 describe('ShowcaseComponent', () => {
   const ORIGINAL_URL = '/showcase';
@@ -21,8 +27,31 @@ describe('ShowcaseComponent', () => {
     window.history.replaceState(null, '', ORIGINAL_URL);
   });
 
-  it('exibe exatamente 10 componentes na vitrine', () => {
-    expect(SHOWCASE_ITEMS.length).toBe(10);
+  it('exibe exatamente 11 componentes na vitrine', () => {
+    expect(SHOWCASE_ITEMS.length).toBe(11);
+  });
+
+  describe('código copiável dos 5 componentes mais usados (fonte única)', () => {
+    const IDS_COM_CODIGO_GERADO = ['button', 'input', 'select', 'chip', 'list'];
+    const htmlReal = readFileSync(SHOWCASE_HTML_PATH, 'utf-8');
+
+    it.each(IDS_COM_CODIGO_GERADO)(
+      'trecho gerado de "%s" é o mesmo bloco @case que o showcase.html compila agora',
+      (id) => {
+        const templateAoVivo = extrairBlocoCase(htmlReal, id);
+        expect(SHOWCASE_CODIGO[id].template).toBe(templateAoVivo);
+      },
+    );
+
+    it.each(IDS_COM_CODIGO_GERADO)(
+      'item exibido/copiado de "%s" inclui o import e o template gerados (sem duplicação à mão)',
+      (id) => {
+        const item = SHOWCASE_ITEMS.find((i) => i.id === id);
+        expect(item?.code).toBe(SHOWCASE_CODIGO[id].code);
+        expect(item?.code).toContain(SHOWCASE_CODIGO[id].importLine);
+        expect(item?.code).toContain(SHOWCASE_CODIGO[id].template);
+      },
+    );
   });
 
   it('cada item tem id, título, descrição e código não vazios', () => {

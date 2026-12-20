@@ -235,6 +235,11 @@ h1 {
   &:hover {
     opacity: 0.9;
   }
+
+  &:focus-visible {
+    outline: 2px solid var(--md-sys-color-on-primary, #fff);
+    outline-offset: 2px;
+  }
 }
 
 // Anúncio por leitor de tela (clique no copy-btn); invisível na tela.

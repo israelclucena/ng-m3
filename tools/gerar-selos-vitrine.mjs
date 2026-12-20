@@ -50,6 +50,7 @@ const SHOWCASE_IDS = [
   'input',
   'select',
   'tabs',
+  'chip',
   'list',
   'dialog',
 ];

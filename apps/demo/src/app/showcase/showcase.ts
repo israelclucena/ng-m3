@@ -25,8 +25,10 @@ import {
   ListComponent,
   ListItemComponent,
   DialogComponent,
+  ChipComponent,
 } from 'ng-m3';
 import { SHOWCASE_SELOS, type SeloComponente } from './showcase-selos.generated';
+import { SHOWCASE_CODIGO } from './showcase-codigo.generated';
 
 export interface ShowcaseItem {
   readonly id: string;
@@ -36,7 +38,7 @@ export interface ShowcaseItem {
 }
 
 /**
- * Os 10 componentes mais prontos da lib: os mesmos já provados no catálogo
+ * Os 11 componentes mais prontos da lib: os mesmos já provados no catálogo
  * estático acima (variantes + estados cobertos, usados noutras apps).
  */
 export const SHOWCASE_ITEMS: readonly ShowcaseItem[] = [
@@ -44,9 +46,7 @@ export const SHOWCASE_ITEMS: readonly ShowcaseItem[] = [
     id: 'button',
     title: 'Button',
     description: 'Variantes M3, ícone opcional e estados (loading, disabled).',
-    code: `<iu-button variant="primary" label="Primary"></iu-button>
-<iu-button variant="outlined" label="Download" icon="download"></iu-button>
-<iu-button variant="primary" label="Loading" [loading]="true"></iu-button>`,
+    code: SHOWCASE_CODIGO['button'].code,
   },
   {
     id: 'icon-button',
@@ -84,22 +84,13 @@ export const SHOWCASE_ITEMS: readonly ShowcaseItem[] = [
     id: 'input',
     title: 'Input',
     description: 'Outlined/filled, ícones de prefixo/sufixo, erro e required.',
-    code: `<iu-input
-  variant="outlined"
-  label="Email"
-  type="email"
-  prefixIcon="mail"
-  placeholder="email@example.com"
-></iu-input>`,
+    code: SHOWCASE_CODIGO['input'].code,
   },
   {
     id: 'select',
     title: 'Select',
     description: 'Outlined/filled com md-select-option.',
-    code: `<iu-select variant="outlined" label="Country">
-  <md-select-option value="pt"><div slot="headline">Portugal</div></md-select-option>
-  <md-select-option value="es"><div slot="headline">Spain</div></md-select-option>
-</iu-select>`,
+    code: SHOWCASE_CODIGO['select'].code,
   },
   {
     id: 'tabs',
@@ -112,14 +103,16 @@ export const SHOWCASE_ITEMS: readonly ShowcaseItem[] = [
 </iu-tabs>`,
   },
   {
+    id: 'chip',
+    title: 'Chip',
+    description: 'Assist, filter (selecionado) e input (removível).',
+    code: SHOWCASE_CODIGO['chip'].code,
+  },
+  {
     id: 'list',
     title: 'List',
     description: 'Lista com supportingText e item disabled.',
-    code: `<iu-list>
-  <iu-list-item headline="Inbox" supportingText="5 new messages"></iu-list-item>
-  <iu-list-item headline="Drafts" supportingText="2 drafts"></iu-list-item>
-  <iu-list-item headline="Disabled Item" [disabled]="true"></iu-list-item>
-</iu-list>`,
+    code: SHOWCASE_CODIGO['list'].code,
   },
   {
     id: 'dialog',
@@ -148,6 +141,7 @@ export const SHOWCASE_ITEMS: readonly ShowcaseItem[] = [
     ListComponent,
     ListItemComponent,
     DialogComponent,
+    ChipComponent,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './showcase.html',
