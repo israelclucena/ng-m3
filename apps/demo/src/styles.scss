@@ -1,1 +1,17 @@
 /* You can add global styles to this file, and also import other style files */
+
+// Tokens M3 do tema escuro (baseline "Deep Purple" M3), aplicados em
+// :root quando o ThemeService liga a classe `dark-theme` em <html>
+// (apps/demo/src/app/theme-guide/). Mesmos valores já auditados com
+// axe-core + verificação manual de contraste em /readme-demo
+// (coding/ng-m3-audits/axe-readme-demo, AA confirmado nos dois temas) —
+// reaproveitados aqui em vez de reinventar uma paleta nova.
+:root.dark-theme {
+  --md-sys-color-surface: #141218;
+  --md-sys-color-on-surface: #e6e0e9;
+  --md-sys-color-on-surface-variant: #cac4d0;
+  --md-sys-color-surface-container: #211f26;
+  --md-sys-color-surface-container-high: #2b2930;
+  --md-sys-color-outline: #938f99;
+  --md-sys-color-outline-variant: #49454f;
+}
