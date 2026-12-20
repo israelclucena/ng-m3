@@ -1,0 +1,110 @@
+.theme-guide {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  background: var(--md-sys-color-surface, #fffbfe);
+  color: var(--md-sys-color-on-surface, #1d1b20);
+  border-radius: 16px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  // Nota: cor da marca (--md-sys-color-primary) NÃO é usada aqui de
+  // propósito — a paleta é escolhível pelo utilizador (secção 2) e, sobre
+  // fundo escuro, mais de uma das 5 paletas prontas cai abaixo de 4.5:1
+  // (verificado em theme-guide-contrast.spec.ts). on-surface-variant é
+  // neutro e sempre AA nos dois temas, com qualquer paleta.
+  color: var(--md-sys-color-on-surface-variant, #49454f);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.subtitle {
+  color: var(--md-sys-color-on-surface-variant, #49454f);
+  margin: 4px 0 24px;
+}
+
+.block {
+  padding: 20px 0;
+  border-top: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+  }
+
+  p {
+    margin: 0 0 12px;
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.mode-btn,
+.palette-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid var(--md-sys-color-outline, #79747e);
+  background: transparent;
+  color: var(--md-sys-color-on-surface, #1d1b20);
+  border-radius: 20px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 14px;
+
+  &.active {
+    // Dois sinais além da cor da marca (que varia por paleta e pode não
+    // dar 3:1 contra o fundo escuro em todas as 5 paletas): mudança de
+    // fundo (sempre neutra e contrastante, ver theme-guide-contrast.spec)
+    // + negrito. A borda com --md-sys-color-primary fica só como acento.
+    background: var(--md-sys-color-surface-container, #f3edf7);
+    border-color: var(--md-sys-color-primary, #6750a4);
+    font-weight: 600;
+  }
+}
+
+.swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--swatch);
+  border: 1px solid var(--md-sys-color-outline, #79747e);
+}
+
+.state {
+  font-size: 14px;
+  color: var(--md-sys-color-on-surface-variant, #49454f);
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--md-sys-color-surface-container, #f3edf7);
+}
+
+.code {
+  margin: 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--md-sys-color-surface-container-high, #ece6f0);
+  overflow-x: auto;
+  font-size: 12px;
+  line-height: 1.5;
+
+  code {
+    font-family: 'Roboto Mono', monospace;
+    white-space: pre-wrap;
+  }
+}

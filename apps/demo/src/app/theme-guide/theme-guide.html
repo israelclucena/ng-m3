@@ -1,0 +1,109 @@
+<div class="theme-guide">
+  <a routerLink="/" class="back-link">&larr; Catálogo completo</a>
+
+  <h1>Tema: claro, escuro e cor da marca</h1>
+  <p class="subtitle">
+    Três controlos, ligados ao <code>ThemeService</code> real do pacote
+    <code>ng-m3</code> — a mesma classe que você instala do npm.
+  </p>
+
+  <!-- ═══════════ 1. Claro / escuro ═══════════ -->
+  <section class="block">
+    <h2>1. Ligar claro / escuro</h2>
+    <p>
+      <code>ThemeService.setMode('light' | 'dark' | 'system')</code> aplica a
+      classe <code>dark-theme</code> em <code>&lt;html&gt;</code> e persiste a
+      escolha em <code>localStorage</code>.
+    </p>
+    <div class="row" role="group" aria-label="Escolher modo de tema">
+      @for (mode of modes; track mode) {
+        <button
+          type="button"
+          class="mode-btn"
+          [class.active]="theme.mode() === mode"
+          [attr.aria-pressed]="theme.mode() === mode"
+          (click)="setMode(mode)"
+        >
+          {{ modeLabel[mode] }}
+        </button>
+      }
+    </div>
+    <p class="state">
+      Modo selecionado: <strong>{{ theme.mode() }}</strong> — tema aplicado
+      agora: <strong>{{ theme.isDark() ? 'escuro' : 'claro' }}</strong>
+    </p>
+  </section>
+
+  <!-- ═══════════ 2. Cor da marca ═══════════ -->
+  <section class="block">
+    <h2>2. Trocar a cor da marca</h2>
+    <p>
+      Duas formas, nenhuma exclui a outra: escolher uma paleta pronta via
+      <code>ThemeService.setPalette(key)</code>, ou sobrescrever as
+      variáveis CSS <code>--md-sys-color-*</code> diretamente no seu
+      <code>styles.scss</code> (secção "Tema" do README).
+    </p>
+    <div class="row" role="group" aria-label="Escolher paleta de cor">
+      @for (p of theme.availablePalettes; track p.key) {
+        <button
+          type="button"
+          class="palette-btn"
+          [class.active]="theme.paletteKey() === p.key"
+          [attr.aria-pressed]="theme.paletteKey() === p.key"
+          [style.--swatch]="p.primary"
+          (click)="setPalette(p.key)"
+        >
+          <span class="swatch"></span>
+          {{ p.name }}
+        </button>
+      }
+    </div>
+  </section>
+
+  <!-- ═══════════ 3. Preferência do sistema ═══════════ -->
+  <section class="block">
+    <h2>3. Seguir a preferência do sistema</h2>
+    <p>
+      Modo <code>'system'</code> (padrão de fábrica) acompanha
+      <code>prefers-color-scheme</code> do SO/navegador e reage em tempo
+      real se o utilizador mudar de tema lá fora, sem recarregar a página.
+      Experimente: mude o tema do seu sistema operativo com o modo "Sistema"
+      selecionado acima.
+    </p>
+  </section>
+
+  <!-- ═══════════ Pré-visualização ao vivo ═══════════ -->
+  <section class="block">
+    <h2>Pré-visualização ao vivo</h2>
+    <div class="stage">
+      <iu-card variant="elevated" title="Exemplo" subtitle="Reage ao tema e à paleta">
+        <p>Este cartão usa os tokens M3 — cor, superfície e contraste mudam com os controlos acima.</p>
+        <iu-input variant="outlined" label="Experimente escrever" placeholder="Texto aqui"></iu-input>
+        <iu-button variant="primary" label="Botão primário"></iu-button>
+      </iu-card>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Código</h2>
+    <pre class="code"><code>import {{ '{' }} Component, inject {{ '}' }} from '&#64;angular/core';
+import {{ '{' }} ThemeService {{ '}' }} from 'ng-m3';
+
+&#64;Component({{ '{' }} /* ... */ {{ '}' }})
+export class MyComponent {{ '{' }}
+  private theme = inject(ThemeService);
+
+  toggleDark() {{ '{' }}
+    this.theme.setMode('dark');
+  {{ '}' }}
+
+  useOceanBrand() {{ '{' }}
+    this.theme.setPalette('ocean');
+  {{ '}' }}
+
+  followSystem() {{ '{' }}
+    this.theme.setMode('system'); // padrão
+  {{ '}' }}
+{{ '}' }}</code></pre>
+  </section>
+</div>

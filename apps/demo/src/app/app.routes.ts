@@ -18,4 +18,12 @@ export const appRoutes: Route[] = [
       ),
     title: 'README Demo — ng-m3',
   },
+  // Guia curto de tema: claro/escuro, cor da marca e preferência do
+  // sistema, com um alternador real ligado ao ThemeService da lib.
+  {
+    path: 'theme-guide',
+    loadComponent: () =>
+      import('./theme-guide/theme-guide').then((m) => m.ThemeGuideComponent),
+    title: 'Tema — ng-m3',
+  },
 ];

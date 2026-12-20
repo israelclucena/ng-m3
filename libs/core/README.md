@@ -259,6 +259,68 @@ This library uses CSS custom properties from Material Design 3. Add the token st
 }
 ```
 
+### 🌗 Theme: dark mode, brand color, system preference
+
+`ThemeService` (exported from `ng-m3`, `providedIn: 'root'`) switches
+light/dark mode and the brand color at runtime, and persists the choice
+to `localStorage`. Live, working example with a real toggle:
+`apps/demo/src/app/theme-guide` (route `/theme-guide` when you run the
+demo app — `npx nx serve demo`).
+
+**1. Turn dark mode on/off**
+
+```typescript
+import { Component, inject } from '@angular/core';
+import { ThemeService } from 'ng-m3';
+
+@Component({ /* ... */ })
+export class MyComponent {
+  private theme = inject(ThemeService);
+
+  goDark() {
+    this.theme.setMode('dark'); // 'light' | 'dark' | 'system'
+  }
+}
+```
+
+Internally this toggles a `dark-theme` class on `<html>`. The class
+itself carries no colors — define the dark values of the tokens you use
+under `:root.dark-theme { ... }` in your own `styles.scss` (see
+`apps/demo/src/styles.scss` for a complete example reusing the M3
+baseline dark palette).
+
+**2. Change the brand color**
+
+Either override the CSS custom properties directly (works with any
+mode, no JS required):
+
+```scss
+:root {
+  --md-sys-color-primary: #1565C0;
+  --md-sys-color-on-primary: #FFFFFF;
+}
+```
+
+...or pick one of the built-in M3 palettes at runtime with
+`setPalette(key)` — it writes `--md-sys-color-primary/secondary/tertiary`
+onto `<html>` for you:
+
+```typescript
+this.theme.setPalette('ocean'); // 'default' | 'ocean' | 'forest' | 'sunset' | 'lisboaRent'
+```
+
+**3. Follow the system preference**
+
+`'system'` is the default mode — it reads `prefers-color-scheme` and
+reacts live if the OS/browser theme changes, without a reload:
+
+```typescript
+this.theme.setMode('system'); // default; no action needed to opt in
+```
+
+`theme.mode()`, `theme.isDark()` and `theme.paletteKey()` are signals —
+read them anywhere to react to the current theme.
+
 ---
 
 ## 📋 Requirements

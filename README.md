@@ -251,6 +251,13 @@ All components use M3 design tokens. Customise via CSS custom properties:
 }
 ```
 
+Dark mode and a runtime brand-color picker are one injectable away —
+`ThemeService.setMode('light' | 'dark' | 'system')` and
+`ThemeService.setPalette(key)`, both reactive signals, both persisted to
+`localStorage`. Full guide + working toggle: `npx nx serve demo`, then
+open `/theme-guide` (`apps/demo/src/app/theme-guide`); API details in
+[`libs/core/README.md`](./libs/core/README.md) (section "Theme: dark mode, brand color, system preference").
+
 ## 📁 Project Structure
 
 ```
