@@ -23,7 +23,7 @@ export interface ReadmeShowcaseItem {
 
 /**
  * Os 6 componentes mais usados da lib (vitrine de 1 página para o README de
- * npm) — subconjunto deliberadamente menor que /showcase (10 componentes):
+ * npm) — subconjunto deliberadamente menor que /showcase (11 componentes):
  * aqui o alvo é um screenshot claro/escuro curto, não o catálogo completo.
  */
 export const README_SHOWCASE_ITEMS: readonly ReadmeShowcaseItem[] = [
