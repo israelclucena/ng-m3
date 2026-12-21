@@ -10,8 +10,22 @@
   --md-sys-color-surface: #141218;
   --md-sys-color-on-surface: #e6e0e9;
   --md-sys-color-on-surface-variant: #cac4d0;
+  --md-sys-color-surface-container-lowest: #0f0d13;
+  --md-sys-color-surface-container-low: #1d1b20;
   --md-sys-color-surface-container: #211f26;
   --md-sys-color-surface-container-high: #2b2930;
+  --md-sys-color-surface-container-highest: #36343b;
   --md-sys-color-outline: #938f99;
   --md-sys-color-outline-variant: #49454f;
+  // primary/on-primary e os 3 surface-container-* que faltavam aqui (só
+  // existiam no bloco .theme-dark local do readme-showcase): sem eles,
+  // elementos com fundo transparente que usam var(--md-sys-color-primary,
+  // #6750a4) caem no fallback claro mesmo em tema escuro (contraste 2,88:1
+  // contra a superfície escura), e o Card elevated/filled (que usam
+  // surface-container-low/-highest) ficam com fundo claro e texto claro
+  // sobrepostos — achados reais do axe na vitrine /showcase, card
+  // ngm3-vitrine-acessibilidade-por-componente. Mesmos valores já
+  // auditados em readme-showcase.scss (.theme-dark).
+  --md-sys-color-primary: #d0bcff;
+  --md-sys-color-on-primary: #381e72;
 }
