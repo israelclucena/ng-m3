@@ -90,6 +90,25 @@ async function tabTo(page, predicate, max = 100) {
   throw new Error('tabTo: não encontrou o elemento esperado em ' + max + ' tabs');
 }
 
+/**
+ * Papel e nome acessíveis computados pelo Chromium pro elemento que casa
+ * `cssSelector`. `page.accessibility` foi removido do Playwright; a forma
+ * que sobrevive é ler a árvore de acessibilidade direto via CDP
+ * (ElementInternals.role não aparece no DOM como atributo, só na AX tree).
+ */
+async function papelAcessivel(page, cssSelector) {
+  const cdp = await page.context().newCDPSession(page);
+  try {
+    await cdp.send('Accessibility.enable');
+    const { nodes } = await cdp.send('Accessibility.getFullAXTree');
+    const alvo = await page.evaluate((sel) => document.querySelector(sel)?.getAttribute('aria-label') ?? null, cssSelector);
+    const node = nodes.find((n) => n.name?.value === alvo && n.role?.value && n.role.value !== 'none');
+    return node ? { role: node.role.value, name: node.name?.value ?? null } : null;
+  } finally {
+    await cdp.detach().catch(() => {});
+  }
+}
+
 /** Acha o <md-focus-ring> dentro do shadow DOM do host e confere se está visível. */
 async function focusRingVisivel(page, hostSelector) {
   return page.evaluate((sel) => {
@@ -254,24 +273,32 @@ const CHECKS = {
     // <iu-chip-set> agrupa os 3 chips num único <md-chip-set>: role=toolbar
     // + aria-label do grupo (ElementInternals) e roving-tabindex entre os
     // chips (1 só Tab stop no conjunto, setas ←/→ movem o foco).
-    const chipSetHandle = await page.$('#chip md-chip-set');
-    assert(!!chipSetHandle, 'não achou <md-chip-set> agrupando os chips na vitrine');
+    const temChipSet = await page.evaluate(() => !!document.querySelector('#chip md-chip-set'));
+    assert(temChipSet, 'não achou <md-chip-set> agrupando os chips na vitrine');
 
     const ariaLabel = await page.evaluate(() => document.querySelector('#chip md-chip-set')?.getAttribute('aria-label'));
     assert(!!ariaLabel, '<md-chip-set> devia ter aria-label descrevendo o grupo');
 
-    const snapshot = chipSetHandle ? await page.accessibility.snapshot({ root: chipSetHandle }) : null;
-    assert(snapshot?.role === 'toolbar', `papel do grupo devia ser "toolbar", veio "${snapshot?.role}"`);
-    assert(snapshot?.name === ariaLabel, `nome acessível do grupo devia ser "${ariaLabel}", veio "${snapshot?.name}"`);
+    const papel = await papelAcessivel(page, '#chip md-chip-set');
+    assert(papel?.role === 'toolbar', `papel do grupo devia ser "toolbar", veio "${papel?.role}"`);
+    assert(papel?.name === ariaLabel, `nome acessível do grupo devia ser "${ariaLabel}", veio "${papel?.name}"`);
 
-    // Um único Tab stop no conjunto: o 1º Tab já pousa direto no 1º chip.
-    await resetFocus(page);
-    await page.keyboard.press('Tab');
-    let chain = await deepActive(page);
+    // Um único Tab stop no conjunto: o Tab que chega na seção "chip" pousa
+    // direto no 1º chip (assist), e o PRÓXIMO Tab já sai do grupo inteiro —
+    // não existe um stop por chip como antes.
+    let chain = await tabTo(page, (c) => c[0].sectionId === 'chip' && c[0].tag.includes('CHIP'));
     assert(
-      chain[0].sectionId === 'chip' && chain[0].tag === 'MD-ASSIST-CHIP',
-      `1º Tab devia pousar direto no assist chip do grupo, veio ${chain[0].tag}/${chain[0].sectionId}`,
+      chain[0].tag === 'MD-ASSIST-CHIP',
+      `Tab devia pousar direto no assist chip (1º focável do grupo), veio ${chain[0].tag}`,
     );
+    await page.keyboard.press('Tab');
+    const depoisDoGrupo = await deepActive(page);
+    assert(
+      !depoisDoGrupo[0].tag.includes('CHIP'),
+      `o próximo Tab devia sair do grupo de chips (só 1 stop), mas pousou em outro chip (${depoisDoGrupo[0].tag})`,
+    );
+    // Volta pro 1º chip pra continuar testando a navegação por seta.
+    chain = await tabTo(page, (c) => c[0].sectionId === 'chip' && c[0].tag.includes('CHIP'));
 
     // Seta → move o foco pro 2º chip (filter) sem precisar de outro Tab.
     await page.keyboard.press('ArrowRight');

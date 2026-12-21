@@ -1,6 +1,6 @@
 // GERADO por tools/gerar-selos-vitrine.mjs — não editar à mão.
 // Para regenerar: node tools/gerar-selos-vitrine.mjs
-// Última geração: 2026-12-21T10:14:14.259Z
+// Última geração: 2026-12-21T15:30:54.064Z
 //
 // Cada selo vem de dados reais do repo (arquivo .spec.ts/.stories.ts
 // existe no diretório do componente; axe-core rodado contra a seção do
