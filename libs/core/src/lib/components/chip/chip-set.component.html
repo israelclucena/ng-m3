@@ -1,0 +1,61 @@
+<md-chip-set [attr.aria-label]="ariaLabel() || null">
+  @for (item of items(); track item.id ?? $index; let i = $index) {
+    @switch (item.variant ?? 'assist') {
+
+      @case ('assist') {
+        <md-assist-chip
+          [class]="hostClass(item)"
+          [label]="item.label"
+          [elevated]="!!item.elevated"
+          [disabled]="!!item.disabled"
+          [attr.aria-label]="item.ariaLabel || null"
+          (click)="onClick(item, i)"
+        >
+          @if (item.icon) { <md-icon slot="icon">{{ item.icon }}</md-icon> }
+        </md-assist-chip>
+      }
+
+      @case ('filter') {
+        <md-filter-chip
+          [class]="hostClass(item)"
+          [label]="item.label"
+          [elevated]="!!item.elevated"
+          [disabled]="!!item.disabled"
+          [selected]="!!item.selected"
+          [attr.aria-label]="item.ariaLabel || null"
+          (click)="onClick(item, i)"
+          (selected)="onSelected($event, item, i)"
+        >
+          @if (item.icon) { <md-icon slot="icon">{{ item.icon }}</md-icon> }
+        </md-filter-chip>
+      }
+
+      @case ('input') {
+        <md-input-chip
+          [class]="hostClass(item)"
+          [label]="item.label"
+          [disabled]="!!item.disabled"
+          [attr.aria-label]="item.ariaLabel || null"
+          (click)="onClick(item, i)"
+          (remove)="onRemoved(item, i)"
+        >
+          @if (item.icon) { <md-icon slot="icon">{{ item.icon }}</md-icon> }
+        </md-input-chip>
+      }
+
+      @case ('suggestion') {
+        <md-suggestion-chip
+          [class]="hostClass(item)"
+          [label]="item.label"
+          [elevated]="!!item.elevated"
+          [disabled]="!!item.disabled"
+          [attr.aria-label]="item.ariaLabel || null"
+          (click)="onClick(item, i)"
+        >
+          @if (item.icon) { <md-icon slot="icon">{{ item.icon }}</md-icon> }
+        </md-suggestion-chip>
+      }
+
+    }
+  }
+</md-chip-set>

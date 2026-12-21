@@ -20,6 +20,7 @@ export * from './lib/components/input/input.component';
 export * from './lib/components/card/card.component';
 export * from './lib/components/dialog/dialog.component';
 export * from './lib/components/chip/chip.component';
+export * from './lib/components/chip/chip-set.component';
 export * from './lib/components/divider/divider.component';
 
 // Sprint 002 — Selection
