@@ -28,4 +28,12 @@
   // auditados em readme-showcase.scss (.theme-dark).
   --md-sys-color-primary: #d0bcff;
   --md-sys-color-on-primary: #381e72;
+  // --md-sys-color-error também faltava aqui: sem override, o estado de
+  // erro do md-outlined-text-field (label + supporting text) usa o tom
+  // claro padrão (#b3261e) sobre a superfície escura — 2.84:1, abaixo de
+  // AA. #f2b8b5 é o token M3 baseline de erro para tema escuro (achado
+  // real do axe em /exemplo-cadastro, card
+  // ngm3-vitrine-formulario-completo-de-exemplo, ao validar mensagem de
+  // erro visível nos 2 temas).
+  --md-sys-color-error: #f2b8b5;
 }

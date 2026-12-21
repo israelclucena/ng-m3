@@ -121,7 +121,7 @@
     <button type="button" class="copy-btn" (click)="copiarCodigo()">
       {{ copiado() ? 'Copiado!' : 'Copiar código' }}
     </button>
-    <pre><code>{{ codigo.code }}</code></pre>
+    <pre tabindex="0" role="region" aria-label="Código do exemplo, role com scroll horizontal"><code>{{ codigo.code }}</code></pre>
   </section>
 
   <p class="visually-hidden" aria-live="polite">{{ copiarAnuncio() }}</p>

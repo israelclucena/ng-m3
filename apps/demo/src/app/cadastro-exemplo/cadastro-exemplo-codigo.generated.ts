@@ -1,6 +1,6 @@
 // GERADO por tools/gerar-codigo-cadastro-exemplo.mjs — não editar à mão.
 // Para regenerar: node tools/gerar-codigo-cadastro-exemplo.mjs
-// Última geração: 2026-12-21T16:00:54.983Z
+// Última geração: 2026-12-21T16:18:52.526Z
 //
 // template/code vêm do próprio apps/demo/src/app/cadastro-exemplo/cadastro-exemplo.html
 // (bloco @case que a página realmente compila) — nunca digitados aqui.
