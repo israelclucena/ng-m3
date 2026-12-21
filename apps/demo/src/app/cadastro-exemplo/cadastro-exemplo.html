@@ -1,0 +1,128 @@
+<div class="cadastro-exemplo">
+  <a routerLink="/" class="back-link">&larr; Catálogo completo</a>
+
+  <h1>Exemplo: cadastro</h1>
+  <p class="subtitle">
+    Formulário completo feito só com componentes do <code>ng-m3</code> —
+    campo de texto, select, chips e checkbox, com validação ligada ao
+    Signal Forms oficial do Angular 22.
+  </p>
+
+  <div class="theme-toggle" role="group" aria-label="Tema da pré-visualização">
+    <button
+      type="button"
+      class="theme-btn"
+      [class.active]="!isDark()"
+      [attr.aria-pressed]="!isDark()"
+      (click)="toggleTheme()"
+    >
+      {{ isDark() ? '🌙 Escuro' : '☀ Claro' }} — alternar
+    </button>
+  </div>
+
+  @switch (paginaId) {
+    @case ('formulario') {
+      <div class="cadastro-exemplo__stage">
+        @if (sucesso()) {
+          <div class="cadastro-exemplo__sucesso" role="status">
+            <span class="material-symbols-outlined">check_circle</span>
+            <h2>Cadastro enviado!</h2>
+            <p>
+              Obrigado{{ f.nome().value() ? ', ' + f.nome().value() : '' }}.
+              Este envio foi simulado — nenhum dado saiu do navegador.
+            </p>
+            <iu-button variant="outlined" label="Preencher novamente" (clicked)="reiniciar()"></iu-button>
+          </div>
+        } @else {
+          <form class="cadastro-exemplo__form" (submit)="onSubmit($event)" novalidate>
+            <iu-input
+              #nomeInput
+              variant="outlined"
+              label="Nome completo"
+              placeholder="Como você se chama"
+              [formField]="f.nome"
+              (blurred)="f.nome().markAsTouched()"
+              [errorMessage]="showError(f.nome) ? firstError(f.nome) : ''"
+            ></iu-input>
+
+            <iu-input
+              #emailInput
+              variant="outlined"
+              label="Email"
+              type="email"
+              prefixIcon="mail"
+              placeholder="voce@exemplo.com"
+              [formField]="f.email"
+              (blurred)="f.email().markAsTouched()"
+              [errorMessage]="showError(f.email) ? firstError(f.email) : ''"
+            ></iu-input>
+
+            <iu-select
+              #perfilSelect
+              variant="outlined"
+              label="Perfil"
+              [required]="true"
+              [disabled]="enviando()"
+              [errorText]="showError(f.perfil) ? firstError(f.perfil) : ''"
+              (change)="onPerfilChange($event)"
+            >
+              <md-select-option value=""><div slot="headline">Selecione…</div></md-select-option>
+              @for (opcao of perfilOpcoes; track opcao.value) {
+                <md-select-option [value]="opcao.value"><div slot="headline">{{ opcao.label }}</div></md-select-option>
+              }
+            </iu-select>
+
+            <div class="cadastro-exemplo__campo">
+              <span class="cadastro-exemplo__rotulo-grupo" id="cadastro-interesses-label">Interesses (opcional)</span>
+              <iu-chip-set
+                ariaLabel="Áreas de interesse"
+                [items]="chipItems()"
+                (selectedChange)="onInteresseChange($event)"
+              ></iu-chip-set>
+            </div>
+
+            <div class="cadastro-exemplo__campo">
+              <iu-checkbox
+                #termosCheckbox
+                label="Aceito ser contatado sobre esta inscrição"
+                [checked]="f.aceitoTermos().value()"
+                [disabled]="enviando()"
+                (change)="onAceitoChange($event)"
+              ></iu-checkbox>
+              @if (showError(f.aceitoTermos)) {
+                <span class="cadastro-exemplo__erro" role="alert">{{ firstError(f.aceitoTermos) }}</span>
+              }
+            </div>
+
+            <div class="cadastro-exemplo__acoes">
+              <iu-button
+                type="submit"
+                variant="primary"
+                [label]="enviando() ? 'Enviando…' : 'Enviar cadastro'"
+                [loading]="enviando()"
+                [disabled]="enviando()"
+              ></iu-button>
+              <iu-button
+                type="button"
+                variant="text"
+                label="Limpar"
+                [disabled]="enviando()"
+                (clicked)="limpar()"
+              ></iu-button>
+            </div>
+          </form>
+        }
+      </div>
+    }
+  }
+
+  <section class="cadastro-exemplo__codigo-box">
+    <h2>Código</h2>
+    <button type="button" class="copy-btn" (click)="copiarCodigo()">
+      {{ copiado() ? 'Copiado!' : 'Copiar código' }}
+    </button>
+    <pre><code>{{ codigo.code }}</code></pre>
+  </section>
+
+  <p class="visually-hidden" aria-live="polite">{{ copiarAnuncio() }}</p>
+</div>

@@ -26,4 +26,14 @@ export const appRoutes: Route[] = [
       import('./theme-guide/theme-guide').then((m) => m.ThemeGuideComponent),
     title: 'Tema — ng-m3',
   },
+  // Formulário completo (texto, select, chips, checkbox, botões) feito só
+  // com componentes do ng-m3 — validação via Signal Forms oficial.
+  {
+    path: 'exemplo-cadastro',
+    loadComponent: () =>
+      import('./cadastro-exemplo/cadastro-exemplo').then(
+        (m) => m.CadastroExemploComponent,
+      ),
+    title: 'Exemplo: cadastro — ng-m3',
+  },
 ];
