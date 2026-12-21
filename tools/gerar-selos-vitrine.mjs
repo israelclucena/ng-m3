@@ -10,7 +10,18 @@
 //                 vitrine)
 //   - passaAxe / violacoesAxe: axe-core (via @axe-core/playwright) rodado
 //     de verdade contra a seção `#<id>` da página /showcase, servida por
-//     `nx serve demo` nesta mesma execução.
+//     `nx serve demo` nesta mesma execução — UMA VEZ no tema claro e OUTRA
+//     com a classe `dark-theme` ligada em <html> (mesma classe que o
+//     ThemeService aplica; ver tema-vitrine-dark-theme mais abaixo).
+//     `passaAxe` é true só se os DOIS temas derem zero violação
+//     série/crítica; `violacoesAxe` é a soma (qualquer impacto, os dois
+//     temas) só para contexto/depuração.
+//
+// Este script é também o TESTE automatizado de acessibilidade da vitrine:
+// termina com exit(1) se qualquer componente tiver violação axe de
+// impacto "serious"/"critical" em claro OU escuro (card
+// ngm3-vitrine-acessibilidade-por-componente — "zero violação
+// séria/crítica do axe por componente nos 2 temas").
 //
 // Uso:
 //   node tools/gerar-selos-vitrine.mjs [--port 4358] [--skip-axe]
@@ -18,7 +29,7 @@
 // Zero-serving: sobe `nx serve demo`, espera health-check, roda o axe por
 // componente, e mata o servidor (grupo do processo) antes de sair — sempre,
 // mesmo em erro (--skip-axe pula essa parte inteira, útil pra iterar rápido
-// na parte de fs).
+// na parte de fs — mas aí não há garantia nenhuma, só escreve passaAxe=null).
 import { execSync, spawn } from 'node:child_process';
 import { readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -86,24 +97,60 @@ async function aguardarServidor(url, tentativas = 40) {
   return false;
 }
 
+const IMPACTO_GRAVE = new Set(['serious', 'critical']);
+
+/**
+ * Roda o axe por componente num tema (claro: nada a fazer; escuro: liga a
+ * classe `dark-theme` em <html>, mesma classe que ThemeService aplica —
+ * ver apps/demo/src/styles.scss `:root.dark-theme`). Retorna, por id, as
+ * violações "serious"/"critical" (as que importam pro selo) e o total
+ * (qualquer impacto, só pra log/depuração).
+ */
+async function rodarAxePorTema(page, ids, tema) {
+  if (tema === 'dark') {
+    await page.evaluate(() => document.documentElement.classList.add('dark-theme'));
+    await page.waitForTimeout(150);
+  } else {
+    await page.evaluate(() => document.documentElement.classList.remove('dark-theme'));
+    await page.waitForTimeout(150);
+  }
+
+  const { default: AxeBuilder } = await import('@axe-core/playwright');
+  const resultado = {};
+  for (const id of ids) {
+    const results = await new AxeBuilder({ page }).include(`#${id}`).analyze();
+    const graves = results.violations.filter((v) => IMPACTO_GRAVE.has(v.impact));
+    resultado[id] = {
+      violacoesGraves: graves.map((v) => ({ id: v.id, impact: v.impact, help: v.help })),
+      totalViolacoes: results.violations.length,
+    };
+  }
+  return resultado;
+}
+
 async function rodarAxePorItem(ids, baseUrl) {
   const { chromium } = await import('@playwright/test');
-  const AxeBuilder = (await import('@axe-core/playwright')).default;
   const browser = await chromium.launch();
   const context = await browser.newContext();
   const page = await context.newPage();
   await page.goto(`${baseUrl}${SHOWCASE_URL_PATH}`, { waitUntil: 'networkidle' });
   await page.waitForSelector('.showcase-item', { timeout: 15000 });
 
+  const claro = await rodarAxePorTema(page, ids, 'light');
+  const escuro = await rodarAxePorTema(page, ids, 'dark');
+  await browser.close();
+
   const resultado = {};
   for (const id of ids) {
-    const results = await new AxeBuilder({ page }).include(`#${id}`).analyze();
+    const gravesClaro = claro[id].violacoesGraves;
+    const gravesEscuro = escuro[id].violacoesGraves;
     resultado[id] = {
-      passaAxe: results.violations.length === 0,
-      violacoesAxe: results.violations.length,
+      passaAxe: gravesClaro.length === 0 && gravesEscuro.length === 0,
+      violacoesAxe: claro[id].totalViolacoes + escuro[id].totalViolacoes,
+      violacoesGravesClaro: gravesClaro,
+      violacoesGravesEscuro: gravesEscuro,
     };
   }
-  await browser.close();
   return resultado;
 }
 
@@ -178,9 +225,25 @@ ${linhas.join('\n')}
 
   writeFileSync(OUT_FILE, conteudo);
   console.log(`escrito: ${OUT_FILE}`);
+
+  const falhas = [];
   for (const id of SHOWCASE_IDS) {
+    const axe = axeSelos[id];
     console.log(
-      `  ${id}: temTeste=${fsSelos[id].temTeste} temExemplo=${fsSelos[id].temExemplo} passaAxe=${axeSelos[id].passaAxe} violacoesAxe=${axeSelos[id].violacoesAxe}`,
+      `  ${id}: temTeste=${fsSelos[id].temTeste} temExemplo=${fsSelos[id].temExemplo} passaAxe=${axe.passaAxe} violacoesAxe=${axe.violacoesAxe}`,
+    );
+    for (const v of axe.violacoesGravesClaro ?? []) falhas.push(`${id} (claro): ${v.impact} ${v.id} — ${v.help}`);
+    for (const v of axe.violacoesGravesEscuro ?? []) falhas.push(`${id} (escuro): ${v.impact} ${v.id} — ${v.help}`);
+  }
+
+  if (!SKIP_AXE) {
+    if (falhas.length) {
+      console.error(`\nFALHOU: ${falhas.length} violação(ões) axe de impacto serious/critical:`);
+      for (const f of falhas) console.error(`  - ${f}`);
+      process.exit(1);
+    }
+    console.log(
+      `\nPASSOU: 0 violação serious/critical do axe em ${SHOWCASE_IDS.length} componentes, nos 2 temas (claro e escuro).`,
     );
   }
 }
