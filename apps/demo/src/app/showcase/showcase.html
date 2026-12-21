@@ -81,6 +81,10 @@
             {{ seloDe(item.id).temExemplo ? '✓' : '✗' }} Tem exemplo de uso
           </li>
         </ul>
+
+        @if (tecladoDe(item.id).teclado) {
+          <p class="teclado-hint"><strong>Teclado:</strong> {{ tecladoDe(item.id).teclado }}</p>
+        }
       </header>
 
       <div class="preview">
