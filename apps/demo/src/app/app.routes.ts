@@ -36,4 +36,14 @@ export const appRoutes: Route[] = [
       ),
     title: 'Exemplo: cadastro — ng-m3',
   },
+  // Lista com busca, chips de filtro e os 4 estados (carregando, com
+  // dados, vazio, erro) feita só com componentes do ng-m3 — sem rede.
+  {
+    path: 'exemplo-lista',
+    loadComponent: () =>
+      import('./lista-exemplo/lista-exemplo').then(
+        (m) => m.ListaExemploComponent,
+      ),
+    title: 'Exemplo: lista — ng-m3',
+  },
 ];
