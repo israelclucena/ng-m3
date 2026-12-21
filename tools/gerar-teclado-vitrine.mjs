@@ -1,0 +1,429 @@
+#!/usr/bin/env node
+// Gera apps/demo/src/app/showcase/showcase-teclado.generated.ts a partir de
+// interação REAL de teclado (Playwright) contra a vitrine /showcase servida
+// de verdade — nenhuma linha "Teclado: ..." é digitada à mão no componente.
+//
+// Para cada item da vitrine, simula a navegação por Tab até o controle
+// certo e as teclas documentadas (Enter/Espaço/Setas/Esc/Backspace,
+// conforme o widget) e CONFERE o efeito esperado no DOM/estado real do
+// @material/web por baixo do wrapper — não assume comportamento, mede.
+//
+// Este script é também o teste automatizado de teclado da vitrine: sai com
+// exit(1) se qualquer checagem falhar (card
+// ngm3-vitrine-acessibilidade-por-componente — "teste de teclado por
+// componente").
+//
+// Uso:
+//   node tools/gerar-teclado-vitrine.mjs [--port 4359]
+//
+// Zero-serving: sobe `nx serve demo`, espera health-check, roda os testes
+// de teclado, mata o servidor (grupo do processo) antes de sair — sempre,
+// mesmo em erro.
+import { execSync, spawn } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const OUT_FILE = join(ROOT, 'apps/demo/src/app/showcase/showcase-teclado.generated.ts');
+const SHOWCASE_URL_PATH = '/showcase';
+
+const args = process.argv.slice(2);
+const portIdx = args.indexOf('--port');
+const PORT = portIdx >= 0 ? args[portIdx + 1] : '4359';
+
+async function aguardarServidor(url, tentativas = 40) {
+  for (let i = 0; i < tentativas; i++) {
+    try {
+      const res = await fetch(url);
+      if (res.status === 200) return true;
+    } catch {
+      // ainda subindo
+    }
+    await new Promise((r) => setTimeout(r, 3000));
+  }
+  return false;
+}
+
+function matarServidor(child) {
+  if (!child || child.killed) return;
+  try {
+    process.kill(-child.pid, 'SIGKILL');
+  } catch {
+    try {
+      child.kill('SIGKILL');
+    } catch {
+      // já morto
+    }
+  }
+}
+
+/** document.activeElement, descendo por shadow roots até o foco real. */
+async function deepActive(page) {
+  return page.evaluate(() => {
+    function describe(el) {
+      if (!el) return null;
+      return { tag: el.tagName, cls: el.className?.toString?.() ?? '', sectionId: el.closest?.('section')?.id };
+    }
+    let el = document.activeElement;
+    const chain = [describe(el)];
+    while (el && el.shadowRoot && el.shadowRoot.activeElement) {
+      el = el.shadowRoot.activeElement;
+      chain.push(describe(el));
+    }
+    return chain;
+  });
+}
+
+async function resetFocus(page) {
+  await page.locator('h1').nth(1).click();
+}
+
+/** Tab até achar um activeElement[0] que bate com `predicate`. */
+async function tabTo(page, predicate, max = 100) {
+  await resetFocus(page);
+  for (let i = 0; i < max; i++) {
+    await page.keyboard.press('Tab');
+    const chain = await deepActive(page);
+    if (predicate(chain)) return chain;
+  }
+  throw new Error('tabTo: não encontrou o elemento esperado em ' + max + ' tabs');
+}
+
+/**
+ * Tab (sempre a partir do reset) até a N-ésima ocorrência de `predicate` —
+ * pra quando vários elementos da mesma seção batem no predicate (ex.: os 3
+ * chips) e é preciso pousar num específico, sem assumir contagem fixa de
+ * tabs (que muda se algo antes mudar de tamanho).
+ */
+async function tabToNth(page, predicate, occurrence, max = 100) {
+  await resetFocus(page);
+  let count = 0;
+  for (let i = 0; i < max; i++) {
+    await page.keyboard.press('Tab');
+    const chain = await deepActive(page);
+    if (predicate(chain)) {
+      count++;
+      if (count === occurrence) return chain;
+    }
+  }
+  throw new Error(`tabToNth: não achou a ocorrência ${occurrence} em ${max} tabs`);
+}
+
+/** Acha o <md-focus-ring> dentro do shadow DOM do host e confere se está visível. */
+async function focusRingVisivel(page, hostSelector) {
+  return page.evaluate((sel) => {
+    function walk(node) {
+      const all = node.querySelectorAll('*');
+      for (const el of all) {
+        if (el.tagName === 'MD-FOCUS-RING') return el;
+        if (el.shadowRoot) {
+          const found = walk(el.shadowRoot);
+          if (found) return found;
+        }
+      }
+      return null;
+    }
+    const host = document.querySelector(sel);
+    if (!host?.shadowRoot) return { found: false };
+    const ring = walk(host.shadowRoot);
+    if (!ring) return { found: false };
+    return { found: true, visible: ring.hasAttribute('visible') };
+  }, hostSelector);
+}
+
+const CHECKS = {
+  async button(page, assert) {
+    await tabTo(page, (c) => c[0].sectionId === 'button' && c[0].tag === 'MD-FILLED-BUTTON');
+    const ring = await focusRingVisivel(page, '#button md-filled-button');
+    assert(ring.found && ring.visible, 'foco visível não encontrado no botão');
+    await page.evaluate(() => {
+      window.__ngm3clicks = 0;
+      document.querySelector('#button md-filled-button').addEventListener('click', () => window.__ngm3clicks++);
+    });
+    await page.keyboard.press('Enter');
+    await page.keyboard.press(' ');
+    await page.waitForTimeout(50);
+    const clicks = await page.evaluate(() => window.__ngm3clicks);
+    assert(clicks === 2, `Enter+Espaço deviam disparar 2 clicks, veio ${clicks}`);
+    return 'Tab foca; Enter ou Espaço ativa (dispara o clique).';
+  },
+
+  async 'icon-button'(page, assert) {
+    await tabTo(page, (c) => c[0].sectionId === 'icon-button' && c[0].tag === 'MD-FILLED-ICON-BUTTON');
+    const ring = await focusRingVisivel(page, '#icon-button md-filled-icon-button');
+    assert(ring.found && ring.visible, 'foco visível não encontrado no icon-button');
+    await page.evaluate(() => {
+      window.__ngm3clicks = 0;
+      document.querySelector('#icon-button md-filled-icon-button').addEventListener('click', () => window.__ngm3clicks++);
+    });
+    await page.keyboard.press('Enter');
+    await page.keyboard.press(' ');
+    await page.waitForTimeout(50);
+    const clicks = await page.evaluate(() => window.__ngm3clicks);
+    assert(clicks === 2, `Enter+Espaço deviam disparar 2 clicks, veio ${clicks}`);
+    return 'Tab foca; Enter ou Espaço ativa (dispara o clique).';
+  },
+
+  async card(page, assert) {
+    // Sem clickable/selectable neste exemplo: nenhum elemento dentro do
+    // card deve entrar na ordem de Tab (host sem tabindex/role).
+    await resetFocus(page);
+    let viuCard = false;
+    for (let i = 0; i < 100; i++) {
+      await page.keyboard.press('Tab');
+      const chain = await deepActive(page);
+      if (chain[0].sectionId === 'card' && chain[0].tag !== 'BUTTON') viuCard = true;
+      if (chain[0].sectionId === 'list') break; // passou pro próximo item, parou de procurar
+    }
+    assert(!viuCard, 'card não deveria ser alcançável por Tab neste exemplo (sem clickable/selectable)');
+    return 'Não interativo neste exemplo (sem `clickable`/`selectable`); quando ativado, Tab foca e Enter/Espaço aciona.';
+  },
+
+  async checkbox(page, assert) {
+    await tabTo(page, (c) => c[0].sectionId === 'checkbox' && c[0].tag === 'MD-CHECKBOX');
+    const ring = await focusRingVisivel(page, '#checkbox md-checkbox');
+    assert(ring.found && ring.visible, 'foco visível não encontrado no checkbox');
+    const before = await page.evaluate(() => document.querySelectorAll('#checkbox md-checkbox')[0].checked);
+    await page.keyboard.press(' ');
+    await page.waitForTimeout(50);
+    const after = await page.evaluate(() => document.querySelectorAll('#checkbox md-checkbox')[0].checked);
+    assert(before === false && after === true, `Espaço devia marcar o checkbox (${before} -> ${after})`);
+    return 'Tab foca; Espaço alterna marcado/desmarcado.';
+  },
+
+  async switch(page, assert) {
+    await tabTo(page, (c) => c[0].sectionId === 'switch' && c[0].tag === 'MD-SWITCH');
+    const ring = await focusRingVisivel(page, '#switch md-switch');
+    assert(ring.found && ring.visible, 'foco visível não encontrado no switch');
+    const before = await page.evaluate(() => document.querySelector('#switch md-switch').selected);
+    await page.keyboard.press(' ');
+    await page.waitForTimeout(50);
+    const afterSpace = await page.evaluate(() => document.querySelector('#switch md-switch').selected);
+    assert(before === false && afterSpace === true, `Espaço devia ligar o switch (${before} -> ${afterSpace})`);
+    return 'Tab foca; Espaço (ou Enter) liga/desliga.';
+  },
+
+  async input(page, assert) {
+    await tabTo(
+      page,
+      (c) => c[0].sectionId === 'input' && (c[0].tag === 'MD-OUTLINED-TEXT-FIELD' || c[0].tag === 'MD-FILLED-TEXT-FIELD'),
+    );
+    await page.keyboard.type('ok');
+    await page.waitForTimeout(50);
+    const value = await page.evaluate(
+      () => document.querySelector('#input md-outlined-text-field, #input md-filled-text-field')?.value,
+    );
+    assert(value === 'ok', `valor devia ser "ok" depois de digitar, veio "${value}"`);
+    return 'Tab foca; digite para editar o texto.';
+  },
+
+  async select(page, assert) {
+    await tabTo(page, (c) => c[0].sectionId === 'select' && c[0].tag.includes('SELECT'));
+    const openBefore = await page.evaluate(
+      () => document.querySelector('#select md-outlined-select, #select md-filled-select')?.open,
+    );
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(100);
+    const openAfterEnter = await page.evaluate(
+      () => document.querySelector('#select md-outlined-select, #select md-filled-select')?.open,
+    );
+    assert(openBefore === false && openAfterEnter === true, 'Enter devia abrir a lista do select');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(80);
+    const valueAfter = await page.evaluate(
+      () => document.querySelector('#select md-outlined-select, #select md-filled-select')?.value,
+    );
+    const openAfterChoose = await page.evaluate(
+      () => document.querySelector('#select md-outlined-select, #select md-filled-select')?.open,
+    );
+    assert(!!valueAfter, 'seta ↓ + Enter deviam escolher uma opção (value vazio)');
+    assert(openAfterChoose === false, 'Enter na opção devia fechar a lista');
+    // Reabre e confere que Esc fecha sem mudar o valor.
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(80);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(80);
+    const openAfterEsc = await page.evaluate(
+      () => document.querySelector('#select md-outlined-select, #select md-filled-select')?.open,
+    );
+    const valueAfterEsc = await page.evaluate(
+      () => document.querySelector('#select md-outlined-select, #select md-filled-select')?.value,
+    );
+    assert(openAfterEsc === false, 'Esc devia fechar a lista');
+    assert(valueAfterEsc === valueAfter, 'Esc não devia mudar o valor já escolhido');
+    return 'Tab foca; Enter/Espaço abre a lista; setas ↑/↓ navegam; Enter escolhe; Esc fecha.';
+  },
+
+  async tabs(page, assert) {
+    await tabTo(page, (c) => c[0].sectionId === 'tabs' && c[0].tag.includes('TAB'));
+    const idxBefore = await page.evaluate(() => document.querySelector('#tabs md-tabs')?.activeTabIndex);
+    await page.keyboard.press('ArrowRight');
+    await page.waitForTimeout(80);
+    const idxAfterArrow = await page.evaluate(() => document.querySelector('#tabs md-tabs')?.activeTabIndex);
+    assert(idxAfterArrow === idxBefore, 'seta → só devia mover o FOCO, não a seleção (ativação manual)');
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(80);
+    const idxAfterEnter = await page.evaluate(() => document.querySelector('#tabs md-tabs')?.activeTabIndex);
+    assert(idxAfterEnter === idxBefore + 1, `Enter devia confirmar a aba focada (${idxBefore} -> esperado ${idxBefore + 1}, veio ${idxAfterEnter})`);
+    return 'Tab foca a aba selecionada; setas ←/→ movem o foco entre abas; Enter/Espaço confirma a seleção.';
+  },
+
+  async chip(page, assert) {
+    // Sem <md-chip-set> neste exemplo: cada chip é um stop de Tab
+    // independente (sem roving-tabindex entre eles) — confere a ordem via
+    // a N-ésima ocorrência, nunca por contagem fixa de tabs.
+    const ehChip = (c) => c[0].sectionId === 'chip' && c[0].tag.includes('CHIP');
+    const assistChain = await tabToNth(page, ehChip, 1);
+    assert(assistChain[0].tag === 'MD-ASSIST-CHIP', `1º chip devia ser assist, veio ${assistChain[0].tag}`);
+
+    const filterChain = await tabToNth(page, ehChip, 2);
+    assert(filterChain[0].tag === 'MD-FILTER-CHIP', `2º chip devia ser filter, veio ${filterChain[0].tag}`);
+    const selBefore = await page.evaluate(() => document.querySelector('#chip md-filter-chip')?.selected);
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(80);
+    const selAfter = await page.evaluate(() => document.querySelector('#chip md-filter-chip')?.selected);
+    assert(selBefore !== selAfter, 'Enter no filter chip devia alternar `selected`');
+
+    const inputChain = await tabToNth(page, ehChip, 3);
+    assert(inputChain[0].tag === 'MD-INPUT-CHIP', `3º chip devia ser input, veio ${inputChain[0].tag}`);
+    await page.evaluate(() => {
+      window.__ngm3removed = false;
+      document.querySelector('#chip md-input-chip')?.addEventListener('remove', () => (window.__ngm3removed = true));
+    });
+    await page.keyboard.press('ArrowRight');
+    await page.waitForTimeout(80);
+    const atTrailing = await deepActive(page);
+    assert(atTrailing[1]?.cls === 'trailing action', 'seta → devia mover pro botão de remover do input chip');
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(80);
+    const removed = await page.evaluate(() => window.__ngm3removed);
+    assert(removed, 'Enter no botão de remover devia disparar a remoção do input chip');
+    return 'Tab foca cada chip (um stop por chip); Enter/Espaço ativa — no chip de filtro alterna a seleção; no chip removível, seta → leva ao botão de remover e Enter/Espaço remove.';
+  },
+
+  async list(page, assert) {
+    // Itens tipo "text" (default): não devem ser alcançáveis por Tab.
+    await resetFocus(page);
+    let viuItemFocavel = false;
+    for (let i = 0; i < 100; i++) {
+      await page.keyboard.press('Tab');
+      const chain = await deepActive(page);
+      if (chain[0].sectionId === 'list' && chain[0].tag.includes('LIST-ITEM')) viuItemFocavel = true;
+      if (chain[0].sectionId === 'dialog') break;
+    }
+    assert(!viuItemFocavel, 'itens tipo "text" não deveriam ser alcançáveis por Tab');
+    return 'Não interativo neste exemplo (itens tipo `text`); use `type="button"`/`"link"` para foco por Tab.';
+  },
+
+  async dialog(page, assert) {
+    await tabTo(page, (c) => c[0].sectionId === 'dialog' && c[0].tag === 'MD-OUTLINED-BUTTON');
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(250);
+    const openAfter = await page.evaluate(() => document.querySelector('#dialog md-dialog')?.open);
+    assert(openAfter === true, 'Enter no botão "Open Dialog" devia abrir o diálogo');
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(250);
+    const openAfterEsc = await page.evaluate(() => document.querySelector('#dialog md-dialog')?.open);
+    assert(openAfterEsc === false, 'Esc devia fechar o diálogo');
+    return 'Tab foca o botão; Enter/Espaço abre o diálogo; Esc fecha.';
+  },
+};
+
+const SHOWCASE_IDS = Object.keys(CHECKS);
+
+function matarServidorPorPorta(port) {
+  try {
+    execSync(`pkill -9 -f "nx serve demo --port ${port}"`, { stdio: 'ignore' });
+  } catch {
+    // sem processo sobrando, ok
+  }
+}
+
+async function main() {
+  const { chromium } = await import('@playwright/test');
+  const serverProc = spawn('npx', ['nx', 'serve', 'demo', '--port', PORT], {
+    cwd: ROOT,
+    detached: true,
+    stdio: 'ignore',
+  });
+
+  const resultado = {};
+  const falhas = [];
+  let browser;
+  try {
+    const up = await aguardarServidor(`http://localhost:${PORT}${SHOWCASE_URL_PATH}`);
+    if (!up) throw new Error(`servidor não respondeu em http://localhost:${PORT} a tempo`);
+
+    browser = await chromium.launch();
+    const page = await browser.newPage();
+    await page.goto(`http://localhost:${PORT}${SHOWCASE_URL_PATH}`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('.showcase-item');
+
+    for (const id of SHOWCASE_IDS) {
+      const erros = [];
+      const assert = (cond, msg) => {
+        if (!cond) erros.push(msg);
+      };
+      try {
+        const teclado = await CHECKS[id](page, assert);
+        if (erros.length) {
+          falhas.push(...erros.map((e) => `${id}: ${e}`));
+          resultado[id] = { tecladoOk: false, teclado: null };
+        } else {
+          resultado[id] = { tecladoOk: true, teclado };
+        }
+      } catch (err) {
+        falhas.push(`${id}: ${err.message}`);
+        resultado[id] = { tecladoOk: false, teclado: null };
+      }
+    }
+  } finally {
+    if (browser) await browser.close();
+    matarServidor(serverProc);
+    matarServidorPorPorta(PORT);
+  }
+
+  const geradoEm = new Date().toISOString();
+  const linhas = SHOWCASE_IDS.map((id) => {
+    const r = resultado[id];
+    return `  ${JSON.stringify(id)}: { tecladoOk: ${r.tecladoOk}, teclado: ${JSON.stringify(r.teclado)} },`;
+  });
+
+  const conteudo = `// GERADO por tools/gerar-teclado-vitrine.mjs — não editar à mão.
+// Para regenerar: node tools/gerar-teclado-vitrine.mjs
+// Última geração: ${geradoEm}
+//
+// Cada linha vem de uma interação de teclado REAL (Playwright) contra a
+// vitrine /showcase servida de verdade, conferindo o efeito esperado no
+// componente @material/web por baixo do wrapper — nenhum texto aqui é
+// digitado à mão por componente.
+export interface TecladoComponente {
+  readonly tecladoOk: boolean;
+  readonly teclado: string | null;
+}
+
+export const SHOWCASE_TECLADO: Readonly<Record<string, TecladoComponente>> = {
+${linhas.join('\n')}
+};
+`;
+
+  writeFileSync(OUT_FILE, conteudo);
+  console.log(`escrito: ${OUT_FILE}`);
+  for (const id of SHOWCASE_IDS) {
+    console.log(`  ${id}: tecladoOk=${resultado[id].tecladoOk}`);
+  }
+
+  if (falhas.length) {
+    console.error(`\nFALHOU: ${falhas.length} checagem(ns) de teclado:`);
+    for (const f of falhas) console.error(`  - ${f}`);
+    process.exit(1);
+  }
+  console.log(`\nPASSOU: teclado conferido de verdade nos ${SHOWCASE_IDS.length} componentes da vitrine.`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

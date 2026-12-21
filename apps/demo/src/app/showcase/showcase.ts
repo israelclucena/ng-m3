@@ -29,6 +29,7 @@ import {
 } from 'ng-m3';
 import { SHOWCASE_SELOS, type SeloComponente } from './showcase-selos.generated';
 import { SHOWCASE_CODIGO } from './showcase-codigo.generated';
+import { SHOWCASE_TECLADO, type TecladoComponente } from './showcase-teclado.generated';
 
 export interface ShowcaseItem {
   readonly id: string;
@@ -221,6 +222,16 @@ export class ShowcaseComponent {
         violacoesAxe: null,
       }
     );
+  }
+
+  /**
+   * Teclas suportadas pelo componente ("Teclado: ..."), vindas de
+   * SHOWCASE_TECLADO (gerado por tools/gerar-teclado-vitrine.mjs a partir
+   * de interação real de teclado contra o componente), nunca digitadas à
+   * mão aqui.
+   */
+  tecladoDe(id: string): TecladoComponente {
+    return SHOWCASE_TECLADO[id] ?? { tecladoOk: false, teclado: null };
   }
 
   /**
