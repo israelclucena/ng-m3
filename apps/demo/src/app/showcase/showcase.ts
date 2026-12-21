@@ -25,7 +25,7 @@ import {
   ListComponent,
   ListItemComponent,
   DialogComponent,
-  ChipComponent,
+  ChipSetComponent,
 } from 'ng-m3';
 import { SHOWCASE_SELOS, type SeloComponente } from './showcase-selos.generated';
 import { SHOWCASE_CODIGO } from './showcase-codigo.generated';
@@ -142,7 +142,7 @@ export const SHOWCASE_ITEMS: readonly ShowcaseItem[] = [
     ListComponent,
     ListItemComponent,
     DialogComponent,
-    ChipComponent,
+    ChipSetComponent,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './showcase.html',

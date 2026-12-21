@@ -24,7 +24,9 @@ export type ChipVariant = 'assist' | 'filter' | 'input' | 'suggestion';
  *   <iu-chip variant="input" label="John" [removable]="true"></iu-chip>
  *   <iu-chip variant="suggestion" label="Try this"></iu-chip>
  *
- * For chip sets, wrap in a <md-chip-set> or use iu-chip-set (coming soon).
+ * For chip sets (keyboard roving + group semantics), use <iu-chip-set>
+ * instead — <iu-chip> on its own is not a direct child of <md-chip-set>,
+ * so the set can't recognize it as a chip.
  */
 @Component({
   selector: 'iu-chip',

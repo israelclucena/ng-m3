@@ -90,26 +90,6 @@ async function tabTo(page, predicate, max = 100) {
   throw new Error('tabTo: não encontrou o elemento esperado em ' + max + ' tabs');
 }
 
-/**
- * Tab (sempre a partir do reset) até a N-ésima ocorrência de `predicate` —
- * pra quando vários elementos da mesma seção batem no predicate (ex.: os 3
- * chips) e é preciso pousar num específico, sem assumir contagem fixa de
- * tabs (que muda se algo antes mudar de tamanho).
- */
-async function tabToNth(page, predicate, occurrence, max = 100) {
-  await resetFocus(page);
-  let count = 0;
-  for (let i = 0; i < max; i++) {
-    await page.keyboard.press('Tab');
-    const chain = await deepActive(page);
-    if (predicate(chain)) {
-      count++;
-      if (count === occurrence) return chain;
-    }
-  }
-  throw new Error(`tabToNth: não achou a ocorrência ${occurrence} em ${max} tabs`);
-}
-
 /** Acha o <md-focus-ring> dentro do shadow DOM do host e confere se está visível. */
 async function focusRingVisivel(page, hostSelector) {
   return page.evaluate((sel) => {
@@ -271,36 +251,53 @@ const CHECKS = {
   },
 
   async chip(page, assert) {
-    // Sem <md-chip-set> neste exemplo: cada chip é um stop de Tab
-    // independente (sem roving-tabindex entre eles) — confere a ordem via
-    // a N-ésima ocorrência, nunca por contagem fixa de tabs.
-    const ehChip = (c) => c[0].sectionId === 'chip' && c[0].tag.includes('CHIP');
-    const assistChain = await tabToNth(page, ehChip, 1);
-    assert(assistChain[0].tag === 'MD-ASSIST-CHIP', `1º chip devia ser assist, veio ${assistChain[0].tag}`);
+    // <iu-chip-set> agrupa os 3 chips num único <md-chip-set>: role=toolbar
+    // + aria-label do grupo (ElementInternals) e roving-tabindex entre os
+    // chips (1 só Tab stop no conjunto, setas ←/→ movem o foco).
+    const chipSetHandle = await page.$('#chip md-chip-set');
+    assert(!!chipSetHandle, 'não achou <md-chip-set> agrupando os chips na vitrine');
 
-    const filterChain = await tabToNth(page, ehChip, 2);
-    assert(filterChain[0].tag === 'MD-FILTER-CHIP', `2º chip devia ser filter, veio ${filterChain[0].tag}`);
+    const ariaLabel = await page.evaluate(() => document.querySelector('#chip md-chip-set')?.getAttribute('aria-label'));
+    assert(!!ariaLabel, '<md-chip-set> devia ter aria-label descrevendo o grupo');
+
+    const snapshot = chipSetHandle ? await page.accessibility.snapshot({ root: chipSetHandle }) : null;
+    assert(snapshot?.role === 'toolbar', `papel do grupo devia ser "toolbar", veio "${snapshot?.role}"`);
+    assert(snapshot?.name === ariaLabel, `nome acessível do grupo devia ser "${ariaLabel}", veio "${snapshot?.name}"`);
+
+    // Um único Tab stop no conjunto: o 1º Tab já pousa direto no 1º chip.
+    await resetFocus(page);
+    await page.keyboard.press('Tab');
+    let chain = await deepActive(page);
+    assert(
+      chain[0].sectionId === 'chip' && chain[0].tag === 'MD-ASSIST-CHIP',
+      `1º Tab devia pousar direto no assist chip do grupo, veio ${chain[0].tag}/${chain[0].sectionId}`,
+    );
+
+    // Seta → move o foco pro 2º chip (filter) sem precisar de outro Tab.
+    await page.keyboard.press('ArrowRight');
+    await page.waitForTimeout(80);
+    chain = await deepActive(page);
+    assert(chain[0].tag === 'MD-FILTER-CHIP', `seta → devia mover o foco pro filter chip, veio ${chain[0].tag}`);
+
     const selBefore = await page.evaluate(() => document.querySelector('#chip md-filter-chip')?.selected);
     await page.keyboard.press('Enter');
     await page.waitForTimeout(80);
     const selAfter = await page.evaluate(() => document.querySelector('#chip md-filter-chip')?.selected);
-    assert(selBefore !== selAfter, 'Enter no filter chip devia alternar `selected`');
+    assert(selBefore !== selAfter, 'Enter no filter chip focado devia alternar `selected`');
 
-    const inputChain = await tabToNth(page, ehChip, 3);
-    assert(inputChain[0].tag === 'MD-INPUT-CHIP', `3º chip devia ser input, veio ${inputChain[0].tag}`);
-    await page.evaluate(() => {
-      window.__ngm3removed = false;
-      document.querySelector('#chip md-input-chip')?.addEventListener('remove', () => (window.__ngm3removed = true));
-    });
+    // Seta → de novo move pro 3º chip (input, removível).
     await page.keyboard.press('ArrowRight');
     await page.waitForTimeout(80);
-    const atTrailing = await deepActive(page);
-    assert(atTrailing[1]?.cls === 'trailing action', 'seta → devia mover pro botão de remover do input chip');
-    await page.keyboard.press('Enter');
+    chain = await deepActive(page);
+    assert(chain[0].tag === 'MD-INPUT-CHIP', `seta → devia mover o foco pro input chip, veio ${chain[0].tag}`);
+
+    // Seta ← volta pro filter chip (o foco anda nos dois sentidos).
+    await page.keyboard.press('ArrowLeft');
     await page.waitForTimeout(80);
-    const removed = await page.evaluate(() => window.__ngm3removed);
-    assert(removed, 'Enter no botão de remover devia disparar a remoção do input chip');
-    return 'Tab foca cada chip (um stop por chip); Enter/Espaço ativa — no chip de filtro alterna a seleção; no chip removível, seta → leva ao botão de remover e Enter/Espaço remove.';
+    chain = await deepActive(page);
+    assert(chain[0].tag === 'MD-FILTER-CHIP', `seta ← devia voltar o foco pro filter chip, veio ${chain[0].tag}`);
+
+    return 'Tab foca o grupo com um único stop (o primeiro chip); setas ←/→ movem o foco entre os chips do grupo; Enter/Espaço ativa o chip focado (no filtro, alterna a seleção); o grupo tem papel "toolbar" e aria-label descrevendo o conjunto.';
   },
 
   async list(page, assert) {

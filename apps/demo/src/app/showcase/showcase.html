@@ -137,9 +137,14 @@
             </iu-tabs>
           }
           @case ('chip') {
-            <iu-chip variant="assist" label="Help"></iu-chip>
-            <iu-chip variant="filter" label="Vegetarian" [selected]="true"></iu-chip>
-            <iu-chip variant="input" label="John" [removable]="true"></iu-chip>
+            <iu-chip-set
+              ariaLabel="Filtros de dieta"
+              [items]="[
+                { variant: 'assist', label: 'Help' },
+                { variant: 'filter', label: 'Vegetarian', selected: true },
+                { variant: 'input', label: 'John', removable: true }
+              ]"
+            ></iu-chip-set>
           }
           @case ('list') {
             <div class="list-wrap">
