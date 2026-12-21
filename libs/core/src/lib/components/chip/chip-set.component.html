@@ -16,6 +16,15 @@
       }
 
       @case ('filter') {
+        <!--
+          md-filter-chip nunca dispara um evento `selected` (ela só
+          redispara o `click` original depois de alternar `.selected`
+          internamente) — por isso onSelected também é chamado a partir do
+          `click`, que é o único evento real, por mouse OU teclado
+          (Enter/Space no botão interno). O binding `(selected)` fica como
+          rede de segurança caso uma versão futura do Material Web passe a
+          disparar esse evento.
+        -->
         <md-filter-chip
           [class]="hostClass(item)"
           [label]="item.label"
@@ -23,7 +32,7 @@
           [disabled]="!!item.disabled"
           [selected]="!!item.selected"
           [attr.aria-label]="item.ariaLabel || null"
-          (click)="onClick(item, i)"
+          (click)="onClick(item, i); onSelected($event, item, i)"
           (selected)="onSelected($event, item, i)"
         >
           @if (item.icon) { <md-icon slot="icon">{{ item.icon }}</md-icon> }
