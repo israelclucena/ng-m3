@@ -1,0 +1,108 @@
+<div class="lista-exemplo">
+  <a routerLink="/" class="back-link">&larr; Catálogo completo</a>
+
+  <h1>Exemplo: lista</h1>
+  <p class="subtitle">
+    Lista com busca e filtro feita só com componentes do <code>ng-m3</code> —
+    campo de busca, chips de filtro e os 4 estados de carregamento, sem rede.
+  </p>
+
+  <div class="theme-toggle" role="group" aria-label="Tema da pré-visualização">
+    <button
+      type="button"
+      class="theme-btn"
+      [class.active]="!isDark()"
+      [attr.aria-pressed]="!isDark()"
+      (click)="toggleTheme()"
+    >
+      {{ isDark() ? '🌙 Escuro' : '☀ Claro' }} — alternar
+    </button>
+  </div>
+
+  <div class="estado-toggle" role="group" aria-label="Simular estado da lista">
+    @for (opcao of estados; track opcao.valor) {
+      <button
+        type="button"
+        class="estado-btn"
+        [class.active]="estado() === opcao.valor"
+        [attr.aria-pressed]="estado() === opcao.valor"
+        (click)="simularEstado(opcao.valor)"
+      >
+        {{ opcao.rotulo }}
+      </button>
+    }
+  </div>
+
+  <div class="lista-exemplo__stage">
+    @switch (estado()) {
+      @case ('carregando') {
+        <div class="lista-exemplo__carregando" role="status">
+          <iu-progress type="circular" [indeterminate]="true" ariaLabel="Carregando tarefas"></iu-progress>
+          <p>Carregando tarefas…</p>
+        </div>
+      }
+      @case ('dados') {
+        <div class="lista-exemplo__toolbar">
+          <iu-input
+            type="search"
+            variant="outlined"
+            label="Buscar tarefas"
+            placeholder="Buscar por título ou responsável"
+            prefixIcon="search"
+            [(value)]="busca"
+          ></iu-input>
+
+          <div class="lista-exemplo__campo">
+            <span class="lista-exemplo__rotulo-grupo" id="lista-exemplo-categorias-label">Categoria</span>
+            <iu-chip-set
+              ariaLabel="Filtrar tarefas por categoria"
+              [items]="categoriasChips()"
+              (selectedChange)="onCategoriaChange($event)"
+            ></iu-chip-set>
+          </div>
+        </div>
+
+        @if (itensFiltrados().length > 0) {
+          <iu-list>
+            @for (tarefa of itensFiltrados(); track tarefa.id) {
+              <iu-list-item
+                [headline]="tarefa.titulo"
+                [supportingText]="'Responsável: ' + tarefa.responsavel + ' · ' + tarefa.categoria"
+              ></iu-list-item>
+            }
+          </iu-list>
+        } @else {
+          <p class="lista-exemplo__sem-resultado">Nenhum item corresponde à busca ou aos filtros atuais.</p>
+        }
+      }
+      @case ('vazio') {
+        <iu-empty-state
+          icon="inbox"
+          title="Nenhuma tarefa por aqui"
+          description="Ainda não há tarefas cadastradas nesta lista."
+        ></iu-empty-state>
+      }
+      @case ('erro') {
+        <iu-empty-state
+          icon="error"
+          title="Não foi possível carregar a lista"
+          description="Tente novamente em instantes."
+          actionLabel="Tentar de novo"
+          (actionClick)="tentarNovamente()"
+        ></iu-empty-state>
+      }
+    }
+  </div>
+
+  <p class="visually-hidden" aria-live="polite">{{ anuncioResultado() }}</p>
+
+  <section class="lista-exemplo__codigo-box">
+    <h2>Código</h2>
+    <button type="button" class="copy-btn" (click)="copiarCodigo()">
+      {{ copiado() ? 'Copiado!' : 'Copiar código' }}
+    </button>
+    <pre tabindex="0" role="region" aria-label="Código do exemplo, role com scroll horizontal"><code>{{ codigo.code }}</code></pre>
+  </section>
+
+  <p class="visually-hidden" aria-live="polite">{{ copiarAnuncio() }}</p>
+</div>
