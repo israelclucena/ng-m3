@@ -2,6 +2,39 @@
 
 ## Unreleased
 
+## 0.2.0 — 2026-12-21
+
+### 🚀 Features
+
+- **input:** `InputComponent` ganha `focus()` — move o foco programaticamente
+  para o campo real (delega para o `md-outlined-text-field`/
+  `md-filled-text-field` interno). Satisfaz o contrato `FormUiControl` do
+  Signal Forms, usado por exemplo para levar o foco ao 1º campo inválido no
+  submit de um formulário.
+
+### 🐛 Fixes
+
+- **chip:** `iu-chip-set` (`IuChipSetComponent`) passa a agrupar os chips
+  como o `md-chip-set` do Material Web espera — os `md-*-chip` nativos
+  passam a renderizar como filhos diretos do `md-chip-set`, sem o wrapper
+  `<iu-chip>` no meio. Antes disso, as setas `←`/`→` não navegavam entre os
+  chips e cada um virava um stop de `Tab` independente, sem grupo
+  acessível funcional.
+- **chip:** a seleção de filter chip por clique e teclado (`Enter`/`Espaço`)
+  agora dispara `selectedChange` de verdade. O componente escutava um
+  evento `selected` que o `md-filter-chip` nunca emite — o estado interno
+  alternava, mas quem usa `iu-chip-set` não era notificado.
+- **empty-state:** o botão de ação do `EmptyStateComponent` troca os tokens
+  `primary`/`on-primary` por `surface-container-highest`/`on-surface`. O
+  `ThemeService` reescreve `--md-sys-color-primary` por tema mas não
+  `--md-sys-color-on-primary`, o que derrubava o contraste abaixo de AA no
+  tema escuro.
+
+### 📝 Docs
+
+- **tema:** guia de tema no README (claro/escuro, cor da marca, preferência
+  do sistema) explicando `ThemeService.setMode`/`setPalette`.
+
 ## 0.1.1 — 2026-12-19
 
 ### Fixed

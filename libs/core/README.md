@@ -13,6 +13,22 @@
 
 ---
 
+## 🆕 Novidades (`0.2.0`)
+
+- **Chip:** `iu-chip-set` agrupa os chips nativos como o `md-chip-set`
+  espera — navegação por setas `←`/`→` e `Tab` único para o grupo. Seleção
+  de filter chip por clique e por teclado (`Enter`/`Espaço`) agora dispara
+  `selectedChange` de verdade.
+- **Input:** `iu-input` ganha `focus()` para mover o foco programaticamente
+  (ex.: ao 1º campo inválido num submit).
+- **Empty state:** contraste do botão de ação corrigido no tema escuro.
+- **Docs:** guia de tema (claro/escuro, cor da marca, preferência do
+  sistema) no README.
+
+Histórico completo em [`CHANGELOG.md`](https://github.com/israelclucena/ng-m3/blob/main/libs/core/CHANGELOG.md).
+
+---
+
 ## 📸 Demo
 
 The 6 most-used components (`iu-button`, `iu-select`, `iu-card`, `iu-list`, `iu-chip`,
