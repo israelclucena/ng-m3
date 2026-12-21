@@ -5,6 +5,8 @@ import {
   CUSTOM_ELEMENTS_SCHEMA,
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
+  ViewChild,
   ViewEncapsulation,
   computed,
   input,
@@ -32,6 +34,10 @@ export type InputType = 'text' | 'password' | 'email' | 'number' | 'search' | 't
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class InputComponent {
+  // --- Native field ref (Signal Forms `FormUiControl.focus` contract) ---
+  @ViewChild('field', { read: ElementRef })
+  private readonly fieldRef?: ElementRef<HTMLElement & { focus(): void }>;
+
   // --- Inputs ---
   variant = input<InputVariant>('outlined');
   type = input<InputType>('text');
@@ -95,5 +101,15 @@ export class InputComponent {
 
   togglePassword(): void {
     this.showPassword.update(v => !v);
+  }
+
+  /**
+   * Focuses the underlying md-*-text-field (which delegates to its native
+   * input). Implements the optional `focus()` member of Signal Forms'
+   * `FormUiControl` contract so a field bound via `[formField]` can be
+   * focused programmatically (e.g. move focus to the first invalid field).
+   */
+  focus(): void {
+    this.fieldRef?.nativeElement.focus();
   }
 }
