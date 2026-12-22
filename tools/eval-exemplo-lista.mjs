@@ -1,11 +1,10 @@
 #!/usr/bin/env node
-// Eval real (não fabricado) da página /exemplo-lista — card
-// ngm3-exemplo-lista-com-busca-e-estados.
+// Eval real (não fabricado) da página /exemplo-lista.
 //
 // Sobe `nx serve demo` (mesma mecânica de zero-serving de
 // tools/eval-exemplo-cadastro.mjs — mata o GRUPO do processo sempre, mesmo
 // em erro) e, com um browser real (Playwright), confere ao vivo os
-// critérios de aceite do card que nenhum teste jsdom cobre:
+// critérios de aceite que nenhum teste jsdom cobre:
 //
 //   1. Busca só por teclado: Tab até o campo de busca, digitar um termo que
 //      bate 1 item só → lista mostra 1 item e o aria-live anuncia

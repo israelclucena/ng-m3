@@ -9,9 +9,8 @@
 // @material/web por baixo do wrapper — não assume comportamento, mede.
 //
 // Este script é também o teste automatizado de teclado da vitrine: sai com
-// exit(1) se qualquer checagem falhar (card
-// ngm3-vitrine-acessibilidade-por-componente — "teste de teclado por
-// componente").
+// exit(1) se qualquer checagem falhar (teste de teclado por
+// componente).
 //
 // Uso:
 //   node tools/gerar-teclado-vitrine.mjs [--port 4359]

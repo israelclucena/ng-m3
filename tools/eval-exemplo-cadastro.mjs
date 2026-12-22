@@ -1,11 +1,10 @@
 #!/usr/bin/env node
-// Eval real (não fabricado) da página /exemplo-cadastro — card
-// ngm3-vitrine-formulario-completo-de-exemplo.
+// Eval real (não fabricado) da página /exemplo-cadastro.
 //
 // Sobe `nx serve demo` (mesma mecânica de zero-serving de
 // tools/gerar-selos-vitrine.mjs — mata o GRUPO do processo sempre, mesmo em
 // erro) e, com um browser real (Playwright), confere ao vivo os critérios
-// de aceite do card que nenhum teste jsdom cobre:
+// de aceite que nenhum teste jsdom cobre:
 //
 //   1. Fluxo só por teclado: Tab até "Enviar cadastro", Enter com o
 //      formulário vazio → erro visível + foco no 1º campo inválido (Nome).

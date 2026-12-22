@@ -19,9 +19,8 @@
 //
 // Este script é também o TESTE automatizado de acessibilidade da vitrine:
 // termina com exit(1) se qualquer componente tiver violação axe de
-// impacto "serious"/"critical" em claro OU escuro (card
-// ngm3-vitrine-acessibilidade-por-componente — "zero violação
-// séria/crítica do axe por componente nos 2 temas").
+// impacto "serious"/"critical" em claro OU escuro (zero violação
+// séria/crítica do axe por componente nos 2 temas).
 //
 // Uso:
 //   node tools/gerar-selos-vitrine.mjs [--port 4358] [--skip-axe]

@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-// Eval real (não fabricado) da página inicial da demo ('/') — card
-// ngm3-demo-pagina-inicial-apresenta-os-exemplos.
+// Eval real (não fabricado) da página inicial da demo ('/').
 //
 // Sobe `nx serve demo` (mesma mecânica de zero-serving de
 // tools/eval-exemplo-cadastro.mjs — mata o GRUPO do processo sempre, mesmo
