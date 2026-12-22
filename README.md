@@ -30,6 +30,29 @@
 
 **ng-m3** is a professional Angular design system built on top of [Material Design 3](https://m3.material.io/) and Google's [`@material/web`](https://github.com/nickmccurdy/material-web) web components. It provides 20+ production-ready components with full Signal-based APIs, Storybook documentation, and M3 token theming.
 
+## 🖥️ Demo — comece pela página inicial
+
+Quem abre a [demo](https://israelclucena.github.io/ng-m3/) cai direto na página
+inicial: o que é a lib, o comando de instalação (copiável com 1 clique) e
+cartões pros 3 exemplos completos + a vitrine de componentes.
+
+```bash
+npm install ng-m3 @material/web
+```
+
+♿ Acessível — 0 violações axe graves (claro + escuro) · 🌓 Tema claro e escuro
+
+| Exemplo | Claro | Escuro |
+|---|---|---|
+| [`/exemplo-cadastro`](https://israelclucena.github.io/ng-m3/exemplo-cadastro/) — formulário completo (texto, select, chips, checkbox) validado com o Signal Forms oficial | ![exemplo-cadastro claro](docs/screenshots/exemplo-cadastro-claro.png) | ![exemplo-cadastro escuro](docs/screenshots/exemplo-cadastro-escuro.png) |
+| [`/exemplo-lista`](https://israelclucena.github.io/ng-m3/exemplo-lista/) — busca, chips de filtro e os 4 estados (carregando, com dados, vazio, erro) | ![exemplo-lista claro](docs/screenshots/exemplo-lista-claro.png) | ![exemplo-lista escuro](docs/screenshots/exemplo-lista-escuro.png) |
+| [`/exemplo-painel`](https://israelclucena.github.io/ng-m3/exemplo-painel/) — navegação lateral (vira barra no celular), abas e cartões de indicador | ![exemplo-painel claro](docs/screenshots/exemplo-painel-claro.png) | ![exemplo-painel escuro](docs/screenshots/exemplo-painel-escuro.png) |
+
+E a [`/showcase`](https://israelclucena.github.io/ng-m3/showcase/) — os
+componentes mais prontos da lib, um por um, com código copiável e selo de
+teste/axe. Repositório: [`github.com/israelclucena/ng-m3`](https://github.com/israelclucena/ng-m3)
+· Pacote: [`npmjs.com/package/ng-m3`](https://www.npmjs.com/package/ng-m3).
+
 ## 🏆 Portfolio — deep-module `card`
 
 The design system's headline case study: **one component, four kinds, real behaviour.**
