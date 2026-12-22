@@ -1,0 +1,74 @@
+import {
+  Component,
+  ChangeDetectionStrategy,
+  CUSTOM_ELEMENTS_SCHEMA,
+  signal,
+} from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { ButtonComponent, CardComponent } from 'ng-m3';
+
+interface ExemploCard {
+  readonly route: string;
+  readonly titulo: string;
+  readonly descricao: string;
+  readonly icon: string;
+}
+
+const EXEMPLOS: readonly ExemploCard[] = [
+  {
+    route: '/exemplo-cadastro',
+    titulo: 'Cadastro',
+    descricao:
+      'Formulário completo — texto, select, chips e checkbox — validado com o Signal Forms oficial do Angular.',
+    icon: 'edit_note',
+  },
+  {
+    route: '/exemplo-lista',
+    titulo: 'Lista',
+    descricao:
+      'Busca, chips de filtro e os 4 estados (carregando, com dados, vazio, erro), sem rede.',
+    icon: 'checklist',
+  },
+  {
+    route: '/exemplo-painel',
+    titulo: 'Painel',
+    descricao:
+      'Navegação lateral (vira barra no celular), abas e cartões de indicador com dados fixos.',
+    icon: 'dashboard',
+  },
+  {
+    route: '/showcase',
+    titulo: 'Vitrine de componentes',
+    descricao:
+      'Os componentes mais prontos da lib, um por um, com código copiável e selo de teste/axe.',
+    icon: 'widgets',
+  },
+];
+
+const INSTALL_COMMAND = 'npm install ng-m3 @material/web';
+
+@Component({
+  selector: 'app-home',
+  standalone: true,
+  imports: [RouterLink, ButtonComponent, CardComponent],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  templateUrl: './home.html',
+  styleUrl: './home.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+export class HomeComponent {
+  protected readonly exemplos = EXEMPLOS;
+  protected readonly installCommand = INSTALL_COMMAND;
+  protected readonly copiado = signal(false);
+  protected readonly copiarAnuncio = signal('');
+
+  async copiarInstalacao(): Promise<void> {
+    await navigator.clipboard.writeText(INSTALL_COMMAND);
+    this.copiado.set(true);
+    this.copiarAnuncio.set('Comando de instalação copiado.');
+    setTimeout(() => {
+      this.copiado.set(false);
+      this.copiarAnuncio.set('');
+    }, 2000);
+  }
+}

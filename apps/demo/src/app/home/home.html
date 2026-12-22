@@ -1,0 +1,63 @@
+<div class="home">
+  <header class="home__hero">
+    <h1>ng-m3</h1>
+    <p class="home__tagline">
+      Biblioteca de componentes Angular sobre o <strong>Material Design 3</strong>
+      — Signals, pronta pra produção, acessível e com tema claro/escuro.
+    </p>
+
+    <div class="home__install">
+      <code class="home__install-code">{{ installCommand }}</code>
+      <iu-button
+        variant="outlined"
+        [label]="copiado() ? 'Copiado!' : 'Copiar comando'"
+        icon="content_copy"
+        ariaLabel="Copiar comando de instalação: {{ installCommand }}"
+        (clicked)="copiarInstalacao()"
+      ></iu-button>
+    </div>
+    <p class="visually-hidden" aria-live="polite">{{ copiarAnuncio() }}</p>
+
+    <ul class="home__badges">
+      <li class="home__badge">♿ Acessível — 0 violações axe graves, claro e escuro</li>
+      <li class="home__badge">🌓 Tema claro e escuro</li>
+    </ul>
+  </header>
+
+  <section class="home__exemplos" aria-labelledby="home-exemplos-titulo">
+    <h2 id="home-exemplos-titulo">Veja funcionando</h2>
+    <div class="home__grid">
+      @for (exemplo of exemplos; track exemplo.route) {
+        <a [routerLink]="exemplo.route" class="home__card-link">
+          <iu-card
+            variant="elevated"
+            [title]="exemplo.titulo"
+            [avatar]="exemplo.icon"
+            [fullWidth]="true"
+          >
+            <p>{{ exemplo.descricao }}</p>
+          </iu-card>
+        </a>
+      }
+    </div>
+  </section>
+
+  <footer class="home__links">
+    <a
+      href="https://github.com/israelclucena/ng-m3"
+      target="_blank"
+      rel="noopener"
+      class="home__link"
+    >
+      Repositório no GitHub ↗
+    </a>
+    <a
+      href="https://www.npmjs.com/package/ng-m3"
+      target="_blank"
+      rel="noopener"
+      class="home__link"
+    >
+      Pacote no npm ↗
+    </a>
+  </footer>
+</div>

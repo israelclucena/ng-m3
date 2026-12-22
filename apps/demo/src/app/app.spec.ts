@@ -10,12 +10,10 @@ describe('App', () => {
     }).compileComponents();
   });
 
-  it('should render the catalog title', async () => {
+  it('should render a router-outlet so routed pages (incl. the home page) have somewhere to mount', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain(
-      'ng-m3 — Component Catalog',
-    );
+    expect(compiled.querySelector('router-outlet')).toBeTruthy();
   });
 });

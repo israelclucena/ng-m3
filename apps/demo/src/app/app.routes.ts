@@ -1,6 +1,15 @@
 import { Route } from '@angular/router';
 
 export const appRoutes: Route[] = [
+  // Página inicial da demo: o que é a lib, instalação em 1 comando,
+  // cartões para os 3 exemplos + vitrine, selos de a11y/tema, links pro
+  // repo e pro pacote. Primeira coisa que quem abre a demo vê.
+  {
+    path: '',
+    pathMatch: 'full',
+    loadComponent: () => import('./home/home').then((m) => m.HomeComponent),
+    title: 'ng-m3 — biblioteca de componentes Angular com Material Design 3',
+  },
   // Vitrine com os 11 componentes mais prontos da lib + exemplos copiáveis.
   {
     path: 'showcase',
