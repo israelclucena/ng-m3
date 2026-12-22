@@ -1,5 +1,5 @@
 [![CI](https://github.com/israelclucena/ng-m3/actions/workflows/ci.yml/badge.svg)](https://github.com/israelclucena/ng-m3/actions/workflows/ci.yml)
-[![Storybook](https://github.com/israelclucena/ng-m3/actions/workflows/storybook.yml/badge.svg)](https://github.com/israelclucena/ng-m3/actions/workflows/storybook.yml)
+[![Demo + Storybook](https://github.com/israelclucena/ng-m3/actions/workflows/pages.yml/badge.svg)](https://israelclucena.github.io/ng-m3/storybook/)
 [![npm](https://img.shields.io/npm/v/ng-m3.svg)](https://www.npmjs.com/package/ng-m3)
 
 <p align="center">
@@ -244,6 +244,8 @@ App de exemplo mínimo, standalone, copiável (um formulário com `iu-input` +
 `npm install`, sem depender do workspace Nx): [`examples/formulario-minimo`](./examples/formulario-minimo).
 
 ## 📖 Storybook
+
+Publicado em <https://israelclucena.github.io/ng-m3/storybook/> (a demo fica na raiz do mesmo site).
 
 ```bash
 # Run Storybook locally
