@@ -22,7 +22,7 @@ const REPO_ROOT = path.resolve(import.meta.dirname, '..');
 const BASE = (args.base ?? '/ng-m3').replace(/\/+$/, '');
 const DIST = path.resolve(REPO_ROOT, args.dist ?? 'dist/apps/demo/browser');
 
-const ROUTES = ['/', '/showcase/', '/readme-demo/', '/exemplo-cadastro/', '/exemplo-lista/'];
+const ROUTES = ['/', '/showcase/', '/readme-demo/', '/exemplo-cadastro/', '/exemplo-lista/', '/exemplo-painel/'];
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',

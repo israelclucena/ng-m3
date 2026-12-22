@@ -1,0 +1,114 @@
+<a class="skip-link" href="#painel-exemplo-conteudo">Pular para o conteúdo</a>
+
+<div class="painel-exemplo">
+  <a routerLink="/" class="back-link">&larr; Catálogo completo</a>
+
+  <h1>Exemplo: painel</h1>
+  <p class="subtitle">
+    Painel com navegação lateral (vira barra inferior no celular), abas,
+    cartões de indicador e uma lista — feito só com componentes do
+    <code>ng-m3</code>, com dados fixos de exemplo, sem rede.
+  </p>
+
+  <div class="theme-toggle" role="group" aria-label="Tema da pré-visualização">
+    <button
+      type="button"
+      class="theme-btn"
+      [class.active]="!isDark()"
+      [attr.aria-pressed]="!isDark()"
+      (click)="toggleTheme()"
+    >
+      {{ isDark() ? '🌙 Escuro' : '☀ Claro' }} — alternar
+    </button>
+  </div>
+
+  @switch (paginaId) {
+    @case ('painel') {
+      <div class="painel-exemplo__shell">
+        <iu-nav-rail
+          class="painel-exemplo__rail"
+          [menuItems]="menuItems"
+          [activeItemId]="secaoAtiva()"
+          [config]="railConfig"
+          (navigate)="onNavegar($event)"
+        ></iu-nav-rail>
+
+        <main id="painel-exemplo-conteudo" class="painel-exemplo__conteudo" tabindex="-1">
+          @if (secaoAtiva() === 'painel') {
+            <iu-tabs variant="primary" [activeTabIndex]="tabAtiva()" (change)="onTabChange($event)">
+              <md-primary-tab>Visão geral</md-primary-tab>
+              <md-primary-tab>Atividade</md-primary-tab>
+            </iu-tabs>
+
+            @if (tabAtiva() === 0) {
+              <div class="painel-exemplo__stats">
+                @for (stat of stats; track stat.label) {
+                  <iu-card kind="stat" [fullWidth]="true">
+                    <div class="painel-exemplo__stat">
+                      <span class="material-symbols-outlined painel-exemplo__stat-icon" aria-hidden="true">{{ stat.icon }}</span>
+                      <div class="painel-exemplo__stat-content">
+                        <span class="painel-exemplo__stat-label">{{ stat.label }}</span>
+                        <span class="painel-exemplo__stat-value">{{ stat.value }}</span>
+                        <span class="painel-exemplo__stat-change painel-exemplo__stat-change--{{ stat.trend }}">
+                          <span class="material-symbols-outlined painel-exemplo__stat-trend-icon" aria-hidden="true">{{ trendIcon(stat.trend) }}</span>
+                          {{ stat.change }}
+                        </span>
+                      </div>
+                    </div>
+                  </iu-card>
+                }
+              </div>
+
+              <h2 class="painel-exemplo__secao-titulo">Últimos pedidos</h2>
+              <iu-list>
+                @for (pedido of pedidos; track pedido.id) {
+                  <iu-list-item [headline]="pedido.cliente" [supportingText]="pedido.resumo"></iu-list-item>
+                }
+              </iu-list>
+            } @else {
+              <h2 class="painel-exemplo__secao-titulo">Atividade recente</h2>
+              <iu-list>
+                @for (evento of atividades; track evento.id) {
+                  <iu-list-item [headline]="evento.titulo" [supportingText]="evento.quando"></iu-list-item>
+                }
+              </iu-list>
+            }
+          } @else {
+            <iu-empty-state
+              icon="construction"
+              title="Em construção"
+              [description]="'A seção &quot;' + secaoAtivaRotulo() + '&quot; é só ilustrativa neste exemplo — mock sem navegação real.'"
+            ></iu-empty-state>
+          }
+        </main>
+      </div>
+
+      <nav class="painel-exemplo__bottombar" aria-label="Navegação principal (versão celular)">
+        @for (item of menuItems; track item.id) {
+          <button
+            type="button"
+            class="painel-exemplo__bottombar-item"
+            [class.active]="secaoAtiva() === item.id"
+            [attr.aria-current]="secaoAtiva() === item.id ? 'page' : null"
+            (click)="selecionarSecao(item.id)"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span>
+            <span>{{ item.label }}</span>
+          </button>
+        }
+      </nav>
+
+      <p class="visually-hidden" aria-live="polite">{{ anuncioSecao() }}</p>
+    }
+  }
+
+  <section class="painel-exemplo__codigo-box">
+    <h2>Código</h2>
+    <button type="button" class="copy-btn" (click)="copiarCodigo()">
+      {{ copiado() ? 'Copiado!' : 'Copiar código' }}
+    </button>
+    <pre tabindex="0" role="region" aria-label="Código do exemplo, role com scroll horizontal"><code>{{ codigo.code }}</code></pre>
+  </section>
+
+  <p class="visually-hidden" aria-live="polite">{{ copiarAnuncio() }}</p>
+</div>

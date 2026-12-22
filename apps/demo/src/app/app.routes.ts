@@ -46,4 +46,15 @@ export const appRoutes: Route[] = [
       ),
     title: 'Exemplo: lista — ng-m3',
   },
+  // Painel com navegação lateral (vira barra inferior no celular), abas,
+  // cartões de indicador e uma lista, feito só com componentes do ng-m3 —
+  // dados fixos de exemplo, sem rede.
+  {
+    path: 'exemplo-painel',
+    loadComponent: () =>
+      import('./painel-exemplo/painel-exemplo').then(
+        (m) => m.PainelExemploComponent,
+      ),
+    title: 'Exemplo: painel — ng-m3',
+  },
 ];
