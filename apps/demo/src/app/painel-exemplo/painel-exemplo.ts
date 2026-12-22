@@ -41,7 +41,10 @@ interface PainelExemploAtividade {
   readonly quando: string;
 }
 
-const MENU_ITEMS: readonly NavMenuItem[] = [
+// Tipo mutável (não `readonly NavMenuItem[]`) de propósito: o campo é
+// passado direto pro `[menuItems]` do iu-nav-rail, cujo input espera
+// `NavMenuItem[]` — variância de `readonly` quebra o AOT (TS4104).
+const MENU_ITEMS: NavMenuItem[] = [
   { id: 'painel', route: 'painel', label: 'Painel', icon: 'dashboard' },
   { id: 'relatorios', route: 'relatorios', label: 'Relatórios', icon: 'bar_chart' },
   { id: 'configuracoes', route: 'configuracoes', label: 'Configurações', icon: 'settings' },
