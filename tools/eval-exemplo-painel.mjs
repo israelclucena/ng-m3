@@ -10,9 +10,10 @@
 //   1. Nav lateral só por teclado (1280px): Tab até o item "Relatórios" do
 //      iu-nav-rail (aria-label), Enter → conteúdo troca pro mock "Em
 //      construção" e o aria-current="page" muda pro item certo.
-//   2. Abas só por teclado: Tab até md-primary-tab, seta → direita troca
-//      pra "Atividade" → cartões de indicador somem, lista de atividade
-//      aparece.
+//   2. Abas só por teclado: Tab até md-primary-tab, seta → direita só move
+//      o FOCO (ativação manual, mesmo contrato de tools/gerar-teclado-
+//      vitrine.mjs#tabs), Enter confirma e troca pra "Atividade" →
+//      cartões de indicador somem, lista de atividade aparece.
 //   3. Barra inferior só por teclado (360px): Tab até o botão
 //      "Configurações" da barra inferior, Enter → mesma troca de seção +
 //      aria-current no botão certo.
@@ -147,15 +148,29 @@ async function main() {
     if (!achouAba) {
       falhas.push('teclado: não achei nenhum md-primary-tab via Tab em 40 passos');
     } else {
-      const antesCartoes = await page.locator('.painel-exemplo iu-card').count();
+      // Escopado a `.painel-exemplo__conteudo`: o box de código embaixo
+      // mostra o template-fonte inteiro (os 2 ramos do @if) como texto, e
+      // contém "Atividade recente" sempre — não é o conteúdo renderizado.
+      const conteudo = page.locator('.painel-exemplo__conteudo');
+      const antesCartoes = await conteudo.locator('iu-card').count();
+
+      // Ativação manual (mesmo contrato de tools/gerar-teclado-vitrine.mjs
+      // #tabs): seta → só move o foco, Enter confirma a seleção.
       await page.keyboard.press('ArrowRight');
       await page.waitForTimeout(150);
+      const cartoesAposSeta = await conteudo.locator('iu-card').count();
+      if (cartoesAposSeta !== antesCartoes) {
+        falhas.push(`abas: ArrowRight sozinho já mudou o conteúdo — esperava só mover o foco (ativação manual)`);
+      }
 
-      const depoisCartoes = await page.locator('.painel-exemplo iu-card').count();
-      const temAtividade = await page.locator('.painel-exemplo').getByText('Atividade recente').count();
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(150);
+
+      const depoisCartoes = await conteudo.locator('iu-card').count();
+      const temAtividade = await conteudo.getByText('Atividade recente').count();
       if (antesCartoes === 0 || depoisCartoes !== 0 || temAtividade === 0) {
         falhas.push(
-          `abas: ArrowRight não trocou pra "Atividade" como esperado (cartões antes=${antesCartoes}, depois=${depoisCartoes}, "Atividade recente" encontrado=${temAtividade > 0})`,
+          `abas: seta + Enter não trocou pra "Atividade" como esperado (cartões antes=${antesCartoes}, depois=${depoisCartoes}, "Atividade recente" encontrado=${temAtividade > 0})`,
         );
       }
     }
