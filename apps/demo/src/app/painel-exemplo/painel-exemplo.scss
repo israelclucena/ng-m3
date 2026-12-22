@@ -1,0 +1,272 @@
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 8px;
+  z-index: 1000;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--md-sys-color-primary, #6750a4);
+  color: var(--md-sys-color-on-primary, #fff);
+  text-decoration: none;
+  font-size: 0.875rem;
+
+  &:focus {
+    top: 8px;
+  }
+}
+
+.painel-exemplo {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  background: var(--md-sys-color-surface, #fffbfe);
+  color: var(--md-sys-color-on-surface, #1d1b20);
+  border-radius: 16px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--md-sys-color-on-surface-variant, #49454f);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
+
+.subtitle {
+  color: var(--md-sys-color-on-surface-variant, #49454f);
+  margin: 4px 0 20px;
+}
+
+.theme-toggle {
+  margin-bottom: 20px;
+}
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid var(--md-sys-color-outline, #79747e);
+  background: transparent;
+  color: var(--md-sys-color-on-surface, #1d1b20);
+  border-radius: 20px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.875rem;
+
+  &.active {
+    border-color: var(--md-sys-color-primary, #6750a4);
+    background: var(--md-sys-color-primary-container, #eaddff);
+    color: var(--md-sys-color-on-primary-container, #21005d);
+  }
+}
+
+.painel-exemplo__shell {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  min-height: 420px;
+  padding: 20px 0;
+  border-top: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
+}
+
+.painel-exemplo__rail {
+  flex-shrink: 0;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.painel-exemplo__conteudo {
+  flex: 1;
+  min-width: 0;
+
+  iu-tabs {
+    margin-bottom: 8px;
+  }
+}
+
+.painel-exemplo__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 16px 0 24px;
+}
+
+.painel-exemplo__stat {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.painel-exemplo__stat-icon {
+  font-size: 28px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--md-sys-color-primary, #6750a4) 10%, transparent);
+  color: var(--md-sys-color-primary, #6750a4);
+  flex-shrink: 0;
+}
+
+.painel-exemplo__stat-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.painel-exemplo__stat-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--md-sys-color-on-surface-variant, #49454f);
+}
+
+.painel-exemplo__stat-value {
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface, #1d1b20);
+}
+
+.painel-exemplo__stat-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+
+  &--up { color: #2e7d32; }
+  &--down { color: var(--md-sys-color-error, #b3261e); }
+  &--neutral { color: var(--md-sys-color-on-surface-variant, #49454f); }
+}
+
+.painel-exemplo__stat-trend-icon {
+  font-size: 14px;
+}
+
+.painel-exemplo__secao-titulo {
+  font-size: 1rem;
+  margin: 20px 0 8px;
+}
+
+.painel-exemplo__bottombar {
+  display: none;
+}
+
+.painel-exemplo__codigo-box {
+  position: relative;
+  margin-top: 24px;
+
+  h2 {
+    font-size: 1rem;
+    margin: 0 0 8px;
+  }
+
+  pre {
+    margin: 0;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--md-sys-color-inverse-surface, #322f35);
+    color: var(--md-sys-color-inverse-on-surface, #f5eff7);
+    overflow-x: auto;
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  code {
+    font-family: 'Roboto Mono', monospace;
+    white-space: pre;
+  }
+}
+
+.copy-btn {
+  position: absolute;
+  top: 36px;
+  right: 8px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  // surface-container-highest/on-surface (neutro) em vez de primary/on-primary:
+  // mesma nota de lista-exemplo.scss — ThemeService não reescreve
+  // --md-sys-color-on-primary, então primary/on-primary cai abaixo de AA no
+  // tema escuro. Tokens neutros são AA nos 2 temas com qualquer paleta.
+  background: var(--md-sys-color-surface-container-highest, #e6e0e9);
+  color: var(--md-sys-color-on-surface, #1d1b20);
+  font-size: 0.75rem;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 767px) {
+  .painel-exemplo__shell {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .painel-exemplo__rail {
+    display: none;
+  }
+
+  .painel-exemplo__bottombar {
+    display: flex;
+    gap: 4px;
+    position: sticky;
+    bottom: 0;
+    margin: 16px 0 0;
+    padding: 6px 4px;
+    border-top: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
+    border-radius: 0 0 16px 16px;
+    background: var(--md-sys-color-surface-container, #f3edf7);
+  }
+
+  .painel-exemplo__bottombar-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    border: none;
+    background: transparent;
+    border-radius: 12px;
+    padding: 6px 4px;
+    font-family: inherit;
+    font-size: 0.6875rem;
+    color: var(--md-sys-color-on-surface-variant, #49454f);
+    cursor: pointer;
+
+    .material-symbols-outlined {
+      font-size: 22px;
+    }
+
+    &.active {
+      color: var(--md-sys-color-primary, #6750a4);
+      font-weight: 600;
+    }
+  }
+}
