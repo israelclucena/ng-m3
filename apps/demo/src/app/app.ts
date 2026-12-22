@@ -1,62 +1,12 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA, ChangeDetectionStrategy } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
-import {
-  ButtonComponent,
-  CardComponent,
-  CheckboxComponent,
-  ChipComponent,
-  DialogComponent,
-  DividerComponent,
-  ElevationComponent,
-  FabComponent,
-  FocusRingComponent,
-  IconButtonComponent,
-  InputComponent,
-  ListComponent,
-  ListItemComponent,
-  MenuComponent,
-  ProgressComponent,
-  RadioComponent,
-  RippleComponent,
-  SelectComponent,
-  SliderComponent,
-  SwitchComponent,
-  TabsComponent,
-} from 'ng-m3';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [
-    RouterLink,
-    RouterOutlet,
-    ButtonComponent,
-    CardComponent,
-    CheckboxComponent,
-    ChipComponent,
-    DialogComponent,
-    DividerComponent,
-    ElevationComponent,
-    FabComponent,
-    FocusRingComponent,
-    IconButtonComponent,
-    InputComponent,
-    ListComponent,
-    ListItemComponent,
-    MenuComponent,
-    ProgressComponent,
-    RadioComponent,
-    RippleComponent,
-    SelectComponent,
-    SliderComponent,
-    SwitchComponent,
-    TabsComponent,
-  ],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.scss',
 })
-export class App {
-  showDialog = false;
-}
+export class App {}
