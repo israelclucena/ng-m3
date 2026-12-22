@@ -151,6 +151,16 @@ h1 {
   &--neutral { color: var(--md-sys-color-on-surface-variant, #49454f); }
 }
 
+// --down usa var(--md-sys-color-error), que o styles.scss global já troca
+// por um tom claro (#f2b8b5) em :root.dark-theme — AA ok nos 2 temas. --up
+// é um verde fixo sem token M3 equivalente; sem override ele fica
+// #2e7d32 sobre a superfície escura do card (achado real do axe: 3,33:1,
+// abaixo do AA 4.5:1). #81c995 mantém o mesmo verde "em alta" com 8,72:1
+// contra --md-sys-color-surface-container-low escuro (#1d1b20).
+:host-context(.dark-theme) .painel-exemplo__stat-change--up {
+  color: #81c995;
+}
+
 .painel-exemplo__stat-trend-icon {
   font-size: 14px;
 }
