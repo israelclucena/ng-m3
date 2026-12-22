@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Gera os prints claro/escuro dos 3 exemplos (cadastro/lista/painel) pro
-// README — card ngm3-demo-pagina-inicial-apresenta-os-exemplos.
+// README.
 //
 // Sobe `nx serve demo` (zero-serving: mata o GRUPO ao fim, mesmo em erro),
 // abre cada rota com um browser real (Playwright), clica no botão real de

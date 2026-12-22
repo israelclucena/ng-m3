@@ -24,10 +24,9 @@ const COMPONENTS_DIR = join(ROOT, 'libs/core/src/lib/components');
 const SHOWCASE_HTML = join(ROOT, 'apps/demo/src/app/showcase/showcase.html');
 const OUT_FILE = join(ROOT, 'apps/demo/src/app/showcase/showcase-codigo.generated.ts');
 
-// Os 5 componentes mais usados do portfólio (card
-// ngm3-demo-pagina-de-componente-com-codigo-copiavel): botão, campo de
+// Os 5 componentes mais usados do portfólio: botão, campo de
 // texto, select, chip e lista. Os outros itens da vitrine continuam com
-// `code` escrito à mão em showcase.ts (fora do escopo deste card).
+// `code` escrito à mão em showcase.ts (ainda não gerado por este script).
 export const SHOWCASE_CODIGO_IDS = ['button', 'input', 'select', 'chip', 'list'];
 
 function construirMapaSeletorParaClasse() {

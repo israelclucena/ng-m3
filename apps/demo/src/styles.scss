@@ -23,8 +23,7 @@
   // #6750a4) caem no fallback claro mesmo em tema escuro (contraste 2,88:1
   // contra a superfície escura), e o Card elevated/filled (que usam
   // surface-container-low/-highest) ficam com fundo claro e texto claro
-  // sobrepostos — achados reais do axe na vitrine /showcase, card
-  // ngm3-vitrine-acessibilidade-por-componente. Mesmos valores já
+  // sobrepostos — achados reais do axe na vitrine /showcase. Mesmos valores já
   // auditados em readme-showcase.scss (.theme-dark).
   --md-sys-color-primary: #d0bcff;
   --md-sys-color-on-primary: #381e72;
@@ -32,8 +31,7 @@
   // erro do md-outlined-text-field (label + supporting text) usa o tom
   // claro padrão (#b3261e) sobre a superfície escura — 2.84:1, abaixo de
   // AA. #f2b8b5 é o token M3 baseline de erro para tema escuro (achado
-  // real do axe em /exemplo-cadastro, card
-  // ngm3-vitrine-formulario-completo-de-exemplo, ao validar mensagem de
+  // real do axe em /exemplo-cadastro, ao validar mensagem de
   // erro visível nos 2 temas).
   --md-sys-color-error: #f2b8b5;
 }

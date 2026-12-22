@@ -1,11 +1,10 @@
 #!/usr/bin/env node
-// Eval real (não fabricado) da página /exemplo-painel — card
-// ngm3-exemplo-painel-com-navegacao-lateral.
+// Eval real (não fabricado) da página /exemplo-painel.
 //
 // Sobe `nx serve demo` (mesma mecânica de zero-serving de
 // tools/eval-exemplo-lista.mjs — mata o GRUPO do processo sempre, mesmo
 // em erro) e, com um browser real (Playwright), confere ao vivo os
-// critérios de aceite do card que nenhum teste jsdom cobre:
+// critérios de aceite que nenhum teste jsdom cobre:
 //
 //   1. Nav lateral só por teclado (1280px): Tab até o item "Relatórios" do
 //      iu-nav-rail (aria-label), Enter → conteúdo troca pro mock "Em
