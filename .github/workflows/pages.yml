@@ -1,17 +1,9 @@
-name: Deploy Demo to Pages
+name: Deploy Demo and Storybook to Pages
 
-# Publica o app `demo` (showcase dos componentes) como site estático no
-# GitHub Pages, com base-href "/ng-m3/" (nome do repo). Só funciona depois
-# de Settings → Pages → Source = "GitHub Actions" ser ligado manualmente
-# (fora do escopo deste workflow).
-#
-# ATENÇÃO: este job usa o mesmo concurrency group "pages" e o mesmo
-# environment "github-pages" que .github/workflows/storybook.yml. Os dois
-# publicam no MESMO site do GitHub Pages — cada deploy substitui o anterior
-# por inteiro. Enquanto os dois workflows existirem lado a lado com o mesmo
-# trigger (push em main), o conteúdo visível no Pages vai alternar entre
-# Storybook e esta demo conforme qual rodou por último. Decidir (fundir num
-# artefacto só, ou escolher um dos dois) antes de ativar Pages nas Settings.
+# Publica no GitHub Pages, num artefato só, o app `demo` na raiz
+# (base-href "/ng-m3/") e o Storybook da biblioteca em "/ng-m3/storybook/".
+# Um único workflow publica o site: dois workflows publicando no mesmo
+# Pages se substituem por inteiro a cada push.
 
 on:
   push:
@@ -55,6 +47,12 @@ jobs:
           if [ ! -f index.html ] && [ -f index.csr.html ]; then
             cp index.csr.html index.html
           fi
+      - name: Build Storybook
+        run: pnpm exec nx build-storybook core
+      - name: Storybook em /storybook/ do mesmo site
+        run: |
+          mkdir -p dist/apps/demo/browser/storybook
+          cp -r dist/storybook/core/. dist/apps/demo/browser/storybook/
       - name: Setup Pages
         uses: actions/configure-pages@v4
       - name: Upload artifact
