@@ -91,7 +91,14 @@
       [style.--md-sys-color-on-primary-container]="vars().onPrimaryContainer"
       [style.--md-sys-color-secondary]="vars().primary"
     >
-      <p class="accent-text">Texto na cor da marca</p>
+      <!-- Só renderiza a amostra de texto na cor quando ela atende AA — a
+           informação de contraste insuficiente já é dada, sempre, pelo
+           aviso em texto da seção 1 (role="alert"); a página ao vivo nunca
+           expõe texto visível abaixo de 4.5:1 (WCAG 1.4.3 vale pra
+           qualquer texto visível, aria-hidden não isenta). -->
+      @if (contraste().atendeAA) {
+        <p class="accent-text">Texto na cor da marca</p>
+      }
 
       <div class="stage-row">
         <iu-button variant="primary" label="Botão"></iu-button>

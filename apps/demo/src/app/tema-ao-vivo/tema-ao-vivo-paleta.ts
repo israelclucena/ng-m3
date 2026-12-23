@@ -33,14 +33,23 @@ export interface SugestaoCor {
   readonly hex: string;
 }
 
-/** 6 sugestões curadas — mid-tone o bastante pra nunca disparar o aviso de contraste como texto. */
+/**
+ * 6 sugestões curadas — escuras o bastante para passar AA (4.5:1) como
+ * TEXTO sobre a superfície clara (#fffbfe). Nenhuma cor sólida passa como
+ * texto nos dois temas ao mesmo tempo (prova matemática no .spec: o
+ * mesmo tom não pode ter luminância baixa o bastante pro contraste contra
+ * preto E alta o bastante pro contraste contra branco) — por isso, no
+ * modo escuro, o aviso de contraste é esperado e real, não um bug; a
+ * mensagem do aviso já orienta a usar a cor só em fundos sólidos
+ * (botão/chip), onde on-primary/-container são computados e sempre AA.
+ */
 export const SUGESTOES_COR: readonly SugestaoCor[] = [
-  { nome: 'Roxo', hex: '#6750A4' },
-  { nome: 'Azul', hex: '#1565C0' },
-  { nome: 'Verde', hex: '#2E7D32' },
-  { nome: 'Laranja', hex: '#E65100' },
-  { nome: 'Magenta', hex: '#AD1457' },
-  { nome: 'Teal', hex: '#00695C' },
+  { nome: 'Roxo', hex: '#5B3F9E' },
+  { nome: 'Azul', hex: '#0D47A1' },
+  { nome: 'Verde', hex: '#1B5E20' },
+  { nome: 'Laranja', hex: '#BF360C' },
+  { nome: 'Magenta', hex: '#880E4F' },
+  { nome: 'Teal', hex: '#004D40' },
 ];
 
 /** Superfícies base já auditadas (mesmos valores de styles.scss/theme-guide-contrast.spec.ts). */
