@@ -43,9 +43,7 @@ exposes: {
 ```
 
 These routes render the `PropertyCard` + LisboaRent property listing skeleton
-introduced in Sprint 010. Content has not been extended since (LisboaRent
-declared NO-GO 2026-05-10 — see `memory/parked-tracks.md` in the personal
-repo).
+introduced in Sprint 010. Content has not been extended since.
 
 ## Production status
 
