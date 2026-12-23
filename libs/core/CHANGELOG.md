@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### 🐛 Fixes
+
+- **input:** `<iu-input [formField]>` (Signal Forms) não escrevia o valor
+  digitado no `FieldTree` quando o host esquecia de importar a diretiva
+  `FormField` de `@angular/forms/signals` — com `CUSTOM_ELEMENTS_SCHEMA` no
+  `InputComponent`, o Angular engolia o binding desconhecido em silêncio em
+  vez de falhar, deixando o formulário sempre "vazio" para quem submetia.
+  Corrigido importando `FormField` nos exemplos `cadastro-exemplo` e
+  `formulario-etapas-exemplo`. `select`/`checkbox`/`switch`/`radio`/`slider`
+  não sofrem este defeito (ainda não implementam o contrato
+  `FormValueControl`/`FormCheckboxControl`, então `[formField]` falha alto
+  com erro em vez de engolir o valor).
+
 ## 0.2.0 — 2026-12-21
 
 ### 🚀 Features
