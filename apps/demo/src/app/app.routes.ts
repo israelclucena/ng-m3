@@ -99,4 +99,16 @@ export const appRoutes: Route[] = [
       ),
     title: 'Exemplo: formulário em etapas — ng-m3',
   },
+  // Tabela de pedidos feita só com componentes do ng-m3 — busca, chips de
+  // filtro, caixa de seleção, menu de linha e paginação — com ordenação por
+  // coluna (aria-sort), seleção em lote e os estados vazio/carregando, sem
+  // rede. Em 360px a tabela vira cartões, sem rolagem lateral.
+  {
+    path: 'exemplo-tabela',
+    loadComponent: () =>
+      import('./exemplo-tabela/exemplo-tabela').then(
+        (m) => m.ExemploTabelaComponent,
+      ),
+    title: 'Exemplo: tabela — ng-m3',
+  },
 ];

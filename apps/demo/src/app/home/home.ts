@@ -51,6 +51,13 @@ const EXEMPLOS: readonly ExemploCard[] = [
     icon: 'checklist_rtl',
   },
   {
+    route: '/exemplo-tabela',
+    titulo: 'Tabela',
+    descricao:
+      'Pedidos em tabela com ordenação por coluna, paginação, seleção e ação em lote — vira cartões no celular.',
+    icon: 'table_rows',
+  },
+  {
     route: '/showcase',
     titulo: 'Vitrine de componentes',
     descricao:
