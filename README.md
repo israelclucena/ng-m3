@@ -124,6 +124,28 @@ presentational kinds, it *drives the real lifecycle machine* on confirm:
 | `iu-slider` | Continuous & discrete slider | ✅ |
 | `iu-chip` | Assist, filter, input, suggestion | ✅ |
 
+### 🧩 Signal Forms — `[formField]`
+
+`iu-input`, `iu-select`, `iu-checkbox`, `iu-switch` e `iu-slider` implementam
+o contrato oficial do Angular 22 Signal Forms (`FormValueControl`/
+`FormCheckboxControl` — `value`/`checked` como `model()`), então
+`[formField]="f.campo"` liga valor, `disabled`, `touched`, `invalid` e a
+1ª mensagem de erro sem nenhuma fiação manual. `iu-radio` sozinho continua
+sem o contrato direto (seu `value` já é a opção estática, não o valor do
+campo); agrupe opções em `iu-radio-group`, que implementa o contrato no
+nível do grupo:
+
+```html
+<iu-radio-group [formField]="f.cor" ariaLabel="Cor">
+  <iu-radio value="red" label="Vermelho"></iu-radio>
+  <iu-radio value="blue" label="Azul"></iu-radio>
+</iu-radio-group>
+```
+
+Veja `/exemplo-cadastro` e `/exemplo-formulario-etapas` (select e checkbox
+com `[formField]`) e os testes de integração em
+`libs/core/src/lib/components/signal-forms-outros-controles.form-field.spec.ts`.
+
 ### 📐 Layout & Structure
 | Component | Description | Status |
 |-----------|-------------|--------|
