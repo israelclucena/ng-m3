@@ -33,3 +33,6 @@ Thumbs.db
 # Playwright / e2e run artifacts (not versioned)
 playwright-report
 test-results
+
+# Saída temporária de ferramentas
+/tmp/
