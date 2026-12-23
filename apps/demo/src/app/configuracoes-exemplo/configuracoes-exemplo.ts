@@ -101,15 +101,25 @@ export class ConfiguracoesExemploComponent {
     this.theme.setMode(this.isDark() ? 'light' : 'dark');
   }
 
-  atualizarNotificacoesEmail(valor: boolean): void {
+  // `SwitchComponent.change`/`RadioComponent.change` emitem o valor certo
+  // (boolean/string) na 1ª chamada, síncrona ao Output — mas o `change`
+  // nativo do `md-switch`/`md-radio` interno continua subindo pelo DOM
+  // (ViewEncapsulation.None não tem shadow root pra conter o bubble) e
+  // alcança este mesmo `(change)` no host `<iu-switch>`/`<iu-radio>` como
+  // listener nativo, chamando o handler de novo com o `Event` cru por
+  // cima do valor certo. Guarda de tipo ignora essa 2ª chamada.
+  atualizarNotificacoesEmail(valor: boolean | Event): void {
+    if (typeof valor !== 'boolean') return;
     this.draft.update((d) => ({ ...d, notificacoesEmail: valor }));
   }
 
-  atualizarNotificacoesPush(valor: boolean): void {
+  atualizarNotificacoesPush(valor: boolean | Event): void {
+    if (typeof valor !== 'boolean') return;
     this.draft.update((d) => ({ ...d, notificacoesPush: valor }));
   }
 
-  atualizarTema(valor: string): void {
+  atualizarTema(valor: string | Event): void {
+    if (typeof valor !== 'string') return;
     this.draft.update((d) => ({ ...d, tema: valor as ConfiguracoesExemploModel['tema'] }));
   }
 
@@ -118,7 +128,8 @@ export class ConfiguracoesExemploComponent {
     this.draft.update((d) => ({ ...d, idioma: valor }));
   }
 
-  atualizarVolume(valor: number): void {
+  atualizarVolume(valor: number | { start: number; end: number }): void {
+    if (typeof valor !== 'number') return; // slider aqui nunca é [range]="true"
     this.draft.update((d) => ({ ...d, volumeAlertas: valor }));
   }
 
