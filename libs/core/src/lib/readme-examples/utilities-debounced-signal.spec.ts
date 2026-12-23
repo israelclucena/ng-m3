@@ -11,11 +11,9 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
-/* eslint-disable @nx/enforce-module-boundaries -- mirrors how an external consumer (not this library) imports from the package */
 // README-EXAMPLE:START
 import { debouncedSignal } from 'ng-m3';
 // README-EXAMPLE:END
-/* eslint-enable @nx/enforce-module-boundaries */
 
 @Injectable({ providedIn: 'root' })
 class ReadmeDebouncedSignalExample {
