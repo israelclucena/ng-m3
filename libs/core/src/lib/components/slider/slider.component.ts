@@ -43,11 +43,15 @@ export class SliderComponent implements AfterViewInit {
   errors = input<readonly ValidationError.WithOptionalFieldTree[]>([]);
   touch = output<void>();
 
-  /** Minimum value */
-  min = input<number>(0);
+  /**
+   * Minimum value — accepts `undefined` because Signal Forms' `FormField`
+   * reads the schema's `min()` constraint as `Signal<number | undefined>`
+   * and writes it straight into this input when `[formField]` is bound.
+   */
+  min = input<number | undefined>(0);
 
-  /** Maximum value */
-  max = input<number>(100);
+  /** Maximum value — same `undefined` note as {@link min}. */
+  max = input<number | undefined>(100);
 
   /** Step increment (0 = continuous) */
   step = input<number>(0);
@@ -83,6 +87,9 @@ export class SliderComponent implements AfterViewInit {
   input = output<number | { start: number; end: number }>();
 
   sliderRef = viewChild<ElementRef>('sliderEl');
+
+  effectiveMin = computed(() => this.min() ?? 0);
+  effectiveMax = computed(() => this.max() ?? 100);
 
   hostClass = computed(() => {
     const c = ['iu-slider'];
