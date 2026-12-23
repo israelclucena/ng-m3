@@ -20,7 +20,6 @@ import {
   ThemeService,
   type ChipSetItem,
   type ChipSetSelectedEvent,
-  type PaginatorPageEvent,
 } from 'ng-m3';
 import { EXEMPLO_TABELA_CODIGO } from './exemplo-tabela-codigo.generated';
 
@@ -230,7 +229,7 @@ export class ExemploTabelaComponent {
     this.paginaAtual.set(0);
   }
 
-  onPaginaChange(_e: PaginatorPageEvent): void {
+  onPaginaChange(): void {
     this.menuAbertoId.set(null);
   }
 
