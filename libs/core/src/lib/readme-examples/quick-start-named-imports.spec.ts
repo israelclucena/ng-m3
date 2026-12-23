@@ -6,7 +6,6 @@
  * named export the README advertises actually exists on the package.
  */
 
-/* eslint-disable @nx/enforce-module-boundaries -- mirrors how an external consumer (not this library) imports from the package */
 // README-EXAMPLE:START
 import {
   ButtonComponent,
@@ -17,7 +16,6 @@ import {
   SnackbarService,
 } from 'ng-m3';
 // README-EXAMPLE:END
-/* eslint-enable @nx/enforce-module-boundaries */
 
 describe('README example: quick-start-named-imports', () => {
   it('compiles: every name is a real export of ng-m3', () => {

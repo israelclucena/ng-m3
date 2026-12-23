@@ -33,6 +33,20 @@ export default [
     },
   },
   {
+    files: ['**/readme-examples/**/*.ts'],
+    rules: {
+      // Estes specs espelham o README e importam de 'ng-m3' (o próprio
+      // pacote) para mostrar o uso real de um consumidor externo. Um
+      // `eslint-disable` por linha não basta: a regra tenta montar um fix
+      // sugerindo caminho relativo e, ao seguir o barrel até um reexport por
+      // alias de outro entry point (`ng-m3/button` etc.), lê um caminho que
+      // não existe e quebra o `eslint .` inteiro com ENOENT — então a regra
+      // precisa ficar desligada para este diretório, não só a mensagem
+      // suprimida.
+      '@nx/enforce-module-boundaries': 'off',
+    },
+  },
+  {
     files: ['**/*.html'],
     rules: {
       // `iu-switch`/`iu-radio`/`iu-checkbox` wrap Material Web form-associated

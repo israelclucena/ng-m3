@@ -7,7 +7,7 @@
  */
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-/* eslint-disable @nx/enforce-module-boundaries, @angular-eslint/component-selector -- mirrors how an external consumer (not this library) imports and names things */
+/* eslint-disable @angular-eslint/component-selector -- mirrors how an external consumer (not this library) names things */
 // README-EXAMPLE:START
 import { Component } from '@angular/core';
 import { ButtonComponent, CardComponent, DataTableComponent } from 'ng-m3';
@@ -36,7 +36,7 @@ export class ExampleComponent {
   }
 }
 // README-EXAMPLE:END
-/* eslint-enable @nx/enforce-module-boundaries, @angular-eslint/component-selector */
+/* eslint-enable @angular-eslint/component-selector */
 
 describe('README example: quick-start-component', () => {
   let fixture: ComponentFixture<ExampleComponent>;
