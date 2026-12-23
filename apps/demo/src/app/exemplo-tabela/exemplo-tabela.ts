@@ -264,11 +264,6 @@ export class ExemploTabelaComponent {
     return this.selecionados().has(pedido.id);
   }
 
-  // `iu-checkbox` fica dentro de um <label> (pra clicar no texto também
-  // marcar) — alguns browsers despacham o evento `change` do elemento
-  // form-associated duas vezes nesse caso. Ler o `marcado` emitido e ESCREVER
-  // esse estado (idempotente) em vez de alternar (toggle) deixa a 2ª
-  // chamada, se houver, um no-op — nunca desfaz a 1ª.
   onLinhaCheckChange(pedido: PedidoExemplo, marcado: boolean): void {
     const next = new Set(this.selecionados());
     if (marcado) next.add(pedido.id);
