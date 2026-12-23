@@ -10,6 +10,7 @@ import { readFile, stat, mkdtemp, cp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
+import { lerRotasDaDemo } from './demo-routes.mjs';
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
@@ -22,16 +23,10 @@ const REPO_ROOT = path.resolve(import.meta.dirname, '..');
 const BASE = (args.base ?? '/ng-m3').replace(/\/+$/, '');
 const DIST = path.resolve(REPO_ROOT, args.dist ?? 'dist/apps/demo/browser');
 
-const ROUTES = [
-  '/',
-  '/showcase/',
-  '/readme-demo/',
-  '/exemplo-cadastro/',
-  '/exemplo-lista/',
-  '/exemplo-painel/',
-  '/tema-ao-vivo/',
-  '/exemplo-configuracoes/',
-];
+// Tirada de apps/demo/src/app/app.routes.ts — nunca escrita à mão (rota nova
+// no router entra sozinha aqui; antes desta troca a lista ficou parada e
+// perdeu /theme-guide quando essa rota foi adicionada).
+const ROUTES = lerRotasDaDemo().map((r) => (r === '/' ? '/' : `${r}/`));
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
