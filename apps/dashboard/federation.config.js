@@ -16,6 +16,10 @@ module.exports = withNativeFederation({
     'rxjs/fetch',
     'rxjs/testing',
     'rxjs/webSocket',
+    // O app importa a biblioteca pelo código-fonte. Compartilhar também os
+    // pontos de entrada dela traz uma segunda cópia do @material/web, e o
+    // segundo customElements.define('md-focus-ring') derruba o app.
+    /^ng-m3(\/|$)/,
   ],
 
   features: {
