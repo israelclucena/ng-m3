@@ -32,7 +32,7 @@
           ></iu-button>
         </div>
 
-        <iu-card variant="outlined" title="Notificações" [fullWidth]="true">
+        <iu-card variant="outlined" title="Notificações" [titleLevel]="2" [fullWidth]="true">
           <div class="configuracoes-exemplo__campo">
             <iu-switch
               label="Notificações por email"
@@ -49,7 +49,7 @@
           </div>
         </iu-card>
 
-        <iu-card variant="outlined" title="Tema" [fullWidth]="true">
+        <iu-card variant="outlined" title="Tema" [titleLevel]="2" [fullWidth]="true">
           <div class="configuracoes-exemplo__radio-grupo" role="radiogroup" aria-labelledby="config-tema-label">
             <span class="visually-hidden" id="config-tema-label">Tema da interface</span>
             @for (opcao of temaOpcoes; track opcao.value) {
@@ -64,7 +64,7 @@
           </div>
         </iu-card>
 
-        <iu-card variant="outlined" title="Idioma" [fullWidth]="true">
+        <iu-card variant="outlined" title="Idioma" [titleLevel]="2" [fullWidth]="true">
           <iu-select
             variant="outlined"
             label="Idioma da interface"
@@ -76,7 +76,7 @@
           </iu-select>
         </iu-card>
 
-        <iu-card variant="outlined" title="Volume de alertas" [fullWidth]="true">
+        <iu-card variant="outlined" title="Volume de alertas" [titleLevel]="2" [fullWidth]="true">
           <div class="configuracoes-exemplo__campo">
             <iu-slider
               [value]="draft().volumeAlertas"
@@ -91,7 +91,7 @@
           </div>
         </iu-card>
 
-        <iu-card variant="outlined" title="Perfil" [fullWidth]="true">
+        <iu-card variant="outlined" title="Perfil" [titleLevel]="2" [fullWidth]="true">
           <iu-input
             variant="outlined"
             label="Nome de exibição"
