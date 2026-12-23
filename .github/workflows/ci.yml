@@ -30,6 +30,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: README (versões e links)
+        run: node --test scripts/readme.test.mjs
+
       # Baseline herdado (585 avisos pré-existentes, nenhum erro); bloqueante
       # para novos erros e para regressão acima da baseline.
       - name: Lint core lib
@@ -224,8 +227,7 @@ jobs:
 
   # ── Job 5: Storybook Tests (test-runner against built storybook) ───────────
   # Non-blocking until a11y buckets A (color-contrast) and B (ARIA labels) are
-  # closed — see night-shift carry-overs in 2026-06-03.md. Once both buckets
-  # are resolved, remove `continue-on-error` from the test-runner step to
+  # closed. Once both buckets are resolved, remove `continue-on-error` from the test-runner step to
   # promote it to a hard gate.
   storybook-tests:
     name: Storybook Tests

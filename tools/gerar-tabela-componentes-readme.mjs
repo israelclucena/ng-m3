@@ -16,7 +16,7 @@
 //   node tools/gerar-tabela-componentes-readme.mjs          # escreve o README
 //   node tools/gerar-tabela-componentes-readme.mjs --check  # só verifica;
 //     exit 1 se a tabela commitada estiver desatualizada (CI/eval).
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -57,13 +57,15 @@ function extrairSelos(conteudo) {
 }
 
 function selectorDoComponente(id) {
-  const arquivo = join(COMPONENTS_DIR, id, `${id}.component.ts`);
-  let conteudo;
-  try {
-    conteudo = readFileSync(arquivo, 'utf8');
-  } catch {
-    throw new Error(`componente da vitrine "${id}" sem ${arquivo}`);
+  // button, chip e input têm ponto de entrada próprio, fora de src/lib/components
+  const arquivo = [
+    join(COMPONENTS_DIR, id, `${id}.component.ts`),
+    join(ROOT, 'libs/core', id, 'src/lib', id, `${id}.component.ts`),
+  ].find((caminho) => existsSync(caminho));
+  if (!arquivo) {
+    throw new Error(`componente da vitrine "${id}" não encontrado em libs/core`);
   }
+  const conteudo = readFileSync(arquivo, 'utf8');
   const m = conteudo.match(/selector:\s*'([^']+)'/);
   if (!m) {
     throw new Error(`"${arquivo}" não declara selector:`);
