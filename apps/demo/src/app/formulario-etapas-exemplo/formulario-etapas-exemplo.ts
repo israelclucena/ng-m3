@@ -154,8 +154,7 @@ export class FormularioEtapasExemploComponent {
     }, 2000);
   }
 
-  atualizarSimulacao(valor: string | Event): void {
-    if (typeof valor !== 'string') return;
+  atualizarSimulacao(valor: string): void {
     this.simularResultado.set(valor as ResultadoSimulado);
   }
 

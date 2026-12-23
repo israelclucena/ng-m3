@@ -141,14 +141,14 @@ describe('ExemploTabelaComponent', () => {
     expect(component['paginaIndeterminada']()).toBe(true);
   });
 
-  it('seleção: 2 eventos "change" seguidos com o mesmo marcado (duplo despacho do browser num form-associated custom element dentro de <label>) não desfazem a marcação', () => {
-    const pedido = component['paginaItens']()[0];
-    component['onLinhaCheckChange'](pedido, true);
-    component['onLinhaCheckChange'](pedido, true);
-    fixture.detectChanges();
-
-    expect(component['linhaSelecionada'](pedido)).toBe(true);
-    expect(component['temSelecao']()).toBe(true);
+  it('seleção: desmarcar a linha pelo checkbox tira o pedido da seleção', () => {
+    const checkbox = host.querySelector('.exemplo-tabela__row md-checkbox') as HTMLElement & { checked: boolean };
+    for (const marcado of [true, false]) {
+      checkbox.checked = marcado;
+      checkbox.dispatchEvent(new Event('change', { bubbles: true }));
+      fixture.detectChanges();
+      expect(component['temSelecao']()).toBe(marcado);
+    }
   });
 
   it('ação em lote: marcar selecionados como "enviado" atualiza o status e limpa a seleção', () => {
