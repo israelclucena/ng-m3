@@ -50,6 +50,7 @@ export class InputComponent {
   fullWidth = input<boolean>(false);
   prefixIcon = input<string>('');
   suffixIcon = input<string>('');
+  autocomplete = input<string>('');
 
   // --- Two-way binding ---
   value = model<string>('');
