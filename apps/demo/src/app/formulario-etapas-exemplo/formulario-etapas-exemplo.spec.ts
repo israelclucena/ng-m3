@@ -48,6 +48,16 @@ describe('FormularioEtapasExemploComponent', () => {
     fixture.detectChanges();
   }
 
+  /** Mensagem que o campo mostra na tela, lida do elemento do Material. */
+  function mensagemDoCampo(rotulo: string): string {
+    const campos = host.querySelectorAll<HTMLElement & { label: string; errorText: string }>(
+      'md-outlined-text-field, md-outlined-select',
+    );
+    const campo = Array.from(campos).find((c) => c.label === rotulo);
+    if (!campo) throw new Error(`campo "${rotulo}" não encontrado`);
+    return campo.errorText;
+  }
+
   it('renderiza a etapa 1 (dados pessoais) com o indicador de 3 etapas, sem a tela de sucesso', () => {
     expect(component['etapaAtual']()).toBe(0);
     expect(host.querySelectorAll('iu-input').length).toBe(2);
@@ -62,8 +72,7 @@ describe('FormularioEtapasExemploComponent', () => {
     expect(component['etapaAtual']()).toBe(0);
     expect(component['f'].nome().invalid()).toBe(true);
     expect(component['f'].email().invalid()).toBe(true);
-    expect(component['showError'](component['f'].nome)).toBe(true);
-    expect(component['firstError'](component['f'].nome)).toContain('obrigatório');
+    expect(mensagemDoCampo('Nome completo')).toContain('obrigatório');
   });
 
   it('nome com 1 caractere viola minLength; email sem @ viola formato — segura na etapa 1', () => {
@@ -205,7 +214,7 @@ describe('FormularioEtapasExemploComponent', () => {
     expect(component['etapaAtual']()).toBe(0);
     expect(component['f'].nome().value()).toBe('');
     expect(component['f'].cidade().value()).toBe('');
-    expect(component['showError'](component['f'].nome)).toBe(false);
+    expect(mensagemDoCampo('Nome completo')).toBe('');
   });
 
   it('botão de copiar código escreve no clipboard e anuncia via aria-live', async () => {

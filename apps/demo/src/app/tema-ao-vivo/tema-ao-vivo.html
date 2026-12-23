@@ -46,7 +46,7 @@
         label="Cor em hex"
         placeholder="#1565C0"
         [(value)]="hexDigitado"
-        [errorMessage]="hexInvalido() ? 'Formato inválido — use #RRGGBB' : ''"
+        [errorText]="hexInvalido() ? 'Formato inválido — use #RRGGBB' : ''"
         (entered)="aplicarHexDigitado(hexDigitado())"
         (blurred)="aplicarHexDigitado(hexDigitado())"
       ></iu-input>

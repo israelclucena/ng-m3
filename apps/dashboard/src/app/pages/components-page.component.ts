@@ -191,14 +191,14 @@ import { FeatureFlags } from '../feature-flags';
           <h3 id="comp-input-filled">Input — Filled</h3>
           <div class="row">
             <iu-input variant="filled" label="First Name"></iu-input>
-            <iu-input variant="filled" label="Last Name" hint="As shown on ID"></iu-input>
+            <iu-input variant="filled" label="Last Name" supportingText="As shown on ID"></iu-input>
           </div>
         </div>
 
         <div class="group">
           <h3>Input — States</h3>
           <div class="row">
-            <iu-input variant="outlined" label="Error" errorMessage="This field is required"></iu-input>
+            <iu-input variant="outlined" label="Error" errorText="This field is required"></iu-input>
             <iu-input variant="outlined" label="Disabled" [disabled]="true"></iu-input>
             <iu-input variant="outlined" label="Required" [required]="true"></iu-input>
           </div>

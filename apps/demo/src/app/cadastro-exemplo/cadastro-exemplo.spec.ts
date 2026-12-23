@@ -48,6 +48,16 @@ describe('CadastroExemploComponent', () => {
     fixture.detectChanges();
   }
 
+  /** Mensagem que o campo mostra na tela, lida do elemento do Material. */
+  function mensagemDoCampo(rotulo: string): string {
+    const campos = host.querySelectorAll<HTMLElement & { label: string; errorText: string }>(
+      'md-outlined-text-field, md-outlined-select',
+    );
+    const campo = Array.from(campos).find((c) => c.label === rotulo);
+    if (!campo) throw new Error(`campo "${rotulo}" não encontrado`);
+    return campo.errorText;
+  }
+
   it('renderiza o formulário com os 4 tipos de campo + botões, sem a tela de sucesso', () => {
     expect(host.querySelectorAll('iu-input').length).toBe(2);
     expect(host.querySelector('iu-select')).toBeTruthy();
@@ -68,15 +78,13 @@ describe('CadastroExemploComponent', () => {
     expect(component['sucesso']()).toBe(false);
   });
 
-  it('submeter vazio marca os campos como touched (mensagens de erro ficam visíveis)', () => {
+  it('submeter vazio mostra a mensagem de cada campo', () => {
     submeter();
 
-    expect(component['showError'](component['f'].nome)).toBe(true);
-    expect(component['showError'](component['f'].email)).toBe(true);
-    expect(component['showError'](component['f'].perfil)).toBe(true);
-    expect(component['showError'](component['f'].aceitoTermos)).toBe(true);
-    expect(component['firstError'](component['f'].nome)).toContain('obrigatório');
-    expect(component['firstError'](component['f'].aceitoTermos)).toContain('aceitar os termos');
+    expect(mensagemDoCampo('Nome completo')).toContain('obrigatório');
+    expect(mensagemDoCampo('Email')).toContain('obrigatório');
+    expect(mensagemDoCampo('Perfil')).toContain('Selecione');
+    expect(host.querySelector('.iu-checkbox__error')?.textContent).toContain('aceitar os termos');
   });
 
   it('nome com 1 caractere viola minLength; email sem @ viola formato', () => {
@@ -143,8 +151,7 @@ describe('CadastroExemploComponent', () => {
     expect(component['sucesso']()).toBe(false);
     expect(component['f'].nome().value()).toBe('');
     expect(component['f'].aceitoTermos().value()).toBe(false);
-    expect(component['tentouEnviar']()).toBe(false);
-    expect(component['showError'](component['f'].nome)).toBe(false);
+    expect(mensagemDoCampo('Nome completo')).toBe('');
   });
 
   it('botão de copiar código escreve no clipboard e anuncia via aria-live', async () => {

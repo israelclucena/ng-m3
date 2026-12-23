@@ -38,7 +38,6 @@
               }
 
               <iu-input
-                #emailInput
                 variant="outlined"
                 label="E-mail"
                 type="email"
@@ -46,8 +45,6 @@
                 autocomplete="username"
                 placeholder="voce@exemplo.com"
                 [formField]="f.email"
-                (blurred)="f.email().markAsTouched()"
-                [errorMessage]="campoComErro(f.email, tentouEnviar) ? primeiroErro(f.email) : ''"
               ></iu-input>
 
               <iu-input
@@ -59,8 +56,6 @@
                 autocomplete="current-password"
                 placeholder="Sua senha"
                 [formField]="f.senha"
-                (blurred)="f.senha().markAsTouched()"
-                [errorMessage]="campoComErro(f.senha, tentouEnviar) ? primeiroErro(f.senha) : ''"
               ></iu-input>
 
               <div class="exemplo-entrar__opcoes">
@@ -116,7 +111,6 @@
               <p class="exemplo-entrar__subtitulo-etapa">Passo 1 de 2 — informe seu e-mail</p>
 
               <iu-input
-                #recuperacaoEmailInput
                 variant="outlined"
                 label="E-mail"
                 type="email"
@@ -124,8 +118,6 @@
                 autocomplete="email"
                 placeholder="voce@exemplo.com"
                 [formField]="fRecuperacao.email"
-                (blurred)="fRecuperacao.email().markAsTouched()"
-                [errorMessage]="campoComErro(fRecuperacao.email, tentouEnviarRecuperacao) ? primeiroErro(fRecuperacao.email) : ''"
               ></iu-input>
 
               <div class="exemplo-entrar__acoes">
@@ -143,7 +135,6 @@
               </p>
 
               <iu-input
-                #novaSenhaInput
                 variant="outlined"
                 label="Nova senha"
                 type="password"
@@ -151,8 +142,6 @@
                 autocomplete="new-password"
                 placeholder="Mínimo 6 caracteres"
                 [formField]="fNovaSenha.senha"
-                (blurred)="fNovaSenha.senha().markAsTouched()"
-                [errorMessage]="campoComErro(fNovaSenha.senha, tentouEnviarNovaSenha) ? primeiroErro(fNovaSenha.senha) : ''"
               ></iu-input>
 
               <div class="exemplo-entrar__acoes">
