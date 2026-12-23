@@ -99,6 +99,16 @@ export const appRoutes: Route[] = [
       ),
     title: 'Exemplo: formulário em etapas — ng-m3',
   },
+  // Login (e-mail/senha com mostrar/ocultar, lembrar de mim), erro de
+  // credencial simulado, bloqueio após 3 tentativas com contagem, e
+  // recuperação de senha em 2 passos — tudo com componentes do ng-m3,
+  // sem rede.
+  {
+    path: 'exemplo-entrar',
+    loadComponent: () =>
+      import('./exemplo-entrar/exemplo-entrar').then((m) => m.ExemploEntrarComponent),
+    title: 'Exemplo: entrar na conta — ng-m3',
+  },
   // Tabela de pedidos feita só com componentes do ng-m3 — busca, chips de
   // filtro, caixa de seleção, menu de linha e paginação — com ordenação por
   // coluna (aria-sort), seleção em lote e os estados vazio/carregando, sem
