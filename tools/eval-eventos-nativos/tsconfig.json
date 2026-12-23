@@ -1,0 +1,10 @@
+{
+  "extends": "../../apps/demo/tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../../dist/out-tsc",
+    "types": ["node"]
+  },
+  "files": ["main.ts"],
+  "include": [],
+  "references": []
+}
