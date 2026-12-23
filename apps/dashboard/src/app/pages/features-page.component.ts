@@ -63,7 +63,6 @@ import {
   // Sprint 015
   AuthLoginComponent,
   AuthRegisterComponent,
-  AuthService,
   AuthUser,
   // Sprint 016
   UserProfileComponent,
@@ -124,7 +123,6 @@ import {
   PropertyAvailabilityComponent,
   // Sprint 028
   BookingCheckoutComponent,
-  AvailabilityResourceService,
   // Sprint 029
   PaymentService,
   // Sprint 030
@@ -2507,7 +2505,7 @@ const SEARCH_DATA: SearchResult[] = [
             <code>@angular/forms/signals</code> <code>form()</code> API. A faithful side-by-side
             twin of <code>TenantApplicationForm</code>: identical flow, markup, styles, outputs and
             <code>TenantApplicationService</code> wiring — only the form engine differs. It exercises
-            surfaces migration #1 didn't: the NIF <code>pattern(/^\d&#123;9&#125;$/)</code> validator,
+            surfaces migration #1 didn't: the NIF <code>pattern(/^\\d&#123;9&#125;$/)</code> validator,
             <strong>native number parse</strong> on income/occupants
             (<code>[formField]</code> on <code>&lt;input type="number"&gt;</code>, replacing manual
             <code>Number()</code> coercion), and imperative field writes via
@@ -3096,10 +3094,10 @@ export class FeaturesPageComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.shortcuts.register({ id: 'help', keys: '?', description: 'Mostrar ajuda', category: 'Geral', handler: () => this.shortcuts.toggleHelp() });
-    this.shortcuts.register({ id: 'go-dashboard', keys: 'g+d', description: 'Ir para Dashboard', category: 'Navegação', handler: () => {} });
-    this.shortcuts.register({ id: 'go-components', keys: 'g+c', description: 'Ir para Components', category: 'Navegação', handler: () => {} });
-    this.shortcuts.register({ id: 'go-settings', keys: 'g+s', description: 'Ir para Settings', category: 'Navegação', handler: () => {} });
-    this.shortcuts.register({ id: 'open-search', keys: 'ctrl+k', description: 'Abrir pesquisa', category: 'Geral', handler: () => {} });
+    this.shortcuts.register({ id: 'go-dashboard', keys: 'g+d', description: 'Ir para Dashboard', category: 'Navegação', handler: () => undefined });
+    this.shortcuts.register({ id: 'go-components', keys: 'g+c', description: 'Ir para Components', category: 'Navegação', handler: () => undefined });
+    this.shortcuts.register({ id: 'go-settings', keys: 'g+s', description: 'Ir para Settings', category: 'Navegação', handler: () => undefined });
+    this.shortcuts.register({ id: 'open-search', keys: 'ctrl+k', description: 'Abrir pesquisa', category: 'Geral', handler: () => undefined });
   }
 
   ngOnDestroy(): void {

@@ -4,5 +4,5 @@ initFederation({
   'remoteProperties': 'http://localhost:4201/remoteEntry.json',
 })
   .catch(err => console.error(err))
-  .then(_ => import('./bootstrap'))
+  .then(() => import('./bootstrap'))
   .catch(err => console.error(err));
