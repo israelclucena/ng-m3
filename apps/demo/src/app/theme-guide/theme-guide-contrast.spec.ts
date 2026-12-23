@@ -27,10 +27,10 @@ const AA_NORMAL_TEXT = 4.5;
 describe('theme-guide — contraste AA (claro e escuro)', () => {
   const pairs = [
     { name: 'claro: corpo (.theme-guide)', fg: '#1d1b20', bg: '#fffbfe' },
-    { name: 'claro: subtitle/state/back-link (on-surface-variant)', fg: '#49454f', bg: '#fffbfe' },
+    { name: 'claro: subtitle/state/back-link/inline-link (on-surface-variant)', fg: '#49454f', bg: '#fffbfe' },
     { name: 'claro: bloco de código (on-surface sobre surface-container-high)', fg: '#1d1b20', bg: '#ece6f0' },
     { name: 'escuro: corpo (.theme-guide)', fg: '#e6e0e9', bg: '#141218' },
-    { name: 'escuro: subtitle/state/back-link (on-surface-variant)', fg: '#cac4d0', bg: '#141218' },
+    { name: 'escuro: subtitle/state/back-link/inline-link (on-surface-variant)', fg: '#cac4d0', bg: '#141218' },
     { name: 'escuro: bloco de código (on-surface sobre surface-container-high)', fg: '#e6e0e9', bg: '#2b2930' },
     { name: 'claro: botão ativo (on-surface sobre surface-container)', fg: '#1d1b20', bg: '#f3edf7' },
     { name: 'escuro: botão ativo (on-surface sobre surface-container)', fg: '#e6e0e9', bg: '#211f26' },
