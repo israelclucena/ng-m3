@@ -8,7 +8,7 @@ import { SliderComponent } from './slider/slider.component';
 import { SwitchComponent } from './switch/switch.component';
 
 /**
- * Checagem do card ngm3-defeito-campo-de-texto-nao-chega-no-formulario para
+ * Checagem do defeito do campo de texto com [formField] para
  * os controles de formulário além do iu-input: select, checkbox, switch,
  * radio e slider ainda não implementam o contrato `FormValueControl`/
  * `FormCheckboxControl` do Signal Forms (exigem `value`/`checked` como
