@@ -1,11 +1,12 @@
 <label class="iu-radio">
   <md-radio
-    [checked]="checked()"
-    [disabled]="disabled()"
+    [checked]="effectiveChecked()"
+    [disabled]="effectiveDisabled()"
     [name]="name()"
     [value]="value()"
     [attr.aria-label]="ariaLabel() || null"
     (change)="onChange($event)"
+    (blur)="onBlur()"
   ></md-radio>
   @if (label()) {
     <span class="iu-radio__label">{{ label() }}</span>

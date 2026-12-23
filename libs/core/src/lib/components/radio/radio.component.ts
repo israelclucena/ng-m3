@@ -5,10 +5,12 @@ import {
   Component,
   ElementRef,
   ViewEncapsulation,
+  computed,
   inject,
   input,
   output,
 } from '@angular/core';
+import { RadioGroupComponent } from '../radio-group/radio-group.component';
 
 /**
  * IU Radio — Angular wrapper over @material/web md-radio.
@@ -18,6 +20,11 @@ import {
  * Usage:
  *   <iu-radio name="color" value="red" label="Red"></iu-radio>
  *   <iu-radio name="color" value="blue" label="Blue" [checked]="true"></iu-radio>
+ *
+ * When nested inside an `iu-radio-group` (which implements Signal Forms'
+ * `FormValueControl<string>` contract), `checked`/`disabled` are instead
+ * derived from the group's bound value and clicking calls back into the
+ * group — see `iu-radio-group` for `[formField]` usage.
  */
 @Component({
   selector: 'iu-radio',
@@ -30,6 +37,7 @@ import {
 })
 export class RadioComponent {
   private readonly el = inject(ElementRef<HTMLElement>);
+  private readonly group = inject(RadioGroupComponent, { optional: true });
 
   // --- Inputs ---
   checked = input<boolean>(false);
@@ -43,7 +51,20 @@ export class RadioComponent {
   // eslint-disable-next-line @angular-eslint/no-output-native -- `change` é API pública; renomear quebra quem já usa `(change)`
   change = output<string>();
 
+  // --- Derived (group-aware) ---
+  effectiveChecked = computed(() =>
+    this.group ? this.group.value() === this.value() : this.checked(),
+  );
+  effectiveDisabled = computed(() => !!this.group?.disabled() || this.disabled());
+
   onChange(event: Event): void {
+    if (this.group) {
+      this.group.select(this.value());
+    }
     this.change.emit(this.value());
+  }
+
+  onBlur(): void {
+    this.group?.markTouched();
   }
 }

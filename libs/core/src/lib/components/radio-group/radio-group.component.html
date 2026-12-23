@@ -1,0 +1,11 @@
+<div
+  class="iu-radio-group"
+  role="radiogroup"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-labelledby]="ariaLabelledby() || null"
+>
+  <ng-content></ng-content>
+</div>
+@if (showError()) {
+  <span class="iu-radio-group__error" role="alert">{{ firstErrorMessage() }}</span>
+}

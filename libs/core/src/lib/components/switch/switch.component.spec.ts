@@ -23,7 +23,8 @@ describe('SwitchComponent', () => {
   it('should create', () => expect(component).toBeTruthy());
 
   it('should have default inputs', () => {
-    expect(component.selected()).toBe(false);
+    expect(component.selected()).toBeUndefined();
+    expect(component.checked()).toBe(false);
     expect(component.disabled()).toBe(false);
     expect(component.icons()).toBe(false);
     expect(component.label()).toBe('');
