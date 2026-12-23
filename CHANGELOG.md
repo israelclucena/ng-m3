@@ -1,5 +1,9 @@
 ## Unreleased
 
+### 🚀 Features
+
+- **core:** select/checkbox/switch/slider implement Signal Forms' `FormValueControl`/`FormCheckboxControl` contract (`value`/`checked` as `model()`, plus `disabled`/`touched`/`invalid`/`errors`/`touch()`), so `[formField]` works on them with no manual wiring — only `iu-input` had this before. New `iu-radio-group` groups `iu-radio` options under one bound value and implements the contract at the group level (a single `iu-radio`'s own `value` is the option, not the field's value, so it can't implement the contract itself). `/exemplo-cadastro` and `/exemplo-formulario-etapas` now use `[formField]` on their select/checkbox fields instead of manual `value.set()`/`markAsTouched()`.
+
 ### 🧹 Chore
 
 - **deps:** bump Angular framework 21.2.13 → 21.2.14; align CLI/tooling and CDK/Material to 21.2.13 (highest available 21.2.x patch — these tracks have no 21.2.14)
