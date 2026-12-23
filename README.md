@@ -144,8 +144,6 @@ servida; exemplo = existe story. A lista completa está no
   `ng-m3/button`, `ng-m3/chip` e `ng-m3/input`.
 - **Angular 22 é obrigatório**, embora o `peerDependencies` ainda aceite `>=17`:
   os serviços usam o decorador `@Service`, que versões anteriores não têm.
-- **`iu-button`:** passe o texto por `label`. Texto entre as tags só aparece na
-  variante `primary`.
 - **`iu-input`:** com `[formField]` o valor é ligado, mas a mensagem de erro
   precisa ser passada em `errorMessage`.
 - **Tema escuro:** o `ThemeService` liga a classe `dark-theme`; as cores escuras

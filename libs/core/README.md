@@ -178,7 +178,7 @@ export class ExampleComponent {
 }
 ```
 
-Pass the button text through `label`: text between the tags only shows in the `primary` variant.
+Pass the button text through `label`, or put it between the tags.
 
 ### 2. DataTable example
 
