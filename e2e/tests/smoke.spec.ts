@@ -109,15 +109,9 @@ test.describe('Features page', () => {
 test.describe('Error pages', () => {
   test('unknown route shows a 404 page (not blank)', async ({ page }) => {
     await page.goto('/this-route-does-not-exist-xyz');
-    const body = (await waitForContent(page)).toLowerCase();
-    // Either redirected to 404 or the body has error text
-    const url = page.url();
-    const has404Content =
-      url.includes('not-found') ||
-      body.includes('404') ||
-      body.includes('not found') ||
-      body.includes('não encontrada');
-    expect(has404Content).toBe(true);
+    // Espera o título da página, que chega num chunk próprio: o menu aparece
+    // antes e já conta como conteúdo.
+    await expect(page.getByRole('heading', { name: '404' })).toBeVisible({ timeout: 15_000 });
   });
 
   test('/error route renders the error page component', async ({ page }) => {

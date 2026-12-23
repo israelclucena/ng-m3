@@ -49,7 +49,11 @@ export function captureErrors(page: Page): Captured {
   page.on('console', msg => {
     if (msg.type() === 'error') c.messages.push(msg.text());
   });
-  page.on('requestfailed', req => c.failedUrls.push(req.url()));
+  page.on('requestfailed', req => {
+    // ERR_ABORTED is the browser cancelling requests still in flight when a test
+    // navigates again (`beforeEach` goto + the test's own goto), not a failed load.
+    if (req.failure()?.errorText !== 'net::ERR_ABORTED') c.failedUrls.push(req.url());
+  });
   return c;
 }
 

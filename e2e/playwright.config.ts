@@ -70,6 +70,9 @@ export default defineConfig({
     ? {
         command:
           'npx nx serve dashboard --port=4200 --no-open || npx serve dist/apps/dashboard/browser -l 4200 -s --no-clipboard',
+        // Sem isto o Playwright roda o comando na pasta deste arquivo: o nx não
+        // monta o grafo e o `serve` responde 404 até estourar o timeout.
+        cwd: '..',
         url: 'http://localhost:4200',
         reuseExistingServer: false,
         timeout: 120_000,
