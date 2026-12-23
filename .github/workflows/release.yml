@@ -31,14 +31,20 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build core lib
-        run: pnpm exec nx run core:build-publishable:production
-
       - name: Run tests
         run: pnpm exec nx test core --watchAll=false --passWithNoTests
 
+      - name: Install Playwright (Chromium)
+        run: pnpm exec playwright install --with-deps chromium
+
+      # Compara a tag com a versão, gera o .tgz e instala num app novo.
+      # Ver scripts/check-package.mjs.
+      - name: Test the package as an npm consumer
+        run: node scripts/check-package.mjs --tag="$GITHUB_REF_NAME"
+
+      # Publica o mesmo arquivo que o passo anterior testou.
       - name: Publish to npmjs.com
-        run: pnpm exec nx release publish
+        run: npm publish ./dist/ng-m3-*.tgz --tag ${{ contains(github.ref_name, '-') && 'beta' || 'latest' }}
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_ACCESS_TOKEN }}
           NPM_CONFIG_PROVENANCE: true
