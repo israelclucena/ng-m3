@@ -70,15 +70,16 @@ export interface StepChangeEvent {
           [class.iu-stepper__step--clickable]="isClickable(i)"
           role="tab"
           [attr.aria-selected]="i === activeStep()"
-          [attr.aria-label]="step.label"
+          [attr.aria-label]="i + 1 + '. ' + step.label"
           (click)="onStepClick(i)"
           (keydown.enter)="onStepClick(i)"
           [attr.tabindex]="i === activeStep() ? 0 : -1"
         >
-          <!-- Step bubble: número/ícone é redundante com o rótulo (abaixo) e
-               com a posição no tablist — aria-hidden pra não entrar na
-               checagem de "texto visível tem de estar no accessible name"
-               (o [attr.aria-label] do tab acima só leva step.label). -->
+          <!-- Step bubble: número/ícone é visível na tela (pintado mesmo com
+               aria-hidden) — axe label-content-name-mismatch compara contra
+               texto VISÍVEL, não contra a árvore de acessibilidade, então
+               esconder do leitor de tela não bastava: o aria-label do tab
+               (acima) precisa incluir o número também. -->
           <div class="iu-stepper__bubble" aria-hidden="true">
             @if (step.hasError) {
               <span class="material-symbols-outlined">error</span>
