@@ -32,10 +32,10 @@ import { FORMULARIO_ETAPAS_EXEMPLO_CODIGO } from './formulario-etapas-exemplo-co
 
 /**
  * Modelo do formulário — fonte única que o `form()` oficial (Angular 22
- * Signal Forms) observa, igual ao exemplo de cadastro. `estado` entra no
- * mesmo schema mesmo sem `[formField]` (iu-select não implementa o
- * contrato `FormValueControl`): escrevemos nele via
- * `f.estado().value.set(...)` a partir do `(change)` do componente.
+ * Signal Forms) observa, igual ao exemplo de cadastro. `estado` usa
+ * `[formField]` — `iu-select` implementa `FormValueControl` (value como
+ * `model()`), então disabled/touched/invalid/erro ficam em sincronia com o
+ * campo automaticamente.
  */
 export interface FormularioEtapasExemploModel {
   nome: string;
@@ -117,6 +117,7 @@ export class FormularioEtapasExemploComponent {
     disabled(path.nome, () => this.enviando());
     disabled(path.email, () => this.enviando());
     disabled(path.cidade, () => this.enviando());
+    disabled(path.estado, () => this.enviando());
 
     required(path.nome, { message: 'Nome é obrigatório.' });
     minLength(path.nome, 2, { message: 'Mínimo 2 caracteres.' });
@@ -151,12 +152,6 @@ export class FormularioEtapasExemploComponent {
       this.copiado.set(false);
       this.copiarAnuncio.set('');
     }, 2000);
-  }
-
-  onEstadoChange(e: Event): void {
-    const value = (e.target as HTMLElement & { value?: string }).value ?? '';
-    this.f.estado().value.set(value);
-    this.f.estado().markAsTouched();
   }
 
   atualizarSimulacao(valor: string | Event): void {

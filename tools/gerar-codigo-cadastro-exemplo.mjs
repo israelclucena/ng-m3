@@ -22,18 +22,31 @@ const PAGE_HTML = join(ROOT, 'apps/demo/src/app/cadastro-exemplo/cadastro-exempl
 const OUT_FILE = join(ROOT, 'apps/demo/src/app/cadastro-exemplo/cadastro-exemplo-codigo.generated.ts');
 const CASE_ID = 'formulario';
 
+// button/chip/input moraram em pontos de entrada próprios
+// (libs/core/button, libs/core/chip, libs/core/input — ver CLAUDE.md) e
+// saíram de libs/core/src/lib/components; sem isso, qualquer página com
+// iu-button/iu-chip/iu-input quebra a geração ("Seletor 'iu-button' usado
+// na página não tem componente Angular correspondente em libs/core.").
+const EXTRA_COMPONENT_ROOTS = [
+  join(ROOT, 'libs/core/button/src/lib'),
+  join(ROOT, 'libs/core/chip/src/lib'),
+  join(ROOT, 'libs/core/input/src/lib'),
+];
+
 function construirMapaSeletorParaClasse() {
   const mapa = new Map();
-  for (const dirComponente of readdirSync(COMPONENTS_DIR, { withFileTypes: true })) {
-    if (!dirComponente.isDirectory()) continue;
-    const dir = join(COMPONENTS_DIR, dirComponente.name);
-    for (const arquivo of readdirSync(dir)) {
-      if (!arquivo.endsWith('.component.ts')) continue;
-      const conteudo = readFileSync(join(dir, arquivo), 'utf-8');
-      const seletorMatch = conteudo.match(/selector:\s*'([a-z0-9-]+)'/);
-      const classeMatch = conteudo.match(/export class (\w+)/);
-      if (seletorMatch && classeMatch) {
-        mapa.set(seletorMatch[1], classeMatch[1]);
+  for (const raiz of [COMPONENTS_DIR, ...EXTRA_COMPONENT_ROOTS]) {
+    for (const dirComponente of readdirSync(raiz, { withFileTypes: true })) {
+      if (!dirComponente.isDirectory()) continue;
+      const dir = join(raiz, dirComponente.name);
+      for (const arquivo of readdirSync(dir)) {
+        if (!arquivo.endsWith('.component.ts')) continue;
+        const conteudo = readFileSync(join(dir, arquivo), 'utf-8');
+        const seletorMatch = conteudo.match(/selector:\s*'([a-z0-9-]+)'/);
+        const classeMatch = conteudo.match(/export class (\w+)/);
+        if (seletorMatch && classeMatch) {
+          mapa.set(seletorMatch[1], classeMatch[1]);
+        }
       }
     }
   }

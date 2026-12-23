@@ -68,6 +68,7 @@
           <iu-select
             variant="outlined"
             label="Idioma da interface"
+            [value]="draft().idioma"
             (change)="atualizarIdioma($event)"
           >
             @for (opcao of idiomaOpcoes; track opcao.value) {

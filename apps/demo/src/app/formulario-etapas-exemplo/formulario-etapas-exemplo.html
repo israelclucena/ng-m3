@@ -88,10 +88,7 @@
                     #estadoSelect
                     variant="outlined"
                     label="Estado"
-                    [required]="true"
-                    [disabled]="enviando()"
-                    [errorText]="showError(f.estado) ? firstError(f.estado) : ''"
-                    (change)="onEstadoChange($event)"
+                    [formField]="f.estado"
                   >
                     <md-select-option value=""><div slot="headline">Selecione…</div></md-select-option>
                     @for (opcao of estadoOpcoes; track opcao.value) {

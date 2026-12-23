@@ -61,10 +61,7 @@
               #perfilSelect
               variant="outlined"
               label="Perfil"
-              [required]="true"
-              [disabled]="enviando()"
-              [errorText]="showError(f.perfil) ? firstError(f.perfil) : ''"
-              (change)="onPerfilChange($event)"
+              [formField]="f.perfil"
             >
               <md-select-option value=""><div slot="headline">Selecione…</div></md-select-option>
               @for (opcao of perfilOpcoes; track opcao.value) {
@@ -85,13 +82,8 @@
               <iu-checkbox
                 #termosCheckbox
                 label="Aceito ser contatado sobre esta inscrição"
-                [checked]="f.aceitoTermos().value()"
-                [disabled]="enviando()"
-                (change)="onAceitoChange($event)"
+                [formField]="f.aceitoTermos"
               ></iu-checkbox>
-              @if (showError(f.aceitoTermos)) {
-                <span class="cadastro-exemplo__erro" role="alert">{{ firstError(f.aceitoTermos) }}</span>
-              }
             </div>
 
             <div class="cadastro-exemplo__acoes">
