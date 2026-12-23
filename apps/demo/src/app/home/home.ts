@@ -44,6 +44,13 @@ const EXEMPLOS: readonly ExemploCard[] = [
     icon: 'tune',
   },
   {
+    route: '/exemplo-formulario-etapas',
+    titulo: 'Formulário em etapas',
+    descricao:
+      'Assistente em 3 etapas — dados pessoais, endereço e revisão — com validação por etapa, voltar sem perder dados e envio simulado.',
+    icon: 'checklist_rtl',
+  },
+  {
     route: '/showcase',
     titulo: 'Vitrine de componentes',
     descricao:

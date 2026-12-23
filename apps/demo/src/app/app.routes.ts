@@ -87,4 +87,16 @@ export const appRoutes: Route[] = [
       ),
     title: 'Exemplo: configurações — ng-m3',
   },
+  // Assistente em 3 etapas (dados pessoais, endereço, revisão) feito só com
+  // componentes do ng-m3 — indicador de progresso, validação por etapa com
+  // foco no 1º campo inválido, voltar sem perder dados, revisão e envio
+  // simulado (sucesso/erro), sem rede.
+  {
+    path: 'exemplo-formulario-etapas',
+    loadComponent: () =>
+      import('./formulario-etapas-exemplo/formulario-etapas-exemplo').then(
+        (m) => m.FormularioEtapasExemploComponent,
+      ),
+    title: 'Exemplo: formulário em etapas — ng-m3',
+  },
 ];
