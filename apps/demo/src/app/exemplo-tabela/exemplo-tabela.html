@@ -1,0 +1,185 @@
+<div class="exemplo-tabela">
+  <a routerLink="/" class="back-link">&larr; Início</a>
+
+  <h1>Exemplo: tabela</h1>
+  <p class="subtitle">
+    Tabela de pedidos feita só com componentes do <code>ng-m3</code> — campo de
+    busca, chips de filtro, caixa de seleção, menu de linha e paginação —
+    com ordenação por coluna e seleção em lote, sem rede.
+  </p>
+
+  <div class="theme-toggle" role="group" aria-label="Tema da pré-visualização">
+    <button
+      type="button"
+      class="theme-btn"
+      [class.active]="!isDark()"
+      [attr.aria-pressed]="!isDark()"
+      (click)="toggleTheme()"
+    >
+      {{ isDark() ? '🌙 Escuro' : '☀ Claro' }} — alternar
+    </button>
+  </div>
+
+  <div class="estado-toggle" role="group" aria-label="Simular estado da tabela">
+    @for (opcao of estados; track opcao.valor) {
+      <button
+        type="button"
+        class="estado-btn"
+        [class.active]="estado() === opcao.valor"
+        [attr.aria-pressed]="estado() === opcao.valor"
+        (click)="simularEstado(opcao.valor)"
+      >
+        {{ opcao.rotulo }}
+      </button>
+    }
+  </div>
+
+  <div class="exemplo-tabela__stage">
+    @switch (estado()) {
+      @case ('carregando') {
+        <div class="exemplo-tabela__carregando" role="status">
+          <iu-progress type="circular" [indeterminate]="true" ariaLabel="Carregando pedidos"></iu-progress>
+          <p>Carregando pedidos…</p>
+        </div>
+      }
+      @case ('dados') {
+        <div class="exemplo-tabela__toolbar">
+          <iu-input
+            type="search"
+            variant="outlined"
+            label="Buscar pedidos"
+            placeholder="Buscar por cliente ou nº do pedido"
+            prefixIcon="search"
+            [value]="busca()"
+            (valueChange)="onBuscaInput($event)"
+          ></iu-input>
+
+          <div class="exemplo-tabela__campo">
+            <span class="exemplo-tabela__rotulo-grupo" id="exemplo-tabela-status-label">Status</span>
+            <iu-chip-set
+              ariaLabel="Filtrar pedidos por status"
+              [items]="statusChips()"
+              (selectedChange)="onStatusChipChange($event)"
+            ></iu-chip-set>
+          </div>
+        </div>
+
+        @if (temSelecao()) {
+          <div class="exemplo-tabela__lote" role="toolbar" aria-label="Ações em lote">
+            <span class="exemplo-tabela__lote-contagem">
+              {{ selecionadosLinhas().length }} {{ selecionadosLinhas().length === 1 ? 'pedido selecionado' : 'pedidos selecionados' }}
+            </span>
+            <iu-button variant="secondary" label="Marcar como enviado" (clicked)="aplicarAcaoLote('enviado')"></iu-button>
+            <iu-button variant="danger" label="Cancelar selecionados" (clicked)="aplicarAcaoLote('cancelado')"></iu-button>
+            <iu-button variant="text" label="Limpar seleção" (clicked)="limparSelecao()"></iu-button>
+          </div>
+        }
+
+        <div class="exemplo-tabela__scroll">
+          <table class="exemplo-tabela__table">
+            <caption class="visually-hidden">Pedidos — {{ ordenados().length }} resultado(s)</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="exemplo-tabela__th-check">
+                  <span class="visually-hidden">Selecionar</span>
+                  <iu-checkbox
+                    [checked]="paginaTodaSelecionada()"
+                    [indeterminate]="paginaIndeterminada()"
+                    ariaLabel="Selecionar todos os pedidos desta página"
+                    (change)="toggleTodosPagina()"
+                  ></iu-checkbox>
+                </th>
+                @for (col of colunas; track col.chave) {
+                  <th
+                    scope="col"
+                    [attr.aria-sort]="ariaSortFor(col.chave)"
+                    [class.exemplo-tabela__td--right]="col.alinhamento === 'right'"
+                  >
+                    <button type="button" class="exemplo-tabela__sort-btn" (click)="cycleSort(col.chave)">
+                      {{ col.rotulo }}
+                      <span class="material-symbols-outlined exemplo-tabela__sort-icon">{{ sortIconFor(col.chave) }}</span>
+                    </button>
+                  </th>
+                }
+                <th scope="col"><span class="visually-hidden">Ações</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              @if (paginaItens().length === 0) {
+                <tr>
+                  <td class="exemplo-tabela__sem-resultado" [attr.colspan]="colunas.length + 2">
+                    Nenhum pedido corresponde à busca ou aos filtros atuais.
+                  </td>
+                </tr>
+              }
+              @for (pedido of paginaItens(); track pedido.id) {
+                <tr class="exemplo-tabela__row" [class.exemplo-tabela__row--selecionada]="linhaSelecionada(pedido)">
+                  <td data-label="Selecionar">
+                    <iu-checkbox
+                      [checked]="linhaSelecionada(pedido)"
+                      [ariaLabel]="'Selecionar pedido ' + pedido.id"
+                      (change)="toggleLinha(pedido)"
+                    ></iu-checkbox>
+                  </td>
+                  @for (col of colunas; track col.chave) {
+                    <td [attr.data-label]="col.rotulo" [class.exemplo-tabela__td--right]="col.alinhamento === 'right'">
+                      @switch (col.chave) {
+                        @case ('id') { #{{ pedido.id }} }
+                        @case ('cliente') { {{ pedido.cliente }} }
+                        @case ('data') { {{ dataFormatada(pedido.data) }} }
+                        @case ('status') {
+                          <span class="exemplo-tabela__status exemplo-tabela__status--{{ pedido.status }}">{{ statusRotulo(pedido.status) }}</span>
+                        }
+                        @case ('valor') { {{ valorFormatado(pedido.valor) }} }
+                      }
+                    </td>
+                  }
+                  <td data-label="Ações" class="exemplo-tabela__td-acoes">
+                    <iu-icon-button
+                      [id]="'menu-anchor-' + pedido.id"
+                      icon="more_vert"
+                      [ariaLabel]="'Mais ações do pedido ' + pedido.id"
+                      (clicked)="toggleMenu(pedido.id)"
+                    ></iu-icon-button>
+                    <iu-menu [open]="menuAbertoId() === pedido.id" [anchor]="'menu-anchor-' + pedido.id" (closed)="fecharMenu()">
+                      <md-menu-item (click)="acaoLinha(pedido, 'enviado')"><div slot="headline">Marcar como enviado</div></md-menu-item>
+                      <md-menu-item (click)="acaoLinha(pedido, 'entregue')"><div slot="headline">Marcar como entregue</div></md-menu-item>
+                      <md-menu-item (click)="acaoLinha(pedido, 'cancelado')"><div slot="headline">Cancelar pedido</div></md-menu-item>
+                    </iu-menu>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <iu-paginator
+          [length]="ordenados().length"
+          [pageSize]="10"
+          [pageSizeOptions]="[10]"
+          [(pageIndex)]="paginaAtual"
+          (page)="onPaginaChange($event)"
+        ></iu-paginator>
+      }
+      @case ('vazio') {
+        <iu-empty-state
+          icon="inbox"
+          title="Nenhum pedido por aqui"
+          description="Ainda não há pedidos registados nesta loja."
+        ></iu-empty-state>
+      }
+    }
+  </div>
+
+  <p class="visually-hidden" aria-live="polite">{{ anuncio() }}</p>
+
+  <section class="exemplo-tabela__codigo-box">
+    <h2>Código</h2>
+    <button type="button" class="copy-btn" (click)="copiarCodigo()">
+      {{ copiado() ? 'Copiado!' : 'Copiar código' }}
+    </button>
+    <pre tabindex="0" role="region" aria-label="Código do exemplo, role com scroll horizontal"><code>{{ codigo.code }}</code></pre>
+  </section>
+
+  <p class="visually-hidden" aria-live="polite">{{ copiarAnuncio() }}</p>
+</div>
