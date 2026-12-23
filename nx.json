@@ -63,7 +63,7 @@
       "conventionalCommits": true
     },
     "changelog": {
-      "workspaceChangelog": true,
+      "workspaceChangelog": false,
       "projectChangelogs": true
     }
   },
