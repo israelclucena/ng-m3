@@ -21,6 +21,15 @@
   font-size: 14px;
 }
 
+// Mesmo raciocínio do .back-link acima: link dentro de texto corrido, sem
+// usar --md-sys-color-primary (varia por paleta escolhida na seção 2 e
+// pode cair abaixo de 4.5:1 sobre fundo escuro) — on-surface-variant é
+// neutro e sempre AA nos dois temas, com qualquer paleta.
+.inline-link {
+  color: var(--md-sys-color-on-surface-variant, #49454f);
+  text-decoration: underline;
+}
+
 .subtitle {
   color: var(--md-sys-color-on-surface-variant, #49454f);
   margin: 4px 0 24px;

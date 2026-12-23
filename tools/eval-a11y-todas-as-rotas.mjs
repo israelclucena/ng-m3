@@ -14,17 +14,27 @@
 //   4. foco visível no 1º elemento focável (1º Tab a partir do topo): algo
 //      recebe foco, é visível (bounding box > 0) e bate :focus-visible.
 //
-// Sobe `nx serve demo` uma vez (mesma mecânica de zero-serving dos outros
-// evals — mata o GRUPO do processo sempre, mesmo em erro).
+// Builda `nx build demo --configuration=development` e serve o estático
+// (prerenderizado) com um servidor HTTP in-process — em vez de `nx serve
+// demo`: o serve é uma tarefa CONTÍNUA e o Nx trata esse alvo como lock
+// global do workspace ("Waiting for demo:serve:development in another nx
+// process"), então duas rodadas concorrentes (ex.: outro card mexendo na
+// mesma demo ao mesmo tempo) travam uma na outra indefinidamente. Build é
+// tarefa que termina — sem esse lock — e serve estático não deixa processo
+// nenhum pendurado (servidor HTTP fecha no fim, dentro do mesmo processo
+// node; zero-serving por construção).
 //
 // Uso:
-//   node tools/eval-a11y-todas-as-rotas.mjs [--port 4370]
-import { execSync, spawn } from 'node:child_process';
-import { dirname, join } from 'node:path';
+//   node tools/eval-a11y-todas-as-rotas.mjs [--skip-build]
+import { execFileSync } from 'node:child_process';
+import { createServer } from 'node:http';
+import { readFile, stat } from 'node:fs/promises';
+import { dirname, join, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lerRotasDaDemo } from '../scripts/demo-routes.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const DIST = join(ROOT, 'dist/apps/demo/browser');
 const ROUTES = lerRotasDaDemo();
 const VIEWPORTS = [
   { label: '360px', width: 360, height: 800 },
@@ -32,35 +42,49 @@ const VIEWPORTS = [
 ];
 const TEMAS = ['light', 'dark'];
 const IMPACTO_GRAVE = new Set(['serious', 'critical']);
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript',
+  '.mjs': 'text/javascript',
+  '.css': 'text/css',
+  '.ico': 'image/x-icon',
+  '.svg': 'image/svg+xml',
+  '.json': 'application/json',
+};
 
-const args = process.argv.slice(2);
-const portIdx = args.indexOf('--port');
-const PORT = portIdx >= 0 ? args[portIdx + 1] : '4370';
+const SKIP_BUILD = process.argv.includes('--skip-build');
 
-async function aguardarServidor(url, tentativas = 100) {
-  for (let i = 0; i < tentativas; i++) {
+function startServer(root) {
+  const server = createServer(async (req, res) => {
     try {
-      const res = await fetch(url);
-      if (res.status === 200) return true;
-    } catch {
-      // ainda subindo
+      const url = new URL(req.url, 'http://localhost');
+      let filePath = join(root, decodeURIComponent(url.pathname));
+      let st = await stat(filePath).catch(() => null);
+      if (st?.isDirectory()) {
+        filePath = join(filePath, 'index.html');
+        st = await stat(filePath).catch(() => null);
+      }
+      if (!st) {
+        // fallback SPA: path desconhecido cai no shell (client-side routing)
+        filePath = join(root, 'index.html');
+        st = await stat(filePath).catch(() => null);
+      }
+      if (!st) {
+        res.writeHead(404);
+        res.end('Not found');
+        return;
+      }
+      const body = await readFile(filePath);
+      res.writeHead(200, { 'Content-Type': MIME[extname(filePath)] ?? 'application/octet-stream' });
+      res.end(body);
+    } catch (err) {
+      res.writeHead(500);
+      res.end(String(err));
     }
-    await new Promise((r) => setTimeout(r, 3000));
-  }
-  return false;
-}
-
-function matarServidor(child) {
-  if (!child || child.killed) return;
-  try {
-    process.kill(-child.pid, 'SIGKILL');
-  } catch {
-    try {
-      child.kill('SIGKILL');
-    } catch {
-      // já morto
-    }
-  }
+  });
+  return new Promise((resolve) => {
+    server.listen(0, '127.0.0.1', () => resolve(server));
+  });
 }
 
 async function aplicarTema(page, tema) {
@@ -96,11 +120,17 @@ async function checarFocoVisivel(page) {
   });
   await page.keyboard.press('Tab');
   return page.evaluate(() => {
-    const el = document.activeElement;
-    if (!el || el === document.body) return null;
+    const topo = document.activeElement;
+    if (!topo || topo === document.body) return null;
+    // Material Web delega o foco real pro elemento dentro do shadow root
+    // (ex.: <md-outlined-button> por fora, <button> dentro) — :focus-visible
+    // só bate no elemento que de fato recebeu o foco, não no host custom
+    // element. Desce pelos shadow roots até achar o elemento folha.
+    let el = topo;
+    while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
     const rect = el.getBoundingClientRect();
     return {
-      tag: el.tagName,
+      tag: topo.tagName,
       visivel: rect.width > 0 && rect.height > 0,
       focusVisible: el.matches(':focus-visible'),
     };
@@ -110,20 +140,23 @@ async function checarFocoVisivel(page) {
 async function main() {
   const falhas = [];
   const tabela = []; // { route, h1: 'OK'|detalhe, overflow: 'OK'|detalhe, foco: 'OK'|detalhe, axe: 'OK'|'N violações' }
-  const serverProc = spawn('npx', ['nx', 'serve', 'demo', '--port', PORT], {
-    cwd: ROOT,
-    detached: true,
-    stdio: 'ignore',
-    // NX_DAEMON=false: evita fila atrás do daemon nx compartilhado do
-    // workspace quando outro processo (ex.: outro build/teste em paralelo)
-    // já está ocupando-o — cada chamada fica autossuficiente.
-    env: { ...process.env, NX_DAEMON: 'false' },
-  });
+
+  if (!SKIP_BUILD) {
+    console.log('buildando demo (development)...');
+    execFileSync('npx', ['nx', 'build', 'demo', '--configuration=development'], {
+      cwd: ROOT,
+      stdio: 'inherit',
+      env: { ...process.env, NX_DAEMON: 'false' },
+    });
+  }
+
+  const distOk = await stat(join(DIST, 'index.html')).catch(() => null);
+  if (!distOk) throw new Error(`build não gerou ${DIST}/index.html`);
+
+  const server = await startServer(DIST);
+  const port = server.address().port;
 
   try {
-    const up = await aguardarServidor(`http://localhost:${PORT}/`);
-    if (!up) throw new Error(`servidor não respondeu em http://localhost:${PORT} a tempo`);
-
     const { chromium } = await import('@playwright/test');
     const browser = await chromium.launch();
 
@@ -134,7 +167,10 @@ async function main() {
       const context = await browser.newContext();
       const page = await context.newPage();
       try {
-        await page.goto(`http://localhost:${PORT}${route}`, { waitUntil: 'networkidle', timeout: 20_000 });
+        await page.goto(`http://127.0.0.1:${port}${route === '/' ? '/' : route + '/'}`, {
+          waitUntil: 'networkidle',
+          timeout: 20_000,
+        });
         await page.waitForFunction(() => document.querySelector('h1') !== null, { timeout: 15_000 }).catch(() => {});
 
         for (const vp of VIEWPORTS) {
@@ -143,16 +179,13 @@ async function main() {
 
           const foco = await checarFocoVisivel(page);
           if (!foco) {
-            const msg = `${route} @ ${vp.label}: nenhum elemento recebeu foco no 1º Tab`;
-            falhas.push(msg);
+            falhas.push(`${route} @ ${vp.label}: nenhum elemento recebeu foco no 1º Tab`);
             linha.foco = 'FALHOU (sem foco)';
           } else if (!foco.visivel) {
-            const msg = `${route} @ ${vp.label}: 1º elemento focado (${foco.tag}) com tamanho 0 (invisível)`;
-            falhas.push(msg);
+            falhas.push(`${route} @ ${vp.label}: 1º elemento focado (${foco.tag}) com tamanho 0 (invisível)`);
             linha.foco = `FALHOU (${foco.tag} invisível)`;
           } else if (!foco.focusVisible) {
-            const msg = `${route} @ ${vp.label}: 1º elemento focado (${foco.tag}) sem indicador de foco (:focus-visible não bate)`;
-            falhas.push(msg);
+            falhas.push(`${route} @ ${vp.label}: 1º elemento focado (${foco.tag}) sem indicador de foco (:focus-visible não bate)`);
             linha.foco = `FALHOU (${foco.tag} sem indicador)`;
           }
 
@@ -161,15 +194,15 @@ async function main() {
 
             const h1Count = await checarH1(page);
             if (h1Count !== 1) {
-              const msg = `${route} @ ${vp.label}/${tema}: esperava 1 <h1>, achei ${h1Count}`;
-              falhas.push(msg);
+              falhas.push(`${route} @ ${vp.label}/${tema}: esperava 1 <h1>, achei ${h1Count}`);
               linha.h1 = `FALHOU (${h1Count})`;
             }
 
             const overflow = await checarOverflow(page);
             if (overflow.scrollWidth > overflow.clientWidth + 1) {
-              const msg = `${route} @ ${vp.label}/${tema}: rolagem horizontal (scrollWidth=${overflow.scrollWidth} > clientWidth=${overflow.clientWidth})`;
-              falhas.push(msg);
+              falhas.push(
+                `${route} @ ${vp.label}/${tema}: rolagem horizontal (scrollWidth=${overflow.scrollWidth} > clientWidth=${overflow.clientWidth})`,
+              );
               linha.overflow = `FALHOU (${overflow.scrollWidth}>${overflow.clientWidth})`;
             }
 
@@ -217,13 +250,11 @@ async function main() {
     console.error('FALHOU (erro inesperado):', err);
     process.exitCode = 1;
   } finally {
-    matarServidor(serverProc);
-    try {
-      execSync(`pkill -9 -f "nx serve demo --port ${PORT}"`, { stdio: 'ignore' });
-    } catch {
-      // sem processo sobrando, ok
-    }
+    server.close();
   }
 }
 
-main();
+main().catch((err) => {
+  console.error('FALHOU (erro inesperado):', err);
+  process.exitCode = 1;
+});
