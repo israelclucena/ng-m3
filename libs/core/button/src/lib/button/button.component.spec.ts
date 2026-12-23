@@ -1,3 +1,4 @@
+import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ButtonComponent, ButtonVariant, ButtonSize } from './button.component';
 
@@ -158,5 +159,70 @@ describe('ButtonComponent', () => {
     component.clicked.subscribe(spy);
     component.onClick(new MouseEvent('click'));
     expect(spy).not.toHaveBeenCalled();
+  });
+});
+
+/**
+ * README's "Quick Start" first example (`libs/core/README.md`) shows
+ * `<iu-button variant="outlined">Learn More</iu-button>` — projected content,
+ * no `label`. Only the `primary` branch of the template had `<ng-content>`,
+ * so every other variant rendered the button empty.
+ */
+describe('ButtonComponent — projected content (ng-content)', () => {
+  @Component({
+    standalone: true,
+    imports: [ButtonComponent],
+    template: `<iu-button [variant]="variant()">{{ text() }}</iu-button>`,
+  })
+  class HostButton {
+    readonly variant = signal<ButtonVariant>('primary');
+    readonly text = signal('Learn More');
+  }
+
+  const variants: ButtonVariant[] = [
+    'primary',
+    'secondary',
+    'outlined',
+    'elevated',
+    'text',
+    'danger',
+    'selected',
+    'ghost',
+  ];
+
+  variants.forEach((variant) => {
+    it(`projects <ng-content> text in variant "${variant}"`, async () => {
+      await TestBed.configureTestingModule({ imports: [HostButton] }).compileComponents();
+      const fixture = TestBed.createComponent(HostButton);
+      fixture.componentInstance.variant.set(variant);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.textContent).toContain('Learn More');
+    });
+  });
+
+  it('re-projects content after switching variant at runtime', async () => {
+    await TestBed.configureTestingModule({ imports: [HostButton] }).compileComponents();
+    const fixture = TestBed.createComponent(HostButton);
+    fixture.componentInstance.variant.set('outlined');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Learn More');
+
+    fixture.componentInstance.variant.set('danger');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Learn More');
+    expect(fixture.nativeElement.querySelector('md-filled-button')).toBeTruthy();
+  });
+
+  it('a real click on the rendered md-outlined-button still fires clicked (no manual handler call)', async () => {
+    const spy = jest.fn();
+    await TestBed.configureTestingModule({ imports: [HostButton] }).compileComponents();
+    const fixture = TestBed.createComponent(HostButton);
+    fixture.componentInstance.variant.set('outlined');
+    fixture.detectChanges();
+    const debugEl = fixture.debugElement.children[0];
+    (debugEl.componentInstance as ButtonComponent).clicked.subscribe(spy);
+    const mdButton = fixture.nativeElement.querySelector('md-outlined-button') as HTMLElement;
+    mdButton.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(spy).toHaveBeenCalledTimes(1);
   });
 });
