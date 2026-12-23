@@ -10,6 +10,8 @@ import {
 } from '@angular/core';
 import type { ValidationError } from '@angular/forms/signals';
 
+let nextRadioGroupId = 0;
+
 /**
  * IU Radio Group — groups `iu-radio` options under a single bound value.
  *
@@ -19,6 +21,12 @@ import type { ValidationError } from '@angular/forms/signals';
  * `iu-radio-group` owns that one shared value instead: each projected
  * `iu-radio` reads it via DI to compute its own checked state and reports
  * clicks back through `select()`.
+ *
+ * `@material/web`'s `md-radio` groups siblings for Tab/arrow-key navigation
+ * by matching their `name` attribute (see `SingleSelectionController`), so
+ * every `iu-radio` in the group needs the *same* `name` — `name` below is
+ * generated once per group and read by each projected `iu-radio` via DI,
+ * instead of requiring the caller to repeat a `name` on every option.
  *
  * Usage:
  *   <iu-radio-group [formField]="f.cor" ariaLabel="Cor">
@@ -36,6 +44,9 @@ import type { ValidationError } from '@angular/forms/signals';
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class RadioGroupComponent {
+  /** Shared by every projected `iu-radio`'s `md-radio[name]` for native grouping. */
+  readonly name = `iu-radio-group-${++nextRadioGroupId}`;
+
   // --- Inputs ---
   ariaLabel = input<string>('');
   ariaLabelledby = input<string>('');

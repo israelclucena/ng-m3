@@ -22,9 +22,10 @@ import { RadioGroupComponent } from '../radio-group/radio-group.component';
  *   <iu-radio name="color" value="blue" label="Blue" [checked]="true"></iu-radio>
  *
  * When nested inside an `iu-radio-group` (which implements Signal Forms'
- * `FormValueControl<string>` contract), `checked`/`disabled` are instead
- * derived from the group's bound value and clicking calls back into the
- * group — see `iu-radio-group` for `[formField]` usage.
+ * `FormValueControl<string>` contract), `checked`/`disabled`/`name` are
+ * instead derived from the group (its own generated `name`, shared by every
+ * option so Tab/arrow-key navigation groups them) and clicking calls back
+ * into the group — see `iu-radio-group` for `[formField]` usage.
  */
 @Component({
   selector: 'iu-radio',
@@ -56,6 +57,7 @@ export class RadioComponent {
     this.group ? this.group.value() === this.value() : this.checked(),
   );
   effectiveDisabled = computed(() => !!this.group?.disabled() || this.disabled());
+  effectiveName = computed(() => this.group?.name ?? this.name());
 
   onChange(event: Event): void {
     // O evento nativo borbulharia até o host e chegaria a quem usa `(change)`.

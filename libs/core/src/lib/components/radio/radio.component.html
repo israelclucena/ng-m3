@@ -2,7 +2,7 @@
   <md-radio
     [checked]="effectiveChecked()"
     [disabled]="effectiveDisabled()"
-    [name]="name()"
+    [name]="effectiveName()"
     [value]="value()"
     [attr.aria-label]="ariaLabel() || null"
     (change)="onChange($event)"
