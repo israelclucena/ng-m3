@@ -2,7 +2,7 @@
 
 ### 🚀 Features
 
-- **core:** select/checkbox/switch/slider implement Signal Forms' `FormValueControl`/`FormCheckboxControl` contract (`value`/`checked` as `model()`, plus `disabled`/`touched`/`invalid`/`errors`/`touch()`), so `[formField]` works on them with no manual wiring — only `iu-input` had this before. New `iu-radio-group` groups `iu-radio` options under one bound value and implements the contract at the group level (a single `iu-radio`'s own `value` is the option, not the field's value, so it can't implement the contract itself). `/exemplo-cadastro` and `/exemplo-formulario-etapas` now use `[formField]` on their select/checkbox fields instead of manual `value.set()`/`markAsTouched()`.
+- **core:** select/checkbox/switch/slider implement Signal Forms' `FormValueControl`/`FormCheckboxControl` contract (`value`/`checked` as `model()`, plus `disabled`/`touched`/`invalid`/`errors`/`touch()`), so `[formField]` works on them with no manual wiring — only `iu-input` had this before. New `iu-radio-group` groups `iu-radio` options under one bound value and implements the contract at the group level (a single `iu-radio`'s own `value` is the option, not the field's value, so it can't implement the contract itself). `iu-slider`'s `min`/`max` inputs now also accept `undefined`, since `FormField` writes the schema's `min()`/`max()` constraint straight into them when `[formField]` is bound. `/exemplo-cadastro`, `/exemplo-formulario-etapas` and `/exemplo-configuracoes` now use `[formField]` on their select/checkbox/switch/radio/slider fields instead of manual `value.set()`/`markAsTouched()`.
 
 ### 🧹 Chore
 
