@@ -11,8 +11,8 @@
 //
 // Diferença dos geradores mais antigos: iu-button e iu-input migraram do
 // barrel `libs/core/src/lib/components` pros entry points próprios
-// (libs/core/button, libs/core/input — card ngm3-importar-so-o-componente-
-// usado), então o mapa de seletor→classe escaneia os dois tipos de pasta.
+// (libs/core/button, libs/core/input), então o mapa de seletor→classe
+// escaneia os dois tipos de pasta.
 //
 // Uso:
 //   node tools/gerar-codigo-exemplo-entrar.mjs
