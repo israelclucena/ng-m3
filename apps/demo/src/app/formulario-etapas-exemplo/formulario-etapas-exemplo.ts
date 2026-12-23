@@ -11,6 +11,7 @@ import {
 import { RouterLink } from '@angular/router';
 import {
   FieldTree,
+  FormField,
   disabled,
   email,
   form,
@@ -61,6 +62,7 @@ type ResultadoSimulado = 'sucesso' | 'erro';
   imports: [
     RouterLink,
     ButtonComponent,
+    FormField,
     InputComponent,
     RadioComponent,
     SelectComponent,
