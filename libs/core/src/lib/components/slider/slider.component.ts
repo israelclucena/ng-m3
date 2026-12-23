@@ -105,7 +105,10 @@ export class SliderComponent implements AfterViewInit {
     const el = this.sliderRef()?.nativeElement;
     if (!el) return;
 
-    el.addEventListener('change', () => {
+    // Os eventos nativos borbulhariam até o host e chegariam a quem usa
+    // `(change)`/`(input)`.
+    el.addEventListener('change', (event: Event) => {
+      event.stopPropagation();
       if (this.range()) {
         this.change.emit({ start: el.valueStart, end: el.valueEnd });
       } else {
@@ -115,7 +118,8 @@ export class SliderComponent implements AfterViewInit {
       this.touch.emit();
     });
 
-    el.addEventListener('input', () => {
+    el.addEventListener('input', (event: Event) => {
+      event.stopPropagation();
       if (this.range()) {
         this.input.emit({ start: el.valueStart, end: el.valueEnd });
       } else {

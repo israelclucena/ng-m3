@@ -61,6 +61,8 @@ export class CheckboxComponent {
   firstErrorMessage = computed(() => this.errors()[0]?.message ?? '');
 
   onChange(event: Event): void {
+    // O evento nativo borbulharia até o host e chegaria a quem usa `(change)`.
+    event.stopPropagation();
     const target = event.target as HTMLInputElement & { checked: boolean };
     this.checked.set(target.checked);
     this.change.emit(target.checked);

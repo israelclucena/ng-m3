@@ -111,9 +111,9 @@ describe('CheckboxComponent', () => {
   it('onChange handler emits target.checked value directly', () => {
     const spy = jest.fn();
     component.change.subscribe(spy);
-    component.onChange({ target: { checked: true } } as unknown as Event);
+    component.onChange({ target: { checked: true }, stopPropagation: jest.fn() } as unknown as Event);
     expect(spy).toHaveBeenCalledWith(true);
-    component.onChange({ target: { checked: false } } as unknown as Event);
+    component.onChange({ target: { checked: false }, stopPropagation: jest.fn() } as unknown as Event);
     expect(spy).toHaveBeenCalledWith(false);
   });
 });

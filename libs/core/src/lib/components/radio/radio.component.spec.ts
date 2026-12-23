@@ -113,7 +113,7 @@ describe('RadioComponent', () => {
     fixture.componentRef.setInput('value', 'blue');
     fixture.detectChanges();
     // Synthesize an event with a different target value — should be ignored.
-    const fakeEvent = { target: { value: 'something-else' } } as unknown as Event;
+    const fakeEvent = { target: { value: 'something-else' }, stopPropagation: jest.fn() } as unknown as Event;
     component.onChange(fakeEvent);
     expect(spy).toHaveBeenCalledWith('blue');
     expect(spy).not.toHaveBeenCalledWith('something-else');

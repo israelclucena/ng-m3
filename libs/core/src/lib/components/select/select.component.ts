@@ -85,12 +85,15 @@ export class SelectComponent {
   });
 
   onChange(e: Event): void {
+    // Sem isto o mesmo evento chega ao host e `(change)` dispara duas vezes.
+    e.stopPropagation();
     const target = e.target as (HTMLElement & { value?: string }) | null;
     if (target && typeof target.value === 'string') this.value.set(target.value);
     this.change.emit(e);
   }
 
   onInput(e: Event): void {
+    e.stopPropagation();
     this.input.emit(e);
   }
 

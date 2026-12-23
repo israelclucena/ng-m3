@@ -77,6 +77,7 @@ export interface GlobalSearchSubmitEvent {
           [placeholder]="placeholder()"
           [value]="query()"
           (input)="onInput($event)"
+          (select)="$event.stopPropagation()"
           (focus)="onFocus()"
           (keydown)="onKeydown($event)"
           autocomplete="off"

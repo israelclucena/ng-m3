@@ -51,7 +51,11 @@ export class TabsComponent implements AfterViewInit {
     const el = this.tabsRef()?.nativeElement;
     if (el) {
       el.activeTabIndex = this.activeTabIndex();
-      el.addEventListener('change', () => {
+      el.addEventListener('change', (event: Event) => {
+        // `change` de um campo projetado dentro das abas não é troca de aba.
+        if (event.target !== el) return;
+        // O evento nativo borbulharia até o host e chegaria a quem usa `(change)`.
+        event.stopPropagation();
         this.change.emit(el.activeTabIndex);
       });
     }

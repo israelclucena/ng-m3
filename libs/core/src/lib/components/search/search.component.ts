@@ -55,6 +55,7 @@ export interface SearchResult {
           [placeholder]="placeholder()"
           [value]="query()"
           (input)="onInput($event)"
+          (select)="$event.stopPropagation()"
           (focus)="onFocus()"
           (blur)="onBlur()"
           (keydown)="onKeydown($event)"
@@ -116,7 +117,10 @@ export class SearchComponent {
   /** Emitted with the search query after debounce */
   // eslint-disable-next-line @angular-eslint/no-output-native -- `search` é API pública; renomear quebra quem já usa `(search)`
   search = output<string>();
-  /** Emitted when a result is selected */
+  /**
+   * Emitted when a result is selected. The inner input's native `select`
+   * (text selection) is stopped in the template so it never reaches the host.
+   */
   // eslint-disable-next-line @angular-eslint/no-output-native -- `select` é API pública; renomear quebra quem já usa `(select)`
   select = output<SearchResult>();
 
