@@ -84,7 +84,12 @@ export class ChipComponent {
     return c.join(' ');
   });
 
+  /**
+   * Chamado a partir do `click`: `md-filter-chip` alterna `.selected` antes de
+   * redisparar o clique (mouse, Enter ou Espaço) e não tem evento de seleção.
+   */
   onSelected(e: Event): void {
+    if (this.disabled()) return;
     const target = e.target as HTMLElement & { selected?: boolean };
     this.selectedChange.emit(target.selected ?? false);
   }
