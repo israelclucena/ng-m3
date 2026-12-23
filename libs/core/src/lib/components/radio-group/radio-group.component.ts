@@ -2,8 +2,10 @@ import {
   CUSTOM_ELEMENTS_SCHEMA,
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   ViewEncapsulation,
   computed,
+  inject,
   input,
   model,
   output,
@@ -44,8 +46,13 @@ let nextRadioGroupId = 0;
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class RadioGroupComponent {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
   /** Shared by every projected `iu-radio`'s `md-radio[name]` for native grouping. */
   readonly name = `iu-radio-group-${++nextRadioGroupId}`;
+
+  /** Id da mensagem de erro, apontada pelo `aria-describedby` do grupo. */
+  protected readonly errorId = `${this.name}-error`;
 
   // --- Inputs ---
   ariaLabel = input<string>('');
@@ -71,5 +78,16 @@ export class RadioGroupComponent {
   /** Called by a projected `iu-radio` on blur, to mark the field as touched. */
   markTouched(): void {
     this.touch.emit();
+  }
+
+  /**
+   * Leva o foco à opção marcada ou, sem nenhuma, à primeira habilitada — usado
+   * pelo Signal Forms (`focusBoundControl()`).
+   */
+  focus(options?: FocusOptions): void {
+    const radios = Array.from(
+      this.host.nativeElement.querySelectorAll<HTMLElement & { checked: boolean; disabled: boolean }>('md-radio'),
+    ).filter((radio) => !radio.disabled);
+    (radios.find((radio) => radio.checked) ?? radios[0])?.focus(options);
   }
 }

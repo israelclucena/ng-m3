@@ -13,6 +13,7 @@ import {
   viewChild,
 } from '@angular/core';
 import type { ValidationError } from '@angular/forms/signals';
+import { linkErrorToControl } from '../../utils/control-error';
 
 /**
  * IU Slider — Angular wrapper over @material/web md-slider.
@@ -101,6 +102,15 @@ export class SliderComponent implements AfterViewInit {
   showError = computed(() => this.touched() && this.invalid());
   firstErrorMessage = computed(() => this.errors()[0]?.message ?? '');
 
+  constructor() {
+    linkErrorToControl({
+      host: this.sliderRef,
+      control: 'input',
+      invalid: this.showError,
+      message: this.firstErrorMessage,
+    });
+  }
+
   ngAfterViewInit(): void {
     const el = this.sliderRef()?.nativeElement;
     if (!el) return;
@@ -127,5 +137,14 @@ export class SliderComponent implements AfterViewInit {
         this.input.emit(el.value);
       }
     });
+  }
+
+  onBlur(): void {
+    this.touch.emit();
+  }
+
+  /** Leva o foco ao controle — usado pelo Signal Forms (`focusBoundControl()`). */
+  focus(options?: FocusOptions): void {
+    this.sliderRef()?.nativeElement.focus(options);
   }
 }

@@ -27,8 +27,8 @@ const meta: Meta<InputComponent> = {
     },
     label:        { control: 'text' },
     placeholder:  { control: 'text' },
-    hint:         { control: 'text' },
-    errorMessage: { control: 'text' },
+    supportingText: { control: 'text' },
+    errorText:    { control: 'text' },
     disabled:     { control: 'boolean' },
     required:     { control: 'boolean' },
     fullWidth:    { control: 'boolean' },
@@ -66,14 +66,14 @@ export const WithPrefixIcon: Story = {
 
 // --- With Hint ---
 export const WithHint: Story = {
-  args: { label: 'Telefone', placeholder: '+351 9XX XXX XXX', hint: 'Formato internacional', type: 'tel', variant: 'outlined' },
-  render: (args) => ({ props: args, template: `<iu-input [label]="label" [placeholder]="placeholder" [hint]="hint" [type]="type" />` }),
+  args: { label: 'Telefone', placeholder: '+351 9XX XXX XXX', supportingText: 'Formato internacional', type: 'tel', variant: 'outlined' },
+  render: (args) => ({ props: args, template: `<iu-input [label]="label" [placeholder]="placeholder" [supportingText]="supportingText" [type]="type" />` }),
 };
 
 // --- Error State ---
 export const Error: Story = {
-  args: { label: 'Email', placeholder: 'email@exemplo.com', errorMessage: 'Email inválido', type: 'email', variant: 'outlined' },
-  render: (args) => ({ props: args, template: `<iu-input [label]="label" [placeholder]="placeholder" [errorMessage]="errorMessage" [type]="type" />` }),
+  args: { label: 'Email', placeholder: 'email@exemplo.com', errorText: 'Email inválido', type: 'email', variant: 'outlined' },
+  render: (args) => ({ props: args, template: `<iu-input [label]="label" [placeholder]="placeholder" [errorText]="errorText" [type]="type" />` }),
 };
 
 // --- Disabled ---
@@ -107,7 +107,7 @@ export const Playground: Story = {
     placeholder: 'Digite algo...',
     variant: 'outlined',
     type: 'text',
-    hint: 'Texto de apoio',
+    supportingText: 'Texto de apoio',
     disabled: false,
     required: false,
     fullWidth: false,
@@ -121,7 +121,7 @@ export const Playground: Story = {
           [placeholder]="placeholder"
           [variant]="variant"
           [type]="type"
-          [hint]="hint"
+          [supportingText]="supportingText"
           [disabled]="disabled"
           [required]="required"
           [fullWidth]="fullWidth"

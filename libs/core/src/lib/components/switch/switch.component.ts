@@ -7,12 +7,13 @@ import {
   ViewEncapsulation,
   computed,
   effect,
-  inject,
   input,
   model,
   output,
+  viewChild,
 } from '@angular/core';
 import type { ValidationError } from '@angular/forms/signals';
+import { linkErrorToControl } from '../../utils/control-error';
 
 /**
  * IU Switch — Angular wrapper over @material/web md-switch.
@@ -38,7 +39,7 @@ import type { ValidationError } from '@angular/forms/signals';
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class SwitchComponent {
-  private readonly el = inject(ElementRef<HTMLElement>);
+  private readonly control = viewChild<ElementRef<HTMLElement>>('control');
 
   // --- Inputs ---
   /** @deprecated use [formField] or [checked] — kept for backward compat. */
@@ -46,6 +47,7 @@ export class SwitchComponent {
   disabled = input<boolean>(false);
   icons = input<boolean>(false);
   label = input<string>('');
+  /** Accessible name; defaults to `label`. */
   ariaLabel = input<string>('');
 
   // --- FormCheckboxControl contract ---
@@ -64,6 +66,12 @@ export class SwitchComponent {
   firstErrorMessage = computed(() => this.errors()[0]?.message ?? '');
 
   constructor() {
+    linkErrorToControl({
+      host: this.control,
+      control: 'input',
+      invalid: this.showError,
+      message: this.firstErrorMessage,
+    });
     effect(() => {
       const legacy = this.selected();
       if (legacy !== undefined) this.checked.set(legacy);
@@ -80,5 +88,10 @@ export class SwitchComponent {
 
   onBlur(): void {
     this.touch.emit();
+  }
+
+  /** Leva o foco ao controle — usado pelo Signal Forms (`focusBoundControl()`). */
+  focus(options?: FocusOptions): void {
+    this.control()?.nativeElement.focus(options);
   }
 }

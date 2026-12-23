@@ -43,6 +43,20 @@ describe('InputComponent', () => {
     expect(component.hasError()).toBe(true);
   });
 
+  it('errorText wins over the deprecated errorMessage', () => {
+    fixture.componentRef.setInput('errorMessage', 'antiga');
+    expect(component.effectiveErrorText()).toBe('antiga');
+    fixture.componentRef.setInput('errorText', 'nova');
+    expect(component.effectiveErrorText()).toBe('nova');
+  });
+
+  it('supportingText wins over the deprecated hint', () => {
+    fixture.componentRef.setInput('hint', 'antiga');
+    expect(component.effectiveSupportingText()).toBe('antiga');
+    fixture.componentRef.setInput('supportingText', 'nova');
+    expect(component.effectiveSupportingText()).toBe('nova');
+  });
+
   it('hasPrefix reflects prefixIcon', () => {
     expect(component.hasPrefix()).toBe(false);
     fixture.componentRef.setInput('prefixIcon', 'search');

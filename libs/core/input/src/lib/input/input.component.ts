@@ -14,6 +14,7 @@ import {
   output,
   signal,
 } from '@angular/core';
+import type { ValidationError } from '@angular/forms/signals';
 
 export type InputVariant = 'outlined' | 'filled';
 export type InputType = 'text' | 'password' | 'email' | 'number' | 'search' | 'tel';
@@ -23,6 +24,14 @@ export type InputType = 'text' | 'password' | 'email' | 'number' | 'search' | 't
  *
  * Uses md-outlined-text-field (default) and md-filled-text-field.
  * Same pattern as ButtonComponent: @switch on variant.
+ *
+ * Usage:
+ *   <iu-input label="Nome" [formField]="f.nome"></iu-input>
+ *   <iu-input label="Nome" [(value)]="nome" errorText="Obrigatório"></iu-input>
+ *
+ * Implements Signal Forms' `FormValueControl<string>` contract: once the bound
+ * field is touched+invalid, its first error message is shown automatically.
+ * `errorText` keeps working standalone and wins over the field's message.
  */
 @Component({
   selector: 'iu-input',
@@ -36,15 +45,23 @@ export type InputType = 'text' | 'password' | 'email' | 'number' | 'search' | 't
 export class InputComponent {
   // --- Native field ref (Signal Forms `FormUiControl.focus` contract) ---
   @ViewChild('field', { read: ElementRef })
-  private readonly fieldRef?: ElementRef<HTMLElement & { focus(): void }>;
+  private readonly fieldRef?: ElementRef<HTMLElement>;
 
   // --- Inputs ---
   variant = input<InputVariant>('outlined');
   type = input<InputType>('text');
   label = input<string>('');
   placeholder = input<string>('');
+  /** Supporting text shown below the field. */
+  supportingText = input<string>('');
+  /** @deprecated use `supportingText`. */
   hint = input<string>('');
+  /** Error text shown below the field (overrides the bound field's error). */
+  errorText = input<string>('');
+  /** @deprecated use `errorText`; with `[formField]` the message is automatic. */
   errorMessage = input<string>('');
+  /** Accessible name when there is no visible `label`. */
+  ariaLabel = input<string>('');
   disabled = input<boolean>(false);
   required = input<boolean>(false);
   fullWidth = input<boolean>(false);
@@ -52,8 +69,12 @@ export class InputComponent {
   suffixIcon = input<string>('');
   autocomplete = input<string>('');
 
-  // --- Two-way binding ---
+  // --- FormValueControl contract ---
   value = model<string>('');
+  touched = input<boolean>(false);
+  invalid = input<boolean>(false);
+  errors = input<readonly ValidationError.WithOptionalFieldTree[]>([]);
+  touch = output<void>();
 
   // --- Outputs ---
   focused = output<FocusEvent>();
@@ -64,7 +85,17 @@ export class InputComponent {
   showPassword = signal(false);
 
   // --- Computed ---
-  hasError = computed(() => !!this.errorMessage());
+  private readonly fieldInvalid = computed(() => this.touched() && this.invalid());
+
+  effectiveErrorText = computed(
+    () =>
+      this.errorText() ||
+      this.errorMessage() ||
+      (this.fieldInvalid() ? this.errors()[0]?.message ?? '' : ''),
+  );
+  effectiveSupportingText = computed(() => this.supportingText() || this.hint());
+  /** Also true when the field is invalid but its error carries no message. */
+  hasError = computed(() => !!this.effectiveErrorText() || this.fieldInvalid());
   hasPrefix = computed(() => !!this.prefixIcon());
   hasSuffix = computed(() => !!this.suffixIcon() || this.type() === 'password');
 
@@ -89,6 +120,7 @@ export class InputComponent {
 
   onBlur(e: FocusEvent): void {
     this.blurred.emit(e);
+    this.touch.emit();
   }
 
   onInput(e: Event): void {
@@ -110,7 +142,7 @@ export class InputComponent {
    * `FormUiControl` contract so a field bound via `[formField]` can be
    * focused programmatically (e.g. move focus to the first invalid field).
    */
-  focus(): void {
-    this.fieldRef?.nativeElement.focus();
+  focus(options?: FocusOptions): void {
+    this.fieldRef?.nativeElement.focus(options);
   }
 }
