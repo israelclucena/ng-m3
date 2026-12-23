@@ -104,6 +104,7 @@ async function main() {
     detached: true,
     stdio: 'ignore',
   });
+  let browserParaFechar;
 
   try {
     const up = await aguardarServidor(`http://localhost:${PORT}${ROUTE}`);
@@ -111,6 +112,7 @@ async function main() {
 
     const { chromium } = await import('@playwright/test');
     const browser = await chromium.launch();
+    browserParaFechar = browser;
     const context = await browser.newContext();
     const page = await context.newPage();
     await page.goto(`http://localhost:${PORT}${ROUTE}`, { waitUntil: 'networkidle' });
@@ -293,6 +295,12 @@ async function main() {
     console.error('FALHOU (erro inesperado):', err);
     process.exitCode = 1;
   } finally {
+    // O browser nunca era fechado quando um passo lançava (só o `await
+    // browser.close()` no fim do caminho feliz, dentro do try) — o
+    // processo ficava pendurado (zero-serving) em qualquer falha.
+    if (browserParaFechar) {
+      await browserParaFechar.close().catch(() => {});
+    }
     matarServidor(serverProc);
     try {
       execSync(`pkill -9 -f "nx serve demo --port ${PORT}"`, { stdio: 'ignore' });
