@@ -243,8 +243,12 @@ async function main() {
     await page.click('text=Sucesso');
     await page.click('button[type="submit"]');
     await page.waitForTimeout(900);
-    const telaSucesso = await page.locator('text=Cadastro enviado!').count();
-    if (telaSucesso === 0) falhas.push('envio simulado "sucesso": tela de sucesso não apareceu depois do erro');
+    // Escopado a role=status — a caixa "Código" embaixo sempre mostra o
+    // texto "Cadastro enviado!" como trecho copiável, então um `text=`
+    // solto passa mesmo com o formulário quebrado (achava o snippet,
+    // nunca a tela de sucesso real).
+    const telaSucesso = await page.getByRole('status').filter({ hasText: 'Cadastro enviado!' }).count();
+    if (telaSucesso === 0) falhas.push('envio simulado "sucesso": tela de sucesso (role=status) não apareceu depois do erro');
 
     // ── 8. axe nos 2 temas ─────────────────────────────────────────────
     const claro = await rodarAxe(page, 'light');
