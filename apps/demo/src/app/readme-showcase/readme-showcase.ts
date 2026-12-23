@@ -81,7 +81,7 @@ export const README_SHOWCASE_ITEMS: readonly ReadmeShowcaseItem[] = [
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './readme-showcase.html',
   styleUrl: './readme-showcase.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ReadmeShowcaseComponent {
   readonly items = README_SHOWCASE_ITEMS;

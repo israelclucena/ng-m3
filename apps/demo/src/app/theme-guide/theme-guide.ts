@@ -29,7 +29,7 @@ const MODE_LABEL: Record<ThemeMode, string> = {
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './theme-guide.html',
   styleUrl: './theme-guide.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ThemeGuideComponent {
   readonly theme = inject(ThemeService);

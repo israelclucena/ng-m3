@@ -107,7 +107,8 @@ describe('PainelExemploComponent', () => {
 
     const botao = Array.from(host.querySelectorAll('button')).find((b) =>
       b.textContent?.includes('Copiar código'),
-    )!;
+    );
+    if (!botao) throw new Error('botão "Copiar código" não encontrado');
     botao.click();
     await Promise.resolve();
     fixture.detectChanges();

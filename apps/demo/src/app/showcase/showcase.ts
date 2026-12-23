@@ -147,7 +147,7 @@ export const SHOWCASE_ITEMS: readonly ShowcaseItem[] = [
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './showcase.html',
   styleUrl: './showcase.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ShowcaseComponent {
   private readonly document = inject(DOCUMENT);
@@ -193,7 +193,7 @@ export class ShowcaseComponent {
     return 'Nenhum componente encontrado com os filtros selecionados.';
   });
 
-  showDialog = false;
+  readonly showDialog = signal(false);
 
   constructor() {
     this.restoreBuscaEFiltrosDaUrl();

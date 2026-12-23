@@ -54,7 +54,7 @@ const INSTALL_COMMAND = 'npm install ng-m3 @material/web';
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './home.html',
   styleUrl: './home.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent {
   protected readonly exemplos = EXEMPLOS;
