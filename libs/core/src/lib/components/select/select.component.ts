@@ -8,8 +8,10 @@ import {
   ViewEncapsulation,
   computed,
   input,
+  model,
   output,
 } from '@angular/core';
+import type { ValidationError } from '@angular/forms/signals';
 
 export type SelectVariant = 'outlined' | 'filled';
 
@@ -21,6 +23,12 @@ export type SelectVariant = 'outlined' | 'filled';
  *     <md-select-option value="pt"><div slot="headline">Portugal</div></md-select-option>
  *     <md-select-option value="br"><div slot="headline">Brasil</div></md-select-option>
  *   </iu-select>
+ *
+ *   <iu-select [formField]="f.pais" label="País">...</iu-select>
+ *
+ * Implements Signal Forms' `FormValueControl<string>` contract: `value` is a
+ * `model()`. `errorText` keeps working standalone; when unset and the field
+ * is touched+invalid, the first bound error message is shown automatically.
  */
 @Component({
   selector: 'iu-select',
@@ -45,11 +53,18 @@ export class SelectComponent {
   /** Required field */
   required = input<boolean>(false);
 
-  /** Error text shown below the select */
+  /** Error text shown below the select (overrides the bound field's error) */
   errorText = input<string>('');
 
   /** Supporting text shown below the select */
   supportingText = input<string>('');
+
+  // --- FormValueControl contract ---
+  value = model<string>('');
+  touched = input<boolean>(false);
+  invalid = input<boolean>(false);
+  errors = input<readonly ValidationError.WithOptionalFieldTree[]>([]);
+  touch = output<void>();
 
   // --- Outputs ---
   // eslint-disable-next-line @angular-eslint/no-output-native -- `change` é API pública; renomear quebra quem já usa `(change)`
@@ -58,18 +73,28 @@ export class SelectComponent {
   input = output<Event>();
 
   // --- Derived ---
+  effectiveErrorText = computed(
+    () => this.errorText() || (this.touched() && this.invalid() ? this.errors()[0]?.message ?? '' : ''),
+  );
+
   hostClass = computed(() => {
     const c = ['iu-select', `iu-select--${this.variant()}`];
     if (this.disabled()) c.push('iu-select--disabled');
-    if (this.errorText()) c.push('iu-select--error');
+    if (this.effectiveErrorText()) c.push('iu-select--error');
     return c.join(' ');
   });
 
   onChange(e: Event): void {
+    const target = e.target as (HTMLElement & { value?: string }) | null;
+    if (target && typeof target.value === 'string') this.value.set(target.value);
     this.change.emit(e);
   }
 
   onInput(e: Event): void {
     this.input.emit(e);
+  }
+
+  onBlur(): void {
+    this.touch.emit();
   }
 }

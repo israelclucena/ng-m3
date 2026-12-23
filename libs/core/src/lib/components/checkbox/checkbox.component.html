@@ -5,8 +5,12 @@
     [disabled]="disabled()"
     [attr.aria-label]="ariaLabel() || null"
     (change)="onChange($event)"
+    (blur)="onBlur()"
   ></md-checkbox>
   @if (label()) {
     <span class="iu-checkbox__label">{{ label() }}</span>
   }
 </label>
+@if (showError()) {
+  <span class="iu-checkbox__error" role="alert">{{ firstErrorMessage() }}</span>
+}

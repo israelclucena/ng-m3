@@ -3,10 +3,14 @@
     <span class="iu-switch__label">{{ label() }}</span>
   }
   <md-switch
-    [selected]="selected()"
+    [selected]="checked()"
     [disabled]="disabled()"
     [icons]="icons()"
     [attr.aria-label]="ariaLabel() || null"
     (change)="onChange($event)"
+    (blur)="onBlur()"
   ></md-switch>
 </label>
+@if (showError()) {
+  <span class="iu-switch__error" role="alert">{{ firstErrorMessage() }}</span>
+}

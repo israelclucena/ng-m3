@@ -29,3 +29,6 @@
     [attr.aria-label]="ariaLabel() || null"
   ></md-slider>
 }
+@if (showError()) {
+  <span class="iu-slider__error" role="alert">{{ firstErrorMessage() }}</span>
+}

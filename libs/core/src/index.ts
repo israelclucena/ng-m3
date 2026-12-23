@@ -28,6 +28,7 @@ export * from './lib/components/divider/divider.component';
 // Sprint 002 — Selection
 export * from './lib/components/checkbox/checkbox.component';
 export * from './lib/components/radio/radio.component';
+export * from './lib/components/radio-group/radio-group.component';
 export * from './lib/components/switch/switch.component';
 
 // Sprint 002 — Actions

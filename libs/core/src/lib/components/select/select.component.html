@@ -6,11 +6,13 @@
       [label]="label()"
       [disabled]="disabled()"
       [required]="required()"
-      [errorText]="errorText()"
+      [errorText]="effectiveErrorText()"
       [supportingText]="supportingText()"
-      [error]="!!errorText()"
+      [error]="!!effectiveErrorText()"
+      [value]="value()"
       (change)="onChange($event)"
       (input)="onInput($event)"
+      (blur)="onBlur()"
     >
       <ng-content />
     </md-filled-select>
@@ -22,11 +24,13 @@
       [label]="label()"
       [disabled]="disabled()"
       [required]="required()"
-      [errorText]="errorText()"
+      [errorText]="effectiveErrorText()"
       [supportingText]="supportingText()"
-      [error]="!!errorText()"
+      [error]="!!effectiveErrorText()"
+      [value]="value()"
       (change)="onChange($event)"
       (input)="onInput($event)"
+      (blur)="onBlur()"
     >
       <ng-content />
     </md-outlined-select>
