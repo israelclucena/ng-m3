@@ -12,7 +12,7 @@ import { InputComponent } from './input.component';
  * `formField` binding silently instead of failing to compile.
  */
 @Component({
-  selector: 'test-host-form-field',
+  selector: 'lib-test-host-form-field',
   standalone: true,
   imports: [FormField, InputComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
