@@ -86,7 +86,7 @@
                     [checked]="paginaTodaSelecionada()"
                     [indeterminate]="paginaIndeterminada()"
                     ariaLabel="Selecionar todos os pedidos desta página"
-                    (change)="toggleTodosPagina()"
+                    (change)="onSelecionarTodosPaginaChange($event)"
                   ></iu-checkbox>
                 </th>
                 @for (col of colunas; track col.chave) {
@@ -118,7 +118,7 @@
                     <iu-checkbox
                       [checked]="linhaSelecionada(pedido)"
                       [ariaLabel]="'Selecionar pedido ' + pedido.id"
-                      (change)="toggleLinha(pedido)"
+                      (change)="onLinhaCheckChange(pedido, $event)"
                     ></iu-checkbox>
                   </td>
                   @for (col of colunas; track col.chave) {

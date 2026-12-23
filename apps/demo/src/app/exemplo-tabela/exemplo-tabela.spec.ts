@@ -122,7 +122,7 @@ describe('ExemploTabelaComponent', () => {
   // ── Seleção e ação em lote ─────────────────────────────────────────────
   it('seleção: marcar uma linha liga a barra de ação em lote', () => {
     const pedido = component['paginaItens']()[0];
-    component['toggleLinha'](pedido);
+    component['onLinhaCheckChange'](pedido, true);
     fixture.detectChanges();
 
     expect(component['temSelecao']()).toBe(true);
@@ -131,19 +131,29 @@ describe('ExemploTabelaComponent', () => {
   });
 
   it('seleção: marcar todos da página liga o checkbox do cabeçalho e desmarcar o indeterminado', () => {
-    for (const p of component['paginaItens']()) component['toggleLinha'](p);
+    for (const p of component['paginaItens']()) component['onLinhaCheckChange'](p, true);
     fixture.detectChanges();
     expect(component['paginaTodaSelecionada']()).toBe(true);
     expect(component['paginaIndeterminada']()).toBe(false);
 
-    component['toggleLinha'](component['paginaItens']()[0]);
+    component['onLinhaCheckChange'](component['paginaItens']()[0], false);
     fixture.detectChanges();
     expect(component['paginaIndeterminada']()).toBe(true);
   });
 
+  it('seleção: 2 eventos "change" seguidos com o mesmo marcado (duplo despacho do browser num form-associated custom element dentro de <label>) não desfazem a marcação', () => {
+    const pedido = component['paginaItens']()[0];
+    component['onLinhaCheckChange'](pedido, true);
+    component['onLinhaCheckChange'](pedido, true);
+    fixture.detectChanges();
+
+    expect(component['linhaSelecionada'](pedido)).toBe(true);
+    expect(component['temSelecao']()).toBe(true);
+  });
+
   it('ação em lote: marcar selecionados como "enviado" atualiza o status e limpa a seleção', () => {
     const alvo = component['pedidos']()[0];
-    component['toggleLinha'](alvo);
+    component['onLinhaCheckChange'](alvo, true);
     fixture.detectChanges();
 
     component['aplicarAcaoLote']('enviado');
