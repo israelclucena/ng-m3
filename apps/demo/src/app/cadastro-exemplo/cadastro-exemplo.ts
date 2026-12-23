@@ -11,6 +11,7 @@ import {
 import { RouterLink } from '@angular/router';
 import {
   FieldTree,
+  FormField,
   disabled,
   email,
   form,
@@ -68,6 +69,7 @@ const INTERESSE_LABELS = [
     ButtonComponent,
     CheckboxComponent,
     ChipSetComponent,
+    FormField,
     InputComponent,
     SelectComponent,
   ],
