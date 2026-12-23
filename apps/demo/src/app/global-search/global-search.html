@@ -1,0 +1,42 @@
+<div class="busca-global" (keydown)="onKeydown($event)">
+  <div class="busca-global__campo-wrap">
+    <span class="busca-global__icone" aria-hidden="true">search</span>
+    <input
+      #campoBusca
+      type="search"
+      class="busca-global__campo"
+      placeholder="Buscar componente ou exemplo..."
+      aria-label="Buscar componente ou exemplo"
+      role="combobox"
+      aria-autocomplete="list"
+      aria-haspopup="listbox"
+      [attr.aria-expanded]="aberto()"
+      [attr.aria-controls]="aberto() ? 'busca-global-listbox' : null"
+      [attr.aria-activedescendant]="activeDescendantId()"
+      [value]="query()"
+      (input)="onQueryChange($any($event.target).value)"
+      (focus)="onFocus()"
+    />
+    <kbd class="busca-global__atalho" aria-hidden="true">/</kbd>
+  </div>
+
+  @if (aberto()) {
+    <ul id="busca-global-listbox" role="listbox" aria-label="Resultados da busca" class="busca-global__lista">
+      @for (item of resultados(); track item.id; let i = $index) {
+        <li
+          [id]="'busca-global-opcao-' + i"
+          role="option"
+          [attr.aria-selected]="i === activeIndex()"
+          class="busca-global__item"
+          [class.busca-global__item--ativo]="i === activeIndex()"
+          (mouseenter)="activeIndex.set(i)"
+          (mousedown)="navegarPara(item)"
+        >
+          <span class="busca-global__item-kind">{{ item.kind === 'pagina' ? 'Página' : 'Componente' }}</span>
+          <span class="busca-global__item-label">{{ item.label }}</span>
+        </li>
+      }
+    </ul>
+    <p class="busca-global__contagem" aria-live="polite">{{ mensagemContagem() }}</p>
+  }
+</div>
