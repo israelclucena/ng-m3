@@ -1,4 +1,4 @@
-<div class="busca-global" (keydown)="onKeydown($event)">
+<div class="busca-global">
   <div class="busca-global__campo-wrap">
     <span class="busca-global__icone" aria-hidden="true">search</span>
     <input
@@ -16,6 +16,7 @@
       [value]="query()"
       (input)="onQueryChange($any($event.target).value)"
       (focus)="onFocus()"
+      (keydown)="onKeydown($event)"
     />
     <kbd class="busca-global__atalho" aria-hidden="true">/</kbd>
   </div>
