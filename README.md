@@ -142,8 +142,14 @@ nível do grupo:
 </iu-radio-group>
 ```
 
-Veja `/exemplo-cadastro` e `/exemplo-formulario-etapas` (select e checkbox
-com `[formField]`) e os testes de integração em
+`disabled`/`min`/`max`/`minLength`/etc. não podem ser bindings no mesmo nó
+que tem `[formField]` (erro `NG8022`) — declare-os no `schema` do `form()`
+(ex.: `min(path.volume, 0)`), não no template; o `FormField` já repassa
+esse valor ao input correspondente do componente.
+
+Veja `/exemplo-cadastro`, `/exemplo-formulario-etapas` e
+`/exemplo-configuracoes` (os 5 controles com `[formField]`: select,
+checkbox, switch, radio-group e slider) e os testes de integração em
 `libs/core/src/lib/components/signal-forms-outros-controles.form-field.spec.ts`.
 
 ### 📐 Layout & Structure
