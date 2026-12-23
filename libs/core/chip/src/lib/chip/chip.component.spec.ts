@@ -121,4 +121,29 @@ describe('ChipComponent', () => {
     component.onSelected(event);
     expect(spy).toHaveBeenCalledWith(false);
   });
+
+  it('clique no filter chip emite selectedChange uma vez, com o estado novo', () => {
+    fixture.componentRef.setInput('variant', 'filter');
+    fixture.detectChanges();
+    const spy = jest.fn();
+    component.selectedChange.subscribe(spy);
+    const el = fixture.nativeElement.querySelector('md-filter-chip') as HTMLElement & { selected: boolean };
+
+    // `md-filter-chip` alterna `.selected` antes de redisparar o clique.
+    for (const estado of [true, false]) {
+      el.selected = estado;
+      el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    }
+    expect(spy.mock.calls).toEqual([[true], [false]]);
+  });
+
+  it('chip desabilitado não emite selectedChange', () => {
+    fixture.componentRef.setInput('variant', 'filter');
+    fixture.componentRef.setInput('disabled', true);
+    fixture.detectChanges();
+    const spy = jest.fn();
+    component.selectedChange.subscribe(spy);
+    fixture.nativeElement.querySelector('md-filter-chip').dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(spy).not.toHaveBeenCalled();
+  });
 });
