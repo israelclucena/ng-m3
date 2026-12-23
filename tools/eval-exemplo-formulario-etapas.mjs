@@ -170,13 +170,23 @@ async function main() {
       if (erroCidade === 0) falhas.push('etapa 2 vazia: mensagem "Cidade é obrigatória." não apareceu visível');
       const aindaEtapa2 = await page.locator('.formulario-etapas-exemplo__etapa h2:has-text("Endereço")').count();
       if (aindaEtapa2 === 0) falhas.push('etapa 2 vazia: avançou mesmo com erro (não ficou em "Endereço")');
+
+      // O <md-outlined-text-field> expõe o rótulo só como atributo (não
+      // como texto filho), então tabAteTexto('Cidade') nunca bate; checamos
+      // o foco do jeito que a etapa 1 já checava para "Nome completo".
+      const focoAposAvancar2 = await page.evaluate(
+        () => document.activeElement?.closest?.('iu-input')?.getAttribute('label') ?? document.activeElement?.tagName ?? null,
+      );
+      if (focoAposAvancar2 !== 'Cidade') {
+        falhas.push(`etapa 2 vazia: foco esperado no campo "Cidade", achei "${focoAposAvancar2}"`);
+      }
     } else {
       falhas.push('teclado: não achei "Avançar" na etapa 2 vazia');
     }
 
     // ── 4. Preencher etapa 2 via teclado (select com setas) e avançar ────
-    const achouCidade = await tabAteTexto(page, 'Cidade', 10);
-    if (!achouCidade) falhas.push('teclado: não achei o campo "Cidade" na etapa 2');
+    // Foco já está em "Cidade" (auto-foco no 1º campo inválido, checado
+    // acima) — digitar direto, sem procurar o campo de novo por texto.
     await page.keyboard.type('Lisboa');
     await page.keyboard.press('Tab'); // → select Estado
     await page.keyboard.press('Enter'); // abre o dropdown
@@ -200,25 +210,35 @@ async function main() {
     }
 
     // ── 5. Voltar preserva os dados das 2 etapas ─────────────────────────
-    await page.click('button:has-text("Voltar")', { timeout: 5000 }).catch(() =>
+    // getByRole (nome acessível), não `button:has-text()`: o texto de
+    // <iu-button> é projetado dentro do shadow DOM do <md-filled-button>/
+    // <md-text-button>, e o seletor CSS `button` (sem atalho de role) não
+    // resolve esse texto distribuído por slot — fica sempre em 0 matches.
+    await page.getByRole('button', { name: 'Voltar' }).click({ timeout: 5000 }).catch(() =>
       falhas.push('voltar: não achei o botão "Voltar" clicável na revisão'),
     );
     await page.waitForTimeout(150);
-    const valorCidade = await page.evaluate(() => {
-      const input = document.querySelector('.formulario-etapas-exemplo__etapa iu-input input');
-      return input?.value ?? null;
-    });
+    // page.evaluate(() => document.querySelector(...)) nunca alcança o
+    // <input> real: ele vive dentro do shadow DOM do <md-outlined-text-field>,
+    // que `document.querySelector` de JS puro não atravessa. O locator do
+    // Playwright atravessa shadow DOM sozinho.
+    const valorCidade = await page
+      .locator('.formulario-etapas-exemplo__etapa iu-input input')
+      .first()
+      .inputValue()
+      .catch(() => null);
     if (valorCidade !== 'Lisboa') {
       falhas.push(`voltar: campo "Cidade" deveria manter "Lisboa", achei "${valorCidade}"`);
     }
-    await page.click('button:has-text("Voltar")', { timeout: 5000 }).catch(() =>
+    await page.getByRole('button', { name: 'Voltar' }).click({ timeout: 5000 }).catch(() =>
       falhas.push('voltar: não achei o 2º botão "Voltar" clicável na etapa 2'),
     );
     await page.waitForTimeout(150);
-    const nomeAposVoltar = await page.evaluate(() => {
-      const inputs = document.querySelectorAll('.formulario-etapas-exemplo__etapa iu-input input');
-      return inputs[0]?.value ?? null;
-    });
+    const nomeAposVoltar = await page
+      .locator('.formulario-etapas-exemplo__etapa iu-input input')
+      .first()
+      .inputValue()
+      .catch(() => null);
     if (nomeAposVoltar !== 'Israel Lucena') {
       falhas.push(`voltar: campo "Nome completo" deveria manter "Israel Lucena", achei "${nomeAposVoltar}"`);
     }
@@ -228,22 +248,25 @@ async function main() {
     }
 
     // ── 6. Avançar de novo até a revisão e enviar — resultado "erro" ────
-    await page.click('button:has-text("Avançar")');
+    await page.getByRole('button', { name: 'Avançar' }).click();
     await page.waitForTimeout(150);
-    await page.click('button:has-text("Avançar")');
+    await page.getByRole('button', { name: 'Avançar' }).click();
     await page.waitForTimeout(150);
     const chegouRevisaoDeNovo = await page.locator('.formulario-etapas-exemplo__etapa h2:has-text("Revisão")').count();
     if (chegouRevisaoDeNovo === 0) falhas.push('voltar+avançar: não chegou de novo na "Revisão" com os dados preservados');
 
     await page.click('text=Erro');
-    await page.click('button[type="submit"]');
+    // Mesmo motivo do getByRole acima: o atributo `type` de <iu-button> não
+    // chega a virar `type="submit"` no <button> nativo dentro do shadow DOM
+    // do <md-filled-button>, então o seletor de atributo nunca casa.
+    await page.getByRole('button', { name: 'Enviar' }).click();
     await page.waitForTimeout(900); // envio simulado (600ms) + margem
     const alertaErro = await page.locator('[role="alert"]:has-text("Não foi possível enviar")').count();
     if (alertaErro === 0) falhas.push('envio simulado "erro": alerta de erro não apareceu');
 
     // ── 7. Tentar de novo com resultado "sucesso" ────────────────────────
     await page.click('text=Sucesso');
-    await page.click('button[type="submit"]');
+    await page.getByRole('button', { name: 'Enviar' }).click();
     await page.waitForTimeout(900);
     // Escopado a role=status — a caixa "Código" embaixo sempre mostra o
     // texto "Cadastro enviado!" como trecho copiável, então um `text=`
