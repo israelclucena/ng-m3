@@ -30,6 +30,7 @@ const ROUTES = [
   '/exemplo-lista/',
   '/exemplo-painel/',
   '/tema-ao-vivo/',
+  '/exemplo-configuracoes/',
 ];
 
 const MIME = {
