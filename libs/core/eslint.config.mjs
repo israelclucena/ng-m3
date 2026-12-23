@@ -12,7 +12,10 @@ export default [
         'error',
         {
           type: 'attribute',
-          prefix: 'lib',
+          // Mesma correção que o component-selector abaixo: a convenção real
+          // da lib é `iu` (israel-ui); `lib` nunca bateu com nenhuma diretiva
+          // existente.
+          prefix: ['iu', 'lib'],
           style: 'camelCase',
         },
       ],

@@ -42,6 +42,7 @@ export class TabsComponent implements AfterViewInit {
   activeTabIndex = input<number>(0);
 
   /** Emits the new active tab index on change */
+  // eslint-disable-next-line @angular-eslint/no-output-native -- `change` é API pública; renomear quebra quem já usa `(change)`
   change = output<number>();
 
   tabsRef = viewChild<ElementRef>('tabsEl');

@@ -501,6 +501,7 @@ export class SignalFormsRosterComponent {
   protected readonly submitted = signal(false);
 
   /** Emits the roster payload when a valid form is submitted. */
+  // eslint-disable-next-line @angular-eslint/no-output-rename -- alias `submitted` é API pública; renomear quebra quem já usa `(submitted)`
   readonly submitted$ = output<SignalFormsRoster>({ alias: 'submitted' });
 
   /** Transient success flag cleared on the next edit-then-submit cycle. */

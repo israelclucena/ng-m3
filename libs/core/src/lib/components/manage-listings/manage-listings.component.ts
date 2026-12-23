@@ -553,6 +553,7 @@ export class ManageListingsComponent {
   readonly edit = output<LandlordListing>();
 
   /** Emits listing to pause. */
+  // eslint-disable-next-line @angular-eslint/no-output-native -- `pause` é API pública; renomear quebra quem já usa `(pause)`
   readonly pause = output<LandlordListing>();
 
   /** Emits listing to re-activate. */

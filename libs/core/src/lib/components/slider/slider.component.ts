@@ -64,9 +64,11 @@ export class SliderComponent implements AfterViewInit {
   valueEnd = input<number>(100);
 
   /** Emits on committed value change */
+  // eslint-disable-next-line @angular-eslint/no-output-native -- `change` é API pública; renomear quebra quem já usa `(change)`
   change = output<number | { start: number; end: number }>();
 
   /** Emits on every input movement */
+  // eslint-disable-next-line @angular-eslint/no-output-native -- `input` é API pública; renomear quebra quem já usa `(input)`
   input = output<number | { start: number; end: number }>();
 
   sliderRef = viewChild<ElementRef>('sliderEl');

@@ -405,9 +405,11 @@ export class GlobalSearchComponent implements OnDestroy {
   // ─── Outputs ────────────────────────────────────────────────────────────────
 
   /** Emitted when the user selects a suggestion from the dropdown */
+  // eslint-disable-next-line @angular-eslint/no-output-native -- `select` é API pública; renomear quebra quem já usa `(select)`
   readonly select = output<GlobalSearchSelectEvent>();
 
   /** Emitted when the user submits a full search (Enter / view-all button) */
+  // eslint-disable-next-line @angular-eslint/no-output-native -- `search` é API pública; renomear quebra quem já usa `(search)`
   readonly search = output<GlobalSearchSubmitEvent>();
 
   // ─── Internal state ─────────────────────────────────────────────────────────

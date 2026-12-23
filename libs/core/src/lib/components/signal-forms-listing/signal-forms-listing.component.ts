@@ -497,6 +497,7 @@ export class SignalFormsListingComponent {
   protected readonly submitted = signal(false);
 
   /** Emits the listing payload when a valid form is submitted. */
+  // eslint-disable-next-line @angular-eslint/no-output-rename -- alias `submitted` é API pública; renomear quebra quem já usa `(submitted)`
   readonly submitted$ = output<SignalFormsListing>({ alias: 'submitted' });
 
   /** Transient success flag cleared on the next edit-then-submit cycle. */

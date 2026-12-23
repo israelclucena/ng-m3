@@ -476,6 +476,7 @@ export class FormBuilderComponent implements OnInit {
   readonly loading = input<boolean>(false);
 
   /** Emits when form is submitted */
+  // eslint-disable-next-line @angular-eslint/no-output-rename -- alias `submitted` é API pública; renomear quebra quem já usa `(submitted)`
   readonly submitted_event = output<FormSubmitEvent>({ alias: 'submitted' });
 
   // ── Internal state (Signals) ──────────────────────────────────────
