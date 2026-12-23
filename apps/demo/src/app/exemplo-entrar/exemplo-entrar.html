@@ -1,0 +1,199 @@
+<div class="exemplo-entrar">
+  <a routerLink="/" class="back-link">&larr; Início</a>
+
+  <h1>Exemplo: entrar na conta</h1>
+  <p class="subtitle">
+    Formulário de login com validação, erro de credencial simulado, bloqueio
+    após 3 tentativas e recuperação de senha em 2 passos — tudo com
+    componentes do <code>ng-m3</code> e sem rede.
+  </p>
+
+  <div class="theme-toggle" role="group" aria-label="Tema da pré-visualização">
+    <button
+      type="button"
+      class="theme-btn"
+      [class.active]="!isDark()"
+      [attr.aria-pressed]="!isDark()"
+      (click)="toggleTheme()"
+    >
+      {{ isDark() ? '🌙 Escuro' : '☀ Claro' }} — alternar
+    </button>
+  </div>
+
+  @switch (paginaId) {
+    @case ('entrar') {
+      <div class="exemplo-entrar__stage">
+        @switch (fase()) {
+          @case ('login') {
+            <form class="exemplo-entrar__form" (submit)="onSubmit($event)" novalidate>
+              <p class="exemplo-entrar__dica">
+                Use <strong>demo&#64;ng-m3.dev</strong> / <strong>ng-m3demo123</strong> para entrar.
+              </p>
+
+              @if (erroCredencial()) {
+                <div class="exemplo-entrar__erro-banner" role="alert">
+                  <span class="material-symbols-outlined">error</span>
+                  E-mail ou senha inválidos. Tentativas restantes: {{ tentativasRestantes() }}.
+                </div>
+              }
+
+              <iu-input
+                #emailInput
+                variant="outlined"
+                label="E-mail"
+                type="email"
+                prefixIcon="mail"
+                autocomplete="username"
+                placeholder="voce@exemplo.com"
+                [formField]="f.email"
+                (blurred)="f.email().markAsTouched()"
+                [errorMessage]="campoComErro(f.email, tentouEnviar) ? primeiroErro(f.email) : ''"
+              ></iu-input>
+
+              <iu-input
+                #senhaInput
+                variant="outlined"
+                label="Senha"
+                type="password"
+                prefixIcon="lock"
+                autocomplete="current-password"
+                placeholder="Sua senha"
+                [formField]="f.senha"
+                (blurred)="f.senha().markAsTouched()"
+                [errorMessage]="campoComErro(f.senha, tentouEnviar) ? primeiroErro(f.senha) : ''"
+              ></iu-input>
+
+              <div class="exemplo-entrar__opcoes">
+                <iu-checkbox
+                  label="Lembrar de mim"
+                  [checked]="lembrarDeMim()"
+                  [disabled]="enviando()"
+                  (change)="lembrarDeMim.set($event)"
+                ></iu-checkbox>
+                <button type="button" class="exemplo-entrar__link" (click)="irParaEsqueciSenha()">
+                  Esqueci a senha
+                </button>
+              </div>
+
+              <div class="exemplo-entrar__acoes">
+                <iu-button
+                  type="submit"
+                  variant="primary"
+                  [label]="enviando() ? 'Entrando…' : 'Entrar'"
+                  [loading]="enviando()"
+                  [disabled]="enviando()"
+                ></iu-button>
+              </div>
+            </form>
+          }
+
+          @case ('bloqueado') {
+            <div class="exemplo-entrar__bloqueado" role="alert">
+              <span class="material-symbols-outlined">lock_clock</span>
+              <h2>Conta bloqueada</h2>
+              <p>
+                Bloqueado após {{ maxTentativas }} tentativas inválidas. Isto é uma
+                simulação — sem rede e sem bloqueio real.
+              </p>
+              <iu-button variant="outlined" label="Reiniciar simulação" (clicked)="reiniciar()"></iu-button>
+            </div>
+          }
+
+          @case ('entrou') {
+            <div class="exemplo-entrar__sucesso" role="status">
+              <span class="material-symbols-outlined">check_circle</span>
+              <h2>Bem-vindo!</h2>
+              <p>
+                Entrou com {{ f.email().value() }}. Este login foi simulado — nenhum
+                dado saiu do navegador.
+              </p>
+              <iu-button variant="outlined" label="Sair" (clicked)="reiniciar()"></iu-button>
+            </div>
+          }
+
+          @case ('esqueci-email') {
+            <form class="exemplo-entrar__form" (submit)="onSubmitRecuperacaoEmail($event)" novalidate>
+              <p class="exemplo-entrar__subtitulo-etapa">Passo 1 de 2 — informe seu e-mail</p>
+
+              <iu-input
+                #recuperacaoEmailInput
+                variant="outlined"
+                label="E-mail"
+                type="email"
+                prefixIcon="mail"
+                autocomplete="email"
+                placeholder="voce@exemplo.com"
+                [formField]="fRecuperacao.email"
+                (blurred)="fRecuperacao.email().markAsTouched()"
+                [errorMessage]="campoComErro(fRecuperacao.email, tentouEnviarRecuperacao) ? primeiroErro(fRecuperacao.email) : ''"
+              ></iu-input>
+
+              <div class="exemplo-entrar__acoes">
+                <iu-button type="submit" variant="primary" label="Enviar código"></iu-button>
+                <iu-button type="button" variant="text" label="Voltar" (clicked)="voltarParaLogin()"></iu-button>
+              </div>
+            </form>
+          }
+
+          @case ('esqueci-nova-senha') {
+            <form class="exemplo-entrar__form" (submit)="onSubmitNovaSenha($event)" novalidate>
+              <p class="exemplo-entrar__subtitulo-etapa">Passo 2 de 2 — defina uma nova senha</p>
+              <p class="exemplo-entrar__dica">
+                Código enviado (simulado) para {{ fRecuperacao.email().value() }}.
+              </p>
+
+              <iu-input
+                #novaSenhaInput
+                variant="outlined"
+                label="Nova senha"
+                type="password"
+                prefixIcon="lock"
+                autocomplete="new-password"
+                placeholder="Mínimo 6 caracteres"
+                [formField]="fNovaSenha.senha"
+                (blurred)="fNovaSenha.senha().markAsTouched()"
+                [errorMessage]="campoComErro(fNovaSenha.senha, tentouEnviarNovaSenha) ? primeiroErro(fNovaSenha.senha) : ''"
+              ></iu-input>
+
+              <div class="exemplo-entrar__acoes">
+                <iu-button
+                  type="submit"
+                  variant="primary"
+                  [label]="enviandoNovaSenha() ? 'Salvando…' : 'Redefinir senha'"
+                  [loading]="enviandoNovaSenha()"
+                  [disabled]="enviandoNovaSenha()"
+                ></iu-button>
+                <iu-button
+                  type="button"
+                  variant="text"
+                  label="Voltar"
+                  [disabled]="enviandoNovaSenha()"
+                  (clicked)="voltarParaEsqueciEmail()"
+                ></iu-button>
+              </div>
+            </form>
+          }
+
+          @case ('esqueci-sucesso') {
+            <div class="exemplo-entrar__sucesso" role="status">
+              <span class="material-symbols-outlined">check_circle</span>
+              <h2>Senha redefinida!</h2>
+              <p>Sua senha foi alterada (simulado). Volte para entrar com a nova senha.</p>
+              <iu-button variant="outlined" label="Voltar para entrar" (clicked)="voltarAoLoginAposRecuperar()"></iu-button>
+            </div>
+          }
+        }
+      </div>
+    }
+  }
+
+  <section class="exemplo-entrar__codigo-box">
+    <h2>Código</h2>
+    <button type="button" class="copy-btn" (click)="copiarCodigo()">
+      {{ copiado() ? 'Copiado!' : 'Copiar código' }}
+    </button>
+    <pre tabindex="0" role="region" aria-label="Código do exemplo, role com scroll horizontal"><code>{{ codigo.code }}</code></pre>
+  </section>
+
+  <p class="visually-hidden" aria-live="polite">{{ copiarAnuncio() }}</p>
+</div>

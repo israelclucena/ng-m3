@@ -51,6 +51,13 @@ const EXEMPLOS: readonly ExemploCard[] = [
     icon: 'checklist_rtl',
   },
   {
+    route: '/exemplo-entrar',
+    titulo: 'Entrar na conta',
+    descricao:
+      'Login com erro de credencial simulado, bloqueio após 3 tentativas e recuperação de senha em 2 passos.',
+    icon: 'login',
+  },
+  {
     route: '/exemplo-tabela',
     titulo: 'Tabela',
     descricao:
