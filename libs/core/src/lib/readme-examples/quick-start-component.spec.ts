@@ -20,13 +20,9 @@ import { ButtonComponent, CardComponent, DataTableComponent } from 'ng-m3';
     <iu-card>
       <h2>Welcome to Israel UI</h2>
 
-      <iu-button variant="primary" (clicked)="onAction()">
-        Get Started
-      </iu-button>
+      <iu-button variant="primary" label="Get Started" (clicked)="onAction()" />
 
-      <iu-button variant="outlined">
-        Learn More
-      </iu-button>
+      <iu-button variant="outlined" label="Learn More" />
     </iu-card>
   `
 })
