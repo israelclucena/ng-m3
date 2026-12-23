@@ -75,4 +75,16 @@ export const appRoutes: Route[] = [
       ),
     title: 'Exemplo: painel — ng-m3',
   },
+  // Tela de preferências (interruptor, grupo de opções, seletor, controle
+  // deslizante, campo de texto) feita só com componentes do ng-m3 —
+  // salvar/descartar com aviso de alterações não salvas, estado guardado
+  // no navegador e "Voltar ao padrão".
+  {
+    path: 'exemplo-configuracoes',
+    loadComponent: () =>
+      import('./configuracoes-exemplo/configuracoes-exemplo').then(
+        (m) => m.ConfiguracoesExemploComponent,
+      ),
+    title: 'Exemplo: configurações — ng-m3',
+  },
 ];

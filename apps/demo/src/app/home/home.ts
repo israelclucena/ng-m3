@@ -37,6 +37,13 @@ const EXEMPLOS: readonly ExemploCard[] = [
     icon: 'dashboard',
   },
   {
+    route: '/exemplo-configuracoes',
+    titulo: 'Configurações',
+    descricao:
+      'Interruptor, grupo de opções, seletor, controle deslizante e campo de texto — salvar/descartar com aviso de alterações não salvas.',
+    icon: 'tune',
+  },
+  {
     route: '/showcase',
     titulo: 'Vitrine de componentes',
     descricao:

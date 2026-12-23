@@ -1,0 +1,129 @@
+<div class="configuracoes-exemplo">
+  <a routerLink="/" class="back-link">&larr; Início</a>
+
+  <h1>Exemplo: configurações</h1>
+  <p class="subtitle">
+    Tela de preferências completa — interruptor, grupo de opções, seletor,
+    controle deslizante e campo de texto — feita só com componentes do
+    <code>ng-m3</code>. Salvar/descartar com aviso de alterações não salvas;
+    o estado fica guardado no navegador.
+  </p>
+
+  <div class="theme-toggle" role="group" aria-label="Tema da pré-visualização">
+    <button
+      type="button"
+      class="theme-btn"
+      [class.active]="!isDark()"
+      [attr.aria-pressed]="!isDark()"
+      (click)="toggleTheme()"
+    >
+      {{ isDark() ? '🌙 Escuro' : '☀ Claro' }} — alternar
+    </button>
+  </div>
+
+  @switch (paginaId) {
+    @case ('configuracoes') {
+      <div class="configuracoes-exemplo__stage">
+        <div class="configuracoes-exemplo__topo-acoes">
+          <iu-button
+            variant="outlined"
+            label="Voltar ao padrão"
+            (clicked)="voltarPadrao()"
+          ></iu-button>
+        </div>
+
+        <iu-card variant="outlined" title="Notificações" [fullWidth]="true">
+          <div class="configuracoes-exemplo__campo">
+            <iu-switch
+              label="Notificações por email"
+              [selected]="draft().notificacoesEmail"
+              (change)="atualizarNotificacoesEmail($event)"
+            ></iu-switch>
+          </div>
+          <div class="configuracoes-exemplo__campo">
+            <iu-switch
+              label="Notificações push"
+              [selected]="draft().notificacoesPush"
+              (change)="atualizarNotificacoesPush($event)"
+            ></iu-switch>
+          </div>
+        </iu-card>
+
+        <iu-card variant="outlined" title="Tema" [fullWidth]="true">
+          <div class="configuracoes-exemplo__radio-grupo" role="radiogroup" aria-labelledby="config-tema-label">
+            <span class="visually-hidden" id="config-tema-label">Tema da interface</span>
+            @for (opcao of temaOpcoes; track opcao.value) {
+              <iu-radio
+                name="configuracoes-exemplo-tema"
+                [value]="opcao.value"
+                [label]="opcao.label"
+                [checked]="draft().tema === opcao.value"
+                (change)="atualizarTema($event)"
+              ></iu-radio>
+            }
+          </div>
+        </iu-card>
+
+        <iu-card variant="outlined" title="Idioma" [fullWidth]="true">
+          <iu-select
+            variant="outlined"
+            label="Idioma da interface"
+            (change)="atualizarIdioma($event)"
+          >
+            @for (opcao of idiomaOpcoes; track opcao.value) {
+              <md-select-option [value]="opcao.value" [selected]="opcao.value === draft().idioma"><div slot="headline">{{ opcao.label }}</div></md-select-option>
+            }
+          </iu-select>
+        </iu-card>
+
+        <iu-card variant="outlined" title="Volume de alertas" [fullWidth]="true">
+          <div class="configuracoes-exemplo__campo">
+            <iu-slider
+              [value]="draft().volumeAlertas"
+              [min]="0"
+              [max]="100"
+              [step]="5"
+              [labeled]="true"
+              ariaLabel="Volume de alertas"
+              (change)="atualizarVolume($event)"
+            ></iu-slider>
+            <span class="configuracoes-exemplo__valor-slider">{{ draft().volumeAlertas }}%</span>
+          </div>
+        </iu-card>
+
+        <iu-card variant="outlined" title="Perfil" [fullWidth]="true">
+          <iu-input
+            variant="outlined"
+            label="Nome de exibição"
+            placeholder="Como você quer aparecer"
+            [value]="draft().nomeExibicao"
+            (valueChange)="atualizarNome($event)"
+          ></iu-input>
+        </iu-card>
+
+        @if (alterado()) {
+          <div class="configuracoes-exemplo__aviso" role="status">
+            <span class="material-symbols-outlined" aria-hidden="true">info</span>
+            <p>Você tem alterações não salvas.</p>
+            <div class="configuracoes-exemplo__aviso-acoes">
+              <iu-button variant="primary" label="Salvar" (clicked)="salvar()"></iu-button>
+              <iu-button variant="text" label="Descartar" (clicked)="descartar()"></iu-button>
+            </div>
+          </div>
+        }
+
+        <p class="visually-hidden" aria-live="polite">{{ statusAnuncio() }}</p>
+      </div>
+    }
+  }
+
+  <section class="configuracoes-exemplo__codigo-box">
+    <h2>Código</h2>
+    <button type="button" class="copy-btn" (click)="copiarCodigo()">
+      {{ copiado() ? 'Copiado!' : 'Copiar código' }}
+    </button>
+    <pre tabindex="0" role="region" aria-label="Código do exemplo, role com scroll horizontal"><code>{{ codigo.code }}</code></pre>
+  </section>
+
+  <p class="visually-hidden" aria-live="polite">{{ copiarAnuncio() }}</p>
+</div>

@@ -30,13 +30,14 @@ describe('HomeComponent', () => {
     );
   });
 
-  it('tem um cartão com link para cada um dos 3 exemplos + vitrine', () => {
+  it('tem um cartão com link para cada um dos 4 exemplos + vitrine', () => {
     const links = Array.from(
       host.querySelectorAll<HTMLAnchorElement>('a[href]'),
     ).map((a) => a.getAttribute('href'));
     expect(links).toContain('/exemplo-cadastro');
     expect(links).toContain('/exemplo-lista');
     expect(links).toContain('/exemplo-painel');
+    expect(links).toContain('/exemplo-configuracoes');
     expect(links).toContain('/showcase');
   });
 
