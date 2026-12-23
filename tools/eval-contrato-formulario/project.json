@@ -1,0 +1,24 @@
+{
+  "name": "eval-contrato-formulario",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "tools/eval-contrato-formulario",
+  "tags": [],
+  "targets": {
+    "bundle": {
+      "executor": "@angular/build:application",
+      "dependsOn": [],
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/eval-contrato-formulario",
+        "browser": "tools/eval-contrato-formulario/main.ts",
+        "index": "apps/demo/src/index.html",
+        "tsConfig": "tools/eval-contrato-formulario/tsconfig.json",
+        "inlineStyleLanguage": "scss",
+        "styles": ["apps/demo/src/styles.scss"],
+        "optimization": false,
+        "extractLicenses": false
+      }
+    }
+  }
+}
