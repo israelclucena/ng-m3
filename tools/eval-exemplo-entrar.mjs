@@ -71,6 +71,27 @@ async function rodarAxe(page, tema) {
   return { graves, total: results.violations.length };
 }
 
+/**
+ * Roda axe nos 2 temas na fase atual (deixa o tema de volta em 'light' ao
+ * sair, mesmo padrão do resto do fluxo) e empurra qualquer violação grave
+ * pra `falhas` já identificada pela fase — cada `@switch (fase())` tem um
+ * DOM diferente, então um axe só no fim (fase 'login') nunca escaneia
+ * 'bloqueado'/'entrou'/'esqueci-sucesso'.
+ */
+async function checarAxeNaFase(page, fase, falhas) {
+  const claro = await rodarAxe(page, 'light');
+  const escuro = await rodarAxe(page, 'dark');
+  for (const v of claro.graves) {
+    falhas.push(`axe (${fase}, claro): ${v.impact} ${v.id} — ${v.help}`);
+    for (const n of v.nodes) console.error(`    node: ${n.html.slice(0, 200)} | ${n.failureSummary}`);
+  }
+  for (const v of escuro.graves) {
+    falhas.push(`axe (${fase}, escuro): ${v.impact} ${v.id} — ${v.help}`);
+    for (const n of v.nodes) console.error(`    node: ${n.html.slice(0, 200)} | ${n.failureSummary}`);
+  }
+  await page.evaluate(() => document.documentElement.classList.remove('dark-theme'));
+}
+
 async function focusedLabel(page) {
   return page.evaluate(
     () => document.activeElement?.closest?.('iu-input')?.getAttribute('label') ?? document.activeElement?.tagName ?? null,
@@ -146,6 +167,10 @@ async function main() {
     const bloqueado = await page.locator('[role="alert"]:has-text("Conta bloqueada")').count();
     if (bloqueado === 0) falhas.push('3ª tentativa inválida: não bloqueou a conta');
 
+    // axe na tela de bloqueio (não passa pelo login no fim, então só é
+    // escaneada aqui) — nos 2 temas.
+    await checarAxeNaFase(page, 'bloqueado', falhas);
+
     // ── 4. Reiniciar simulação → volta ao login ──────────────────────────
     await page.getByRole('button', { name: 'Reiniciar simulação' }).click();
     await page.waitForTimeout(200);
@@ -159,6 +184,9 @@ async function main() {
     await page.waitForTimeout(800);
     const sucessoLogin = await page.getByRole('status').filter({ hasText: 'Bem-vindo!' }).count();
     if (sucessoLogin === 0) falhas.push('credencial válida: tela "Bem-vindo!" (role=status) não apareceu');
+
+    // axe na tela de sucesso do login — nos 2 temas.
+    await checarAxeNaFase(page, 'entrou', falhas);
 
     await page.getByRole('button', { name: 'Sair' }).click();
     await page.waitForTimeout(200);
@@ -189,22 +217,17 @@ async function main() {
     const sucessoRecuperacao = await page.getByRole('status').filter({ hasText: 'Senha redefinida!' }).count();
     if (sucessoRecuperacao === 0) falhas.push('recuperar senha: tela "Senha redefinida!" (role=status) não apareceu');
 
+    // axe na tela de sucesso da recuperação de senha — nos 2 temas.
+    await checarAxeNaFase(page, 'esqueci-sucesso', falhas);
+
     await page.getByRole('button', { name: 'Voltar para entrar' }).click();
     await page.waitForTimeout(150);
     const voltouAoLoginFinal = await page.locator('.exemplo-entrar__form').count();
     if (voltouAoLoginFinal === 0) falhas.push('"Voltar para entrar": não voltou ao formulário de login');
 
-    // ── 7. axe nos 2 temas ───────────────────────────────────────────────
-    const claro = await rodarAxe(page, 'light');
-    const escuro = await rodarAxe(page, 'dark');
-    for (const v of claro.graves) {
-      falhas.push(`axe (claro): ${v.impact} ${v.id} — ${v.help}`);
-      for (const n of v.nodes) console.error(`    node: ${n.html.slice(0, 200)} | ${n.failureSummary}`);
-    }
-    for (const v of escuro.graves) {
-      falhas.push(`axe (escuro): ${v.impact} ${v.id} — ${v.help}`);
-      for (const n of v.nodes) console.error(`    node: ${n.html.slice(0, 200)} | ${n.failureSummary}`);
-    }
+    // ── 7. axe nos 2 temas, na fase 'login' (as fases 'bloqueado', 'entrou'
+    // e 'esqueci-sucesso' já foram escaneadas logo ao chegar nelas acima) ──
+    await checarAxeNaFase(page, 'login', falhas);
 
     // ── 8. 360px sem overflow horizontal ─────────────────────────────────
     await page.setViewportSize({ width: 360, height: 800 });
@@ -225,8 +248,8 @@ async function main() {
     console.log(`bloqueio após 3 tentativas: ${falhas.some((f) => f.includes('bloque')) ? 'FALHOU' : 'OK'}`);
     console.log(`entrar com sucesso: ${falhas.some((f) => f.includes('credencial válida')) ? 'FALHOU' : 'OK'}`);
     console.log(`recuperar senha em 2 passos: ${falhas.some((f) => f.includes('recuperar senha')) ? 'FALHOU' : 'OK'}`);
-    console.log(`axe claro: ${claro.graves.length} violação(ões) grave(s), ${claro.total} no total`);
-    console.log(`axe escuro: ${escuro.graves.length} violação(ões) grave(s), ${escuro.total} no total`);
+    const axeFalhas = falhas.filter((f) => f.startsWith('axe ('));
+    console.log(`axe (login/bloqueado/entrou/esqueci-sucesso × claro/escuro): ${axeFalhas.length} violação(ões) grave(s)`);
     console.log(`360px sem overflow: ${overflow.scrollWidth <= overflow.clientWidth + 1 ? 'OK' : 'FALHOU'} (scrollWidth=${overflow.scrollWidth}, clientWidth=${overflow.clientWidth})`);
 
     if (falhas.length) {
