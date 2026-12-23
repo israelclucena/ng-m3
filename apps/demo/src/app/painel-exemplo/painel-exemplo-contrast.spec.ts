@@ -30,10 +30,14 @@ function contrastRatio(fg: string, bg: string): number {
 
 const AA_NORMAL_TEXT = 4.5;
 
-describe('painel-exemplo — item ativo da barra inferior, contraste AA (claro e escuro)', () => {
+describe('painel-exemplo — item ativo da barra inferior + skip-link, contraste AA (claro e escuro)', () => {
   const pairs = [
     { name: 'claro: item ativo (on-surface sobre surface-container)', fg: '#1d1b20', bg: '#f3edf7' },
     { name: 'escuro: item ativo (on-surface sobre surface-container)', fg: '#e6e0e9', bg: '#211f26' },
+    // skip-link: inverse-surface/inverse-on-surface é fixo (não muda com
+    // tema nem com a paleta de marca escolhida em /tema-ao-vivo) — mesmo
+    // par já usado nos code-box de showcase/cadastro/lista/configuracoes.
+    { name: 'skip-link (inverse-on-surface sobre inverse-surface, fixo nos 2 temas)', fg: '#f5eff7', bg: '#322f35' },
   ];
 
   for (const { name, fg, bg } of pairs) {

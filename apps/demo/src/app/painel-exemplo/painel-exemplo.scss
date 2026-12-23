@@ -5,8 +5,14 @@
   z-index: 1000;
   padding: 8px 16px;
   border-radius: 8px;
-  background: var(--md-sys-color-primary, #6750a4);
-  color: var(--md-sys-color-on-primary, #fff);
+  // primary/on-primary NÃO é par garantido aqui: a cor de marca é
+  // escolhível pelo usuário (página /tema-ao-vivo, persistida via
+  // ThemeService) e algumas paletas prontas caem abaixo de 4.5:1 — mesmo
+  // problema documentado em theme-guide.scss. inverse-surface/
+  // inverse-on-surface é neutro (não varia com a paleta escolhida) e já
+  // provado AA no code-box de showcase/tema-ao-vivo.
+  background: var(--md-sys-color-inverse-surface, #322f35);
+  color: var(--md-sys-color-inverse-on-surface, #f5eff7);
   text-decoration: none;
   font-size: 0.875rem;
 

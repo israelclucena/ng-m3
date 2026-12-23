@@ -21,6 +21,18 @@ describe('StepperComponent', () => {
 
   it('should create', () => expect(component).toBeTruthy());
 
+  it('.iu-stepper__bubble (número/ícone) é aria-hidden — axe label-content-name-mismatch: ' +
+    'o [attr.aria-label] do tab leva só step.label, então texto visível extra (número) tem de ' +
+    'ficar fora da árvore de acessibilidade', () => {
+    fixture.componentRef.setInput('steps', sampleSteps);
+    fixture.detectChanges();
+    const bolhas = fixture.nativeElement.querySelectorAll('.iu-stepper__bubble');
+    expect(bolhas.length).toBe(sampleSteps.length);
+    for (const bolha of bolhas) {
+      expect(bolha.getAttribute('aria-hidden')).toBe('true');
+    }
+  });
+
   it('renders one .iu-stepper__step per step in steps input', () => {
     fixture.componentRef.setInput('steps', sampleSteps);
     fixture.detectChanges();
