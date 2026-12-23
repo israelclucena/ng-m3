@@ -7,11 +7,13 @@ import {
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { FormField, form, max, min } from '@angular/forms/signals';
 import {
   ButtonComponent,
   CardComponent,
   InputComponent,
   RadioComponent,
+  RadioGroupComponent,
   SelectComponent,
   SliderComponent,
   SwitchComponent,
@@ -58,8 +60,10 @@ const STORAGE_KEY = 'ngm3-exemplo-configuracoes';
     RouterLink,
     ButtonComponent,
     CardComponent,
+    FormField,
     InputComponent,
     RadioComponent,
+    RadioGroupComponent,
     SelectComponent,
     SliderComponent,
     SwitchComponent,
@@ -88,11 +92,18 @@ export class ConfiguracoesExemploComponent {
 
   /** Último estado persistido no navegador — a linha de base que o aviso de alterações não salvas compara contra o rascunho. */
   protected readonly salvo = signal<ConfiguracoesExemploModel>(this._carregar());
-  /** Rascunho em edição — todo controlo da página escreve aqui, nunca direto em `salvo`. */
-  protected readonly draft = signal<ConfiguracoesExemploModel>(this.salvo());
+  /** Rascunho em edição — fonte única que o `form()` oficial observa; todo controlo da página escreve aqui via `[formField]`, nunca direto em `salvo`. */
+  protected readonly model = signal<ConfiguracoesExemploModel>(this.salvo());
+  protected readonly f = form(this.model, (path) => {
+    // min/max do volume vêm do schema, não de [min]/[max] no template — o
+    // nó com [formField] proíbe essas 2 bindings (NG8022) porque o próprio
+    // FormField já as repassa ao componente a partir daqui.
+    min(path.volumeAlertas, 0);
+    max(path.volumeAlertas, 100);
+  });
 
   protected readonly alterado = computed(
-    () => JSON.stringify(this.draft()) !== JSON.stringify(this.salvo()),
+    () => JSON.stringify(this.model()) !== JSON.stringify(this.salvo()),
   );
 
   protected readonly statusAnuncio = signal('');
@@ -101,56 +112,20 @@ export class ConfiguracoesExemploComponent {
     this.theme.setMode(this.isDark() ? 'light' : 'dark');
   }
 
-  // `SwitchComponent.change`/`RadioComponent.change` emitem o valor certo
-  // (boolean/string) na 1ª chamada, síncrona ao Output — mas o `change`
-  // nativo do `md-switch`/`md-radio` interno continua subindo pelo DOM
-  // (ViewEncapsulation.None não tem shadow root pra conter o bubble) e
-  // alcança este mesmo `(change)` no host `<iu-switch>`/`<iu-radio>` como
-  // listener nativo, chamando o handler de novo com o `Event` cru por
-  // cima do valor certo. Guarda de tipo ignora essa 2ª chamada.
-  atualizarNotificacoesEmail(valor: boolean | Event): void {
-    if (typeof valor !== 'boolean') return;
-    this.draft.update((d) => ({ ...d, notificacoesEmail: valor }));
-  }
-
-  atualizarNotificacoesPush(valor: boolean | Event): void {
-    if (typeof valor !== 'boolean') return;
-    this.draft.update((d) => ({ ...d, notificacoesPush: valor }));
-  }
-
-  atualizarTema(valor: string | Event): void {
-    if (typeof valor !== 'string') return;
-    this.draft.update((d) => ({ ...d, tema: valor as ConfiguracoesExemploModel['tema'] }));
-  }
-
-  atualizarIdioma(evento: Event): void {
-    const valor = (evento.target as HTMLElement & { value?: string }).value ?? '';
-    this.draft.update((d) => ({ ...d, idioma: valor }));
-  }
-
-  atualizarVolume(valor: number | { start: number; end: number }): void {
-    if (typeof valor !== 'number') return; // slider aqui nunca é [range]="true"
-    this.draft.update((d) => ({ ...d, volumeAlertas: valor }));
-  }
-
-  atualizarNome(valor: string): void {
-    this.draft.update((d) => ({ ...d, nomeExibicao: valor }));
-  }
-
   salvar(): void {
-    this.salvo.set(this.draft());
-    this._persistir(this.draft());
+    this.salvo.set(this.model());
+    this._persistir(this.model());
     this.statusAnuncio.set('Configurações salvas.');
   }
 
   descartar(): void {
-    this.draft.set(this.salvo());
+    this.f().reset(this.salvo());
     this.statusAnuncio.set('Alterações descartadas.');
   }
 
   /** Só reseta o rascunho — o padrão ainda precisa de "Salvar" pra persistir, igual a qualquer outra alteração. */
   voltarPadrao(): void {
-    this.draft.set({ ...PADRAO });
+    this.f().reset({ ...PADRAO });
     this.statusAnuncio.set('Valores padrão carregados no formulário — clique em "Salvar" para aplicar.');
   }
 

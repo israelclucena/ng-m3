@@ -36,43 +36,29 @@
           <div class="configuracoes-exemplo__campo">
             <iu-switch
               label="Notificações por email"
-              [selected]="draft().notificacoesEmail"
-              (change)="atualizarNotificacoesEmail($event)"
+              [formField]="f.notificacoesEmail"
             ></iu-switch>
           </div>
           <div class="configuracoes-exemplo__campo">
             <iu-switch
               label="Notificações push"
-              [selected]="draft().notificacoesPush"
-              (change)="atualizarNotificacoesPush($event)"
+              [formField]="f.notificacoesPush"
             ></iu-switch>
           </div>
         </iu-card>
 
         <iu-card variant="outlined" title="Tema" [titleLevel]="2" [fullWidth]="true">
-          <div class="configuracoes-exemplo__radio-grupo" role="radiogroup" aria-labelledby="config-tema-label">
-            <span class="visually-hidden" id="config-tema-label">Tema da interface</span>
+          <iu-radio-group [formField]="f.tema" ariaLabel="Tema da interface">
             @for (opcao of temaOpcoes; track opcao.value) {
-              <iu-radio
-                name="configuracoes-exemplo-tema"
-                [value]="opcao.value"
-                [label]="opcao.label"
-                [checked]="draft().tema === opcao.value"
-                (change)="atualizarTema($event)"
-              ></iu-radio>
+              <iu-radio [value]="opcao.value" [label]="opcao.label"></iu-radio>
             }
-          </div>
+          </iu-radio-group>
         </iu-card>
 
         <iu-card variant="outlined" title="Idioma" [titleLevel]="2" [fullWidth]="true">
-          <iu-select
-            variant="outlined"
-            label="Idioma da interface"
-            [value]="draft().idioma"
-            (change)="atualizarIdioma($event)"
-          >
+          <iu-select variant="outlined" label="Idioma da interface" [formField]="f.idioma">
             @for (opcao of idiomaOpcoes; track opcao.value) {
-              <md-select-option [value]="opcao.value" [selected]="opcao.value === draft().idioma"><div slot="headline">{{ opcao.label }}</div></md-select-option>
+              <md-select-option [value]="opcao.value" [selected]="opcao.value === model().idioma"><div slot="headline">{{ opcao.label }}</div></md-select-option>
             }
           </iu-select>
         </iu-card>
@@ -80,15 +66,12 @@
         <iu-card variant="outlined" title="Volume de alertas" [titleLevel]="2" [fullWidth]="true">
           <div class="configuracoes-exemplo__campo">
             <iu-slider
-              [value]="draft().volumeAlertas"
-              [min]="0"
-              [max]="100"
+              [formField]="f.volumeAlertas"
               [step]="5"
               [labeled]="true"
               ariaLabel="Volume de alertas"
-              (change)="atualizarVolume($event)"
             ></iu-slider>
-            <span class="configuracoes-exemplo__valor-slider">{{ draft().volumeAlertas }}%</span>
+            <span class="configuracoes-exemplo__valor-slider">{{ model().volumeAlertas }}%</span>
           </div>
         </iu-card>
 
@@ -97,8 +80,7 @@
             variant="outlined"
             label="Nome de exibição"
             placeholder="Como você quer aparecer"
-            [value]="draft().nomeExibicao"
-            (valueChange)="atualizarNome($event)"
+            [formField]="f.nomeExibicao"
           ></iu-input>
         </iu-card>
 

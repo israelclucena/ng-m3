@@ -59,7 +59,7 @@ describe('ConfiguracoesExemploComponent', () => {
   });
 
   it('carrega os valores padrão quando não há nada salvo no navegador', () => {
-    expect(component['draft']()).toEqual({
+    expect(component['model']()).toEqual({
       notificacoesEmail: true,
       notificacoesPush: false,
       tema: 'sistema',
@@ -70,8 +70,8 @@ describe('ConfiguracoesExemploComponent', () => {
     expect(component['alterado']()).toBe(false);
   });
 
-  it('alterar um campo mostra o aviso de alterações não salvas', () => {
-    component['atualizarNome']('Israel Lucena');
+  it('alterar um campo (via [formField]) mostra o aviso de alterações não salvas', () => {
+    component['f'].nomeExibicao().value.set('Israel Lucena');
     fixture.detectChanges();
 
     expect(component['alterado']()).toBe(true);
@@ -80,8 +80,8 @@ describe('ConfiguracoesExemploComponent', () => {
   });
 
   it('salvar persiste no localStorage e apaga o aviso', () => {
-    component['atualizarNotificacoesPush'](true);
-    component['atualizarVolume'](80);
+    component['f'].notificacoesPush().value.set(true);
+    component['f'].volumeAlertas().value.set(80);
     fixture.detectChanges();
     expect(component['alterado']()).toBe(true);
 
@@ -97,30 +97,30 @@ describe('ConfiguracoesExemploComponent', () => {
   });
 
   it('descartar volta o rascunho ao último estado salvo', () => {
-    component['atualizarNome']('Rascunho perdido');
+    component['f'].nomeExibicao().value.set('Rascunho perdido');
     fixture.detectChanges();
     expect(component['alterado']()).toBe(true);
 
     component['descartar']();
     fixture.detectChanges();
 
-    expect(component['draft']().nomeExibicao).toBe('');
+    expect(component['model']().nomeExibicao).toBe('');
     expect(component['alterado']()).toBe(false);
     expect(component['statusAnuncio']()).toContain('descartadas');
   });
 
   it('voltar ao padrão carrega os valores padrão no rascunho sem persistir sozinho', () => {
-    component['atualizarNome']('Nome salvo');
+    component['f'].nomeExibicao().value.set('Nome salvo');
     component['salvar']();
-    component['atualizarTema']('escuro');
+    component['f'].tema().value.set('escuro');
     fixture.detectChanges();
     expect(component['alterado']()).toBe(true);
 
     component['voltarPadrao']();
     fixture.detectChanges();
 
-    expect(component['draft']().tema).toBe('sistema');
-    expect(component['draft']().nomeExibicao).toBe('');
+    expect(component['model']().tema).toBe('sistema');
+    expect(component['model']().nomeExibicao).toBe('');
     // o padrão difere do que estava salvo (nomeExibicao='Nome salvo') — ainda é uma alteração pendente
     expect(component['alterado']()).toBe(true);
     expect(JSON.parse(storage['ngm3-exemplo-configuracoes']).nomeExibicao).toBe('Nome salvo');
@@ -143,7 +143,7 @@ describe('ConfiguracoesExemploComponent', () => {
     const outroComponent = outroFixture.componentInstance;
     outroFixture.detectChanges();
 
-    expect(outroComponent['draft']()).toEqual({
+    expect(outroComponent['model']()).toEqual({
       notificacoesEmail: false,
       notificacoesPush: true,
       tema: 'escuro',
