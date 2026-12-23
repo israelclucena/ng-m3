@@ -1,31 +1,19 @@
 # ng-m3
 
 [![npm](https://img.shields.io/npm/v/ng-m3.svg)](https://www.npmjs.com/package/ng-m3)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Angular](https://img.shields.io/badge/Angular-17%2B-red.svg)](https://angular.dev)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/israelclucena/ng-m3/blob/main/libs/core/LICENSE)
+[![Angular](https://img.shields.io/badge/Angular-22-red.svg)](https://angular.dev)
 [![Material 3](https://img.shields.io/badge/Material%203-Design%20Tokens-purple.svg)](https://m3.material.io)
 
-**Israel UI** — A comprehensive Angular component library built on Material Design 3 (M3) tokens. Standalone components, Angular Signals only, zero NgModule.
+Angular component library for Material Design 3. It wraps Google's
+[`@material/web`](https://github.com/material-components/material-web) elements in a
+signal-based API. Standalone components, no NgModules.
+
+[Live demo](https://israelclucena.github.io/ng-m3/) · [Storybook](https://israelclucena.github.io/ng-m3/storybook/) · [Source](https://github.com/israelclucena/ng-m3)
 
 > 🇧🇷 Prefere português? Veja o guia **"Comece em 5 minutos"** em
 > [`docs/comece-em-5-minutos.md`](https://github.com/israelclucena/ng-m3/blob/main/docs/comece-em-5-minutos.md)
 > no repositório — cobre os mesmos passos (instalar, tema, componente, entry point `/map`).
-
----
-
-## 🆕 Novidades (`0.2.0`)
-
-- **Chip:** `iu-chip-set` agrupa os chips nativos como o `md-chip-set`
-  espera — navegação por setas `←`/`→` e `Tab` único para o grupo. Seleção
-  de filter chip por clique e por teclado (`Enter`/`Espaço`) agora dispara
-  `selectedChange` de verdade.
-- **Input:** `iu-input` ganha `focus()` para mover o foco programaticamente
-  (ex.: ao 1º campo inválido num submit).
-- **Empty state:** contraste do botão de ação corrigido no tema escuro.
-- **Docs:** guia de tema (claro/escuro, cor da marca, preferência do
-  sistema) no README.
-
-Histórico completo em [`CHANGELOG.md`](https://github.com/israelclucena/ng-m3/blob/main/libs/core/CHANGELOG.md).
 
 ---
 
@@ -38,9 +26,7 @@ The 6 most-used components (`iu-button`, `iu-select`, `iu-card`, `iu-list`, `iu-
 |---|---|
 | ![Light theme showcase](https://raw.githubusercontent.com/israelclucena/ng-m3/main/docs/screenshots/readme-demo-claro.png) | ![Dark theme showcase](https://raw.githubusercontent.com/israelclucena/ng-m3/main/docs/screenshots/readme-demo-escuro.png) |
 
-Live showcase in `apps/demo` (route `/readme-demo`); the screenshots don't ship inside
-the published package (they live in `docs/screenshots/`, outside `libs/core/`) — only
-the GitHub URL is referenced here, to avoid inflating the `npm pack` tarball.
+Open it live: [/readme-demo](https://israelclucena.github.io/ng-m3/readme-demo/).
 
 ---
 
@@ -50,30 +36,42 @@ the GitHub URL is referenced here, to avoid inflating the `npm pack` tarball.
 npm install ng-m3 @material/web
 ```
 
-> Requires Angular 17+ and a project configured with M3 CSS design tokens (`--md-sys-*` variables).
+> Requires Angular 22. The `peerDependencies` range still says `>=17`, but the services use the
+> `@Service` decorator, which earlier versions don't have.
+>
 > `@material/web` is an optional peer dependency in `package.json` (so projects that only need
 > the TypeScript types aren't forced to install it), but it is **required at build time** for
 > every component that renders real M3 web components — install it alongside `ng-m3`.
+
+### Icon font
+
+Icons are rendered with the **Material Symbols** font, which the package does not ship.
+Without it you will see the icon name as text (`home`, `check_circle`). Add it to the
+`<head>` of your `index.html`:
+
+```html
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+```
 
 ---
 
 ## 🧩 Components
 
-### Sprint 001 — Foundation
+### Foundation
 | Component | Description |
 |-----------|-------------|
 | 🔘 `ButtonComponent` | M3-compliant button with primary, secondary, outlined, elevated, text, danger, selected, and ghost variants |
 | 📝 `InputComponent` | Text input with M3 styling and validation states |
-| 🃏 `CardComponent` | Surface card with elevation support |
+| 🃏 `CardComponent` | One card, four kinds (plain, action, profile, stat), with loading, error, empty and selectable states |
 | 💬 `DialogComponent` | Modal dialog with M3 motion |
 | 🏷️ `ChipComponent` | Assist, filter, input, and suggestion chips |
-| ➖ `DividerComponent` | Horizontal/vertical divider with optional inset |
+| ➖ `DividerComponent` | Horizontal divider with optional inset |
 
-### Sprint 002 — Selection & Actions
+### Selection, actions & navigation
 | Component | Description |
 |-----------|-------------|
 | ☑️ `CheckboxComponent` | M3 checkbox with indeterminate state |
-| 🔵 `RadioComponent` | Radio button group |
+| 🔵 `RadioComponent` + `RadioGroupComponent` | Radio options and the group that holds their value (group: not on npm yet) |
 | 🔄 `SwitchComponent` | Toggle switch |
 | 🔲 `IconButtonComponent` | Icon-only button (standard, filled, outlined, tonal) |
 | ⭕ `FabComponent` | Floating action button (small, regular, large, extended) |
@@ -91,23 +89,20 @@ npm install ng-m3 @material/web
 | 📋 `BottomSheetComponent` | Modal bottom sheet |
 | 🗂️ `NavDrawerComponent` | Navigation drawer (modal and standard) |
 
-### Sprint 002 — Utilities
+### Utilities
 | Component | Description |
 |-----------|-------------|
 | 🌊 `ElevationComponent` | M3 elevation surface |
 | 💧 `RippleComponent` | Material ripple effect |
 | 🎯 `FocusRingComponent` | Accessibility focus ring |
 
-### Sprint 003 — Cards & Notifications
+### Notifications & theme
 | Component | Description |
 |-----------|-------------|
-| 📊 `StatCardComponent` | KPI/metric card with trend indicator |
-| 👤 `ProfileCardComponent` | User profile card with avatar and actions |
-| ⚡ `ActionCardComponent` | Card with primary action button |
 | 🔔 `NotificationService` + `NotificationContainerComponent` | In-app notification system |
-| 🎨 `ThemeService` | Dynamic M3 theme switching (light/dark/custom) |
+| 🎨 `ThemeService` | Light/dark/system mode and brand palettes |
 
-### Sprint 004 — Data & Search
+### Data & search
 | Component | Description |
 |-----------|-------------|
 | 📊 `DataTableComponent` | Sortable, paginated data table with M3 styling |
@@ -115,40 +110,40 @@ npm install ng-m3 @material/web
 | 🗳️ `EmptyStateComponent` | Empty state illustration with CTA |
 | ⌨️ `KeyboardShortcutService` + `ShortcutHelpOverlayComponent` | Global keyboard shortcut manager |
 
-### Sprint 005 — Charts & Export
+### Charts & export
 | Component | Description |
 |-----------|-------------|
 | 📈 `BarChartComponent` | Pure SVG bar chart, no external deps |
 | 📉 `LineChartComponent` | Pure SVG line/area chart |
 | 🥧 `DonutChartComponent` | Pure SVG donut chart |
-| 📤 `ExportService` + `ExportToolbarComponent` | CSV/PDF export utilities |
+| 📤 `ExportService` + `ExportToolbarComponent` | Export helpers built on browser APIs |
 | 🎙️ `VoiceCommandService` + `VoiceWidgetComponent` | Web Speech API integration |
 
-### Sprint 006 — Forms
+### Forms
 | Component | Description |
 |-----------|-------------|
-| 🏗️ `FormBuilderComponent` | Dynamic form from JSON schema |
+| 🏗️ `FormBuilderComponent` | Dynamic form from an array of field definitions |
 
-### Sprint 007 — Advanced Inputs
+### Advanced inputs
 | Component | Description |
 |-----------|-------------|
 | 🧑 `AvatarComponent` | User avatar (image, initials, icon) |
 | 🏷️ `TagInputComponent` | Multi-value tag/chip input |
 | 🪜 `StepperComponent` | Horizontal/vertical stepper |
-| 🕐 `TimelineComponent` | Vertical timeline with events |
+| 🕐 `TimelineComponent` | Timeline of events, vertical or horizontal |
 | 📅 `DatePickerComponent` | M3 date picker with calendar |
-| 🎨 `ColorPickerComponent` | Color selection with M3 palette |
+| 🎨 `ColorPickerComponent` | Color selection with optional opacity |
 
-### Sprint 008 — Data Management
+### Data management
 | Component | Description |
 |-----------|-------------|
-| 📊 `DataTableV2Component` | Enhanced data table with virtual scroll and inline edit |
-| 📦 `WidgetContainerComponent` | Resizable/draggable dashboard widget |
+| 📊 `DataTableV2Component` | Data table with selection, bulk actions and expandable rows |
+| 📦 `WidgetContainerComponent` | Dashboard widget with size presets, collapse, refresh and close |
 
-### Sprint 009 — Resources
+### Resources
 | Component | Description |
 |-----------|-------------|
-| 📋 `ResourceDataTableComponent` | CRUD data table with API integration |
+| 📋 `ResourceDataTableComponent` | Data table bound to an Angular `resource()`/`httpResource()`, with loading and error states |
 | 🔽 `FilterBarComponent` | Multi-filter bar for data tables |
 
 ---
@@ -170,13 +165,9 @@ import { ButtonComponent, CardComponent, DataTableComponent } from 'ng-m3';
     <iu-card>
       <h2>Welcome to Israel UI</h2>
 
-      <iu-button variant="primary" (clicked)="onAction()">
-        Get Started
-      </iu-button>
+      <iu-button variant="primary" label="Get Started" (clicked)="onAction()" />
 
-      <iu-button variant="outlined">
-        Learn More
-      </iu-button>
+      <iu-button variant="outlined" label="Learn More" />
     </iu-card>
   `
 })
@@ -186,6 +177,8 @@ export class ExampleComponent {
   }
 }
 ```
+
+Pass the button text through `label`: text between the tags only shows in the `primary` variant.
 
 ### 2. DataTable example
 
@@ -260,13 +253,12 @@ See the full step-by-step (step 4, "Entry point `/map`") in [`docs/comece-em-5-m
 
 ## 🎨 M3 Design Tokens
 
-This library uses CSS custom properties from Material Design 3. Add the token stylesheet to your `angular.json` or `styles.scss`:
+This library uses CSS custom properties from Material Design 3. Button, input, card and
+most basic components have fallback colors; a few (charts, menu, form builder, export toolbar)
+need the tokens defined. Set them in `styles.scss`:
 
 ```scss
 // styles.scss
-@import '@material/material-color-utilities';
-
-// Or use pre-built M3 tokens:
 :root {
   --md-sys-color-primary: #6750A4;
   --md-sys-color-on-primary: #FFFFFF;
@@ -280,8 +272,7 @@ This library uses CSS custom properties from Material Design 3. Add the token st
 `ThemeService` (exported from `ng-m3`, `providedIn: 'root'`) switches
 light/dark mode and the brand color at runtime, and persists the choice
 to `localStorage`. Live, working example with a real toggle:
-`apps/demo/src/app/theme-guide` (route `/theme-guide` when you run the
-demo app — `npx nx serve demo`).
+[/theme-guide](https://israelclucena.github.io/ng-m3/theme-guide/).
 
 **1. Turn dark mode on/off**
 
@@ -302,8 +293,8 @@ export class MyComponent {
 Internally this toggles a `dark-theme` class on `<html>`. The class
 itself carries no colors — define the dark values of the tokens you use
 under `:root.dark-theme { ... }` in your own `styles.scss` (see
-`apps/demo/src/styles.scss` for a complete example reusing the M3
-baseline dark palette).
+[`apps/demo/src/styles.scss`](https://github.com/israelclucena/ng-m3/blob/main/apps/demo/src/styles.scss)
+for an example reusing the M3 baseline dark palette).
 
 **2. Change the brand color**
 
@@ -325,6 +316,10 @@ onto `<html>` for you:
 this.theme.setPalette('ocean'); // 'default' | 'ocean' | 'forest' | 'sunset' | 'lisboaRent'
 ```
 
+The initial palette is `lisboaRent` (blue). `setPalette` does not touch the `on-*` tokens, and
+its inline values win over `primary/secondary/tertiary` set in your stylesheet: check the
+contrast of the combination you pick.
+
 **3. Follow the system preference**
 
 `'system'` is the default mode — it reads `prefers-color-scheme` and
@@ -341,10 +336,9 @@ read them anywhere to react to the current theme.
 
 ## 📋 Requirements
 
-- **Angular 17+** (tested on Angular 21)
-- **Angular Signals** (used internally — no RxJS)
-- **Standalone components** (no NgModules)
-- **M3 CSS tokens** (`--md-sys-*` variables configured in your project)
+- **Angular 22**
+- **`@material/web` 2+**
+- **Material Symbols font**, for any component that shows an icon
 
 ---
 
@@ -352,11 +346,11 @@ read them anywhere to react to the current theme.
 
 Explore all components with live examples:
 
-👉 [Open Storybook](/storybook)
+👉 [Open Storybook](https://israelclucena.github.io/ng-m3/storybook/)
 
 ---
 
-## 🛠️ Utilities (Sprint 022)
+## 🛠️ Utilities
 
 | Utility | Description |
 |---------|-------------|

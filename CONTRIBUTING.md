@@ -1,4 +1,4 @@
-# Contributing to @israel-ui/core
+# Contributing to ng-m3
 
 Thanks for your interest in contributing! 🎉
 
@@ -6,20 +6,20 @@ Thanks for your interest in contributing! 🎉
 
 ```bash
 # Clone
-git clone https://github.com/israelui/israel-ui.git
-cd israel-ui
+git clone https://github.com/israelclucena/ng-m3.git
+cd ng-m3
 
 # Install dependencies
-npm install
+pnpm install
 
 # Run Storybook
-npx nx storybook core
+pnpm exec nx storybook core
 
 # Run tests
-npx nx test core
+pnpm exec nx test core
 
 # Lint
-npx nx lint core
+pnpm exec nx lint core
 ```
 
 ## Component Guidelines
@@ -58,7 +58,7 @@ chore: update dependencies
 
 1. Create a feature branch from `main`
 2. Make your changes
-3. Ensure `nx lint core` and `nx test core` pass
+3. Ensure `nx lint core`, `nx test core` and `pnpm check:readme` pass
 4. Open a PR with a clear description
 5. Request review
 

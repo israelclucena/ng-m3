@@ -1,7 +1,7 @@
 {
   "name": "ng-m3",
   "version": "0.2.0",
-  "description": "Israel UI — Angular 17+ Material 3 component library. Signal-based, standalone components, M3 design tokens.",
+  "description": "Angular 22 component library for Material Design 3, built on @material/web. Signal-based, standalone components, M3 design tokens.",
   "keywords": [
     "angular",
     "material",

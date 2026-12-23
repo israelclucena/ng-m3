@@ -1,46 +1,37 @@
 # Comece em 5 minutos — ng-m3
 
-Guia prático: instalar, aplicar o tema M3, usar o primeiro componente e ligar
-o entry point secundário `/map`. Cada bloco de código abaixo é **exatamente**
-o que o eval (`coding/ng-m3-audits/comece-em-5-minutos/eval.sh`, na árvore
-`claude-projects`) extrai e executa — se este guia e o eval divergirem, o
-eval fica vermelho.
-
-> **Honestidade do estado atual:** `ng-m3` ainda **não** está
-> publicado no npm (ver `PUBLISH_CHECKLIST.md`). Os passos abaixo usam o
-> pacote gerado localmente (`npm pack`) e instalado por caminho de arquivo —
-> é o mesmo pacote que subiria ao registry, só que instalado sem passar pelo
-> registry.
+Guia prático: instalar, aplicar o tema M3, usar o primeiro componente e ligar o
+ponto de entrada `/map`. Requer Angular 22.
 
 ## Passo 1 — Instalar
 
-### 1a. Gerar o pacote local (dentro do checkout do `ng-m3`)
-
-<!-- quickstart:id=passo-1a-gerar-pacote lang=bash cwd=repo -->
-```bash
-npx nx run core:build-publishable
-cd dist/libs/core
-npm pack
-cd -
-```
-
-### 1b. Criar um projeto Angular novo e instalar o pacote
+### 1a. Criar o projeto e instalar o pacote
 
 <!-- quickstart:id=passo-1b-criar-projeto lang=bash cwd=app-parent -->
 ```bash
 npx --yes @angular/cli@22 new quickstart-app --standalone --style=scss --routing=false --skip-git --package-manager=npm --defaults
 cd quickstart-app
-npm install <CAMINHO-DO-TARBALL> @material/web
+npm install ng-m3 @material/web
 ```
 
-`@material/web` é peer dependency (opcional, mas necessária — os componentes
-M3 reais vêm dela). `leaflet` só entra no Passo 4, quando o `/map` é usado.
+`@material/web` é peer dependency: os elementos M3 reais vêm dela. `leaflet` só
+entra no Passo 4, quando o `/map` é usado.
+
+### 1b. Carregar a fonte dos ícones
+
+Os ícones usam a fonte **Material Symbols**, que o pacote não inclui. Sem ela,
+aparece o nome do ícone em texto (`home`, `check_circle`). Adicione ao `<head>`
+de `src/index.html`:
+
+```html
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+```
 
 ## Passo 2 — Tema
 
-Os componentes já têm cores M3 de fallback embutidas (funcionam sem este
-passo), mas para aplicar a sua própria paleta M3, sobrescreva os tokens CSS
-em `src/styles.scss`:
+Os componentes deste guia têm cores M3 de reserva e funcionam sem este passo.
+Alguns outros (gráficos, menu, form builder) precisam dos tokens definidos. Para
+aplicar a sua paleta, declare os tokens CSS em `src/styles.scss`:
 
 <!-- quickstart:id=passo-2-tema lang=scss file=src/styles.scss -->
 ```scss
@@ -131,11 +122,12 @@ npm install leaflet
 
 ## Passo 4b — Importar só um componente
 
-`ButtonComponent`, `ChipComponent`/`ChipSetComponent` e `InputComponent`
-também têm entry point próprio (`ng-m3/button`, `ng-m3/chip`, `ng-m3/input`),
-igual ao `/map` acima: quem importa só o botão registra apenas os elementos
-`@material/web` que o botão usa, não os ~60 da biblioteca inteira. O import
-pelo entry point principal (Passo 3) continua funcionando sem mudar nada.
+`ButtonComponent`, `ChipComponent`/`ChipSetComponent` e `InputComponent` têm
+ponto de entrada próprio (`ng-m3/button`, `ng-m3/chip`, `ng-m3/input`): cada um
+registra só os elementos `@material/web` que usa, não os 41 da biblioteca.
+
+> Ainda não está na versão do npm (`0.1.1`). Até a próxima publicação, use o
+> import principal do Passo 3.
 
 ```typescript
 import { ButtonComponent } from 'ng-m3/button';
@@ -150,3 +142,16 @@ npx ng build
 
 Build de produção limpo (`exit 0`); `leaflet` fica isolado num *lazy chunk*
 próprio — não entra no bundle inicial de quem não usa o mapa.
+
+## Testar a versão do repositório
+
+Para usar o que ainda não foi publicado, gere o pacote na raiz do checkout do
+`ng-m3` e instale o `.tgz` que ele cria em `dist/libs/core`:
+
+<!-- quickstart:id=passo-1a-gerar-pacote lang=bash cwd=repo -->
+```bash
+npx nx run core:build-publishable
+cd dist/libs/core
+npm pack
+cd -
+```

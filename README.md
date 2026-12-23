@@ -1,11 +1,3 @@
-[![CI](https://github.com/israelclucena/ng-m3/actions/workflows/ci.yml/badge.svg)](https://github.com/israelclucena/ng-m3/actions/workflows/ci.yml)
-[![Demo + Storybook](https://github.com/israelclucena/ng-m3/actions/workflows/pages.yml/badge.svg)](https://israelclucena.github.io/ng-m3/storybook/)
-[![npm](https://img.shields.io/npm/v/ng-m3.svg)](https://www.npmjs.com/package/ng-m3)
-
-<p align="center">
-  <img src="https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/design_services/default/48px.svg" alt="israel-ui logo" width="64" height="64">
-</p>
-
 <h1 align="center">ng-m3</h1>
 
 <p align="center">
@@ -13,177 +5,112 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/angular-20-DD0031?logo=angular" alt="Angular 20">
-  <img src="https://img.shields.io/badge/material_design-3-6750A4?logo=materialdesign" alt="Material Design 3">
-  <img src="https://img.shields.io/badge/nx-monorepo-143055?logo=nx" alt="Nx Monorepo">
-  <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License">
-  <img src="https://img.shields.io/badge/components-20+-blue" alt="20+ components">
+  <a href="https://github.com/israelclucena/ng-m3/actions/workflows/ci.yml"><img src="https://github.com/israelclucena/ng-m3/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://www.npmjs.com/package/ng-m3"><img src="https://img.shields.io/npm/v/ng-m3.svg" alt="Versão no npm"></a>
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="Licença MIT">
 </p>
 
 <p align="center">
-  <a href="https://israelclucena.github.io/ng-m3/"><strong>🔗 Live demo</strong></a>
+  <a href="https://israelclucena.github.io/ng-m3/"><strong>Demo ao vivo</strong></a> ·
+  <a href="https://israelclucena.github.io/ng-m3/showcase/">Componentes com código</a> ·
+  <a href="https://israelclucena.github.io/ng-m3/storybook/">Storybook</a>
 </p>
 
----
+<p align="center">
+  <a href="https://israelclucena.github.io/ng-m3/exemplo-painel/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/exemplo-painel-escuro.png">
+      <img src="docs/screenshots/exemplo-painel-claro.png" alt="Painel de exemplo: navegação lateral, abas, cartões de indicador e lista" width="720">
+    </picture>
+  </a>
+</p>
 
-## ✨ Overview
+Biblioteca de componentes Angular que embrulha os web components oficiais do
+Google ([`@material/web`](https://github.com/material-components/material-web))
+numa API de Signals, com estados, formulários e tema prontos para usar em telas
+reais.
 
-**ng-m3** is a professional Angular design system built on top of [Material Design 3](https://m3.material.io/) and Google's [`@material/web`](https://github.com/nickmccurdy/material-web) web components. It provides 20+ production-ready components with full Signal-based APIs, Storybook documentation, and M3 token theming.
+**Stack:** Angular 22 · TypeScript 6 · Storybook 10 · Nx 24
 
-## 🖥️ Demo — comece pela página inicial
+Telas completas feitas com a biblioteca:
+[cadastro](https://israelclucena.github.io/ng-m3/exemplo-cadastro/) ·
+[lista com filtros](https://israelclucena.github.io/ng-m3/exemplo-lista/) ·
+[tabela](https://israelclucena.github.io/ng-m3/exemplo-tabela/) ·
+[painel](https://israelclucena.github.io/ng-m3/exemplo-painel/) ·
+[configurações](https://israelclucena.github.io/ng-m3/exemplo-configuracoes/) ·
+[formulário em etapas](https://israelclucena.github.io/ng-m3/exemplo-formulario-etapas/) ·
+[tema ao vivo](https://israelclucena.github.io/ng-m3/tema-ao-vivo/)
 
-Quem abre a [demo](https://israelclucena.github.io/ng-m3/) cai direto na página
-inicial: o que é a lib, o comando de instalação (copiável com 1 clique) e
-cartões pros 5 exemplos completos + a vitrine de componentes.
+## Três decisões de arquitetura
+
+**1. Embrulhar o `@material/web`, não reimplementar o Material.**
+Forma, ripple e foco vêm dos elementos do Google; a biblioteca cuida da API
+Angular, dos estados e da integração com formulários.
+O preço: o otimizador de produção do Angular descartava o registro dos
+elementos importados só pelo efeito colateral, e os botões viravam texto puro.
+Por isso o registro é explícito, em
+[`material-web.ts`](libs/core/src/lib/material/material-web.ts).
+
+**2. Falar o contrato de formulários do próprio Angular.**
+`iu-select`, `iu-checkbox`, `iu-switch`, `iu-slider` e `iu-radio-group` expõem
+o valor como `model()` e recebem `disabled`, `touched` e `errors`. É o contrato
+do Signal Forms, então `[formField]="f.campo"` liga valor, estado e mensagem de
+erro sem adaptador nem `ControlValueAccessor`. A prova está nos
+[testes de integração](libs/core/src/lib/components/signal-forms-outros-controles.form-field.spec.ts).
+
+**3. Um componente profundo em vez de vários rasos.**
+Cartão de ação, de perfil e de indicador já foram três componentes separados.
+Hoje são o [`iu-card`](libs/core/src/lib/components/card/card.component.ts) com
+`kind`, e carregando, erro, vazio e selecionável vivem dentro dele. Quem usa
+aprende uma interface só, e cada estado é corrigido em um lugar.
+
+## Instalar
+
+Requer Angular 22.
 
 ```bash
 npm install ng-m3 @material/web
 ```
 
-♿ Acessível — 0 violações axe graves (claro + escuro) · 🌓 Tema claro e escuro
-
-Conferido automaticamente em **todas as rotas da demo** (tirada do router, não lista à mão), nos 2 temas e em 360px/1280px: 0 violação axe séria/crítica, sem rolagem horizontal, 1 só `<h1>`, foco visível no 1º Tab — `tools/eval-a11y-todas-as-rotas.mjs`, bloqueante no CI.
-
-| Exemplo | Claro | Escuro |
-|---|---|---|
-| [`/exemplo-cadastro`](https://israelclucena.github.io/ng-m3/exemplo-cadastro/) — formulário completo (texto, select, chips, checkbox) validado com o Signal Forms oficial | ![exemplo-cadastro claro](docs/screenshots/exemplo-cadastro-claro.png) | ![exemplo-cadastro escuro](docs/screenshots/exemplo-cadastro-escuro.png) |
-| [`/exemplo-lista`](https://israelclucena.github.io/ng-m3/exemplo-lista/) — busca, chips de filtro e os 4 estados (carregando, com dados, vazio, erro) | ![exemplo-lista claro](docs/screenshots/exemplo-lista-claro.png) | ![exemplo-lista escuro](docs/screenshots/exemplo-lista-escuro.png) |
-| [`/exemplo-painel`](https://israelclucena.github.io/ng-m3/exemplo-painel/) — navegação lateral (vira barra no celular), abas e cartões de indicador | ![exemplo-painel claro](docs/screenshots/exemplo-painel-claro.png) | ![exemplo-painel escuro](docs/screenshots/exemplo-painel-escuro.png) |
-| [`/exemplo-configuracoes`](https://israelclucena.github.io/ng-m3/exemplo-configuracoes/) — interruptor, grupo de opções, seletor, controle deslizante e campo de texto, com salvar/descartar | ![exemplo-configuracoes claro](docs/screenshots/exemplo-configuracoes-claro.png) | ![exemplo-configuracoes escuro](docs/screenshots/exemplo-configuracoes-escuro.png) |
-| [`/exemplo-formulario-etapas`](https://israelclucena.github.io/ng-m3/exemplo-formulario-etapas/) — assistente em 3 etapas (dados pessoais, endereço, revisão) com validação por etapa e envio simulado | ![exemplo-formulario-etapas claro](docs/screenshots/exemplo-formulario-etapas-claro.png) | ![exemplo-formulario-etapas escuro](docs/screenshots/exemplo-formulario-etapas-escuro.png) |
-
-E a [`/showcase`](https://israelclucena.github.io/ng-m3/showcase/) — os
-componentes mais prontos da lib, um por um, com código copiável e selo de
-teste/axe. Repositório: [`github.com/israelclucena/ng-m3`](https://github.com/israelclucena/ng-m3)
-· Pacote: [`npmjs.com/package/ng-m3`](https://www.npmjs.com/package/ng-m3).
-
-## 🏆 Portfolio — deep-module `card`
-
-The design system's headline case study: **one component, four kinds, real behaviour.**
-Instead of four sibling components (`card`, `action-card`, `profile-card`, `stat-card`), the
-system exposes a single `<iu-card>` whose public interface *shrinks* while its behaviour *grows* —
-`variant` (elevated · filled · outlined) × `kind` (plain · action · profile · stat), plus real
-states carried by the component itself: loading (skeleton + `aria-busy`), error (retry, `role=alert`),
-empty, selectable (`aria-pressed`, keyboard), media (aspect-ratio + broken-image fallback) and density.
-
-A dedicated showcase route — **`/card-showcase`** in the dashboard app — renders the full matrix and
-every state on one screen:
-
-| Desktop | Mobile |
-|---|---|
-| ![card showcase — desktop](docs/portfolio/card-showcase-desktop.png) | <img src="docs/portfolio/card-showcase-mobile.png" alt="card showcase — mobile" width="220"> |
-
-> Interface encolhe, comportamento cresce — medido, não afirmado. See the module measurements in
-> `tools/ng-m3-medir-modulo.mjs` (exports, inputs/outputs, branches, `it()` count, e2e scenarios).
-
-## 🏆 Portfolio — deep-module `payment`
-
-The same recipe applied to a **more sensitive** surface: one `<iu-payment>` that owns the whole
-payment lifecycle as an explicit state machine — `intent` (checkout · deposit · refund) × the real
-states no sibling ever modelled: idle, validating, ready, processing, success, error (retry,
-`role=alert`), and the terminal drops (cancelled, expired) — all with `aria-live` announcements,
-amount/currency validation, idempotency keys and timeouts. Signals only, M3 tokens.
-
-A dedicated showcase route — **`/payment-showcase`** in the dashboard app — drives the live machine,
-lines up the three intents and seeds every lifecycle state on one screen:
-
-| Desktop | Mobile |
-|---|---|
-| ![payment showcase — desktop](docs/portfolio/payment-showcase-desktop.png) | <img src="docs/portfolio/payment-showcase-mobile.png" alt="payment showcase — mobile" width="220"> |
-
-**Four `kind`s, one component.** Onda 9b (NG-06) folded the former sibling components into `<iu-payment>`
-as `kind`s (`flow` · `receipt` · `confirmation` · `summary`), so the barrel shrinks while the behaviour
-grows. The `summary` kind is the checkout collection form (was `iu-payment-summary-card`) and, unlike the
-presentational kinds, it *drives the real lifecycle machine* on confirm:
-
-| `kind="summary"` — desktop | Mobile |
-|---|---|
-| <img src="docs/portfolio/payment-summary-desktop.png" alt="payment summary kind — desktop" width="380"> | <img src="docs/portfolio/payment-summary-mobile.png" alt="payment summary kind — mobile" width="220"> |
-
-> 🔒 **Test-mode only.** The money-move seam is an inert stub — no keys, no network, no real charge.
-> Production adoption is gated behind the `PAYMENT_V2` flag (OFF); the showcase rides its own
-> `PAYMENT_SHOWCASE` flag so the proof is visible without touching real payments.
-
-## 📦 Components
-
-### 🎯 Actions
-| Component | Description | Status |
-|-----------|-------------|--------|
-| `iu-button` | Elevated, filled, tonal, outlined, text | ✅ |
-| `iu-icon-button` | Standard, filled, tonal, outlined | ✅ |
-| `iu-fab` | FAB & small/large extended variants | ✅ |
-
-### 📝 Inputs & Selection
-| Component | Description | Status |
-|-----------|-------------|--------|
-| `iu-input` | Text, email, password, search | ✅ |
-| `iu-checkbox` | Checkbox with indeterminate | ✅ |
-| `iu-radio` | Radio button groups | ✅ |
-| `iu-switch` | Toggle switch | ✅ |
-| `iu-select` | Dropdown select | ✅ |
-| `iu-slider` | Continuous & discrete slider | ✅ |
-| `iu-chip` | Assist, filter, input, suggestion | ✅ |
-
-### 🧩 Signal Forms — `[formField]`
-
-`iu-input`, `iu-select`, `iu-checkbox`, `iu-switch` e `iu-slider` implementam
-o contrato oficial do Angular 22 Signal Forms (`FormValueControl`/
-`FormCheckboxControl` — `value`/`checked` como `model()`), então
-`[formField]="f.campo"` liga valor, `disabled`, `touched`, `invalid` e a
-1ª mensagem de erro sem nenhuma fiação manual. `iu-radio` sozinho continua
-sem o contrato direto (seu `value` já é a opção estática, não o valor do
-campo); agrupe opções em `iu-radio-group`, que implementa o contrato no
-nível do grupo:
+Os ícones usam a fonte **Material Symbols**, que o pacote não inclui. Sem ela,
+aparece o nome do ícone em texto (`home`, `check_circle`). Adicione ao
+`<head>` do `index.html`:
 
 ```html
-<iu-radio-group [formField]="f.cor" ariaLabel="Cor">
-  <iu-radio value="red" label="Vermelho"></iu-radio>
-  <iu-radio value="blue" label="Azul"></iu-radio>
-</iu-radio-group>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
 ```
 
-`disabled`/`min`/`max`/`minLength`/etc. não podem ser bindings no mesmo nó
-que tem `[formField]` (erro `NG8022`) — declare-os no `schema` do `form()`
-(ex.: `min(path.volume, 0)`), não no template; o `FormField` já repassa
-esse valor ao input correspondente do componente.
+```ts
+import { Component } from '@angular/core';
+import { ButtonComponent, CardComponent } from 'ng-m3';
 
-Veja `/exemplo-cadastro`, `/exemplo-formulario-etapas` e
-`/exemplo-configuracoes` (os 5 controles com `[formField]`: select,
-checkbox, switch, radio-group e slider) e os testes de integração em
-`libs/core/src/lib/components/signal-forms-outros-controles.form-field.spec.ts`.
+@Component({
+  selector: 'app-exemplo',
+  imports: [ButtonComponent, CardComponent],
+  template: `
+    <iu-card title="Olá" subtitle="Primeiro cartão">
+      <iu-button label="Continuar" icon="arrow_forward" (clicked)="continuar()" />
+    </iu-card>
+  `,
+})
+export class ExemploComponent {
+  continuar() {
+    console.log('clicou');
+  }
+}
+```
 
-### 📐 Layout & Structure
-| Component | Description | Status |
-|-----------|-------------|--------|
-| `iu-card` | Elevated, filled, outlined | ✅ |
-| `iu-divider` | Horizontal & vertical | ✅ |
-| `iu-dialog` | Basic, full-screen, confirmation | ✅ |
-| `iu-list` | Lists & list items | ✅ |
-| `iu-menu` | Menu & menu items | ✅ |
-| `iu-tabs` | Primary & secondary tabs | ✅ |
+Próximos passos: [guia de 5 minutos](docs/comece-em-5-minutos.md) ·
+[app mínimo copiável](examples/formulario-minimo) ·
+[tema claro, escuro e cor da marca](https://israelclucena.github.io/ng-m3/theme-guide/) ·
+[changelog](libs/core/CHANGELOG.md)
 
-### 💫 Feedback
-| Component | Description | Status |
-|-----------|-------------|--------|
-| `iu-progress` | Linear & circular progress | ✅ |
+## Componentes
 
-### 🔧 Utilities
-| Component | Description | Status |
-|-----------|-------------|--------|
-| `iu-elevation` | M3 elevation surface tints | ✅ |
-| `iu-ripple` | Touch ripple effect | ✅ |
-| `iu-focus-ring` | Keyboard focus indicator | ✅ |
-
-### 🪞 Vitrine `/showcase` — tabela gerada
-
-Os 11 componentes servidos ao vivo em **`/showcase`** (`apps/demo`), com 3
-selos tirados de dados reais do repo (não digitados à mão): `.spec.ts`
-existe (**Teste**), `axe-core` roda sem violação contra a seção do
-componente na página servida de verdade (**Acessibilidade**), `.stories.ts`
-existe (**Exemplo**). Gerado por
-[`tools/gerar-tabela-componentes-readme.mjs`](tools/gerar-tabela-componentes-readme.mjs)
-a partir da mesma fonte da vitrine — rode o script para atualizar se algum
-selo mudar; `--check` falha se esta tabela ficar desatualizada.
+Os 11 da [vitrine](https://israelclucena.github.io/ng-m3/showcase/). A tabela é
+gerada: teste = existe spec; acessibilidade = axe sem violação na página
+servida; exemplo = existe story. A lista completa está no
+[README do pacote](libs/core/README.md#-components).
 
 <!-- TABELA-VITRINE:INICIO (gerado por tools/gerar-tabela-componentes-readme.mjs — não editar à mão) -->
 | Seletor | Componente | Teste | Acessibilidade | Exemplo |
@@ -201,153 +128,47 @@ selo mudar; `--check` falha se esta tabela ficar desatualizada.
 | `iu-dialog` | Dialog | ✅ | ✅ | ✅ |
 <!-- TABELA-VITRINE:FIM -->
 
-## 🧪 Estável vs Experimental
+## Estável vs Experimental
 
-Esta é a primeira versão publicável (`0.1.0` — ver [`libs/core/CHANGELOG.md`](libs/core/CHANGELOG.md)).
-Enquanto o pacote estiver em `0.x`, a API pode mudar sem aviso, mas nem tudo
-que o barrel (`src/index.ts`) exporta tem o mesmo nível de maturidade:
+- **Estável:** os componentes genéricos de Material Design 3, como os da tabela.
+  Ainda em `0.x`: a API pode mudar entre versões.
+- **Experimental:** o pacote também exporta módulos de um app de aluguel de
+  imóveis usado como laboratório (reservas, pagamentos simulados, calculadoras
+  fiscais de Portugal). Podem mudar de nome ou sair.
 
-- **Estável — a biblioteca M3.** Os componentes da tabela acima (`iu-button`,
-  `iu-card`, `iu-input`, `iu-dialog`, `iu-tabs`, etc.) e os dois deep-modules
-  de portfólio (`iu-card` kinds, `iu-payment` state machine) são a parte
-  genérica do design system: sem dependência do domínio LisboaRent, cobertos
-  por spec + story, e o foco real de manutenção.
-- **Experimental — módulos de portfólio LisboaRent.** O barrel também exporta
-  dezenas de componentes/serviços específicos do app de demonstração
-  LisboaRent (reservas, mensagens, calculadoras fiscais PT — IMI/IMT/AIMI/IRS,
-  gestão de arrendamento, assinatura eletrónica, etc.). Eles existem e
-  funcionam, mas são superfície de um produto de portfólio, não do design
-  system — podem ser reestruturados, renomeados ou retirados do barrel sem
-  o mesmo cuidado de compatibilidade dado à parte estável.
+## Limites conhecidos
 
-Se vais consumir este pacote fora do próprio repositório, trata qualquer
-coisa fora da tabela "📦 Components" como experimental.
+- **O npm está atrás do repositório.** A versão publicada é a `0.1.1`; a `0.2.0`
+  ainda não saiu. Só existem aqui, por enquanto: `[formField]` nos cinco
+  controles da decisão 2, `iu-radio-group` e os pontos de entrada
+  `ng-m3/button`, `ng-m3/chip` e `ng-m3/input`.
+- **Angular 22 é obrigatório**, embora o `peerDependencies` ainda aceite `>=17`:
+  os serviços usam o decorador `@Service`, que versões anteriores não têm.
+- **`iu-button`:** passe o texto por `label`. Texto entre as tags só aparece na
+  variante `primary`.
+- **`iu-input`:** com `[formField]` o valor é ligado, mas a mensagem de erro
+  precisa ser passada em `errorMessage`.
+- **Tema escuro:** o `ThemeService` liga a classe `dark-theme`; as cores escuras
+  são definidas pelo app ([exemplo](apps/demo/src/styles.scss)).
+- **Dependência:** o `@material/web` está em modo de manutenção.
+- **CI:** testes unitários e acessibilidade de todas as rotas da demo (axe,
+  claro e escuro, 360 e 1280 px) bloqueiam. Os testes ponta a ponta e os do
+  Storybook rodam, mas ainda não bloqueiam.
 
-## ✅ Qualidade — suíte de testes da lib
-
-`libs/core` roda **3405 testes** (202 suites), todos verdes — zero falhas,
-zero skip. Reproduz com um único comando:
-
-```bash
-npx nx test core --skip-nx-cache
-```
-
-Lint (`npx nx lint core --skip-nx-cache`): 24 erros / 585 avisos — todos
-pré-existentes. Comparado A/B contra o commit-base sem estes patches: 24
-erros / 582 avisos (idêntico em erros); os +3 avisos são o mesmo padrão de
-estilo (`non-null-assertion`) já usado em ~20 outros arquivos da lib, não
-uma categoria nova introduzida aqui.
-
-`npm pack --dry-run` do `dist/libs/core` publicável roda limpo (6 arquivos,
-~1.4 MB).
-
-## 🚀 Quick Start
+## Rodar o projeto
 
 ```bash
-# Install (ng-m3 + @material/web — peer dependency the components render against)
-npm install ng-m3 @material/web
-
-# Import in your Angular component
-import { ButtonComponent, CardComponent } from 'ng-m3';
-
-@Component({
-  imports: [ButtonComponent, CardComponent],
-  template: `
-    <iu-card variant="elevated">
-      <iu-button variant="primary" label="Click me" />
-    </iu-card>
-  `,
-})
-export class MyComponent {}
+pnpm install
+pnpm exec nx serve demo       # demo em http://localhost:4200
+pnpm exec nx storybook core   # Storybook em http://localhost:4400
+pnpm exec nx test core        # testes da biblioteca
 ```
 
-`PropertyMapComponent` mora num entry point secundário — só instala/carrega
-`leaflet` quem realmente importa o mapa:
-
-```ts
-import { PropertyMapComponent } from 'ng-m3/map';
+```
+libs/core/        a biblioteca publicada como ng-m3
+apps/demo/        a demo pública
+apps/dashboard/   app maior, usado para testar os componentes em conjunto
+examples/         app mínimo que instala o pacote pelo npm
 ```
 
-`ButtonComponent`, `ChipComponent`/`ChipSetComponent` e `InputComponent`
-também têm entry point próprio (`ng-m3/button`, `ng-m3/chip`, `ng-m3/input`):
-quem importa só o botão registra apenas os elementos `@material/web` do
-botão, não os ~60 da biblioteca inteira. O import por `ng-m3` continua
-funcionando (reexporta dali), mas o entry point específico dá o bundle menor:
-
-```ts
-import { ButtonComponent } from 'ng-m3/button';
-import { ChipComponent, ChipSetComponent } from 'ng-m3/chip';
-import { InputComponent } from 'ng-m3/input';
-```
-
-Guia passo a passo testado de ponta a ponta (instalar, tema, primeiro
-componente, entry point `/map`): [`docs/comece-em-5-minutos.md`](./docs/comece-em-5-minutos.md).
-
-App de exemplo mínimo, standalone, copiável (um formulário com `iu-input` +
-`iu-checkbox` + `iu-button`, que instala `ng-m3` direto do registro npm via
-`npm install`, sem depender do workspace Nx): [`examples/formulario-minimo`](./examples/formulario-minimo).
-
-## 📖 Storybook
-
-Publicado em <https://israelclucena.github.io/ng-m3/storybook/> (a demo fica na raiz do mesmo site).
-
-```bash
-# Run Storybook locally
-npx nx storybook core
-
-# Build static Storybook
-npx nx build-storybook core
-```
-
-## 🏗️ Tech Stack
-
-- **Angular 20** — Standalone components, Signals API
-- **Nx** — Monorepo tooling, build caching, task orchestration
-- **@material/web** — Google's official Material Design 3 web components
-- **Storybook 8** — Component documentation & visual testing
-- **TypeScript 5.8** — Strict mode, latest features
-
-## 🎨 Theming
-
-All components use M3 design tokens. Customise via CSS custom properties:
-
-```css
-:root {
-  --md-sys-color-primary: #6750A4;
-  --md-sys-color-on-primary: #FFFFFF;
-  --md-sys-color-surface: #FFFBFE;
-  /* ... full M3 token palette */
-}
-```
-
-Dark mode and a runtime brand-color picker are one injectable away —
-`ThemeService.setMode('light' | 'dark' | 'system')` and
-`ThemeService.setPalette(key)`, both reactive signals, both persisted to
-`localStorage`. Full guide + working toggle: `npx nx serve demo`, then
-open `/theme-guide` (`apps/demo/src/app/theme-guide`); API details in
-[`libs/core/README.md`](./libs/core/README.md) (section "Theme: dark mode, brand color, system preference").
-
-## 📁 Project Structure
-
-```
-israel-ui/
-├── apps/
-│   └── demo/              # Demo Angular app
-├── libs/
-│   └── core/              # ng-m3 library
-│       └── src/lib/
-│           ├── components/ # All UI components
-│           ├── core/       # Core module & config
-│           ├── material/   # @material/web imports
-│           └── tokens/     # M3 theme tokens
-├── nx.json
-└── package.json
-```
-
-## 🤝 Contributing
-
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines.
-
-## 📄 License
-
-MIT © Israel Lucena
+[Como contribuir](CONTRIBUTING.md) · Licença [MIT](libs/core/LICENSE) © Israel Lucena
