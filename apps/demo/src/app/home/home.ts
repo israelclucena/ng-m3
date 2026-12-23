@@ -43,6 +43,13 @@ const EXEMPLOS: readonly ExemploCard[] = [
       'Os componentes mais prontos da lib, um por um, com código copiável e selo de teste/axe.',
     icon: 'widgets',
   },
+  {
+    route: '/tema-ao-vivo',
+    titulo: 'Tema ao vivo',
+    descricao:
+      'Escolha a cor principal (6 sugestões + seletor livre), claro/escuro, e copie as variáveis CSS geradas na hora.',
+    icon: 'palette',
+  },
 ];
 
 const INSTALL_COMMAND = 'npm install ng-m3 @material/web';

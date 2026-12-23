@@ -1,0 +1,137 @@
+<div class="tema-ao-vivo">
+  <a routerLink="/" class="back-link">&larr; Início</a>
+
+  <h1>Tema ao vivo</h1>
+  <p class="subtitle">
+    Escolha a cor principal e veja botão, chip, campo, cartão e abas
+    reagindo na hora — depois copie as variáveis CSS geradas.
+  </p>
+
+  <!-- ═══════════ 1. Cor principal ═══════════ -->
+  <section class="block">
+    <h2>1. Escolher a cor principal</h2>
+    <div class="row" role="group" aria-label="Sugestões de cor">
+      @for (s of sugestoes; track s.hex) {
+        <button
+          type="button"
+          class="swatch-btn"
+          [class.active]="corEscolhida() === s.hex"
+          [attr.aria-pressed]="corEscolhida() === s.hex"
+          [style.--swatch]="s.hex"
+          (click)="escolherSugestao(s.hex)"
+        >
+          <span class="swatch"></span>
+          {{ s.nome }}
+        </button>
+      }
+    </div>
+
+    <div class="picker-row">
+      <label>
+        Seletor livre
+        <br />
+        <input
+          #seletorLivre
+          type="color"
+          class="color-picker"
+          [value]="corEscolhida()"
+          (input)="aplicarHexDoPicker(seletorLivre.value)"
+          aria-label="Escolher cor principal livremente"
+        />
+      </label>
+
+      <iu-input
+        class="hex-field"
+        variant="outlined"
+        label="Cor em hex"
+        placeholder="#1565C0"
+        [(value)]="hexDigitado"
+        [errorMessage]="hexInvalido() ? 'Formato inválido — use #RRGGBB' : ''"
+        (entered)="aplicarHexDigitado(hexDigitado())"
+        (blurred)="aplicarHexDigitado(hexDigitado())"
+      ></iu-input>
+    </div>
+
+    @if (!contraste().atendeAA) {
+      <p class="aviso-contraste" role="alert">
+        ⚠ Contraste insuficiente para texto: {{ contraste().razao.toFixed(2) }}:1 sobre o fundo
+        {{ modo() === 'dark' ? 'escuro' : 'claro' }} ({{ contraste().fundo }}) — mínimo AA é 4,5:1.
+        Use esta cor só em fundos sólidos (botão/chip), não como cor de texto direto.
+      </p>
+    }
+  </section>
+
+  <!-- ═══════════ 2. Claro / escuro ═══════════ -->
+  <section class="block">
+    <h2>2. Claro ou escuro</h2>
+    <div class="row" role="group" aria-label="Escolher modo de tema da pré-visualização">
+      @for (m of modos; track m) {
+        <button
+          type="button"
+          class="mode-btn"
+          [class.active]="modo() === m"
+          [attr.aria-pressed]="modo() === m"
+          (click)="escolherModo(m)"
+        >
+          {{ m === 'light' ? '☀ Claro' : '🌙 Escuro' }}
+        </button>
+      }
+    </div>
+  </section>
+
+  <!-- ═══════════ Pré-visualização ao vivo ═══════════ -->
+  <section class="block">
+    <h2>Pré-visualização ao vivo</h2>
+    <div
+      class="stage"
+      [class.escuro]="modo() === 'dark'"
+      [style.--md-sys-color-primary]="vars().primary"
+      [style.--md-sys-color-on-primary]="vars().onPrimary"
+      [style.--md-sys-color-primary-container]="vars().primaryContainer"
+      [style.--md-sys-color-on-primary-container]="vars().onPrimaryContainer"
+      [style.--md-sys-color-secondary]="vars().primary"
+    >
+      <p class="accent-text">Texto na cor da marca</p>
+
+      <div class="stage-row">
+        <iu-button variant="primary" label="Botão"></iu-button>
+        <iu-chip-set
+          ariaLabel="Chips de exemplo"
+          [items]="[
+            { variant: 'assist', label: 'Ajuda' },
+            { variant: 'filter', label: 'Selecionado', selected: true }
+          ]"
+        ></iu-chip-set>
+      </div>
+
+      <iu-input variant="outlined" label="Campo" placeholder="Experimente escrever"></iu-input>
+
+      <iu-card variant="elevated" title="Cartão" subtitle="Reage à cor escolhida">
+        <p>Primary e primary-container mudam com a cor acima, nos dois temas.</p>
+      </iu-card>
+
+      <iu-tabs variant="primary">
+        <md-primary-tab>Abas</md-primary-tab>
+        <md-primary-tab>Reagem</md-primary-tab>
+        <md-primary-tab>Ao tema</md-primary-tab>
+      </iu-tabs>
+    </div>
+  </section>
+
+  <!-- ═══════════ Código ═══════════ -->
+  <section class="block">
+    <h2>Código</h2>
+    <p>
+      As mesmas variáveis aplicadas acima — cole em <code>styles.scss</code> (ou
+      equivalente) do seu app.
+    </p>
+    <pre class="code"><code>{{ codigo() }}</code></pre>
+    <iu-button
+      variant="outlined"
+      [label]="copiado() ? 'Copiado!' : 'Copiar código'"
+      icon="content_copy"
+      (clicked)="copiarCodigo()"
+    ></iu-button>
+    <p class="visually-hidden" aria-live="polite">{{ copiarAnuncio() }}</p>
+  </section>
+</div>

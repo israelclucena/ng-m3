@@ -35,6 +35,15 @@ export const appRoutes: Route[] = [
       import('./theme-guide/theme-guide').then((m) => m.ThemeGuideComponent),
     title: 'Tema — ng-m3',
   },
+  // Escolhe a cor principal (6 sugestões + seletor livre), claro/escuro, e
+  // vê botão, chip, campo, cartão e abas reagindo na hora — com o bloco de
+  // código das variáveis CSS geradas, pronto pra copiar.
+  {
+    path: 'tema-ao-vivo',
+    loadComponent: () =>
+      import('./tema-ao-vivo/tema-ao-vivo').then((m) => m.TemaAoVivoComponent),
+    title: 'Tema ao vivo — ng-m3',
+  },
   // Formulário completo (texto, select, chips, checkbox, botões) feito só
   // com componentes do ng-m3 — validação via Signal Forms oficial.
   {
