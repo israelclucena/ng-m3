@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { ButtonComponent } from './button.component';
-import '../../material/material-web';
+import '../material-web-button';
 
 const meta: Meta<ButtonComponent> = {
   title: 'Core/Button',

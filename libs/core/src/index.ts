@@ -15,12 +15,14 @@ export * from './lib/utils/signal-debounce';
 // ── israel-ui components ──
 
 // Sprint 001
-export * from './lib/components/button/button.component';
-export * from './lib/components/input/input.component';
+// Button/Input/Chip moram nos pontos de entrada secundários 'ng-m3/button',
+// 'ng-m3/input' e 'ng-m3/chip' (fonte única); reexportados aqui para quem já
+// importa só 'ng-m3'.
+export * from 'ng-m3/button';
+export * from 'ng-m3/input';
 export * from './lib/components/card/card.component';
 export * from './lib/components/dialog/dialog.component';
-export * from './lib/components/chip/chip.component';
-export * from './lib/components/chip/chip-set.component';
+export * from 'ng-m3/chip';
 export * from './lib/components/divider/divider.component';
 
 // Sprint 002 — Selection

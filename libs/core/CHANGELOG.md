@@ -15,6 +15,16 @@
   `FormValueControl`/`FormCheckboxControl`, então `[formField]` falha alto
   com erro em vez de engolir o valor).
 
+### 🚀 Features
+
+- **button/chip/input:** entry points secundários `ng-m3/button`,
+  `ng-m3/chip` e `ng-m3/input` — quem importa só o botão registra apenas os
+  elementos `@material/web` do botão (~6), não os ~60 que o entry point
+  principal `ng-m3` registra para a biblioteca inteira. `ButtonComponent`,
+  `ChipComponent`/`ChipSetComponent` e `InputComponent` moram só nesses
+  entry points (fonte única); `ng-m3` reexporta de lá, sem duplicar o
+  componente, para quem já importa pelo ponto de entrada principal.
+
 ## 0.2.0 — 2026-12-21
 
 ### 🚀 Features

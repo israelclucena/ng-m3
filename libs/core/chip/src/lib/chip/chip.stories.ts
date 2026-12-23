@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { ChipComponent } from './chip.component';
-import '../../material/material-web';
+import '../material-web-chip';
 
 const meta: Meta<ChipComponent> = {
   title: 'Core/Chip',
