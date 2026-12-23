@@ -151,8 +151,13 @@ async function main() {
     } else {
       await page.keyboard.press('Enter');
       await page.waitForTimeout(900); // envio simulado (600ms) + margem
-      const sucesso = await page.locator('text=Cadastro enviado!').count();
-      if (sucesso === 0) falhas.push('fluxo preenchido: tela de sucesso não apareceu depois do Enter');
+      // Escopado a role=status — a caixa "Código" embaixo sempre mostra o
+      // texto "Cadastro enviado!" como trecho copiável, então um
+      // `text=` solto passa mesmo com o formulário quebrado (ngm3-defeito
+      // -campo-de-texto-nao-chega-no-formulario: achava o snippet, nunca a
+      // tela de sucesso real).
+      const sucesso = await page.getByRole('status').filter({ hasText: 'Cadastro enviado!' }).count();
+      if (sucesso === 0) falhas.push('fluxo preenchido: tela de sucesso (role=status) não apareceu depois do Enter');
     }
 
     // ── 2. axe nos 2 temas ─────────────────────────────────────────────
