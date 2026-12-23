@@ -7,6 +7,18 @@ repositório.
 
 ### 🐛 Fixes
 
+- **checkbox/switch/radio/slider/tabs/select:** `(change)` (e `(input)` no
+  slider e no select) dispara uma vez por interação, sempre com o tipo
+  declarado. O evento nativo do elemento interno borbulhava até o host e
+  chegava como segunda emissão — um `Event` cru logo depois do valor.
+  Consequência: um `change` desses controles não chega mais a listeners em
+  elementos ancestrais (ex.: `<form (change)>`); use o output do componente.
+- **search/global-search:** selecionar o texto digitado no campo não dispara
+  mais `(select)` com um `Event` nativo; o output só emite ao escolher um
+  resultado.
+- **chip:** `<iu-chip variant="filter">` fora de um conjunto emite
+  `selectedChange` por clique e teclado — antes nunca emitia, e
+  `[(selected)]` não acompanhava.
 - **input:** `<iu-input [formField]>` (Signal Forms) não escrevia o valor
   digitado no `FieldTree` quando o host esquecia de importar a diretiva
   `FormField` de `@angular/forms/signals` — com `CUSTOM_ELEMENTS_SCHEMA` no
