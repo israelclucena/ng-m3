@@ -19,7 +19,10 @@
       "@israel-ui/core": ["libs/core/src/index.ts"],
       "@israel-ui/core/map": ["libs/core/map/src/index.ts"],
       "ng-m3": ["libs/core/src/index.ts"],
-      "ng-m3/map": ["libs/core/map/src/index.ts"]
+      "ng-m3/map": ["libs/core/map/src/index.ts"],
+      "ng-m3/button": ["libs/core/button/src/index.ts"],
+      "ng-m3/chip": ["libs/core/chip/src/index.ts"],
+      "ng-m3/input": ["libs/core/input/src/index.ts"]
     },
     "strict": false,
     "noUncheckedSideEffectImports": false,

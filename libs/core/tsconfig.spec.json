@@ -15,6 +15,15 @@
     "src/**/*.d.ts",
     "map/src/**/*.test.ts",
     "map/src/**/*.spec.ts",
-    "map/src/**/*.d.ts"
+    "map/src/**/*.d.ts",
+    "button/src/**/*.test.ts",
+    "button/src/**/*.spec.ts",
+    "button/src/**/*.d.ts",
+    "chip/src/**/*.test.ts",
+    "chip/src/**/*.spec.ts",
+    "chip/src/**/*.d.ts",
+    "input/src/**/*.test.ts",
+    "input/src/**/*.spec.ts",
+    "input/src/**/*.d.ts"
   ]
 }

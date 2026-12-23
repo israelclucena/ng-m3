@@ -129,6 +129,18 @@ export class App {
 npm install leaflet
 ```
 
+## Passo 4b — Importar só um componente
+
+`ButtonComponent`, `ChipComponent`/`ChipSetComponent` e `InputComponent`
+também têm entry point próprio (`ng-m3/button`, `ng-m3/chip`, `ng-m3/input`),
+igual ao `/map` acima: quem importa só o botão registra apenas os elementos
+`@material/web` que o botão usa, não os ~60 da biblioteca inteira. O import
+pelo entry point principal (Passo 3) continua funcionando sem mudar nada.
+
+```typescript
+import { ButtonComponent } from 'ng-m3/button';
+```
+
 ## Passo 5 — Build
 
 <!-- quickstart:id=passo-5-build lang=bash cwd=app -->

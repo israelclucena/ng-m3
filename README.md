@@ -240,6 +240,18 @@ export class MyComponent {}
 import { PropertyMapComponent } from 'ng-m3/map';
 ```
 
+`ButtonComponent`, `ChipComponent`/`ChipSetComponent` e `InputComponent`
+também têm entry point próprio (`ng-m3/button`, `ng-m3/chip`, `ng-m3/input`):
+quem importa só o botão registra apenas os elementos `@material/web` do
+botão, não os ~60 da biblioteca inteira. O import por `ng-m3` continua
+funcionando (reexporta dali), mas o entry point específico dá o bundle menor:
+
+```ts
+import { ButtonComponent } from 'ng-m3/button';
+import { ChipComponent, ChipSetComponent } from 'ng-m3/chip';
+import { InputComponent } from 'ng-m3/input';
+```
+
 Guia passo a passo testado de ponta a ponta (instalar, tema, primeiro
 componente, entry point `/map`): [`docs/comece-em-5-minutos.md`](./docs/comece-em-5-minutos.md).
 
