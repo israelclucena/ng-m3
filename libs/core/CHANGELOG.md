@@ -5,8 +5,27 @@ repositório.
 
 ## Não lançado
 
+### ⚠️ Obsoletos (continuam funcionando)
+
+- **input:** `errorMessage` → `errorText` e `hint` → `supportingText`, os nomes
+  que o select já usava. Se os dois forem passados, vale o novo.
+
 ### 🐛 Fixes
 
+- **input:** com `[formField]`, a mensagem de erro aparece sozinha quando o
+  campo é tocado e está inválido. Faltavam `touched`, `invalid`, `errors` e
+  `touch`; era preciso ligar `(blurred)` e `[errorMessage]` à mão. Quem passa a
+  própria mensagem continua vendo a dela; passar texto vazio não esconde mais o
+  erro de um campo tocado e inválido.
+- **checkbox/switch/slider/radio-group:** a mensagem de erro chega ao leitor de
+  tela junto com o controle (descrição e estado inválido). Antes ficava solta ao
+  lado. No **select** faltava só o estado inválido.
+- **checkbox/switch:** o `label` passa a ser o nome acessível do controle; sem
+  `ariaLabel`, o leitor de tela não anunciava nome nenhum.
+- **slider:** sair do controle marca o campo como tocado, como nos outros; antes
+  só mudar o valor marcava.
+- **input/select:** erro de validação sem mensagem também pinta o campo e o
+  marca como inválido.
 - **checkbox/switch/radio/slider/tabs/select:** `(change)` (e `(input)` no
   slider e no select) dispara uma vez por interação, sempre com o tipo
   declarado. O evento nativo do elemento interno borbulhava até o host e
@@ -29,6 +48,11 @@ repositório.
 
 ### 🚀 Features
 
+- **select/checkbox/switch/slider/radio-group:** ganham `focus()`, então
+  `focusBoundControl()` do Signal Forms leva ao campo inválido em qualquer um
+  dos seis controles. No grupo de rádio o foco vai à opção marcada ou à primeira
+  habilitada.
+- **input/select:** `ariaLabel`, para campo sem `label` visível.
 - **select/checkbox/switch/slider:** implementam o contrato do Signal Forms
   (`FormValueControl`/`FormCheckboxControl`): `value`/`checked` como
   `model()`, mais `disabled`, `touched`, `invalid`, `errors` e `touch()`.

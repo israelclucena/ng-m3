@@ -52,11 +52,14 @@ Por isso o registro é explícito, em
 [`material-web.ts`](libs/core/src/lib/material/material-web.ts).
 
 **2. Falar o contrato de formulários do próprio Angular.**
-`iu-select`, `iu-checkbox`, `iu-switch`, `iu-slider` e `iu-radio-group` expõem
-o valor como `model()` e recebem `disabled`, `touched` e `errors`. É o contrato
-do Signal Forms, então `[formField]="f.campo"` liga valor, estado e mensagem de
-erro sem adaptador nem `ControlValueAccessor`. A prova está nos
-[testes de integração](libs/core/src/lib/components/signal-forms-outros-controles.form-field.spec.ts).
+`iu-input`, `iu-select`, `iu-checkbox`, `iu-switch`, `iu-slider` e
+`iu-radio-group` expõem o valor como `model()` e recebem `disabled`, `touched` e
+`errors`. É o contrato do Signal Forms, então `[formField]="f.campo"` liga valor,
+estado, foco e mensagem de erro sem adaptador nem `ControlValueAccessor`. A
+mensagem também chega ao leitor de tela: um
+[teste no navegador](tools/eval-contrato-formulario.mjs) confere isso na árvore
+de acessibilidade. API dos seis:
+[tabela no README do pacote](libs/core/README.md#form-controls).
 
 **3. Um componente profundo em vez de vários rasos.**
 Cartão de ação, de perfil e de indicador já foram três componentes separados.
@@ -139,13 +142,14 @@ servida; exemplo = existe story. A lista completa está no
 ## Limites conhecidos
 
 - **O npm está atrás do repositório.** A versão publicada é a `0.1.1`; a `0.2.0`
-  ainda não saiu. Só existem aqui, por enquanto: `[formField]` nos cinco
-  controles da decisão 2, `iu-radio-group` e os pontos de entrada
-  `ng-m3/button`, `ng-m3/chip` e `ng-m3/input`.
+  ainda não saiu. Só existem aqui, por enquanto: o contrato de
+  formulário dos seis controles da decisão 2, `iu-radio-group` e os pontos de
+  entrada `ng-m3/button`, `ng-m3/chip` e `ng-m3/input`.
 - **Angular 22 é obrigatório**, embora o `peerDependencies` ainda aceite `>=17`:
   os serviços usam o decorador `@Service`, que versões anteriores não têm.
-- **`iu-input`:** com `[formField]` o valor é ligado, mas a mensagem de erro
-  precisa ser passada em `errorMessage`.
+- **Formulários:** `errorText` e `supportingText` só existem em `iu-input` e
+  `iu-select`; nos outros quatro a mensagem vem do campo ligado. `iu-slider` com
+  `range` não aceita `[formField]`.
 - **Tema escuro:** o `ThemeService` liga a classe `dark-theme`; as cores escuras
   são definidas pelo app ([exemplo](apps/demo/src/styles.scss)).
 - **Dependência:** o `@material/web` está em modo de manutenção.

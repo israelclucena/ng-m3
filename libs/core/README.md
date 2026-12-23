@@ -124,6 +124,58 @@ Without it you will see the icon name as text (`home`, `check_circle`). Add it t
 |-----------|-------------|
 | 🏗️ `FormBuilderComponent` | Dynamic form from an array of field definitions |
 
+#### Form controls
+
+The six controls implement the Signal Forms contract. Bind `[formField]` and the first error
+message shows up once the field is touched and invalid. The message is linked to the inner
+control for screen readers, and `focusBoundControl()` moves focus to it. Not on npm yet.
+
+| | `iu-input` | `iu-select` | `iu-checkbox` | `iu-switch` | `iu-slider` | `iu-radio-group` |
+|---|---|---|---|---|---|---|
+| Value (`model`) | `value: string` | `value: string` | `checked: boolean` | `checked: boolean` | `value: number` | `value: string` |
+| `disabled`, `touched`, `invalid`, `errors` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `(touch)`, `focus()` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `ariaLabel` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `label` | ✅ | ✅ | ✅ | ✅ | — | — |
+| `errorText`, `supportingText`, `required` | ✅ | ✅ | — | — | — | — |
+| Deprecated, still working | `errorMessage` → `errorText`, `hint` → `supportingText` | — | — | `selected` → `checked` | — | — |
+
+- `errorText` wins over the message of the bound field.
+- `ariaLabel` falls back to `label` where there is one. `iu-radio-group` also takes `ariaLabelledby`.
+- `iu-slider` with `range` uses `valueStart`/`valueEnd` and can't be bound with `[formField]`.
+
+<!-- readme-example:id=form-controls -->
+```typescript
+import { Component, signal } from '@angular/core';
+import { FormField, form, required } from '@angular/forms/signals';
+import { CheckboxComponent, InputComponent } from 'ng-m3';
+
+@Component({
+  selector: 'app-signup',
+  imports: [FormField, InputComponent, CheckboxComponent],
+  template: `
+    <form (submit)="submit($event)" novalidate>
+      <iu-input label="Name" [formField]="f.name" />
+      <iu-checkbox label="I accept the terms" [formField]="f.terms" />
+      <button type="submit">Send</button>
+    </form>
+  `,
+})
+export class SignupComponent {
+  readonly model = signal({ name: '', terms: false });
+  readonly f = form(this.model, (path) => {
+    required(path.name, { message: 'Enter your name' });
+    required(path.terms, { message: 'Accept the terms' });
+  });
+
+  submit(event: Event) {
+    event.preventDefault();
+    this.f().markAsTouched();
+    this.f().errorSummary()[0]?.fieldTree().focusBoundControl();
+  }
+}
+```
+
 ### Advanced inputs
 | Component | Description |
 |-----------|-------------|
