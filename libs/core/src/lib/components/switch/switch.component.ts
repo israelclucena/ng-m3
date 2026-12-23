@@ -71,6 +71,8 @@ export class SwitchComponent {
   }
 
   onChange(event: Event): void {
+    // O evento nativo borbulharia até o host e chegaria a quem usa `(change)`.
+    event.stopPropagation();
     const target = event.target as HTMLInputElement & { selected: boolean };
     this.checked.set(target.selected);
     this.change.emit(target.selected);

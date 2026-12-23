@@ -99,9 +99,9 @@ describe('SwitchComponent', () => {
   it('onChange handler should emit target.selected directly', () => {
     const spy = jest.fn();
     component.change.subscribe(spy);
-    component.onChange({ target: { selected: false } } as unknown as Event);
+    component.onChange({ target: { selected: false }, stopPropagation: jest.fn() } as unknown as Event);
     expect(spy).toHaveBeenCalledWith(false);
-    component.onChange({ target: { selected: true } } as unknown as Event);
+    component.onChange({ target: { selected: true }, stopPropagation: jest.fn() } as unknown as Event);
     expect(spy).toHaveBeenCalledWith(true);
   });
 });

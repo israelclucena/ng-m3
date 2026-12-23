@@ -58,6 +58,8 @@ export class RadioComponent {
   effectiveDisabled = computed(() => !!this.group?.disabled() || this.disabled());
 
   onChange(event: Event): void {
+    // O evento nativo borbulharia até o host e chegaria a quem usa `(change)`.
+    event.stopPropagation();
     if (this.group) {
       this.group.select(this.value());
     }
