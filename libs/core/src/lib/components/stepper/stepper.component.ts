@@ -75,8 +75,11 @@ export interface StepChangeEvent {
           (keydown.enter)="onStepClick(i)"
           [attr.tabindex]="i === activeStep() ? 0 : -1"
         >
-          <!-- Step bubble -->
-          <div class="iu-stepper__bubble">
+          <!-- Step bubble: número/ícone é redundante com o rótulo (abaixo) e
+               com a posição no tablist — aria-hidden pra não entrar na
+               checagem de "texto visível tem de estar no accessible name"
+               (o [attr.aria-label] do tab acima só leva step.label). -->
+          <div class="iu-stepper__bubble" aria-hidden="true">
             @if (step.hasError) {
               <span class="material-symbols-outlined">error</span>
             } @else if (isCompleted(i)) {
