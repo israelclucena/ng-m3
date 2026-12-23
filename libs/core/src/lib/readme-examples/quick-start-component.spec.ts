@@ -51,4 +51,9 @@ describe('README example: quick-start-component', () => {
     const buttons = fixture.nativeElement.querySelectorAll('iu-button');
     expect(buttons.length).toBe(2);
   });
+
+  it('renders the projected text of the outlined button, not just an empty button', () => {
+    const buttons = fixture.nativeElement.querySelectorAll('iu-button');
+    expect(buttons[1].textContent).toContain('Learn More');
+  });
 });

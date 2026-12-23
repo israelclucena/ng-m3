@@ -4,6 +4,7 @@ import '@material/web/button/filled-tonal-button.js';
 import '@material/web/button/outlined-button.js';
 import '@material/web/button/text-button.js';
 import '@material/web/icon/icon.js';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   CUSTOM_ELEMENTS_SCHEMA,
   ChangeDetectionStrategy,
@@ -31,11 +32,9 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 /**
  * IU Button — Angular wrapper over @material/web buttons.
  *
- * Key architectural decision:
- * Angular `<ng-content>` inside `@switch/@case` does NOT re-project
- * dynamically when the active case changes. So we use a `label` input
- * for the button text. Use `<ng-content>` only for static rich content
- * (the button variant MUST NOT change after init in that case).
+ * `label` is the reactive way to set button text. `<ng-content>` is also
+ * projected (via one shared `ng-template` reused across all 8 variants, see
+ * the template) for static rich content alongside or instead of `label`.
  *
  * Usage:
  *   <iu-button variant="primary" label="Confirmar" icon="upload"></iu-button>
@@ -44,6 +43,7 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 @Component({
   selector: 'iu-button',
   standalone: true,
+  imports: [NgTemplateOutlet],
   templateUrl: './button.component.html',
   styleUrl: './button.component.scss',
   // None: lets our CSS target md-* elements in template without ng-deep
