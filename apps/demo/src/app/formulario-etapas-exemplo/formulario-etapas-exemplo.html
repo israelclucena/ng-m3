@@ -49,25 +49,19 @@
                 <div class="formulario-etapas-exemplo__etapa">
                   <h2>Dados pessoais</h2>
                   <iu-input
-                    #nomeInput
                     variant="outlined"
                     label="Nome completo"
                     placeholder="Como você se chama"
                     [formField]="f.nome"
-                    (blurred)="f.nome().markAsTouched()"
-                    [errorMessage]="showError(f.nome) ? firstError(f.nome) : ''"
                   ></iu-input>
 
                   <iu-input
-                    #emailInput
                     variant="outlined"
                     label="Email"
                     type="email"
                     prefixIcon="mail"
                     placeholder="voce@exemplo.com"
                     [formField]="f.email"
-                    (blurred)="f.email().markAsTouched()"
-                    [errorMessage]="showError(f.email) ? firstError(f.email) : ''"
                   ></iu-input>
                 </div>
               }
@@ -75,17 +69,13 @@
                 <div class="formulario-etapas-exemplo__etapa">
                   <h2>Endereço</h2>
                   <iu-input
-                    #cidadeInput
                     variant="outlined"
                     label="Cidade"
                     placeholder="Sua cidade"
                     [formField]="f.cidade"
-                    (blurred)="f.cidade().markAsTouched()"
-                    [errorMessage]="showError(f.cidade) ? firstError(f.cidade) : ''"
                   ></iu-input>
 
                   <iu-select
-                    #estadoSelect
                     variant="outlined"
                     label="Estado"
                     [formField]="f.estado"

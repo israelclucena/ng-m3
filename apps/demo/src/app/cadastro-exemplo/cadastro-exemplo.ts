@@ -2,15 +2,12 @@ import {
   Component,
   ChangeDetectionStrategy,
   CUSTOM_ELEMENTS_SCHEMA,
-  ElementRef,
-  ViewChild,
   computed,
   inject,
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
-  FieldTree,
   FormField,
   disabled,
   email,
@@ -33,11 +30,12 @@ import { CADASTRO_EXEMPLO_CODIGO } from './cadastro-exemplo-codigo.generated';
 
 /**
  * Modelo do formulário — fonte única que o `form()` oficial (Angular 22
- * Signal Forms) observa. Os 4 campos usam `[formField]`: `iu-select` e
- * `iu-checkbox` implementam `FormValueControl`/`FormCheckboxControl` (value
- * /checked como `model()`), então `disabled`/`touched`/`invalid`/`errors`
- * ficam em sincronia com o campo automaticamente — sem handler manual de
- * `markAsTouched()` nem `[errorText]`/`[disabled]` à mão.
+ * Signal Forms) observa. Os 4 campos usam `[formField]`: `iu-input`,
+ * `iu-select` e `iu-checkbox` implementam `FormValueControl`/
+ * `FormCheckboxControl` (value/checked como `model()`), então `disabled`/
+ * `touched`/`invalid`/`errors` ficam em sincronia com o campo automaticamente
+ * — sem handler manual de `markAsTouched()` nem `[errorText]`/`[disabled]` à
+ * mão.
  */
 export interface CadastroExemploModel {
   nome: string;
@@ -94,7 +92,6 @@ export class CadastroExemploComponent {
 
   protected readonly enviando = signal(false);
   protected readonly sucesso = signal(false);
-  protected readonly tentouEnviar = signal(false);
 
   protected readonly interessesSelecionados = signal<string[]>([]);
   protected readonly chipItems = computed<ChipSetItem[]>(() =>
@@ -104,13 +101,6 @@ export class CadastroExemploComponent {
       selected: this.interessesSelecionados().includes(label),
     })),
   );
-
-  @ViewChild('nomeInput') private readonly nomeInputRef?: InputComponent;
-  @ViewChild('emailInput') private readonly emailInputRef?: InputComponent;
-  @ViewChild('perfilSelect', { read: ElementRef })
-  private readonly perfilSelectRef?: ElementRef<HTMLElement>;
-  @ViewChild('termosCheckbox', { read: ElementRef })
-  private readonly termosCheckboxRef?: ElementRef<HTMLElement>;
 
   /** Único model — o `form()` oficial observa este signal diretamente. */
   private readonly model = signal<CadastroExemploModel>({
@@ -164,11 +154,11 @@ export class CadastroExemploComponent {
 
   async onSubmit(event: Event): Promise<void> {
     event.preventDefault();
-    this.tentouEnviar.set(true);
     this.f().markAsTouched();
 
     if (this.f().invalid()) {
-      this.focarPrimeiroInvalido();
+      // Só pelo teclado: o foco vai pro 1º campo inválido, na ordem da tela.
+      this.f().errorSummary()[0]?.fieldTree().focusBoundControl();
       return;
     }
 
@@ -187,43 +177,5 @@ export class CadastroExemploComponent {
   limpar(): void {
     this.f().reset({ nome: '', email: '', perfil: '', aceitoTermos: false });
     this.interessesSelecionados.set([]);
-    this.tentouEnviar.set(false);
-  }
-
-  protected showError(field: FieldTree<unknown>): boolean {
-    const state = field();
-    return (state.touched() || this.tentouEnviar()) && state.invalid();
-  }
-
-  protected firstError(field: FieldTree<unknown>): string {
-    return field().errors()[0]?.message ?? '';
-  }
-
-  /**
-   * Teste do fluxo só por teclado: após um submit inválido, move o foco
-   * pro 1º campo inválido na ordem visual do formulário.
-   */
-  private focarPrimeiroInvalido(): void {
-    if (this.f.nome().invalid()) {
-      this.nomeInputRef?.focus();
-      return;
-    }
-    if (this.f.email().invalid()) {
-      this.emailInputRef?.focus();
-      return;
-    }
-    if (this.f.perfil().invalid()) {
-      this.focarHost(this.perfilSelectRef, 'md-outlined-select');
-      return;
-    }
-    if (this.f.aceitoTermos().invalid()) {
-      this.focarHost(this.termosCheckboxRef, 'md-checkbox');
-    }
-  }
-
-  private focarHost(ref: ElementRef<HTMLElement> | undefined, seletor: string): void {
-    ref?.nativeElement
-      .querySelector<HTMLElement & { focus(): void }>(seletor)
-      ?.focus();
   }
 }

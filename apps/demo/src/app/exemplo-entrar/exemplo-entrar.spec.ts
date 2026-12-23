@@ -56,6 +56,16 @@ describe('ExemploEntrarComponent', () => {
     fixture.detectChanges();
   }
 
+  /** Mensagem que o campo mostra na tela, lida do elemento do Material. */
+  function mensagemDoCampo(rotulo: string): string {
+    const campos = host.querySelectorAll<HTMLElement & { label: string; errorText: string }>(
+      'md-outlined-text-field, md-outlined-select',
+    );
+    const campo = Array.from(campos).find((c) => c.label === rotulo);
+    if (!campo) throw new Error(`campo "${rotulo}" não encontrado`);
+    return campo.errorText;
+  }
+
   it('renderiza o formulário de login com e-mail, senha e botão de entrar', () => {
     expect(host.querySelectorAll('iu-input').length).toBe(2);
     expect(host.querySelector('iu-checkbox')).toBeTruthy();
@@ -71,6 +81,8 @@ describe('ExemploEntrarComponent', () => {
     expect(component['f'].senha().invalid()).toBe(true);
     expect(component['tentativas']()).toBe(0);
     expect(component['fase']()).toBe('login');
+    expect(mensagemDoCampo('E-mail')).toBe('E-mail é obrigatório.');
+    expect(mensagemDoCampo('Senha')).toBe('Senha é obrigatória.');
   });
 
   it('credencial inválida: mostra erro e conta a tentativa, sem bloquear antes de 3', async () => {
@@ -143,6 +155,7 @@ describe('ExemploEntrarComponent', () => {
 
     expect(component['fase']()).toBe('esqueci-email');
     expect(component['fRecuperacao']().invalid()).toBe(true);
+    expect(mensagemDoCampo('E-mail')).toBe('E-mail é obrigatório.');
   });
 
   it('"Esqueci a senha" passo 2: nova senha curta é inválida (mínimo 6)', async () => {

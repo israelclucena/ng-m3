@@ -2,8 +2,6 @@ import {
   Component,
   ChangeDetectionStrategy,
   CUSTOM_ELEMENTS_SCHEMA,
-  ElementRef,
-  ViewChild,
   computed,
   inject,
   signal,
@@ -32,10 +30,10 @@ import { FORMULARIO_ETAPAS_EXEMPLO_CODIGO } from './formulario-etapas-exemplo-co
 
 /**
  * Modelo do formulário — fonte única que o `form()` oficial (Angular 22
- * Signal Forms) observa, igual ao exemplo de cadastro. `estado` usa
- * `[formField]` — `iu-select` implementa `FormValueControl` (value como
- * `model()`), então disabled/touched/invalid/erro ficam em sincronia com o
- * campo automaticamente.
+ * Signal Forms) observa, igual ao exemplo de cadastro. Todos os campos
+ * usam `[formField]` — `iu-input` e `iu-select` implementam
+ * `FormValueControl` (value como `model()`), então disabled/touched/invalid/
+ * erro ficam em sincronia com o campo automaticamente.
  */
 export interface FormularioEtapasExemploModel {
   nome: string;
@@ -91,19 +89,12 @@ export class FormularioEtapasExemploComponent {
   protected readonly totalEtapas = TOTAL_ETAPAS;
 
   protected readonly etapaAtual = signal(0);
-  protected readonly tentouAvancar = signal(false);
   protected readonly etapaAnuncio = signal(`Etapa 1 de ${TOTAL_ETAPAS}: ${ETAPA_ROTULOS[0]}`);
 
   protected readonly enviando = signal(false);
   protected readonly erroEnvio = signal(false);
   protected readonly sucesso = signal(false);
   protected readonly simularResultado = signal<ResultadoSimulado>('sucesso');
-
-  @ViewChild('nomeInput') private readonly nomeInputRef?: InputComponent;
-  @ViewChild('emailInput') private readonly emailInputRef?: InputComponent;
-  @ViewChild('cidadeInput') private readonly cidadeInputRef?: InputComponent;
-  @ViewChild('estadoSelect', { read: ElementRef })
-  private readonly estadoSelectRef?: ElementRef<HTMLElement>;
 
   /** Único model — o `form()` oficial observa este signal diretamente, igual ao exemplo de cadastro. */
   private readonly model = signal<FormularioEtapasExemploModel>({
@@ -175,12 +166,10 @@ export class FormularioEtapasExemploComponent {
   }
 
   private avancar(): void {
-    this.tentouAvancar.set(true);
     if (this.validarEtapaAtual()) {
       this.focarPrimeiroInvalidoDaEtapa();
       return;
     }
-    this.tentouAvancar.set(false);
     this.etapaAtual.update((e) => e + 1);
     this.anunciarEtapa();
   }
@@ -219,19 +208,9 @@ export class FormularioEtapasExemploComponent {
   limpar(): void {
     this.f().reset({ nome: '', email: '', cidade: '', estado: '' });
     this.etapaAtual.set(0);
-    this.tentouAvancar.set(false);
     this.erroEnvio.set(false);
     this.simularResultado.set('sucesso');
     this.anunciarEtapa();
-  }
-
-  protected showError(field: FieldTree<unknown>): boolean {
-    const state = field();
-    return (state.touched() || this.tentouAvancar()) && state.invalid();
-  }
-
-  protected firstError(field: FieldTree<unknown>): string {
-    return field().errors()[0]?.message ?? '';
   }
 
   private camposDaEtapa(etapa: number): FieldTree<unknown>[] {
@@ -258,31 +237,9 @@ export class FormularioEtapasExemploComponent {
 
   /** Teste do fluxo só por teclado: move o foco pro 1º campo inválido da etapa atual, na ordem visual. */
   private focarPrimeiroInvalidoDaEtapa(): void {
-    const etapa = this.etapaAtual();
-    if (etapa === 0) {
-      if (this.f.nome().invalid()) {
-        this.nomeInputRef?.focus();
-        return;
-      }
-      if (this.f.email().invalid()) {
-        this.emailInputRef?.focus();
-        return;
-      }
-    } else if (etapa === 1) {
-      if (this.f.cidade().invalid()) {
-        this.cidadeInputRef?.focus();
-        return;
-      }
-      if (this.f.estado().invalid()) {
-        this.focarHost(this.estadoSelectRef, 'md-outlined-select');
-      }
-    }
-  }
-
-  private focarHost(ref: ElementRef<HTMLElement> | undefined, seletor: string): void {
-    ref?.nativeElement
-      .querySelector<HTMLElement & { focus(): void }>(seletor)
-      ?.focus();
+    this.camposDaEtapa(this.etapaAtual())
+      .find((campo) => campo().invalid())?.()
+      .focusBoundControl();
   }
 
   private anunciarEtapa(): void {

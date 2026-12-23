@@ -36,29 +36,22 @@
         } @else {
           <form class="cadastro-exemplo__form" (submit)="onSubmit($event)" novalidate>
             <iu-input
-              #nomeInput
               variant="outlined"
               label="Nome completo"
               placeholder="Como você se chama"
               [formField]="f.nome"
-              (blurred)="f.nome().markAsTouched()"
-              [errorMessage]="showError(f.nome) ? firstError(f.nome) : ''"
             ></iu-input>
 
             <iu-input
-              #emailInput
               variant="outlined"
               label="Email"
               type="email"
               prefixIcon="mail"
               placeholder="voce@exemplo.com"
               [formField]="f.email"
-              (blurred)="f.email().markAsTouched()"
-              [errorMessage]="showError(f.email) ? firstError(f.email) : ''"
             ></iu-input>
 
             <iu-select
-              #perfilSelect
               variant="outlined"
               label="Perfil"
               [formField]="f.perfil"
@@ -80,7 +73,6 @@
 
             <div class="cadastro-exemplo__campo">
               <iu-checkbox
-                #termosCheckbox
                 label="Aceito ser contatado sobre esta inscrição"
                 [formField]="f.aceitoTermos"
               ></iu-checkbox>
