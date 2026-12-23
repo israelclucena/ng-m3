@@ -6,11 +6,13 @@
 import { MdOutlinedTextField } from '@material/web/textfield/outlined-text-field.js';
 import { MdFilledTextField } from '@material/web/textfield/filled-text-field.js';
 import { MdIcon } from '@material/web/icon/icon.js';
+import { MdIconButton } from '@material/web/iconbutton/icon-button.js';
 
 export const INPUT_REGISTERED_ELEMENTS = [
   MdOutlinedTextField,
   MdFilledTextField,
   MdIcon,
+  MdIconButton,
 ] as const;
 
 (globalThis as Record<string, unknown>)['__iuMaterialWebInputRegistered'] =

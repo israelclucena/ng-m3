@@ -36,8 +36,7 @@ Open it live: [/readme-demo](https://israelclucena.github.io/ng-m3/readme-demo/)
 npm install ng-m3 @material/web
 ```
 
-> Requires Angular 22. The `peerDependencies` range still says `>=17`, but the services use the
-> `@Service` decorator, which earlier versions don't have.
+> Requires Angular 22; npm rejects other versions.
 >
 > `@material/web` is an optional peer dependency in `package.json` (so projects that only need
 > the TypeScript types aren't forced to install it), but it is **required at build time** for
