@@ -5,7 +5,7 @@ import { InputComponent } from './input.component';
 
 /**
  * Integration spec for `<iu-input [formField]>`: reproduces the real bug
- * (ngm3-defeito-campo-de-texto-nao-chega-no-formulario) where a host that
+ * where a host that
  * binds `[formField]` to `iu-input` but forgets to import Angular's
  * `FormField` directive never wires the typed value into the Signal Forms
  * field — `CUSTOM_ELEMENTS_SCHEMA` on `InputComponent` swallows the unknown
