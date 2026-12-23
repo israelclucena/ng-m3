@@ -104,7 +104,11 @@ h1 {
   padding: 0;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--md-sys-color-primary, #6750a4);
+  // --md-sys-color-primary NÃO é usada aqui de propósito — a paleta é
+  // escolhível pelo utilizador (tema-ao-vivo) e sobre fundo escuro pode cair
+  // abaixo de 4.5:1 (mesma nota de theme-guide.scss .inline-link).
+  // on-surface-variant é neutro e sempre AA nos dois temas, com qualquer paleta.
+  color: var(--md-sys-color-on-surface-variant, #49454f);
   cursor: pointer;
   text-decoration: underline;
   font-family: inherit;
