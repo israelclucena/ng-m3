@@ -353,6 +353,7 @@ export class SignalFormsAsyncComponent {
   protected readonly submitted = signal(false);
 
   /** Emits the claim payload when a valid, available reference is submitted. */
+  // eslint-disable-next-line @angular-eslint/no-output-rename -- alias `claimed` é API pública; renomear quebra quem já usa `(claimed)`
   readonly claimed$ = output<SignalFormsAsyncClaim>({ alias: 'claimed' });
 
   /** Transient success flag cleared on the next edit-then-submit cycle. */

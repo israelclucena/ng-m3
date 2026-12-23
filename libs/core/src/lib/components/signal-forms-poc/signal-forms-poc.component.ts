@@ -301,6 +301,7 @@ export class SignalFormsPocComponent {
   protected readonly submitted = signal(false);
 
   /** Emits the inquiry payload when a valid form is submitted. */
+  // eslint-disable-next-line @angular-eslint/no-output-rename -- alias `submitted` é API pública; renomear quebra quem já usa `(submitted)`
   readonly submitted$ = output<SignalFormsInquiry>({ alias: 'submitted' });
 
   /** Transient success flag cleared on the next edit-then-submit cycle. */

@@ -52,7 +52,9 @@ export class SelectComponent {
   supportingText = input<string>('');
 
   // --- Outputs ---
+  // eslint-disable-next-line @angular-eslint/no-output-native -- `change` é API pública; renomear quebra quem já usa `(change)`
   change = output<Event>();
+  // eslint-disable-next-line @angular-eslint/no-output-native -- `input` é API pública; renomear quebra quem já usa `(input)`
   input = output<Event>();
 
   // --- Derived ---

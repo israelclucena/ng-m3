@@ -30,8 +30,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Baseline herdado (585 avisos pré-existentes, nenhum erro); bloqueante
+      # para novos erros e para regressão acima da baseline.
       - name: Lint core lib
-        run: pnpm exec nx lint core --max-warnings=0 || true
+        run: pnpm exec nx lint core --max-warnings=585
 
       - name: Lint dashboard
         run: pnpm exec nx lint dashboard --max-warnings=0 || true

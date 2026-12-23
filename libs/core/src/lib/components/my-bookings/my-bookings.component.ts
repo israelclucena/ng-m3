@@ -431,6 +431,7 @@ export class MyBookingsComponent {
   readonly bookings = input<BookingRecord[]>([]);
 
   /** Emits when user clicks cancel on a booking. */
+  // eslint-disable-next-line @angular-eslint/no-output-native -- `cancel` é API pública; renomear quebra quem já usa `(cancel)`
   readonly cancel = output<BookingRecord>();
 
   /** Emits when user clicks view/open on a booking. */

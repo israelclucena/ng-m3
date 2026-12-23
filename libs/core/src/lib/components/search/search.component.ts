@@ -114,8 +114,10 @@ export class SearchComponent {
   minChars = input(2);
 
   /** Emitted with the search query after debounce */
+  // eslint-disable-next-line @angular-eslint/no-output-native -- `search` é API pública; renomear quebra quem já usa `(search)`
   search = output<string>();
   /** Emitted when a result is selected */
+  // eslint-disable-next-line @angular-eslint/no-output-native -- `select` é API pública; renomear quebra quem já usa `(select)`
   select = output<SearchResult>();
 
   query = signal('');

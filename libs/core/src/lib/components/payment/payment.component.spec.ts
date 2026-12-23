@@ -391,6 +391,7 @@ describe('PaymentComponent (iu-payment) — NG-05 fatia 3: a11y invariants', () 
   };
 
   const scenarios: Scenario[] = [
+    // eslint-disable-next-line @typescript-eslint/no-empty-function -- `idle` não precisa de setup
     { name: 'idle', drive: () => {} },
     {
       name: 'ready',
@@ -430,6 +431,7 @@ describe('PaymentComponent (iu-payment) — NG-05 fatia 3: a11y invariants', () 
     // the machine is not busy, `ariaBusy()` (the sole source of the template's
     // `[attr.aria-busy]`) is null — never the string 'false'.
     for (const drive of [
+      // eslint-disable-next-line @typescript-eslint/no-empty-function -- `idle` não precisa de setup
       () => {},
       (c: PaymentComponent) => c.cancel(),
       (c: PaymentComponent) => c.expire(),

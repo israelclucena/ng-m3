@@ -407,8 +407,10 @@ export class WidgetContainerComponent {
 
   // ── Outputs ──
   /** Fires when user selects a size */
+  // eslint-disable-next-line @angular-eslint/no-output-native -- `resize` é API pública; renomear quebra quem já usa `(resize)`
   resize = output<WidgetResizeEvent>();
   /** Fires when close button clicked */
+  // eslint-disable-next-line @angular-eslint/no-output-native -- `close` é API pública; renomear quebra quem já usa `(close)`
   close = output<WidgetCloseEvent>();
   /** Fires when refresh button clicked */
   refresh = output<WidgetRefreshEvent>();
