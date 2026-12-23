@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { MenuComponent } from './menu.component';
-import { ButtonComponent } from '../button/button.component';
+import { ButtonComponent } from '../../../../button/src/lib/button/button.component';
 import '../../material/material-web';
 
 const meta: Meta<MenuComponent> = {
