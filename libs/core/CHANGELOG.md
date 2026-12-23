@@ -5,6 +5,13 @@ repositório.
 
 ## Não lançado
 
+### ⚠️ Instalação
+
+- **packaging:** o `npm install` recusa o pacote fora do Angular 22
+  (`peerDependencies` `>=22.0.0 <23.0.0`). Antes aceitava do 17 em diante e o
+  build de quem usa quebrava, porque o pacote depende de API que só existe no
+  22. O `rxjs` 7 passa a constar como peer.
+
 ### ⚠️ Obsoletos (continuam funcionando)
 
 - **input:** `errorMessage` → `errorText` e `hint` → `supportingText`, os nomes
