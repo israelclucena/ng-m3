@@ -4,7 +4,7 @@
 // Sobe `nx serve demo` (mesma mecânica de zero-serving das outras
 // tools/eval-*.mjs — mata o GRUPO do processo sempre, mesmo em erro) e,
 // com um browser real (Playwright), confere os critérios de aceite do
-// card ngm3-demo-tema-ao-vivo-com-codigo-para-copiar:
+// da página:
 //
 //   1. Trocar cor muda as variáveis --md-sys-color-primary/-on-primary
 //      esperadas no palco de pré-visualização.
