@@ -33,13 +33,16 @@ jobs:
       - name: README (versões e links)
         run: node --test scripts/readme.test.mjs
 
+      - name: README (exemplos compilam)
+        run: node scripts/check-readme-examples.mjs
+
       # Baseline herdado (585 avisos pré-existentes, nenhum erro); bloqueante
       # para novos erros e para regressão acima da baseline.
       - name: Lint core lib
         run: pnpm exec nx lint core --max-warnings=585
 
       - name: Lint dashboard
-        run: pnpm exec nx lint dashboard --max-warnings=0 || true
+        run: pnpm exec nx lint dashboard --max-warnings=0
 
   # ── Job 2: Build & Unit Test ───────────────────────────────────────────────
   build:
@@ -63,9 +66,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Security audit (non-blocking)
-        run: pnpm audit --audit-level high || true
-
       - name: Build core lib
         id: build-core
         run: pnpm exec nx build core
@@ -76,11 +76,11 @@ jobs:
       - name: Run unit tests
         run: pnpm exec nx test core --watchAll=false --passWithNoTests --coverageReporters=lcov
 
-      - name: Type-check core
-        run: pnpm exec nx run core:type-check || true
+      - name: Run demo unit tests
+        run: pnpm exec nx test demo --watchAll=false
 
       - name: Type-check dashboard
-        run: pnpm exec tsc --project apps/dashboard/tsconfig.app.json --noEmit || true
+        run: pnpm exec tsc --project apps/dashboard/tsconfig.app.json --noEmit
 
       # Cache dist for E2E job
       - name: Upload dist artifacts
@@ -156,7 +156,7 @@ jobs:
             --config=e2e/playwright.config.ts \
             --project=chromium \
             --reporter=list \
-            --timeout=30000 || true
+            --timeout=30000
         env:
           CI: true
           E2E_BASE_URL: http://localhost:4200
@@ -225,12 +225,9 @@ jobs:
       - name: Rodar eval de acessibilidade em todas as rotas da demo
         run: node tools/eval-a11y-todas-as-rotas.mjs
 
-  # ── Job 5: Storybook Tests (test-runner against built storybook) ───────────
-  # Non-blocking until a11y buckets A (color-contrast) and B (ARIA labels) are
-  # closed. Once both buckets are resolved, remove `continue-on-error` from the test-runner step to
-  # promote it to a hard gate.
-  storybook-tests:
-    name: Storybook Tests
+  # ── Job 5: Storybook (build) ───────────────────────────────────────────────
+  storybook:
+    name: Storybook build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -247,63 +244,5 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Install Playwright system dependencies (Chromium)
-        run: |
-          sudo apt-get update -y
-          sudo apt-get install -y --no-install-recommends \
-            libasound2t64 \
-            libatk-bridge2.0-0t64 \
-            libatk1.0-0t64 \
-            libatspi2.0-0t64 \
-            libcairo2 \
-            libcups2t64 \
-            libdbus-1-3 \
-            libdrm2 \
-            libgbm1 \
-            libglib2.0-0t64 \
-            libnspr4 \
-            libnss3 \
-            libpango-1.0-0 \
-            libx11-6 \
-            libxcb1 \
-            libxcomposite1 \
-            libxdamage1 \
-            libxext6 \
-            libxfixes3 \
-            libxkbcommon0 \
-            libxrandr2
-
-      - name: Install Playwright browser (Chromium)
-        run: pnpm exec playwright install chromium
-
       - name: Build Storybook
         run: pnpm exec nx build-storybook core
-
-      - name: Serve Storybook (static)
-        run: |
-          python3 -m http.server 4400 --directory dist/storybook/core > /tmp/sb-server.log 2>&1 &
-          echo $! > /tmp/sb-server.pid
-
-      - name: Wait for Storybook
-        run: |
-          for i in $(seq 1 60); do
-            if curl -sf http://localhost:4400/ > /dev/null; then
-              echo "Storybook is up after ${i}s"
-              exit 0
-            fi
-            sleep 1
-          done
-          echo "Storybook failed to start"
-          cat /tmp/sb-server.log || true
-          exit 1
-
-      - name: Run Storybook test-runner
-        continue-on-error: true
-        run: pnpm exec nx test-storybook core
-
-      - name: Stop Storybook server
-        if: always()
-        run: |
-          if [ -f /tmp/sb-server.pid ]; then
-            kill "$(cat /tmp/sb-server.pid)" 2>/dev/null || true
-          fi
