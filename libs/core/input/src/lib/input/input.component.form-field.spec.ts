@@ -51,4 +51,20 @@ describe('iu-input + [formField] (Signal Forms)', () => {
 
     expect(fixture.componentInstance.f.nome().value()).toBe('Ana Ferreira');
   });
+
+  it('shows the field error only after blur, without any manual binding', () => {
+    const field = host.querySelector<HTMLElement & { error: boolean; errorText: string }>(
+      'md-outlined-text-field',
+    );
+    if (!field) throw new Error('md-outlined-text-field not found');
+    expect(field.error).toBe(false);
+    expect(field.errorText).toBe('');
+
+    field.dispatchEvent(new FocusEvent('blur'));
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.f.nome().touched()).toBe(true);
+    expect(field.error).toBe(true);
+    expect(field.errorText).toBe('Nome é obrigatório.');
+  });
 });

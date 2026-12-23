@@ -3,10 +3,11 @@
     <span class="iu-switch__label">{{ label() }}</span>
   }
   <md-switch
+    #control
     [selected]="checked()"
     [disabled]="disabled()"
     [icons]="icons()"
-    [attr.aria-label]="ariaLabel() || null"
+    [attr.aria-label]="ariaLabel() || label() || null"
     (change)="onChange($event)"
     (blur)="onBlur()"
   ></md-switch>

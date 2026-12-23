@@ -6,12 +6,13 @@ import {
   ElementRef,
   ViewEncapsulation,
   computed,
-  inject,
   input,
   model,
   output,
+  viewChild,
 } from '@angular/core';
 import type { ValidationError } from '@angular/forms/signals';
+import { linkErrorToControl } from '../../utils/control-error';
 
 /**
  * IU Checkbox — Angular wrapper over @material/web md-checkbox.
@@ -37,12 +38,13 @@ import type { ValidationError } from '@angular/forms/signals';
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class CheckboxComponent {
-  private readonly el = inject(ElementRef<HTMLElement>);
+  private readonly control = viewChild<ElementRef<HTMLElement>>('control');
 
   // --- Inputs ---
   indeterminate = input<boolean>(false);
   disabled = input<boolean>(false);
   label = input<string>('');
+  /** Accessible name; defaults to `label`. */
   ariaLabel = input<string>('');
 
   // --- FormCheckboxControl contract ---
@@ -60,6 +62,15 @@ export class CheckboxComponent {
   showError = computed(() => this.touched() && this.invalid());
   firstErrorMessage = computed(() => this.errors()[0]?.message ?? '');
 
+  constructor() {
+    linkErrorToControl({
+      host: this.control,
+      control: 'input',
+      invalid: this.showError,
+      message: this.firstErrorMessage,
+    });
+  }
+
   onChange(event: Event): void {
     // O evento nativo borbulharia até o host e chegaria a quem usa `(change)`.
     event.stopPropagation();
@@ -70,5 +81,10 @@ export class CheckboxComponent {
 
   onBlur(): void {
     this.touch.emit();
+  }
+
+  /** Leva o foco ao controle — usado pelo Signal Forms (`focusBoundControl()`). */
+  focus(options?: FocusOptions): void {
+    this.control()?.nativeElement.focus(options);
   }
 }

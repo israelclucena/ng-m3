@@ -5,13 +5,16 @@ import {
   CUSTOM_ELEMENTS_SCHEMA,
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   ViewEncapsulation,
   computed,
   input,
   model,
   output,
+  viewChild,
 } from '@angular/core';
 import type { ValidationError } from '@angular/forms/signals';
+import { linkErrorToControl } from '../../utils/control-error';
 
 export type SelectVariant = 'outlined' | 'filled';
 
@@ -40,6 +43,8 @@ export type SelectVariant = 'outlined' | 'filled';
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class SelectComponent {
+  private readonly field = viewChild<ElementRef<HTMLElement>>('field');
+
   // --- Inputs ---
   /** M3 select variant */
   variant = input<SelectVariant>('outlined');
@@ -59,6 +64,9 @@ export class SelectComponent {
   /** Supporting text shown below the select */
   supportingText = input<string>('');
 
+  /** Accessible name when there is no visible `label` */
+  ariaLabel = input<string>('');
+
   // --- FormValueControl contract ---
   value = model<string>('');
   touched = input<boolean>(false);
@@ -73,16 +81,26 @@ export class SelectComponent {
   input = output<Event>();
 
   // --- Derived ---
+  private readonly fieldInvalid = computed(() => this.touched() && this.invalid());
+
   effectiveErrorText = computed(
-    () => this.errorText() || (this.touched() && this.invalid() ? this.errors()[0]?.message ?? '' : ''),
+    () => this.errorText() || (this.fieldInvalid() ? this.errors()[0]?.message ?? '' : ''),
   );
+
+  /** Also true when the field is invalid but its error carries no message. */
+  hasError = computed(() => !!this.effectiveErrorText() || this.fieldInvalid());
 
   hostClass = computed(() => {
     const c = ['iu-select', `iu-select--${this.variant()}`];
     if (this.disabled()) c.push('iu-select--disabled');
-    if (this.effectiveErrorText()) c.push('iu-select--error');
+    if (this.hasError()) c.push('iu-select--error');
     return c.join(' ');
   });
+
+  constructor() {
+    // `md-*-select` já descreve o combobox com a mensagem, mas não o marca como inválido.
+    linkErrorToControl({ host: this.field, control: '[role="combobox"]', invalid: this.hasError });
+  }
 
   onChange(e: Event): void {
     // Sem isto o mesmo evento chega ao host e `(change)` dispara duas vezes.
@@ -99,5 +117,10 @@ export class SelectComponent {
 
   onBlur(): void {
     this.touch.emit();
+  }
+
+  /** Leva o foco ao controle — usado pelo Signal Forms (`focusBoundControl()`). */
+  focus(options?: FocusOptions): void {
+    this.field()?.nativeElement.focus(options);
   }
 }

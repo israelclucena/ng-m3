@@ -2,13 +2,15 @@
 
   @case ('filled') {
     <md-filled-select
+      #field
       [class]="hostClass()"
+      [attr.aria-label]="ariaLabel() || null"
       [label]="label()"
       [disabled]="disabled()"
       [required]="required()"
       [errorText]="effectiveErrorText()"
       [supportingText]="supportingText()"
-      [error]="!!effectiveErrorText()"
+      [error]="hasError()"
       [value]="value()"
       (change)="onChange($event)"
       (input)="onInput($event)"
@@ -20,13 +22,15 @@
 
   @default {
     <md-outlined-select
+      #field
       [class]="hostClass()"
+      [attr.aria-label]="ariaLabel() || null"
       [label]="label()"
       [disabled]="disabled()"
       [required]="required()"
       [errorText]="effectiveErrorText()"
       [supportingText]="supportingText()"
-      [error]="!!effectiveErrorText()"
+      [error]="hasError()"
       [value]="value()"
       (change)="onChange($event)"
       (input)="onInput($event)"
