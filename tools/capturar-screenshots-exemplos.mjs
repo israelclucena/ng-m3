@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Gera os prints claro/escuro dos 3 exemplos (cadastro/lista/painel) pro
-// README.
+// Gera os prints claro/escuro dos 5 exemplos (cadastro/lista/painel/
+// configurações/formulário em etapas) pro README.
 //
 // Sobe `nx serve demo` (zero-serving: mata o GRUPO ao fim, mesmo em erro),
 // abre cada rota com um browser real (Playwright), clica no botão real de
@@ -24,6 +24,8 @@ const PAGINAS = [
   { rota: '/exemplo-cadastro', nome: 'exemplo-cadastro', selector: '.cadastro-exemplo' },
   { rota: '/exemplo-lista', nome: 'exemplo-lista', selector: '.lista-exemplo' },
   { rota: '/exemplo-painel', nome: 'exemplo-painel', selector: '.painel-exemplo__shell' },
+  { rota: '/exemplo-configuracoes', nome: 'exemplo-configuracoes', selector: '.configuracoes-exemplo' },
+  { rota: '/exemplo-formulario-etapas', nome: 'exemplo-formulario-etapas', selector: '.formulario-etapas-exemplo' },
 ];
 
 async function aguardarServidor(url, tentativas = 40) {
