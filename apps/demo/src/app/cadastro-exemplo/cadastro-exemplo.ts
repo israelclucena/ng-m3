@@ -33,12 +33,11 @@ import { CADASTRO_EXEMPLO_CODIGO } from './cadastro-exemplo-codigo.generated';
 
 /**
  * Modelo do formulário — fonte única que o `form()` oficial (Angular 22
- * Signal Forms) observa. `perfil` e `aceitoTermos` entram no mesmo schema
- * mesmo sem `[formField]` (iu-select/iu-checkbox não implementam o
- * contrato `FormValueControl`/`FormCheckboxControl` — só `iu-input` tem
- * `value` como `model()`): escrevemos neles via `f.<campo>().value.set(...)`
- * a partir do `(change)` de cada componente, o que mantém `f().valid()` e
- * as mensagens de erro consistentes pros 4 campos, com ou sem `[formField]`.
+ * Signal Forms) observa. Os 4 campos usam `[formField]`: `iu-select` e
+ * `iu-checkbox` implementam `FormValueControl`/`FormCheckboxControl` (value
+ * /checked como `model()`), então `disabled`/`touched`/`invalid`/`errors`
+ * ficam em sincronia com o campo automaticamente — sem handler manual de
+ * `markAsTouched()` nem `[errorText]`/`[disabled]` à mão.
  */
 export interface CadastroExemploModel {
   nome: string;
@@ -122,11 +121,10 @@ export class CadastroExemploComponent {
   });
 
   protected readonly f = form(this.model, (path) => {
-    // `[disabled]` só se auto-liga por `[formField]` (contrato
-    // FormUiControl de iu-input) — perfil/aceitoTermos ficam com
-    // `[disabled]="enviando()"` direto no template.
     disabled(path.nome, () => this.enviando());
     disabled(path.email, () => this.enviando());
+    disabled(path.perfil, () => this.enviando());
+    disabled(path.aceitoTermos, () => this.enviando());
 
     required(path.nome, { message: 'Nome é obrigatório.' });
     minLength(path.nome, 2, { message: 'Mínimo 2 caracteres.' });
@@ -155,17 +153,6 @@ export class CadastroExemploComponent {
       this.copiado.set(false);
       this.copiarAnuncio.set('');
     }, 2000);
-  }
-
-  onPerfilChange(e: Event): void {
-    const value = (e.target as HTMLElement & { value?: string }).value ?? '';
-    this.f.perfil().value.set(value);
-    this.f.perfil().markAsTouched();
-  }
-
-  onAceitoChange(checked: boolean): void {
-    this.f.aceitoTermos().value.set(checked);
-    this.f.aceitoTermos().markAsTouched();
   }
 
   onInteresseChange(e: ChipSetSelectedEvent): void {
