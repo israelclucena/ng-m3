@@ -18,6 +18,24 @@ if (ei) {
       };
     }
   }
+
+  // JSDOM declares the ARIAMixin getters/setters (e.g. `role`, `ariaChecked`)
+  // on ElementInternals.prototype but never initializes the backing
+  // `_internalContentAttributeMap` they reflect through, so setting them
+  // (e.g. `md-radio` does `this[internals].ariaChecked = ...` on every
+  // render) throws. Replace with a plain stored-value shim.
+  for (const prop of ['role', 'ariaChecked']) {
+    const key = `_${prop}Shim`;
+    Object.defineProperty(ei, prop, {
+      configurable: true,
+      get() {
+        return (this as Record<string, unknown>)[key] ?? null;
+      },
+      set(value: unknown) {
+        (this as Record<string, unknown>)[key] = value;
+      },
+    });
+  }
 }
 
 // JSDOM lacks IntersectionObserver / ResizeObserver, which @material/web
