@@ -145,17 +145,16 @@ servida; exemplo = existe story. A lista completa está no
   ainda não saiu. Só existem aqui, por enquanto: o contrato de
   formulário dos seis controles da decisão 2, `iu-radio-group` e os pontos de
   entrada `ng-m3/button`, `ng-m3/chip` e `ng-m3/input`.
-- **Angular 22 é obrigatório**, embora o `peerDependencies` ainda aceite `>=17`:
-  os serviços usam o decorador `@Service`, que versões anteriores não têm.
+- **Angular 22 é obrigatório:** o npm recusa a instalação em outras versões.
 - **Formulários:** `errorText` e `supportingText` só existem em `iu-input` e
   `iu-select`; nos outros quatro a mensagem vem do campo ligado. `iu-slider` com
   `range` não aceita `[formField]`.
 - **Tema escuro:** o `ThemeService` liga a classe `dark-theme`; as cores escuras
   são definidas pelo app ([exemplo](apps/demo/src/styles.scss)).
 - **Dependência:** o `@material/web` está em modo de manutenção.
-- **CI:** testes unitários e acessibilidade de todas as rotas da demo (axe,
-  claro e escuro, 360 e 1280 px) bloqueiam. Os testes ponta a ponta e os do
-  Storybook rodam, mas ainda não bloqueiam.
+- **CI:** testes unitários, ponta a ponta e acessibilidade de todas as rotas da
+  demo bloqueiam. Os testes do Storybook rodam só localmente: ainda há falhas de
+  contraste a corrigir.
 
 ## Rodar o projeto
 
