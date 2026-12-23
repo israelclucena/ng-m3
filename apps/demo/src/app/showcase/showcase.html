@@ -156,8 +156,8 @@
             </div>
           }
           @case ('dialog') {
-            <iu-button variant="outlined" label="Open Dialog" (clicked)="showDialog = true"></iu-button>
-            <iu-dialog [open]="showDialog" headline="Example Dialog" (closed)="showDialog = false">
+            <iu-button variant="outlined" label="Open Dialog" (clicked)="showDialog.set(true)"></iu-button>
+            <iu-dialog [open]="showDialog()" headline="Example Dialog" (closed)="showDialog.set(false)">
               <p>This is a dialog with some content.</p>
             </iu-dialog>
           }

@@ -42,9 +42,9 @@ describe('CadastroExemploComponent', () => {
   });
 
   function submeter(): void {
-    host.querySelector('form')!.dispatchEvent(
-      new Event('submit', { bubbles: true, cancelable: true }),
-    );
+    const form = host.querySelector('form');
+    if (!form) throw new Error('form não encontrado no fixture');
+    form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
     fixture.detectChanges();
   }
 
@@ -153,7 +153,8 @@ describe('CadastroExemploComponent', () => {
 
     const botao = Array.from(host.querySelectorAll('button')).find((b) =>
       b.textContent?.includes('Copiar código'),
-    )!;
+    );
+    if (!botao) throw new Error('botão "Copiar código" não encontrado');
     botao.click();
     await Promise.resolve();
     fixture.detectChanges();

@@ -157,7 +157,8 @@ describe('ShowcaseComponent', () => {
 
     const clearBtn = compiled.querySelector<HTMLButtonElement>('.clear-search-btn');
     expect(clearBtn).toBeTruthy();
-    clearBtn!.click();
+    if (!clearBtn) throw new Error('clear-search-btn não encontrado');
+    clearBtn.click();
     fixture.detectChanges();
     await fixture.whenStable();
 
@@ -292,7 +293,8 @@ describe('ShowcaseComponent', () => {
       await fixture.whenStable();
       const instance = fixture.componentInstance;
 
-      const item = SHOWCASE_ITEMS.find((i) => i.id === 'select')!;
+      const item = SHOWCASE_ITEMS.find((i) => i.id === 'select');
+      if (!item) throw new Error('item "select" não encontrado em SHOWCASE_ITEMS');
       await instance.copyLink(item);
 
       expect(writeText).toHaveBeenCalledWith(
@@ -308,8 +310,9 @@ describe('ShowcaseComponent', () => {
       await fixture.whenStable();
       const compiled = fixture.nativeElement as HTMLElement;
 
-      const target = compiled.querySelector<HTMLElement>('.showcase-item#select')!;
+      const target = compiled.querySelector<HTMLElement>('.showcase-item#select');
       expect(target).toBeTruthy();
+      if (!target) throw new Error('.showcase-item#select não encontrado');
       expect(target.scrollIntoView).toHaveBeenCalled();
       expect(target.getAttribute('tabindex')).toBe('-1');
       expect(document.activeElement).toBe(target);
@@ -480,7 +483,8 @@ describe('ShowcaseComponent', () => {
       await fixture.whenStable();
       const compiled = fixture.nativeElement as HTMLElement;
 
-      const btn = compiled.querySelector<HTMLButtonElement>('.filter-bar .filter-btn')!;
+      const btn = compiled.querySelector<HTMLButtonElement>('.filter-bar .filter-btn');
+      if (!btn) throw new Error('.filter-bar .filter-btn não encontrado');
       btn.click();
       fixture.detectChanges();
       await fixture.whenStable();
@@ -501,7 +505,8 @@ describe('ShowcaseComponent', () => {
 
       const clearBtn = compiled.querySelector<HTMLButtonElement>('.clear-search-btn');
       expect(clearBtn).toBeTruthy();
-      clearBtn!.click();
+      if (!clearBtn) throw new Error('clear-search-btn não encontrado');
+      clearBtn.click();
       fixture.detectChanges();
       await fixture.whenStable();
 
@@ -645,9 +650,11 @@ describe('ShowcaseComponent', () => {
     }
 
     function searchField(compiled: HTMLElement): HTMLElement {
-      return compiled.querySelector(
+      const field = compiled.querySelector(
         '.search-bar iu-input md-outlined-text-field, .search-bar iu-input md-filled-text-field',
-      )!;
+      );
+      if (!field) throw new Error('campo de busca da vitrine não encontrado');
+      return field;
     }
 
     it('contagem "N de M componentes" fica sempre visível, sem busca/filtro', async () => {
@@ -766,7 +773,8 @@ describe('ShowcaseComponent', () => {
       const compiled = fixture.nativeElement as HTMLElement;
 
       for (const item of SHOWCASE_ITEMS) {
-        const section = compiled.querySelector(`.showcase-item#${item.id}`)!;
+        const section = compiled.querySelector(`.showcase-item#${item.id}`);
+        if (!section) throw new Error(`.showcase-item#${item.id} não encontrado`);
         const selos = section.querySelectorAll('.selo');
         expect(selos.length).toBe(3);
 
