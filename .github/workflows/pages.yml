@@ -47,6 +47,11 @@ jobs:
           if [ ! -f index.html ] && [ -f index.csr.html ]; then
             cp index.csr.html index.html
           fi
+      - name: Instalar Playwright (Chromium) p/ smoke do estático
+        run: |
+          pnpm exec playwright install --with-deps chromium
+      - name: Smoke das rotas prerenderizadas (sem 404 de asset, sem erro de console)
+        run: node scripts/smoke-pages-demo.mjs --base=/ng-m3
       - name: Build Storybook
         run: pnpm exec nx build-storybook core
       - name: Storybook em /storybook/ do mesmo site

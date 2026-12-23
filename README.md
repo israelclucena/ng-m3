@@ -34,7 +34,7 @@
 
 Quem abre a [demo](https://israelclucena.github.io/ng-m3/) cai direto na página
 inicial: o que é a lib, o comando de instalação (copiável com 1 clique) e
-cartões pros 3 exemplos completos + a vitrine de componentes.
+cartões pros 5 exemplos completos + a vitrine de componentes.
 
 ```bash
 npm install ng-m3 @material/web
@@ -42,11 +42,15 @@ npm install ng-m3 @material/web
 
 ♿ Acessível — 0 violações axe graves (claro + escuro) · 🌓 Tema claro e escuro
 
+Conferido automaticamente em **todas as rotas da demo** (tirada do router, não lista à mão), nos 2 temas e em 360px/1280px: 0 violação axe séria/crítica, sem rolagem horizontal, 1 só `<h1>`, foco visível no 1º Tab — `tools/eval-a11y-todas-as-rotas.mjs`, bloqueante no CI.
+
 | Exemplo | Claro | Escuro |
 |---|---|---|
 | [`/exemplo-cadastro`](https://israelclucena.github.io/ng-m3/exemplo-cadastro/) — formulário completo (texto, select, chips, checkbox) validado com o Signal Forms oficial | ![exemplo-cadastro claro](docs/screenshots/exemplo-cadastro-claro.png) | ![exemplo-cadastro escuro](docs/screenshots/exemplo-cadastro-escuro.png) |
 | [`/exemplo-lista`](https://israelclucena.github.io/ng-m3/exemplo-lista/) — busca, chips de filtro e os 4 estados (carregando, com dados, vazio, erro) | ![exemplo-lista claro](docs/screenshots/exemplo-lista-claro.png) | ![exemplo-lista escuro](docs/screenshots/exemplo-lista-escuro.png) |
 | [`/exemplo-painel`](https://israelclucena.github.io/ng-m3/exemplo-painel/) — navegação lateral (vira barra no celular), abas e cartões de indicador | ![exemplo-painel claro](docs/screenshots/exemplo-painel-claro.png) | ![exemplo-painel escuro](docs/screenshots/exemplo-painel-escuro.png) |
+| [`/exemplo-configuracoes`](https://israelclucena.github.io/ng-m3/exemplo-configuracoes/) — interruptor, grupo de opções, seletor, controle deslizante e campo de texto, com salvar/descartar | ![exemplo-configuracoes claro](docs/screenshots/exemplo-configuracoes-claro.png) | ![exemplo-configuracoes escuro](docs/screenshots/exemplo-configuracoes-escuro.png) |
+| [`/exemplo-formulario-etapas`](https://israelclucena.github.io/ng-m3/exemplo-formulario-etapas/) — assistente em 3 etapas (dados pessoais, endereço, revisão) com validação por etapa e envio simulado | ![exemplo-formulario-etapas claro](docs/screenshots/exemplo-formulario-etapas-claro.png) | ![exemplo-formulario-etapas escuro](docs/screenshots/exemplo-formulario-etapas-escuro.png) |
 
 E a [`/showcase`](https://israelclucena.github.io/ng-m3/showcase/) — os
 componentes mais prontos da lib, um por um, com código copiável e selo de
