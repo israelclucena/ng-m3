@@ -265,19 +265,23 @@ export class ExemploTabelaComponent {
     return this.selecionados().has(pedido.id);
   }
 
-  toggleLinha(pedido: PedidoExemplo): void {
+  // `iu-checkbox` fica dentro de um <label> (pra clicar no texto também
+  // marcar) — alguns browsers despacham o evento `change` do elemento
+  // form-associated duas vezes nesse caso. Ler o `marcado` emitido e ESCREVER
+  // esse estado (idempotente) em vez de alternar (toggle) deixa a 2ª
+  // chamada, se houver, um no-op — nunca desfaz a 1ª.
+  onLinhaCheckChange(pedido: PedidoExemplo, marcado: boolean): void {
     const next = new Set(this.selecionados());
-    if (next.has(pedido.id)) next.delete(pedido.id);
-    else next.add(pedido.id);
+    if (marcado) next.add(pedido.id);
+    else next.delete(pedido.id);
     this.selecionados.set(next);
   }
 
-  toggleTodosPagina(): void {
+  onSelecionarTodosPaginaChange(marcado: boolean): void {
     const ids = this.paginaItens().map((p) => p.id);
-    const todosMarcados = ids.every((id) => this.selecionados().has(id));
     const next = new Set(this.selecionados());
-    if (todosMarcados) ids.forEach((id) => next.delete(id));
-    else ids.forEach((id) => next.add(id));
+    if (marcado) ids.forEach((id) => next.add(id));
+    else ids.forEach((id) => next.delete(id));
     this.selecionados.set(next);
   }
 
