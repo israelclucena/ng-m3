@@ -141,6 +141,9 @@ control for screen readers, and `focusBoundControl()` moves focus to it. Not on 
 
 - `errorText` wins over the message of the bound field.
 - `ariaLabel` falls back to `label` where there is one. `iu-radio-group` also takes `ariaLabelledby`.
+- Enter submits the surrounding `<form>` from `iu-input`, `iu-checkbox` and `iu-radio`, as in the
+  native controls. In `iu-switch` it toggles and in `iu-select` it opens the list. Using `(entered)`
+  for something else? Call `preventDefault()` on its event.
 - `iu-slider` with `range` uses `valueStart`/`valueEnd` and can't be bound with `[formField]`.
 
 <!-- readme-example:id=form-controls -->
@@ -396,8 +399,8 @@ export class SignUpComponent {
 | Your own buttons | `[showControls]="false"`, then call `next()`, `back()`, `goTo(index)`, `finish()` or `reset()` |
 | Translate | `labels` |
 
-- Inside a `<form>`, use your own submit button and call `next()` or `finish()` on `(submit)`. Enter
-  submits from a native `<input>`, but not from inside an `iu-input`.
+- Want Enter to advance? Put the stepper inside a `<form>` with your own submit button and call
+  `next()` or `finish()` on `(submit)`.
 - Without `fields`, focus goes to the first control in the step with `aria-invalid="true"` or that
   the browser itself considers invalid.
 - Setting `activeStep` yourself skips validation and doesn't move focus; `goTo(index)` does both.
@@ -496,15 +499,16 @@ mode, no JS required):
 
 ...or pick one of the built-in M3 palettes at runtime with
 `setPalette(key)` — it writes `--md-sys-color-primary/secondary/tertiary`
-onto `<html>` for you:
+and the matching `on-*` text colors (black or white, at least 4.5:1) onto
+`<html>` for you:
 
 ```typescript
 this.theme.setPalette('ocean'); // 'default' | 'ocean' | 'forest' | 'sunset' | 'lisboaRent'
 ```
 
-The initial palette is `lisboaRent` (blue). `setPalette` does not touch the `on-*` tokens, and
-its inline values win over `primary/secondary/tertiary` set in your stylesheet: check the
-contrast of the combination you pick.
+The initial palette is `lisboaRent` (blue). These inline values win over the same tokens in your
+stylesheet. The brand color itself, used as text on a dark surface (text buttons, links), may still
+fall below 4.5:1.
 
 **3. Follow the system preference**
 
