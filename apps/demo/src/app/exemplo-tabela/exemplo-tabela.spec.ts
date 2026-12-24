@@ -8,6 +8,24 @@ describe('ExemploTabelaComponent', () => {
   let host: HTMLElement;
   let originalMatchMedia: typeof window.matchMedia;
 
+  const linhas = () => Array.from(host.querySelectorAll<HTMLElement>('.exemplo-tabela__table tr.exemplo-tabela__row'));
+  const coluna = (rotulo: string) =>
+    linhas().map((linha) => linha.querySelector(`td[data-label="${rotulo}"]`)?.textContent?.trim());
+  const cabecalho = (rotulo: string) =>
+    Array.from(host.querySelectorAll<HTMLElement>('.exemplo-tabela__table thead th')).find((th) =>
+      th.textContent?.includes(rotulo),
+    ) as HTMLElement;
+  const clicar = (alvo: Element | null | undefined) => {
+    (alvo as HTMLElement).click();
+    fixture.detectChanges();
+  };
+  const alternar = (checkbox: Element | null) => {
+    const alvo = checkbox as HTMLElement & { checked: boolean };
+    alvo.checked = !alvo.checked;
+    alvo.dispatchEvent(new Event('change', { bubbles: true }));
+    fixture.detectChanges();
+  };
+
   beforeEach(async () => {
     // jsdom não implementa matchMedia; ThemeService (injetado pela página)
     // chama no construtor — mesmo mock de lista-exemplo.spec.ts.
@@ -44,22 +62,20 @@ describe('ExemploTabelaComponent', () => {
   it('estado inicial é "dados": 60 pedidos, 10 por página, sem ordenação', () => {
     expect(component['estado']()).toBe('dados');
     expect(component['pedidos']().length).toBe(60);
-    expect(component['ordenados']().length).toBe(60);
-    expect(component['paginaItens']().length).toBe(10);
-    expect(component['totalPaginas']()).toBe(6);
-    expect(host.querySelectorAll('.exemplo-tabela__table tbody tr.exemplo-tabela__row').length).toBe(10);
+    expect(linhas().length).toBe(10);
+    expect(host.textContent).toContain('1–10 de 60');
+    expect(cabecalho('Cliente').getAttribute('aria-sort')).toBe('none');
   });
 
   // ── Paginação ──────────────────────────────────────────────────────────
-  it('paginação: 6 páginas de 10, a última com o resto exato', () => {
-    component['paginaAtual'].set(5);
-    fixture.detectChanges();
+  it('paginação: última página mostra os 10 últimos', () => {
+    clicar(host.querySelector('[aria-label="Última página"]'));
 
-    expect(component['paginaItens']().length).toBe(10);
-    expect(component['paginaItens']()[0].id).toBe(1050);
+    expect(component['paginaAtual']()).toBe(5);
+    expect(coluna('Pedido')).toEqual(Array.from({ length: 10 }, (_, i) => `#${1050 + i}`));
   });
 
-  it('paginação: mudar o filtro reseta a página para 0', () => {
+  it('paginação: mudar o filtro volta para a primeira página', () => {
     component['paginaAtual'].set(3);
     component['onBuscaInput']('ana');
     fixture.detectChanges();
@@ -67,94 +83,55 @@ describe('ExemploTabelaComponent', () => {
     expect(component['paginaAtual']()).toBe(0);
   });
 
-  it('paginação: página clampa quando o total de linhas encolhe', () => {
-    component['paginaAtual'].set(5);
-    component['busca'].set('ana souza');
-    fixture.detectChanges();
-
-    // "Ana Souza" aparece a cada 15 pedidos em 60 → 4 linhas, 1 página só
-    expect(component['filtrados']().length).toBe(4);
-    expect(component['paginaItens']().length).toBe(4);
+  it('paginação: mudar de página fecha o menu de linha', () => {
+    component['toggleMenu'](1000);
+    clicar(host.querySelector('[aria-label="Próxima página"]'));
+    expect(component['menuAbertoId']()).toBeNull();
   });
 
   // ── Ordenação ──────────────────────────────────────────────────────────
-  it('ordenação: 1º clique em "valor" ordena crescente, aria-sort="ascending"', () => {
-    component['cycleSort']('valor');
-    fixture.detectChanges();
+  it('ordenação: crescente, decrescente e de volta à ordem original, com anúncio', () => {
+    const botao = cabecalho('Valor').querySelector('button');
+    const valores = () => linhas().map((l) => component['pedidos']().find((p) => l.textContent?.includes(`#${p.id}`))?.valor ?? 0);
 
-    const valores = component['ordenados']().map((p) => p.valor);
-    const ordenado = [...valores].sort((a, b) => a - b);
-    expect(valores).toEqual(ordenado);
-    expect(component['ariaSortFor']('valor')).toBe('ascending');
-  });
+    clicar(botao);
+    expect(valores()).toEqual([...valores()].sort((a, b) => a - b));
+    expect(cabecalho('Valor').getAttribute('aria-sort')).toBe('ascending');
+    expect(component['anuncio']()).toBe('Tabela ordenada por Valor (crescente).');
 
-  it('ordenação: 2º clique na mesma coluna inverte para decrescente', () => {
-    component['cycleSort']('valor');
-    component['cycleSort']('valor');
-    fixture.detectChanges();
+    clicar(botao);
+    expect(valores()).toEqual([...valores()].sort((a, b) => b - a));
+    expect(cabecalho('Valor').getAttribute('aria-sort')).toBe('descending');
 
-    const valores = component['ordenados']().map((p) => p.valor);
-    const ordenado = [...valores].sort((a, b) => b - a);
-    expect(valores).toEqual(ordenado);
-    expect(component['ariaSortFor']('valor')).toBe('descending');
-  });
-
-  it('ordenação: 3º clique remove a ordenação (volta à ordem original)', () => {
-    component['cycleSort']('cliente');
-    component['cycleSort']('cliente');
-    component['cycleSort']('cliente');
-    fixture.detectChanges();
-
-    expect(component['sortCol']()).toBeNull();
-    expect(component['ariaSortFor']('cliente')).toBe('none');
-    expect(component['ordenados']()).toEqual(component['filtrados']());
-  });
-
-  it('ordenação: th da coluna ordenada expõe aria-sort no DOM', () => {
-    component['cycleSort']('id');
-    fixture.detectChanges();
-
-    const ths = Array.from(host.querySelectorAll('.exemplo-tabela__table thead th'));
-    const thPedido = ths.find((th) => th.textContent?.includes('Pedido'));
-    expect(thPedido?.getAttribute('aria-sort')).toBe('ascending');
+    clicar(botao);
+    expect(coluna('Pedido')[0]).toBe('#1000');
+    expect(cabecalho('Valor').getAttribute('aria-sort')).toBe('none');
+    expect(component['anuncio']()).toBe('Ordenação removida.');
   });
 
   // ── Seleção e ação em lote ─────────────────────────────────────────────
-  it('seleção: marcar uma linha liga a barra de ação em lote', () => {
-    const pedido = component['paginaItens']()[0];
-    component['onLinhaCheckChange'](pedido, true);
-    fixture.detectChanges();
-
-    expect(component['temSelecao']()).toBe(true);
-    expect(component['selecionadosLinhas']().length).toBe(1);
-    expect(host.querySelector('.exemplo-tabela__lote')).toBeTruthy();
-  });
-
-  it('seleção: marcar todos da página liga o checkbox do cabeçalho e desmarcar o indeterminado', () => {
-    for (const p of component['paginaItens']()) component['onLinhaCheckChange'](p, true);
-    fixture.detectChanges();
-    expect(component['paginaTodaSelecionada']()).toBe(true);
-    expect(component['paginaIndeterminada']()).toBe(false);
-
-    component['onLinhaCheckChange'](component['paginaItens']()[0], false);
-    fixture.detectChanges();
-    expect(component['paginaIndeterminada']()).toBe(true);
-  });
-
-  it('seleção: desmarcar a linha pelo checkbox tira o pedido da seleção', () => {
-    const checkbox = host.querySelector('.exemplo-tabela__row md-checkbox') as HTMLElement & { checked: boolean };
+  it('seleção: marcar e desmarcar uma linha liga e desliga a barra de ação em lote', () => {
+    const checkbox = linhas()[0].querySelector('md-checkbox');
     for (const marcado of [true, false]) {
-      checkbox.checked = marcado;
-      checkbox.dispatchEvent(new Event('change', { bubbles: true }));
-      fixture.detectChanges();
-      expect(component['temSelecao']()).toBe(marcado);
+      alternar(checkbox);
+      expect([...component['selecionados']()]).toEqual(marcado ? [1000] : []);
+      expect(!!host.querySelector('.exemplo-tabela__lote')).toBe(marcado);
     }
+  });
+
+  it('seleção: "todos desta página" marca as 10 linhas; tirar uma deixa o estado parcial', () => {
+    const todos = cabecalho('Selecionar').querySelector('md-checkbox') as HTMLElement & { indeterminate: boolean };
+    alternar(todos);
+    expect(component['selecionados']().size).toBe(10);
+    expect(host.textContent).toContain('10 pedidos selecionados');
+
+    alternar(linhas()[0].querySelector('md-checkbox'));
+    expect(todos.indeterminate).toBe(true);
   });
 
   it('ação em lote: marcar selecionados como "enviado" atualiza o status e limpa a seleção', () => {
     const alvo = component['pedidos']()[0];
-    component['onLinhaCheckChange'](alvo, true);
-    fixture.detectChanges();
+    alternar(linhas()[0].querySelector('md-checkbox'));
 
     component['aplicarAcaoLote']('enviado');
     fixture.detectChanges();
@@ -174,6 +151,16 @@ describe('ExemploTabelaComponent', () => {
 
     expect(component['pedidos']().find((p) => p.id === alvo.id)?.status).toBe('cancelado');
     expect(component['menuAbertoId']()).toBeNull();
+  });
+
+  it('menu de linha: Enter e Espaço no item também aplicam a ação', () => {
+    const itens = linhas()[0].querySelectorAll('md-menu-item');
+    itens[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    fixture.detectChanges();
+    expect(coluna('Status')[0]).toBe('Entregue');
+    itens[2].dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }));
+    fixture.detectChanges();
+    expect(coluna('Status')[0]).toBe('Cancelado');
   });
 
   // ── Busca e filtro por status ────────────────────────────────────────
@@ -204,18 +191,18 @@ describe('ExemploTabelaComponent', () => {
     component['onBuscaInput']('zzz-inexistente');
     fixture.detectChanges();
 
-    expect(component['paginaItens']().length).toBe(0);
-    expect(host.querySelector('.exemplo-tabela__sem-resultado')).toBeTruthy();
+    expect(linhas().length).toBe(0);
+    expect(host.textContent).toContain('Nenhum pedido corresponde à busca');
   });
 
   // ── Estados carregando/vazio ─────────────────────────────────────────
-  it('estado "carregando" mostra status com iu-progress, sem a tabela', () => {
+  it('estado "carregando" avisa na tabela, sem linhas', () => {
     component['simularEstado']('carregando');
     fixture.detectChanges();
 
-    expect(host.querySelector('[role="status"]')).toBeTruthy();
-    expect(host.querySelector('iu-progress')).toBeTruthy();
-    expect(host.querySelector('.exemplo-tabela__table')).toBeFalsy();
+    expect(host.querySelector('iu-data-table table')?.getAttribute('aria-busy')).toBe('true');
+    expect(host.querySelector('.iu-data-table__loading')?.textContent).toContain('Carregando pedidos…');
+    expect(linhas().length).toBe(0);
   });
 
   it('estado "vazio" mostra iu-empty-state com orientação', () => {

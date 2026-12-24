@@ -177,7 +177,7 @@ async function main() {
     const linha = page.locator('.exemplo-tabela__row').first();
     await linha.waitFor();
     await page.waitForTimeout(500);
-    const selecionadas = () => page.locator('.exemplo-tabela__row--selecionada').count();
+    const selecionadas = () => page.locator('.iu-data-table__row--selected').count();
     const contagens = [];
     for (let i = 0; i < 2; i++) {
       await linha.locator('md-checkbox').click();
@@ -187,7 +187,7 @@ async function main() {
     conferir('tabela: marcar e desmarcar uma linha', contagens, [1, 0]);
     const todos = [];
     for (let i = 0; i < 2; i++) {
-      await page.locator('.exemplo-tabela__th-check md-checkbox').click();
+      await page.locator('.iu-data-table__header--select md-checkbox').click();
       await page.waitForTimeout(150);
       todos.push(await selecionadas());
     }
