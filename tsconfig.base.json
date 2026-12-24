@@ -22,7 +22,8 @@
       "ng-m3/map": ["libs/core/map/src/index.ts"],
       "ng-m3/button": ["libs/core/button/src/index.ts"],
       "ng-m3/chip": ["libs/core/chip/src/index.ts"],
-      "ng-m3/input": ["libs/core/input/src/index.ts"]
+      "ng-m3/input": ["libs/core/input/src/index.ts"],
+      "ng-m3/data-table": ["libs/core/data-table/src/index.ts"]
     },
     "strict": false,
     "noUncheckedSideEffectImports": false,
