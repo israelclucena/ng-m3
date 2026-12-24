@@ -30,6 +30,12 @@ repositório.
 `PageEvent` continuam em `ng-m3`; o arquivo mudou para `ng-m3/data-table`, que
 também os exporta.
 
+- **theme:** o `ThemeService` passa a escrever `on-primary`, `on-secondary` e
+  `on-tertiary` no `<html>`, por cima dos que estiverem na sua folha de estilo.
+- **input:** quem já enviava o formulário por `(entered)` passa a enviar duas
+  vezes: tire essa ligação ou chame `preventDefault()` no evento.
+- **icon-button:** dentro de um formulário, não envia mais ao ser clicado; para
+  enviar, use o novo `type="submit"`.
 - **stepper:** o indicador horizontal mostra o rótulo de cada passo; antes só a
   bolinha aparecia. Abaixo de 600px os passos ficam na vertical.
 - **stepper:** os passos são botões numa lista, com `aria-current="step"` no
@@ -58,8 +64,18 @@ que também os exporta.
   uma página vazia.
 - **stepper:** todo passo liberado é alcançável pelo teclado; antes só o atual
   recebia foco.
-- **stepper:** a cor da marca trocada pelo `ThemeService` não deixa mais o número
-  do passo ilegível no tema escuro.
+- **theme:** o `ThemeService` aplica também a cor do texto sobre a cor da marca
+  (`on-primary`, `on-secondary` e `on-tertiary`): preto ou branco, com 4,5:1 ou
+  mais, nos dois temas. Antes o rótulo do botão principal ficava quase ilegível
+  no tema escuro.
+- **input/checkbox/radio:** Enter envia o formulário em volta, como nos controles
+  nativos: aciona o primeiro botão de envio (inclusive `iu-button
+  type="submit"`), respeita botão desabilitado ou carregando e não envia durante
+  a composição de texto. No switch, Enter continua ligando e desligando; no
+  select, abrindo a lista.
+- **input:** o botão de mostrar a senha não envia mais o formulário.
+- **button:** com `type="submit"`, `loading` ou `softDisabled`, Enter e Espaço no
+  botão não enviam mais o formulário. O clique do mouse já não enviava.
 - **input:** com `[formField]`, a mensagem de erro aparece sozinha quando o
   campo é tocado e está inválido. Faltavam `touched`, `invalid`, `errors` e
   `touch`; era preciso ligar `(blurred)` e `[errorMessage]` à mão. Quem passa a
