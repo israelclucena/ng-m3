@@ -5,8 +5,9 @@
  *   2. compila a biblioteca e gera dist/ng-m3-<versão>.tgz
  *   3. num app Angular 21, instalar o .tgz acusa conflito de peer
  *   4. num app Angular 22 novo, instala o .tgz sem forçar nada
- *   5. para `ng-m3` e para `ng-m3/button` sozinho: build de produção, abre no
- *      Chromium, confere os elementos do Material registrados e clica no botão
+ *   5. para `ng-m3`, `ng-m3/button` e `ng-m3/data-table`, um de cada vez: build
+ *      de produção, abre no Chromium, confere os elementos do Material
+ *      registrados e usa o componente
  *
  * O app fica numa pasta temporária fora do repositório, para nada resolver
  * pelo node_modules nem pelos `paths` do workspace.
@@ -82,7 +83,41 @@ function elementosDe(arquivo) {
 }
 
 const BOTAO = `<iu-button label="Confirmar" (clicked)="cliques.set(cliques() + 1)" />
-    <output>{{ cliques() }}</output>`;
+    <output id="cliques">{{ cliques() }}</output>`;
+
+async function clicarNoBotao(pagina, nome) {
+  const botao = pagina.getByRole('button', { name: 'Confirmar' });
+  const caixa = (await botao.count()) === 1 ? await pagina.locator('iu-button').boundingBox() : null;
+  exigir(
+    caixa && caixa.width >= 64 && caixa.height >= 32,
+    `${nome}: botão visível com o texto "Confirmar"` +
+      (caixa ? ` (${Math.round(caixa.width)}x${Math.round(caixa.height)}px)` : ''),
+  );
+  await botao.click();
+  const cliques = await pagina.locator('#cliques').textContent();
+  exigir(cliques === '1', `${nome}: um clique emite (clicked) uma vez (contador: ${cliques})`);
+}
+
+const TABELA = `<iu-data-table
+      #tabela
+      [columns]="[{ key: 'nome', label: 'Nome', sortable: true }]"
+      [data]="[{ nome: 'Bia' }, { nome: 'Ana' }]"
+      [selectable]="true"
+    />
+    <output id="selecionadas">{{ tabela.selected().size }}</output>`;
+
+async function usarTabela(pagina, nome) {
+  await pagina.getByRole('columnheader', { name: 'Nome' }).getByRole('button').click();
+  // O app novo não usa zone.js: a tela é atualizada logo depois do clique, não durante.
+  await pagina.locator('tbody tr', { hasText: 'Ana' }).and(pagina.locator(':first-child')).waitFor({ timeout: 2000 }).catch(() => {});
+  const nomes = (await pagina.locator('tbody td[data-label="Nome"]').allTextContents()).map((t) => t.trim());
+  exigir(nomes.join() === 'Ana,Bia', `${nome}: clicar no cabeçalho ordena a tabela (${nomes})`);
+  const caixa = pagina.getByRole('checkbox', { name: 'Select all rows on this page' });
+  await caixa.click();
+  await pagina.locator('#selecionadas', { hasText: '2' }).waitFor({ timeout: 2000 }).catch(() => {});
+  const selecionadas = await pagina.locator('#selecionadas').textContent();
+  exigir(selecionadas === '2', `${nome}: a caixa do cabeçalho seleciona a página (${selecionadas} linhas)`);
+}
 
 const ENTRADAS = [
   {
@@ -90,16 +125,26 @@ const ENTRADAS = [
     elementos: elementosDe('libs/core/button/src/lib/material-web-button.ts'),
     classes: ['ButtonComponent'],
     template: BOTAO,
+    usar: [clicarNoBotao],
+  },
+  {
+    nome: 'ng-m3/data-table',
+    elementos: elementosDe('libs/core/data-table/src/lib/material-web-data-table.ts'),
+    classes: ['DataTableComponent'],
+    template: TABELA,
+    usar: [usarTabela],
   },
   {
     nome: 'ng-m3',
     elementos: elementosDe('libs/core/src/lib/material/material-web.ts'),
     classes: [
-      'ButtonComponent', 'CheckboxComponent', 'ChipComponent', 'FabComponent',
+      'ButtonComponent', 'CheckboxComponent', 'ChipComponent', 'DataTableComponent', 'FabComponent',
       'IconButtonComponent', 'InputComponent', 'ProgressComponent', 'RadioComponent',
       'SelectComponent', 'SliderComponent', 'SwitchComponent',
     ],
+    usar: [clicarNoBotao, usarTabela],
     template: `${BOTAO}
+    ${TABELA}
     <iu-checkbox label="Aceito" />
     <iu-chip label="Filtro" variant="filter" />
     <iu-fab icon="add" ariaLabel="Novo" />
@@ -150,7 +195,7 @@ async function servir(pasta) {
   return { servidor, url: `http://127.0.0.1:${servidor.address().port}/` };
 }
 
-async function conferirNoNavegador(pasta, { nome, elementos }) {
+async function conferirNoNavegador(pasta, { nome, elementos, usar }) {
   const { servidor, url } = await servir(pasta);
   const navegador = await chromium.launch();
   try {
@@ -182,16 +227,7 @@ async function conferirNoNavegador(pasta, { nome, elementos }) {
       `${nome}: todo md-* da página foi desenhado` + (semRegistro.length ? ` (não: ${semRegistro})` : ''),
     );
 
-    const botao = pagina.getByRole('button', { name: 'Confirmar' });
-    const caixa = (await botao.count()) === 1 ? await pagina.locator('iu-button').boundingBox() : null;
-    exigir(
-      caixa && caixa.width >= 64 && caixa.height >= 32,
-      `${nome}: botão visível com o texto "Confirmar"` +
-        (caixa ? ` (${Math.round(caixa.width)}x${Math.round(caixa.height)}px)` : ''),
-    );
-    await botao.click();
-    const cliques = await pagina.locator('output').textContent();
-    exigir(cliques === '1', `${nome}: um clique emite (clicked) uma vez (contador: ${cliques})`);
+    for (const conferir of usar) await conferir(pagina, nome);
     exigir(erros.length === 0, `${nome}: sem erro no console${erros.length ? `\n${erros.join('\n')}` : ''}`);
   } finally {
     await navegador.close();
