@@ -186,7 +186,7 @@ import {
     }
     .du-hint {
       font-size: 12px;
-      color: var(--md-sys-color-outline, #79747e);
+      color: var(--md-sys-color-on-surface-variant, #49454f);
     }
     .du-dropzone {
       display: flex;
@@ -240,7 +240,7 @@ import {
     .du-drop-hint {
       margin: 0;
       font-size: 12px;
-      color: var(--md-sys-color-outline, #79747e);
+      color: var(--md-sys-color-on-surface-variant, #49454f);
       text-align: center;
     }
     .du-hidden-input {

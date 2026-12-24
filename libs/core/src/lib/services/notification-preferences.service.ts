@@ -165,7 +165,15 @@ export class NotificationPreferencesService {
 
   /** Urgency colour for a category. */
   urgencyColor(urgency: 'critical' | 'high' | 'normal' | 'low'): string {
-    return { critical: '#D32F2F', high: '#E65100', normal: '#1976D2', low: '#757575' }[urgency];
+    // Texto pequeno direto na superfície: a mistura com on-surface mantém 4,5:1
+    // no tema claro (escurece) e no escuro (clareia).
+    const onSurface = 'var(--md-sys-color-on-surface, #1D1B20)';
+    return {
+      critical: 'var(--md-sys-color-error, #B3261E)',
+      high: `color-mix(in srgb, #E65100 78%, ${onSurface})`,
+      normal: `color-mix(in srgb, #1976D2 80%, ${onSurface})`,
+      low: 'var(--md-sys-color-on-surface-variant, #49454F)',
+    }[urgency];
   }
 
   /** Channel display name. */

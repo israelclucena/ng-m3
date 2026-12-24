@@ -211,7 +211,11 @@ const SEVERITY_ORDER: readonly InventoryDeltaSeverity[] = ['unchanged', 'wear', 
       background: var(--md-sys-color-primary-container, #eaddff);
       color: var(--md-sys-color-on-primary-container, #21005d);
     }
-    .pl-kpi-muted { opacity: .6; }
+    .pl-kpi-muted {
+      background: transparent;
+      box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant, #cac4d0);
+      color: var(--md-sys-color-on-surface-variant, #49454f);
+    }
     .pl-kpi-label {
       font-size: .75rem; text-transform: uppercase; letter-spacing: .05em;
       color: var(--md-sys-color-on-surface-variant, #49454f);
@@ -250,7 +254,6 @@ const SEVERITY_ORDER: readonly InventoryDeltaSeverity[] = ['unchanged', 'wear', 
     }
     .pl-dim {
       color: var(--md-sys-color-on-surface-variant, #49454f);
-      opacity: .6;
     }
 
     .pl-stage {

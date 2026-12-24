@@ -286,7 +286,7 @@ const STATUS_LABELS: Record<RenewalStatus, string> = {
       margin-bottom: 16px;
       font-size: 14px;
       font-weight: 600;
-      color: #E65100;
+      color: #C54600;
     }
 
     /* Filters */
@@ -346,7 +346,7 @@ const STATUS_LABELS: Record<RenewalStatus, string> = {
       color: #2E7D32;
     }
     .lr-days-urgent { background: #FFEBEE; color: #B71C1C; }
-    .lr-days-medium { background: #FFF8E1; color: #E65100; }
+    .lr-days-medium { background: #FFF8E1; color: #C54600; }
 
     /* Status chip */
     .lr-status-chip {
@@ -357,7 +357,7 @@ const STATUS_LABELS: Record<RenewalStatus, string> = {
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .lr-status-expiring_soon { background: #FFF3E0; color: #E65100; }
+    .lr-status-expiring_soon { background: #FFF3E0; color: #C54600; }
     .lr-status-offer_sent { background: #E3F2FD; color: #1565C0; }
     .lr-status-accepted { background: #E8F5E9; color: #1B5E20; }
     .lr-status-declined { background: #FFEBEE; color: #B71C1C; }
@@ -385,7 +385,7 @@ const STATUS_LABELS: Record<RenewalStatus, string> = {
       padding: 4px 10px;
       border-radius: 12px;
     }
-    .lr-change-up { background: #FFF8E1; color: #E65100; }
+    .lr-change-up { background: #FFF8E1; color: #C54600; }
     .lr-change-flat { background: #E8F5E9; color: #2E7D32; }
 
     .lr-notes {
@@ -423,8 +423,8 @@ const STATUS_LABELS: Record<RenewalStatus, string> = {
     }
     .lr-btn .material-symbols-outlined { font-size: 16px; }
     .lr-btn:hover { opacity: 0.85; }
-    .lr-btn-primary { background: var(--md-sys-color-primary, #6750a4); color: #fff; }
-    .lr-btn-accept { background: #388E3C; color: #fff; }
+    .lr-btn-primary { background: var(--md-sys-color-primary, #6750a4); color: var(--md-sys-color-on-primary, #fff); }
+    .lr-btn-accept { background: #358639; color: #fff; }
     .lr-btn-decline { background: #FFEBEE; color: #C62828; }
     .lr-btn-ghost { background: transparent; border: 1px solid var(--md-sys-color-outline, #79747e); color: var(--md-sys-color-on-surface-variant, #49454f); }
 

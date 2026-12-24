@@ -273,10 +273,8 @@ export interface BookingRecord {
 
     .booking-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,.1); }
 
-    .booking-card.status-cancelled {
-      opacity: 0.6;
-      border-style: dashed;
-    }
+    .booking-card.status-cancelled { border-style: dashed; }
+    .booking-card.status-cancelled .booking-thumb { opacity: 0.6; }
 
     /* Thumbnail */
     .booking-thumb {
@@ -354,6 +352,12 @@ export interface BookingRecord {
       background: var(--md-sys-color-primary-container, #eaddff);
       color: var(--md-sys-color-on-primary-container, #21005d);
       font-weight: 600;
+    }
+
+    .booking-card.status-cancelled .booking-property { color: var(--md-sys-color-on-surface-variant, #49454f); }
+    .booking-card.status-cancelled .meta-chip.price {
+      background: var(--md-sys-color-surface-container-low, #f7f2fa);
+      color: var(--md-sys-color-on-surface-variant, #49454f);
     }
 
     /* Right col */

@@ -4,6 +4,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { ViewingSchedulerService } from '../../services/viewing-scheduler.service';
 import type { ViewingSlot, ViewingStatus } from '../../services/viewing-scheduler.service';
+import { statusTone } from '../../utils/status-tone';
 
 const STATUS_LABELS: Record<ViewingStatus, string> = {
   pending: 'Pending',
@@ -131,7 +132,7 @@ const STATUS_COLORS: Record<ViewingStatus, string> = {
 
             <!-- Actions + Status -->
             <div class="vs-card-actions">
-              <span class="vs-status-chip" [style.background]="statusColor(v.status) + '22'" [style.color]="statusColor(v.status)">
+              <span class="vs-status-chip" [style.background]="tone(statusColor(v.status)).container" [style.color]="tone(statusColor(v.status)).onContainer">
                 {{ statusLabel(v.status) }}
               </span>
               @if (mode === 'landlord') {
@@ -346,7 +347,7 @@ const STATUS_COLORS: Record<ViewingStatus, string> = {
       gap: 4px;
       margin-top: 8px;
       font-size: 13px;
-      color: #1976D2;
+      color: color-mix(in srgb, #1976D2 80%, var(--md-sys-color-on-surface, #1c1b1f));
       text-decoration: none;
     }
     .vs-meet-link:hover { text-decoration: underline; }
@@ -385,7 +386,7 @@ const STATUS_COLORS: Record<ViewingStatus, string> = {
     .vs-btn:hover { opacity: 0.85; }
 
     .vs-btn-confirm { background: #1976D2; color: #fff; }
-    .vs-btn-complete { background: #388E3C; color: #fff; }
+    .vs-btn-complete { background: #358639; color: #fff; }
     .vs-btn-cancel { background: #FFEBEE; color: #C62828; }
     .vs-btn-noshow { background: #F5F5F5; color: #616161; }
 
@@ -398,6 +399,7 @@ const STATUS_COLORS: Record<ViewingStatus, string> = {
 })
 export class ViewingSchedulerComponent implements OnInit {
   protected readonly svc = inject(ViewingSchedulerService);
+  protected readonly tone = statusTone;
 
   /** Display mode — 'landlord' shows confirm/complete/cancel actions; 'tenant' shows cancel only. */
   @Input() mode: 'landlord' | 'tenant' = 'landlord';

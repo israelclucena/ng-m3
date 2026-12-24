@@ -4,6 +4,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { PortfolioOverviewService } from '../../services/portfolio-overview.service';
 import type { PortfolioProperty } from '../../services/portfolio-overview.service';
+import { statusTone } from '../../utils/status-tone';
 
 /**
  * PortfolioOverviewComponent — high-level landlord portfolio dashboard.
@@ -105,8 +106,8 @@ import type { PortfolioProperty } from '../../services/portfolio-overview.servic
                 <div class="po-prop-right">
                   <span
                     class="po-prop-status"
-                    [style.background]="svc.statusColor(prop.status) + '22'"
-                    [style.color]="svc.statusColor(prop.status)"
+                    [style.background]="tone(svc.statusColor(prop.status)).container"
+                    [style.color]="tone(svc.statusColor(prop.status)).onContainer"
                   >{{ svc.statusLabel(prop.status) }}</span>
                   @if (prop.status === 'occupied') {
                     <div class="po-prop-rent">€{{ prop.monthlyRent | number:'1.0-0' }}/mo</div>
@@ -228,7 +229,7 @@ import type { PortfolioProperty } from '../../services/portfolio-overview.servic
     }
     .po-status-pill.occupied  { background: #E8F5E9; color: #2E7D32; }
     .po-status-pill.vacant    { background: #E3F2FD; color: #1565C0; }
-    .po-status-pill.maintenance { background: #FFF3E0; color: #E65100; }
+    .po-status-pill.maintenance { background: #FFF3E0; color: #C54600; }
     .po-status-dot {
       width: 8px; height: 8px;
       border-radius: 50%;
@@ -368,7 +369,7 @@ import type { PortfolioProperty } from '../../services/portfolio-overview.servic
     .po-pending-badge {
       display: inline-block;
       background: #FFF3E0;
-      color: #E65100;
+      color: #C54600;
       border-radius: 12px;
       padding: 3px 10px;
       font-size: 11px;
@@ -382,6 +383,7 @@ import type { PortfolioProperty } from '../../services/portfolio-overview.servic
 })
 export class PortfolioOverviewComponent {
   readonly svc = inject(PortfolioOverviewService);
+  protected readonly tone = statusTone;
 
   maxMRR(): number {
     const data = this.svc.monthlyData();

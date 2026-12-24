@@ -255,6 +255,11 @@ const STATUS_LABELS: Record<ArrearsStatus, string> = {
     .ra-kpi-icon { font-size: 28px; }
     .ra-kpi-num { display: block; font-size: 22px; font-weight: 700; }
     .ra-kpi-label { font-size: 12px; color: var(--md-sys-color-on-surface-variant, #49454f); }
+    .ra-kpi-danger, .ra-kpi-warn, .ra-kpi-critical, .ra-kpi-ok {
+      /* Fundo claro nos dois temas: o texto também não muda com o tema. */
+      --md-sys-color-on-surface: #1c1b1f;
+      --md-sys-color-on-surface-variant: #49454f;
+    }
     .ra-kpi-danger { background: #FFEBEE; }
     .ra-kpi-danger .ra-kpi-icon, .ra-kpi-danger .ra-kpi-num { color: #B71C1C; }
     .ra-kpi-warn { background: #FFF8E1; }
@@ -331,7 +336,7 @@ const STATUS_LABELS: Record<ArrearsStatus, string> = {
     .ra-overdue-badge { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 12px; }
     .ra-overdue-critical { background: #FFEBEE; color: #B71C1C; }
     .ra-overdue-high { background: #FFF3E0; color: #BF360C; }
-    .ra-overdue-medium { background: #FFF8E1; color: #E65100; }
+    .ra-overdue-medium { background: #FFF8E1; color: #C54600; }
     .ra-overdue-low { background: #E8F5E9; color: #2E7D32; }
 
     /* Progress */
@@ -363,7 +368,7 @@ const STATUS_LABELS: Record<ArrearsStatus, string> = {
 
     .ra-status-chip { font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 12px; }
     .ra-status-overdue { background: #FFEBEE; color: #B71C1C; }
-    .ra-status-partial { background: #FFF8E1; color: #E65100; }
+    .ra-status-partial { background: #FFF8E1; color: #C54600; }
     .ra-status-reminder_sent { background: #E3F2FD; color: #1565C0; }
     .ra-status-payment_plan { background: #E8F5E9; color: #1B5E20; }
     .ra-status-legal { background: #FCE4EC; color: #880E4F; }

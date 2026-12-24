@@ -173,6 +173,8 @@ import type { InspectionReport, RoomCondition } from '../../services/property-in
     </div>
   `,
   styles: [`
+    input::placeholder,
+    textarea::placeholder { color: var(--md-sys-color-on-surface-variant, #49454f); opacity: 1; }
     .pi-root { display: flex; flex-direction: column; gap: 20px; }
 
     .pi-loading, .pi-empty {

@@ -437,7 +437,7 @@ export interface PropertyDetail extends PropertyData {
     .iu-pd__gallery-arrow {
       position: absolute; top: 50%; transform: translateY(-50%);
       width: 40px; height: 40px; border: none;
-      background: rgba(255,255,255,.9); backdrop-filter: blur(4px);
+      background: rgba(255,255,255,.9); color: #1c1b1f; backdrop-filter: blur(4px);
       border-radius: 50%; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 2px 8px rgba(0,0,0,.15);
@@ -535,9 +535,9 @@ export interface PropertyDetail extends PropertyData {
     .iu-pd__spec-label { font-size: 11px; color: var(--md-sys-color-on-surface-variant, #49454f); }
     .iu-pd__energy { padding: 2px 8px; border-radius: 6px; font-size: 16px !important; }
     .iu-pd__energy--a { background: #2e7d32; color: #fff; }
-    .iu-pd__energy--b { background: #558b2f; color: #fff; }
+    .iu-pd__energy--b { background: #50832c; color: #fff; }
     .iu-pd__energy--c { background: #f9a825; color: #1c1b1f; }
-    .iu-pd__energy--d { background: #ef6c00; color: #fff; }
+    .iu-pd__energy--d { background: #ef6c00; color: #1c1b1f; }
     .iu-pd__energy--e { background: #c62828; color: #fff; }
 
     /* ── Sections ── */
@@ -588,7 +588,7 @@ export interface PropertyDetail extends PropertyData {
       font-size: 48px; color: var(--md-sys-color-on-surface-variant, #49454f); opacity: 0.5;
     }
     .iu-pd__map-placeholder p { margin: 0; font-size: 14px; font-weight: 500; color: var(--md-sys-color-on-surface-variant, #49454f); }
-    .iu-pd__map-hint { font-size: 11px; color: var(--md-sys-color-outline, #79747e); }
+    .iu-pd__map-hint { font-size: 11px; color: var(--md-sys-color-on-surface-variant, #49454f); }
 
     /* ── Sidebar / Contact ── */
     .iu-pd__sidebar { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 16px; }

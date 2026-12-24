@@ -738,3 +738,8 @@
   text-align: center;
 }
 .iu-payment-card__secure-note .material-symbols-outlined { font-size: 14px; }
+
+iu-payment input::placeholder {
+  color: var(--md-sys-color-on-surface-variant, #49454f);
+  opacity: 1;
+}

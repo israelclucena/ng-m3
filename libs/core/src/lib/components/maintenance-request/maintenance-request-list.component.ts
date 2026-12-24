@@ -370,7 +370,7 @@ const PRIORITY_DOT: Record<MaintenancePriority, string> = {
     }
     .mrl-status-in-progress {
       background: #fff3e0;
-      color: #e65100;
+      color: #c54600;
     }
     .mrl-status-resolved {
       background: var(--md-sys-color-tertiary-container, #d7f4ca);
@@ -382,7 +382,7 @@ const PRIORITY_DOT: Record<MaintenancePriority, string> = {
     }
     .mrl-date {
       font-size: 12px;
-      color: var(--md-sys-color-outline, #79747e);
+      color: var(--md-sys-color-on-surface-variant, #49454f);
     }
     .mrl-chevron {
       font-size: 20px;

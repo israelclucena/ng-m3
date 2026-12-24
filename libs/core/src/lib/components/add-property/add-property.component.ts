@@ -358,6 +358,8 @@ export interface NewPropertyForm {
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [`
+    input::placeholder,
+    textarea::placeholder { color: var(--md-sys-color-on-surface-variant, #49454f); opacity: 1; }
     :host { display: block; }
 
     .iu-add-property {

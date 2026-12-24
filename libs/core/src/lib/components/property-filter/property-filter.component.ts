@@ -294,6 +294,7 @@ const PRICE_PRESETS: { label: string; min: number | null; max: number | null }[]
     </aside>
   `,
   styles: [`
+    iu-property-filter input::placeholder { color: var(--md-sys-color-on-surface-variant, #49454f); opacity: 1; }
     :host { display: block; }
 
     .iu-pf {

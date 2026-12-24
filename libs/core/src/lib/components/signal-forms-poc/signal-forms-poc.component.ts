@@ -155,6 +155,8 @@ export interface SignalFormsInquiry {
   `,
   styles: [
     `
+    input::placeholder,
+    textarea::placeholder { color: var(--md-sys-color-on-surface-variant, #49454f); opacity: 1; }
       .sfp {
         display: flex;
         flex-direction: column;

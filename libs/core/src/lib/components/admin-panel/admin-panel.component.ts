@@ -450,7 +450,7 @@ import {
     }
     .stat-chip .material-symbols-outlined { font-size: 14px; }
     .stat-chip--primary { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
-    .stat-chip--warn    { background: #fff3e0; color: #e65100; }
+    .stat-chip--warn    { background: #fff3e0; color: #c54600; }
     .stat-chip--error   { background: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); }
 
     /* ── Tab Bar ─────────────────────────────────── */
@@ -537,9 +537,8 @@ import {
       padding: 48px 16px;
       gap: 12px;
       color: var(--md-sys-color-on-surface-variant);
-      opacity: 0.5;
     }
-    .empty-tab .material-symbols-outlined { font-size: 48px; }
+    .empty-tab .material-symbols-outlined { font-size: 48px; opacity: 0.5; }
     .empty-tab p { margin: 0; font-size: 0.9rem; }
 
     /* ── Shared list / card styles ──────────────── */
@@ -796,13 +795,13 @@ import {
     .action-btn:hover { background: var(--md-sys-color-surface-container); }
     .action-btn--primary { border-color: var(--md-sys-color-primary); color: var(--md-sys-color-primary); }
     .action-btn--primary:hover { background: var(--md-sys-color-primary-container); }
-    .action-btn--success { border-color: #2e7d32; color: #2e7d32; }
-    .action-btn--success:hover { background: #e8f5e9; }
+    .action-btn--success { border-color: #2e7d32; color: color-mix(in srgb, #2e7d32 68%, var(--md-sys-color-on-surface, #1c1b1f)); }
+    .action-btn--success:hover { background: color-mix(in srgb, #2e7d32 10%, transparent); }
     .action-btn--danger  { border-color: var(--md-sys-color-error); color: var(--md-sys-color-error); }
     .action-btn--danger:hover  { background: var(--md-sys-color-error-container); }
-    .action-btn--warn    { border-color: #e65100; color: #e65100; }
-    .action-btn--warn:hover    { background: #fff3e0; }
-    .action-btn--muted   { opacity: .7; }
+    .action-btn--warn    { border-color: #e65100; color: color-mix(in srgb, #e65100 75%, var(--md-sys-color-on-surface, #1c1b1f)); }
+    .action-btn--warn:hover    { background: color-mix(in srgb, #e65100 8%, transparent); }
+    .action-btn--muted   { color: var(--md-sys-color-on-surface-variant); }
 
     /* ── Status Badges ───────────────────────────── */
     .status-badge {
@@ -817,7 +816,7 @@ import {
     }
     .status-badge--new, .status-badge--pending_approval, .status-badge--pending {
       background: #fff3e0;
-      color: #e65100;
+      color: #c54600;
     }
     .status-badge--replied, .status-badge--approved {
       background: #e8f5e9;
@@ -845,7 +844,7 @@ import {
     }
     .status-badge--pending_review {
       background: #fff3e0;
-      color: #e65100;
+      color: #c54600;
     }
   `],
 })

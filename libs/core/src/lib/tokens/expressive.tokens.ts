@@ -86,6 +86,8 @@ export interface ExpressivePalette {
   /** Palette display name */
   readonly name: string;
   readonly primary: string;
+  /** Tom do primary para texto sobre superfície ou container tonal; sem ele, vale `primary`. */
+  readonly primaryText?: string;
   readonly secondary: string;
   readonly tertiary: string;
 }
@@ -100,15 +102,16 @@ export const EXPRESSIVE_PALETTES: Record<string, ExpressivePalette> = {
   },
   citrus: {
     name: 'Citrus',
-    primary: '#F4511E',
+    primary: '#DB3C0B',
+    primaryText: '#B53209',
     secondary: '#FDD835',
-    tertiary: '#43A047',
+    tertiary: '#38863C',
   },
   bloom: {
     name: 'Bloom',
     primary: '#AD1457',
     secondary: '#6A1B9A',
-    tertiary: '#0288D1',
+    tertiary: '#027CBF',
   },
 } as const;
 

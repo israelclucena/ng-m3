@@ -83,7 +83,7 @@ import { VoiceCommandService } from './voice-command.service';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [`
-    :host { display: block; }
+    :host { display: block; color: var(--md-sys-color-on-surface, #1c1b1f); }
     .voice-widget {
       display: flex;
       align-items: center;
