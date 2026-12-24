@@ -1,5 +1,6 @@
+import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DataTableComponent, DataTableColumn } from './data-table.component';
+import { DataTableComponent, DataTableColumn, SortState } from './data-table.component';
 
 interface Row {
   id: number;
@@ -359,5 +360,261 @@ describe('DataTableComponent', () => {
     component.toggleSort('age');
     const ages = component.sortedData().map(r => r.age);
     expect(ages[ages.length - 1]).toBeNull();
+  });
+});
+
+interface User {
+  id: number;
+  name: string;
+}
+
+type Checkbox = HTMLElement & { checked: boolean; indeterminate: boolean; disabled: boolean };
+
+@Component({
+  imports: [DataTableComponent],
+  template: `
+    <ng-template #cell let-row let-column="column" let-text="text">
+      <em>{{ column.key }}:{{ text }}:{{ row.id }}</em>
+    </ng-template>
+    <ng-template #actions let-row><button type="button" class="act">Edit {{ row.id }}</button></ng-template>
+    <div (change)="nativeChanges = nativeChanges + 1">
+      <iu-data-table
+        [columns]="columns"
+        [data]="users()"
+        [pageSize]="3"
+        [loading]="loading()"
+        [selectable]="true"
+        [trackBy]="byId"
+        [selected]="selected()"
+        (selectedChange)="onSelected($event)"
+        [(pageIndex)]="page"
+        [(sortState)]="sort"
+        [cellTemplate]="custom() ? cell : undefined"
+        [rowActions]="custom() ? actions : undefined"
+        [rowClass]="rowClass"
+        [labels]="labels"
+        (rowClick)="clicked = $event"
+      />
+    </div>
+  `,
+})
+class HostComponent {
+  readonly columns: DataTableColumn<User>[] = [
+    { key: 'id', label: 'ID', sortable: true },
+    { key: 'name', label: 'Name', sortable: true },
+  ];
+  readonly labels = { selectRow: (user: User) => `Select ${user.name}`, nextPage: 'Próxima página' };
+  readonly users = signal<User[]>(Array.from({ length: 7 }, (_, i) => ({ id: i + 1, name: `U${i + 1}` })));
+  readonly loading = signal(false);
+  readonly custom = signal(false);
+  readonly selected = signal<ReadonlySet<number>>(new Set());
+  readonly page = signal(0);
+  readonly sort = signal<SortState>({ column: '', direction: 'none' });
+  readonly byId = (user: User) => user.id;
+  readonly rowClass = (user: User) => `user-${user.id}`;
+  limit = Infinity;
+  nativeChanges = 0;
+  clicked: User | null = null;
+
+  onSelected(next: ReadonlySet<number>): void {
+    this.selected.set(next.size > this.limit ? new Set(this.selected()) : next);
+  }
+}
+
+describe('DataTableComponent inside a page', () => {
+  let fixture: ComponentFixture<HostComponent>;
+  let page: HostComponent;
+  let el: HTMLElement;
+
+  const all = (selector: string) => Array.from(el.querySelectorAll<HTMLElement>(selector));
+  const headerCheckbox = () => el.querySelector('thead md-checkbox') as Checkbox;
+  const rowCheckbox = (i: number) => all('.iu-data-table__row md-checkbox')[i] as Checkbox;
+  const firstCells = () => all('.iu-data-table__row').map((r) => r.querySelector('[data-label="ID"]')?.textContent?.trim());
+
+  /** Como o md-checkbox faz: troca o próprio estado e só depois avisa. */
+  const toggle = async (checkbox: Checkbox) => {
+    checkbox.checked = !checkbox.checked;
+    checkbox.dispatchEvent(new Event('change', { bubbles: true }));
+    fixture.detectChanges();
+    await fixture.whenStable();
+  };
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(HostComponent);
+    page = fixture.componentInstance;
+    el = fixture.nativeElement;
+    fixture.detectChanges();
+  });
+
+  // ── Sorting ───────────────────────────────────────────────────────────
+  it('sorts from a real button and exposes aria-sort, one step per click', () => {
+    const th = all('thead th[aria-sort]')[1];
+    const button = th.querySelector('button') as HTMLButtonElement;
+    const seen = [th.getAttribute('aria-sort')];
+    for (let i = 0; i < 3; i++) {
+      button.click();
+      fixture.detectChanges();
+      seen.push(th.getAttribute('aria-sort'));
+    }
+    expect(seen).toEqual(['none', 'ascending', 'descending', 'none']);
+    expect(button.type).toBe('button');
+  });
+
+  it('keeps icon names out of the accessible name of the buttons', () => {
+    const exposed = all('.material-symbols-outlined').filter((icon) => icon.getAttribute('aria-hidden') !== 'true');
+    expect(exposed).toEqual([]);
+    expect(all('.iu-data-table__page-btn').map((b) => b.getAttribute('aria-label'))).toEqual([
+      'First page', 'Previous page', 'Próxima página', 'Last page',
+    ]);
+  });
+
+  it('leaves aria-sort off columns that do not sort', () => {
+    expect(el.querySelector('.iu-data-table__header--select')?.hasAttribute('aria-sort')).toBe(false);
+  });
+
+  it('sorts from the picker shown in card mode and reflects the current order in it', () => {
+    const select = el.querySelector('select') as HTMLSelectElement;
+    select.value = 'desc:id';
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+    fixture.detectChanges();
+    expect(page.sort()).toEqual({ column: 'id', direction: 'desc' });
+    expect(firstCells()).toEqual(['7', '6', '5']);
+
+    page.sort.set({ column: 'name', direction: 'asc' });
+    fixture.detectChanges();
+    expect(select.value).toBe('asc:name');
+
+    select.value = '';
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(page.sort().direction).toBe('none');
+    expect(page.nativeChanges).toBe(0);
+  });
+
+  // ── Pagination ────────────────────────────────────────────────────────
+  it('binds the page both ways', () => {
+    (el.querySelector('[aria-label="Próxima página"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(page.page()).toBe(1);
+    expect(firstCells()).toEqual(['4', '5', '6']);
+
+    page.page.set(2);
+    fixture.detectChanges();
+    expect(firstCells()).toEqual(['7']);
+  });
+
+  it('shows the last page, not an empty one, when the data shrinks', () => {
+    page.page.set(2);
+    page.users.update((users) => users.slice(0, 4));
+    fixture.detectChanges();
+    expect(firstCells()).toEqual(['4']);
+    expect(el.querySelector('.iu-data-table__pagination-info')?.textContent?.trim()).toBe('4–4 of 4');
+  });
+
+  it('does not submit a form around it', () => {
+    expect(all('button').every((b) => (b as HTMLButtonElement).type === 'button')).toBe(true);
+  });
+
+  // ── Selection ─────────────────────────────────────────────────────────
+  it('selects a row, then the whole page, keeping the other pages', async () => {
+    page.selected.set(new Set([7]));
+    fixture.detectChanges();
+    expect(headerCheckbox().checked).toBe(false);
+    expect(headerCheckbox().indeterminate).toBe(false);
+
+    await toggle(rowCheckbox(0));
+    expect([...page.selected()]).toEqual([7, 1]);
+    expect(headerCheckbox().indeterminate).toBe(true);
+    expect(all('.iu-data-table__row--selected').length).toBe(1);
+
+    await toggle(headerCheckbox());
+    expect([...page.selected()]).toEqual([7, 1, 2, 3]);
+    expect(headerCheckbox().checked).toBe(true);
+    expect(headerCheckbox().indeterminate).toBe(false);
+
+    await toggle(headerCheckbox());
+    expect([...page.selected()]).toEqual([7]);
+  });
+
+  it('clears after a bulk action and keeps the selection when row objects are replaced', async () => {
+    await toggle(rowCheckbox(1));
+    page.users.update((users) => users.map((u) => ({ ...u, name: `${u.name}!` })));
+    fixture.detectChanges();
+    expect(rowCheckbox(1).checked).toBe(true);
+
+    page.selected.set(new Set());
+    fixture.detectChanges();
+    expect(all('.iu-data-table__row--selected').length).toBe(0);
+    expect(rowCheckbox(1).checked).toBe(false);
+  });
+
+  it('puts the checkbox back when the page refuses the selection', async () => {
+    page.limit = 1;
+    await toggle(rowCheckbox(0));
+    await toggle(rowCheckbox(1));
+    expect([...page.selected()]).toEqual([1]);
+    expect(rowCheckbox(0).checked).toBe(true);
+    expect(rowCheckbox(1).checked).toBe(false);
+  });
+
+  it('does not leak the native change event nor click the row when selecting', async () => {
+    await toggle(rowCheckbox(0));
+    rowCheckbox(0).click();
+    expect(page.nativeChanges).toBe(0);
+    expect(page.clicked).toBeNull();
+  });
+
+  it('names each checkbox after its row', () => {
+    expect(rowCheckbox(2).getAttribute('aria-label')).toBe('Select U3');
+  });
+
+  // ── Loading ───────────────────────────────────────────────────────────
+  it('while loading: no rows, no paging, nothing to select, and it says so', async () => {
+    const status = el.querySelector('[role="status"]');
+    expect(status?.textContent).toBe('');
+    page.loading.set(true);
+    fixture.detectChanges();
+
+    expect(status?.textContent).toBe('Loading…');
+    expect(el.querySelector('table')?.getAttribute('aria-busy')).toBe('true');
+    expect(all('.iu-data-table__row').length).toBe(0);
+    expect(el.querySelector('.iu-data-table__empty')).toBeNull();
+    expect(el.querySelector('.iu-data-table__loading')?.getAttribute('colspan')).toBe('3');
+    expect(all('.iu-data-table__page-btn').every((b) => (b as HTMLButtonElement).disabled)).toBe(true);
+    expect(headerCheckbox().disabled).toBe(true);
+  });
+
+  it('empty: message across every column and nothing to select', () => {
+    page.custom.set(true);
+    page.users.set([]);
+    fixture.detectChanges();
+    expect(el.querySelector('.iu-data-table__empty')?.getAttribute('colspan')).toBe('4');
+    expect(headerCheckbox().checked).toBe(false);
+    expect(headerCheckbox().disabled).toBe(true);
+  });
+
+  // ── Templates and rows ────────────────────────────────────────────────
+  it('renders cellTemplate and rowActions, and actions do not click the row', () => {
+    page.custom.set(true);
+    fixture.detectChanges();
+    expect(all('.iu-data-table__row em').slice(0, 2).map((e) => e.textContent)).toEqual(['id:1:1', 'name:U1:1']);
+    const action = all('.act')[1];
+    action.click();
+    expect(action.textContent).toBe('Edit 2');
+    expect(page.clicked).toBeNull();
+    all('.iu-data-table__row em')[0].click();
+    expect(page.clicked).toEqual({ id: 1, name: 'U1' });
+  });
+
+  it('reuses the row element of a tracked row when the order changes', () => {
+    const third = el.querySelector('.user-3');
+    page.users.update((users) => [users[2], users[0], users[1]]);
+    fixture.detectChanges();
+    expect(all('.iu-data-table__row')[0]).toBe(third);
+    expect(third?.classList.contains('iu-data-table__row')).toBe(true);
+  });
+
+  it('labels every value for card mode', () => {
+    const cells = Array.from(all('.iu-data-table__row')[0].children);
+    expect(cells.map((c) => c.getAttribute('data-label'))).toEqual(['Select', 'ID', 'Name']);
   });
 });
