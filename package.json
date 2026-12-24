@@ -13,7 +13,7 @@
   "dependencies": {
     "@angular-architects/module-federation": "^22.0.0",
     "@angular-architects/module-federation-runtime": "^22.0.0",
-    "@angular-architects/native-federation": "^22.3.2",
+    "@angular-architects/native-federation": "^22.3.3",
     "@angular/common": "22.3.4",
     "@angular/compiler": "22.3.4",
     "@angular/core": "22.3.4",
