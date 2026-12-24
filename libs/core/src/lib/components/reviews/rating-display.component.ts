@@ -30,9 +30,9 @@ import { StarRating } from './reviews.types';
   template: `
     <div class="iu-rating" [class]="'iu-rating--' + size()">
       <!-- Stars -->
-      <div class="iu-rating__stars" [attr.aria-label]="ariaLabel()">
+      <div class="iu-rating__stars" role="img" [attr.aria-label]="ariaLabel()">
         @for (star of stars(); track $index) {
-          <span class="material-symbols-outlined iu-rating__star"
+          <span class="material-symbols-outlined iu-rating__star" aria-hidden="true"
             [class.iu-rating__star--filled]="star === 'full'"
             [class.iu-rating__star--half]="star === 'half'"
             [class.iu-rating__star--empty]="star === 'empty'"

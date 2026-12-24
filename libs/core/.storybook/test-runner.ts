@@ -45,6 +45,9 @@ const config: TestRunnerConfig = {
     const storyContext = await getStoryContext(page, context);
     if (storyContext.parameters?.['a11y']?.disable) return;
 
+    // Sem a fonte de ícones carregada, o nome do ícone ("star") vira texto e o axe mede o contraste dele.
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+
     const problems: string[] = [];
     for (const theme of ['claro', 'escuro'] as const) {
       await setTheme(page, theme === 'escuro');

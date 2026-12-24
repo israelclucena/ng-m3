@@ -56,6 +56,8 @@ que também os exporta.
 
 ### 🐛 Fixes
 
+- **rating-display:** o leitor de tela lê a nota ("4.5 de 5 estrelas") em vez do nome de
+  cada ícone de estrela.
 - **data-table:** a ordenação funciona pelo teclado e é anunciada
   (`aria-sort`). Antes só o clique do mouse ordenava.
 - **data-table:** os botões de página e o de limpar o filtro têm nome acessível
