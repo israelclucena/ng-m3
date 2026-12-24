@@ -437,7 +437,7 @@ export interface PropertyDetail extends PropertyData {
     .iu-pd__gallery-arrow {
       position: absolute; top: 50%; transform: translateY(-50%);
       width: 40px; height: 40px; border: none;
-      background: rgba(255,255,255,.9); color: #1c1b1f; backdrop-filter: blur(4px);
+      background: rgba(255,255,255,.9); backdrop-filter: blur(4px);
       border-radius: 50%; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 2px 8px rgba(0,0,0,.15);
@@ -447,7 +447,7 @@ export interface PropertyDetail extends PropertyData {
     .iu-pd__gallery-arrow:not(:disabled):hover { background: #fff; }
     .iu-pd__gallery-arrow--prev { left: 12px; }
     .iu-pd__gallery-arrow--next { right: 12px; }
-    .iu-pd__gallery-arrow .material-symbols-outlined { font-size: 22px; color: var(--md-sys-color-on-surface, #1c1b1f); }
+    .iu-pd__gallery-arrow .material-symbols-outlined { font-size: 22px; color: #1c1b1f; }
 
     .iu-pd__thumbs {
       display: flex; gap: 8px; padding: 10px 16px;
