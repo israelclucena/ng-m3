@@ -41,6 +41,7 @@ export type SelectVariant = 'outlined' | 'filled';
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  host: { '[attr.aria-disabled]': "disabled() ? 'true' : null" },
 })
 export class SelectComponent {
   private readonly field = viewChild<ElementRef<HTMLElement>>('field');

@@ -35,6 +35,7 @@ import { RadioGroupComponent } from '../radio-group/radio-group.component';
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  host: { '[attr.aria-disabled]': "effectiveDisabled() ? 'true' : null" },
 })
 export class RadioComponent {
   private readonly el = inject(ElementRef<HTMLElement>);
