@@ -7,6 +7,7 @@
     [attr.aria-label]="ariaLabel() || label() || null"
     (change)="onChange($event)"
     (blur)="onBlur()"
+    (keydown)="submitOnEnter($event)"
   ></md-checkbox>
   @if (label()) {
     <span class="iu-checkbox__label">{{ label() }}</span>

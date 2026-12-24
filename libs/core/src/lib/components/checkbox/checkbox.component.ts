@@ -12,6 +12,7 @@ import {
   viewChild,
 } from '@angular/core';
 import type { ValidationError } from '@angular/forms/signals';
+import { ɵsubmitFormOnEnter } from 'ng-m3/input';
 import { linkErrorToControl } from '../../utils/control-error';
 
 /**
@@ -40,6 +41,9 @@ import { linkErrorToControl } from '../../utils/control-error';
 })
 export class CheckboxComponent {
   private readonly control = viewChild<ElementRef<HTMLElement>>('control');
+
+  /** Enter submits the surrounding form, as in the native control. */
+  protected readonly submitOnEnter = ɵsubmitFormOnEnter;
 
   // --- Inputs ---
   indeterminate = input<boolean>(false);

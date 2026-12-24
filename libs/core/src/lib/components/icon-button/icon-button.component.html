@@ -3,6 +3,7 @@
   @case ('filled') {
     <md-filled-icon-button
       [class]="hostClass()"
+      [type]="type()"
       [disabled]="disabled()"
       [toggle]="toggle()"
       [selected]="selected()"
@@ -16,6 +17,7 @@
   @case ('tonal') {
     <md-filled-tonal-icon-button
       [class]="hostClass()"
+      [type]="type()"
       [disabled]="disabled()"
       [toggle]="toggle()"
       [selected]="selected()"
@@ -29,6 +31,7 @@
   @case ('outlined') {
     <md-outlined-icon-button
       [class]="hostClass()"
+      [type]="type()"
       [disabled]="disabled()"
       [toggle]="toggle()"
       [selected]="selected()"
@@ -43,6 +46,7 @@
     <!-- standard -->
     <md-icon-button
       [class]="hostClass()"
+      [type]="type()"
       [disabled]="disabled()"
       [toggle]="toggle()"
       [selected]="selected()"

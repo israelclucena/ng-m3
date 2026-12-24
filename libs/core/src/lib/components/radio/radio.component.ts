@@ -10,6 +10,7 @@ import {
   input,
   output,
 } from '@angular/core';
+import { ɵsubmitFormOnEnter } from 'ng-m3/input';
 import { RadioGroupComponent } from '../radio-group/radio-group.component';
 
 /**
@@ -40,6 +41,9 @@ import { RadioGroupComponent } from '../radio-group/radio-group.component';
 export class RadioComponent {
   private readonly el = inject(ElementRef<HTMLElement>);
   private readonly group = inject(RadioGroupComponent, { optional: true });
+
+  /** Enter submits the surrounding form, as in the native control. */
+  protected readonly submitOnEnter = ɵsubmitFormOnEnter;
 
   // --- Inputs ---
   checked = input<boolean>(false);

@@ -15,6 +15,7 @@ import {
   signal,
 } from '@angular/core';
 import type { ValidationError } from '@angular/forms/signals';
+import { submitFormOnEnter } from '../submit-on-enter';
 
 export type InputVariant = 'outlined' | 'filled';
 export type InputType = 'text' | 'password' | 'email' | 'number' | 'search' | 'tel';
@@ -32,6 +33,9 @@ export type InputType = 'text' | 'password' | 'email' | 'number' | 'search' | 't
  * Implements Signal Forms' `FormValueControl<string>` contract: once the bound
  * field is touched+invalid, its first error message is shown automatically.
  * `errorText` keeps working standalone and wins over the field's message.
+ *
+ * Enter submits the surrounding form, as in a native input. To keep `(entered)`
+ * from also submitting, call `preventDefault()` on its event.
  */
 @Component({
   selector: 'iu-input',
@@ -131,6 +135,7 @@ export class InputComponent {
 
   onKeydown(e: KeyboardEvent): void {
     if (e.key === 'Enter') this.entered.emit(e);
+    submitFormOnEnter(e);
   }
 
   togglePassword(): void {

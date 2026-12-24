@@ -116,6 +116,18 @@ export class ButtonComponent {
     return c.join(' ');
   });
 
+  constructor() {
+    // Na captura, antes do `md-*`: com `softDisabled` ele decide enviar o
+    // formulário antes de cancelar o próprio clique.
+    this.el.nativeElement.addEventListener(
+      'click',
+      (e: Event) => {
+        if (this.isSoftDisabled()) e.preventDefault();
+      },
+      true,
+    );
+  }
+
   onClick(e: MouseEvent): void {
     if (this.isDisabled() || this.isSoftDisabled()) {
       e.preventDefault();

@@ -7,6 +7,7 @@
     [attr.aria-label]="ariaLabel() || null"
     (change)="onChange($event)"
     (blur)="onBlur()"
+    (keydown)="submitOnEnter($event)"
   ></md-radio>
   @if (label()) {
     <span class="iu-radio__label">{{ label() }}</span>

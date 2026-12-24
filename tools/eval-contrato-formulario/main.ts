@@ -6,7 +6,9 @@ import { CUSTOM_ELEMENTS_SCHEMA, Component, signal } from '@angular/core';
 import { FormField, form, minLength, required, validate } from '@angular/forms/signals';
 import { bootstrapApplication } from '@angular/platform-browser';
 import {
+  ButtonComponent,
   CheckboxComponent,
+  IconButtonComponent,
   InputComponent,
   RadioComponent,
   RadioGroupComponent,
@@ -19,8 +21,10 @@ import {
   selector: 'app-root',
   standalone: true,
   imports: [
+    ButtonComponent,
     CheckboxComponent,
     FormField,
+    IconButtonComponent,
     InputComponent,
     RadioComponent,
     RadioGroupComponent,
@@ -71,6 +75,39 @@ import {
         <button type="button" id="trocar-variante" (click)="variante.set('filled')">Trocar variante</button>
         <button type="button" id="tocar" (click)="g().markAsTouched()">Tocar</button>
       </section>
+
+      <!-- Sem [formField]: o envio não depende dele. -->
+      <section id="envio">
+        <form id="completo" (submit)="enviou($event)" novalidate>
+          <iu-icon-button icon="delete" ariaLabel="Limpar" (clicked)="reg('limpar')" />
+          <iu-input id="e-texto" label="Texto" (entered)="reg('entered')" />
+          <iu-input id="e-filled" variant="filled" label="Outro texto" />
+          <iu-input id="e-senha" type="password" label="Senha" />
+          <iu-input id="e-area" [type]="$any('textarea')" label="Texto longo" />
+          <iu-checkbox id="e-checkbox" label="Caixa" />
+          <iu-switch id="e-switch" label="Interruptor" />
+          <iu-radio id="e-radio" name="e" value="a" label="Opção" />
+          <iu-select id="e-select" label="Lista">
+            <md-select-option value="x"><div slot="headline">X</div></md-select-option>
+          </iu-select>
+          <iu-button id="e-enviar" type="submit" label="Mandar" [disabled]="travado()" [loading]="carregando()"
+            (clicked)="reg('clicked')" />
+        </form>
+        <button type="button" id="travar" (click)="travado.set(!travado())">Travar</button>
+        <button type="button" id="carregar" (click)="carregando.set(!carregando())">Carregar</button>
+        <form id="nativo" (submit)="enviou($event)" novalidate>
+          <iu-input id="e-nativo" label="Com botão nativo" />
+          <button type="submit">Ir</button>
+        </form>
+        <form id="um-campo" (submit)="enviou($event)" novalidate>
+          <iu-input id="e-um" label="Campo único" />
+        </form>
+        <form id="dois-campos" (submit)="enviou($event)" novalidate>
+          <iu-input id="e-dois" label="Primeiro de dois" />
+          <iu-input label="Segundo de dois" />
+        </form>
+        <output id="envios">{{ registro().join(' ') }}</output>
+      </section>
     </main>
   `,
 })
@@ -97,6 +134,19 @@ class ContratoComponent {
     required(p.semMensagem);
     required(p.select, { message: 'Escolha uma opção' });
   });
+
+  protected readonly travado = signal(false);
+  protected readonly carregando = signal(false);
+  protected readonly registro = signal<string[]>([]);
+
+  protected reg(evento: string): void {
+    this.registro.update((r) => [...r, evento]);
+  }
+
+  protected enviou(evento: Event): void {
+    evento.preventDefault();
+    this.reg(`submit:${(evento.target as HTMLFormElement).id}`);
+  }
 
   protected enviar(): void {
     this.f().markAsTouched();
