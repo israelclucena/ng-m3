@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/angular';
-import { DataTableComponent } from '@israel-ui/core';
+import { DataTableComponent } from './data-table.component';
 
 interface User {
   name: string;
@@ -17,7 +17,7 @@ const sampleData: User[] = [
 ];
 
 const meta: Meta<DataTableComponent<User>> = {
-  title: 'Components/DataTable',
+  title: 'Core/DataTable',
   component: DataTableComponent,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },

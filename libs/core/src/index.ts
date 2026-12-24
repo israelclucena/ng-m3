@@ -77,8 +77,8 @@ export * from './lib/components/notification/notification-container.component';
 // Sprint 003 — Theme Service
 export * from './lib/services/theme.service';
 
-// Sprint 004 — Data Table
-export * from './lib/components/data-table/data-table.component';
+// Data Table — mora no ponto de entrada secundário 'ng-m3/data-table'
+export * from 'ng-m3/data-table';
 
 // Sprint 004 — Search Autocomplete
 export * from './lib/components/search/search.component';

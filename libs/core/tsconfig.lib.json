@@ -7,7 +7,7 @@
     "inlineSources": true,
     "types": []
   },
-  "include": ["src/**/*.ts", "map/src/**/*.ts", "button/src/**/*.ts", "chip/src/**/*.ts", "input/src/**/*.ts"],
+  "include": ["src/**/*.ts", "map/src/**/*.ts", "button/src/**/*.ts", "chip/src/**/*.ts", "input/src/**/*.ts", "data-table/src/**/*.ts"],
   "exclude": [
     "src/**/*.spec.ts",
     "src/**/*.test.ts",

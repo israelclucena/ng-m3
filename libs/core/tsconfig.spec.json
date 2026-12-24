@@ -24,6 +24,9 @@
     "chip/src/**/*.d.ts",
     "input/src/**/*.test.ts",
     "input/src/**/*.spec.ts",
-    "input/src/**/*.d.ts"
+    "input/src/**/*.d.ts",
+    "data-table/src/**/*.test.ts",
+    "data-table/src/**/*.spec.ts",
+    "data-table/src/**/*.d.ts"
   ]
 }
