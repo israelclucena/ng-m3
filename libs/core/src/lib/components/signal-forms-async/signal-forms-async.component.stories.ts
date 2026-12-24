@@ -45,7 +45,7 @@ export const Guided: Story = {
   render: () => ({
     template: `
       <iu-signal-forms-async (claimed)="onClaim($event)" />
-      <p style="margin-top:1rem;max-width:30rem;font:0.8125rem system-ui;color:#666">
+      <p style="margin-top:1rem;max-width:30rem;font:0.8125rem system-ui;color:var(--md-sys-color-on-surface-variant)">
         Escreva uma referência (ex.: <code>alfama-t2</code>) e veja o
         estado <b>a verificar…</b> → <b>Disponível</b>. Experimente
         <code>demo</code> para ver o erro assíncrono.
@@ -66,7 +66,7 @@ export const Guided: Story = {
 export const OnDarkSurface: Story = {
   render: () => ({
     template: `
-      <div style="padding:2rem;background:#1c1b1f;border-radius:1rem">
+      <div class="dark-theme" style="padding:2rem;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);border-radius:1rem">
         <iu-signal-forms-async />
       </div>
     `,

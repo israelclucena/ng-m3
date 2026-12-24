@@ -9,6 +9,7 @@
  *
  * Feature flag: AVAILABILITY_REALTIME
  */
+import { applicationConfig } from '@storybook/angular';
 import type { Meta, StoryObj } from '@storybook/angular';
 import {
   Component,
@@ -29,57 +30,55 @@ import { AvailabilityResourceService } from './availability-resource.service';
   standalone: true,
   imports: [CommonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  providers: [provideHttpClient() as any],
   template: `
     <div style="padding:24px;font-family:'Google Sans',sans-serif;max-width:540px">
       <h3 style="margin:0 0 4px">AvailabilityResourceService</h3>
-      <p style="color:#666;font-size:13px;margin:0 0 20px">
+      <p style="color:var(--md-sys-color-on-surface-variant);font-size:13px;margin:0 0 20px">
         Demonstrates the signal-driven availability service (Sprint 028 — AVAILABILITY_REALTIME).
         The service wraps <code>createHttpResource()</code> with auto-polling.
       </p>
 
       <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
-        <button (click)="startWatching()" style="padding:8px 16px;border-radius:20px;border:none;background:#6750A4;color:#fff;cursor:pointer">
+        <button (click)="startWatching()" style="padding:8px 16px;border-radius:20px;border:none;background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary);cursor:pointer">
           Watch prop-001
         </button>
-        <button (click)="stopWatching()" style="padding:8px 16px;border-radius:20px;border:1.5px solid #ccc;background:none;cursor:pointer">
+        <button (click)="stopWatching()" style="padding:8px 16px;border-radius:20px;border:1.5px solid var(--md-sys-color-outline);background:none;color:inherit;cursor:pointer">
           Stop
         </button>
-        <button (click)="manualRefresh()" style="padding:8px 16px;border-radius:20px;border:1.5px solid #ccc;background:none;cursor:pointer">
+        <button (click)="manualRefresh()" style="padding:8px 16px;border-radius:20px;border:1.5px solid var(--md-sys-color-outline);background:none;color:inherit;cursor:pointer">
           Manual Refresh
         </button>
       </div>
 
-      <div style="background:#f5f5f5;border-radius:12px;padding:16px;margin-bottom:16px">
+      <div style="background:var(--md-sys-color-surface-container);border-radius:12px;padding:16px;margin-bottom:16px">
         <div style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px">
-          <span style="color:#666">Loading:</span>
+          <span style="color:var(--md-sys-color-on-surface-variant)">Loading:</span>
           <strong>{{ svc.loading() }}</strong>
 
-          <span style="color:#666">Error:</span>
-          <strong [style.color]="svc.hasError() ? 'red' : 'inherit'">{{ svc.hasError() }}</strong>
+          <span style="color:var(--md-sys-color-on-surface-variant)">Error:</span>
+          <strong [style.color]="svc.hasError() ? 'var(--md-sys-color-error)' : 'inherit'">{{ svc.hasError() }}</strong>
 
-          <span style="color:#666">Booked ranges:</span>
+          <span style="color:var(--md-sys-color-on-surface-variant)">Booked ranges:</span>
           <strong>{{ svc.bookedRanges().length }}</strong>
 
-          <span style="color:#666">Last updated:</span>
+          <span style="color:var(--md-sys-color-on-surface-variant)">Last updated:</span>
           <strong>{{ svc.lastUpdated() ?? '—' }}</strong>
         </div>
       </div>
 
       @if (svc.bookedRanges().length > 0) {
         <div>
-          <h4 style="margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:#666">
+          <h4 style="margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--md-sys-color-on-surface-variant)">
             Booked Ranges
           </h4>
           @for (r of svc.bookedRanges(); track r.start.toISOString()) {
-            <div style="padding:8px 12px;background:white;border-radius:8px;margin-bottom:6px;font-size:13px;border:1px solid #e0e0e0">
+            <div style="padding:8px 12px;background:var(--md-sys-color-surface);border-radius:8px;margin-bottom:6px;font-size:13px;border:1px solid var(--md-sys-color-outline-variant)">
               {{ r.start | date:'dd MMM' }} → {{ r.end | date:'dd MMM yyyy' }}
             </div>
           }
         </div>
       } @else {
-        <div style="text-align:center;color:#999;padding:20px;background:#f5f5f5;border-radius:12px;font-size:13px">
+        <div style="text-align:center;color:var(--md-sys-color-on-surface-variant);padding:20px;background:var(--md-sys-color-surface-container);border-radius:12px;font-size:13px">
           No data yet — click "Watch prop-001" to start
         </div>
       }
@@ -108,6 +107,7 @@ class AvailabilityDemoComponent implements OnInit, OnDestroy {
 const meta: Meta<AvailabilityDemoComponent> = {
   title: 'Sprint 028/AvailabilityResourceService',
   component: AvailabilityDemoComponent,
+  decorators: [applicationConfig({ providers: [provideHttpClient()] })],
   tags: ['autodocs'],
   parameters: {
     docs: {

@@ -40,13 +40,9 @@ export const WithEmail: Story = {
 /** DarkMode — rendered on a dark surface. */
 export const DarkSurface: Story = {
   name: 'Dark Surface',
-  parameters: {
-    backgrounds: { default: 'dark' },
-  },
-  decorators: [
-    (story) => ({
-      ...story(),
-      props: {},
-    }),
-  ],
+  render: () => ({
+    template: `<div class="dark-theme" style="background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);padding:32px;border-radius:24px;">
+      <iu-auth-login />
+    </div>`,
+  }),
 };

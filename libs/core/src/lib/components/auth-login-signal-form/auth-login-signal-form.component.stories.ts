@@ -55,7 +55,7 @@ export const Filled: Story = {
 export const OnDarkSurface: Story = {
   name: 'On Dark Surface',
   render: () => ({
-    template: `<div style="background:#1c1b1f;padding:32px;border-radius:24px;">
+    template: `<div class="dark-theme" style="background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);padding:32px;border-radius:24px;">
       <iu-auth-login-signal-form />
     </div>`,
   }),

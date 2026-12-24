@@ -58,7 +58,7 @@ export const Wide: Story = {
     (story) => ({
       template: `
         <div style="padding:32px;display:flex;flex-direction:column;gap:16px;align-items:flex-start">
-          <p style="font-size:14px;color:#666;margin:0">Current locale toggle:</p>
+          <p style="font-size:14px;color:var(--md-sys-color-on-surface-variant);margin:0">Current locale toggle:</p>
           <ng-container *ngComponentOutlet="story" />
         </div>
       `,

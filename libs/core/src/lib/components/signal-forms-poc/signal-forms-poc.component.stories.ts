@@ -40,7 +40,7 @@ export const PreFilled: Story = {
     template: `
       <iu-signal-forms-poc
         (submitted)="onSubmit($event)" />
-      <p style="margin-top:1rem;font:0.8125rem system-ui;color:#666">
+      <p style="margin-top:1rem;font:0.8125rem system-ui;color:var(--md-sys-color-on-surface-variant)">
         Preencha nome + email válido + mensagem e carregue em <b>Enviar</b>.
       </p>
     `,
@@ -59,7 +59,7 @@ export const PreFilled: Story = {
 export const OnDarkSurface: Story = {
   render: () => ({
     template: `
-      <div style="padding:2rem;background:#1c1b1f;border-radius:1rem">
+      <div class="dark-theme" style="padding:2rem;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);border-radius:1rem">
         <iu-signal-forms-poc />
       </div>
     `,

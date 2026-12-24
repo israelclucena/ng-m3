@@ -16,7 +16,7 @@ export const InContainer: Story = {
   decorators: [
     (story) => ({
       ...story(),
-      template: `<div style="height:400px;position:relative;background:#f5f5f5;padding:1rem;">
+      template: `<div style="height:400px;position:relative;background:var(--md-sys-color-surface-container);color:var(--md-sys-color-on-surface);padding:1rem;">
         <p>Press <kbd>?</kbd> to toggle the overlay</p>
         <iu-shortcut-help-overlay />
       </div>`,

@@ -144,11 +144,11 @@ export const ConfirmationSuccess: StoryObj = {
   template: `
     <div style="padding:24px; display:flex; gap:24px; flex-wrap:wrap; background: var(--md-sys-color-surface, #f8f9fa);">
       <div>
-        <p style="font-family:sans-serif; margin:0 0 12px; font-size:13px; color:#555;">Pending</p>
+        <p style="font-family:sans-serif; margin:0 0 12px; font-size:13px; color:var(--md-sys-color-on-surface-variant);">Pending</p>
         <iu-payment kind="confirmation" [confirmation]="pending" />
       </div>
       <div>
-        <p style="font-family:sans-serif; margin:0 0 12px; font-size:13px; color:#555;">Failed</p>
+        <p style="font-family:sans-serif; margin:0 0 12px; font-size:13px; color:var(--md-sys-color-on-surface-variant);">Failed</p>
         <iu-payment kind="confirmation" [confirmation]="failed" />
       </div>
     </div>
