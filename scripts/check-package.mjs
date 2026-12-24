@@ -5,9 +5,9 @@
  *   2. compila a biblioteca e gera dist/ng-m3-<versão>.tgz
  *   3. num app Angular 21, instalar o .tgz acusa conflito de peer
  *   4. num app Angular 22 novo, instala o .tgz sem forçar nada
- *   5. para `ng-m3`, `ng-m3/button` e `ng-m3/data-table`, um de cada vez: build
- *      de produção, abre no Chromium, confere os elementos do Material
- *      registrados e usa o componente
+ *   5. para `ng-m3`, `ng-m3/button`, `ng-m3/data-table` e `ng-m3/stepper`, um de
+ *      cada vez: build de produção, abre no Chromium, confere os elementos do
+ *      Material registrados e usa o componente
  *
  * O app fica numa pasta temporária fora do repositório, para nada resolver
  * pelo node_modules nem pelos `paths` do workspace.
@@ -87,13 +87,15 @@ const BOTAO = `<iu-button label="Confirmar" (clicked)="cliques.set(cliques() + 1
 
 async function clicarNoBotao(pagina, nome) {
   const botao = pagina.getByRole('button', { name: 'Confirmar' });
-  const caixa = (await botao.count()) === 1 ? await pagina.locator('iu-button').boundingBox() : null;
+  const caixa = (await botao.count()) === 1 ? await pagina.locator('iu-button', { hasText: 'Confirmar' }).boundingBox() : null;
   exigir(
     caixa && caixa.width >= 64 && caixa.height >= 32,
     `${nome}: botão visível com o texto "Confirmar"` +
       (caixa ? ` (${Math.round(caixa.width)}x${Math.round(caixa.height)}px)` : ''),
   );
   await botao.click();
+  // O app novo não usa zone.js: o contador é atualizado logo depois do clique, não durante.
+  await pagina.locator('#cliques', { hasText: '1' }).waitFor({ timeout: 2000 }).catch(() => {});
   const cliques = await pagina.locator('#cliques').textContent();
   exigir(cliques === '1', `${nome}: um clique emite (clicked) uma vez (contador: ${cliques})`);
 }
@@ -119,6 +121,31 @@ async function usarTabela(pagina, nome) {
   exigir(selecionadas === '2', `${nome}: a caixa do cabeçalho seleciona a página (${selecionadas} linhas)`);
 }
 
+const PASSOS = `<iu-stepper #passos [steps]="[{ label: 'Dados', invalid: cliques() === 0 }, { label: 'Revisão' }]">
+      <button type="button" [attr.aria-invalid]="cliques() === 0" (click)="cliques.set(1)">Preencher</button>
+    </iu-stepper>
+    <output id="passo">{{ passos.activeStep() }}</output>`;
+
+async function usarPassos(pagina, nome) {
+  const passo = async (esperado) => {
+    await pagina.locator('#passo', { hasText: esperado }).waitFor({ timeout: 2000 }).catch(() => {});
+    return pagina.locator('#passo').textContent();
+  };
+  const avancar = pagina.locator('iu-stepper').getByRole('button', { name: 'Next' });
+  const preencher = pagina.getByRole('button', { name: 'Preencher' });
+  // Na entrada principal o contador é o mesmo do botão, que já foi clicado.
+  if ((await preencher.getAttribute('aria-invalid')) === 'true') {
+    await avancar.click();
+    await pagina.locator('iu-stepper [aria-live]', { hasText: 'Dados has errors' }).waitFor({ state: 'attached', timeout: 2000 }).catch(() => {});
+    const focado = await pagina.evaluate(() => document.activeElement?.textContent);
+    exigir((await passo('0')) === '0' && focado === 'Preencher', `${nome}: passo inválido não avança e o foco vai ao campo (${focado})`);
+    await preencher.click();
+  }
+  await avancar.click();
+  const atual = await passo('1');
+  exigir(atual === '1', `${nome}: passo válido avança (passo: ${atual})`);
+}
+
 const ENTRADAS = [
   {
     nome: 'ng-m3/button',
@@ -135,16 +162,25 @@ const ENTRADAS = [
     usar: [usarTabela],
   },
   {
+    nome: 'ng-m3/stepper',
+    // Os botões vêm de ng-m3/button.
+    elementos: elementosDe('libs/core/button/src/lib/material-web-button.ts'),
+    classes: ['StepperComponent'],
+    template: PASSOS,
+    usar: [usarPassos],
+  },
+  {
     nome: 'ng-m3',
     elementos: elementosDe('libs/core/src/lib/material/material-web.ts'),
     classes: [
       'ButtonComponent', 'CheckboxComponent', 'ChipComponent', 'DataTableComponent', 'FabComponent',
       'IconButtonComponent', 'InputComponent', 'ProgressComponent', 'RadioComponent',
-      'SelectComponent', 'SliderComponent', 'SwitchComponent',
+      'SelectComponent', 'SliderComponent', 'StepperComponent', 'SwitchComponent',
     ],
-    usar: [clicarNoBotao, usarTabela],
+    usar: [clicarNoBotao, usarTabela, usarPassos],
     template: `${BOTAO}
     ${TABELA}
+    ${PASSOS}
     <iu-checkbox label="Aceito" />
     <iu-chip label="Filtro" variant="filter" />
     <iu-fab icon="add" ariaLabel="Novo" />
