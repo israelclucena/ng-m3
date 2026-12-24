@@ -27,6 +27,7 @@ const COMPONENTS_ROOTS = [
   join(ROOT, 'libs/core/button/src/lib'),
   join(ROOT, 'libs/core/chip/src/lib'),
   join(ROOT, 'libs/core/input/src/lib'),
+  join(ROOT, 'libs/core/data-table/src/lib'),
 ];
 const PAGE_HTML = join(ROOT, 'apps/demo/src/app/exemplo-entrar/exemplo-entrar.html');
 const OUT_FILE = join(ROOT, 'apps/demo/src/app/exemplo-entrar/exemplo-entrar-codigo.generated.ts');

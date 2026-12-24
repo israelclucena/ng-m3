@@ -9,24 +9,23 @@ import {
 import { RouterLink } from '@angular/router';
 import {
   ButtonComponent,
-  CheckboxComponent,
   ChipSetComponent,
+  DataTableComponent,
   EmptyStateComponent,
   IconButtonComponent,
   InputComponent,
   MenuComponent,
-  PaginatorComponent,
-  ProgressComponent,
   ThemeService,
   type ChipSetItem,
   type ChipSetSelectedEvent,
+  type DataTableColumn,
+  type DataTableLabels,
+  type SortState,
 } from 'ng-m3';
 import { EXEMPLO_TABELA_CODIGO } from './exemplo-tabela-codigo.generated';
 
 export type ExemploTabelaEstado = 'carregando' | 'dados' | 'vazio';
 export type PedidoStatus = 'pendente' | 'enviado' | 'entregue' | 'cancelado';
-export type ColunaChave = 'id' | 'cliente' | 'data' | 'status' | 'valor';
-export type OrdemDirecao = 'asc' | 'desc' | null;
 
 export interface PedidoExemplo {
   readonly id: number;
@@ -35,20 +34,6 @@ export interface PedidoExemplo {
   readonly status: PedidoStatus;
   readonly valor: number;
 }
-
-interface Coluna {
-  readonly chave: ColunaChave;
-  readonly rotulo: string;
-  readonly alinhamento?: 'right';
-}
-
-const COLUNAS: readonly Coluna[] = [
-  { chave: 'id', rotulo: 'Pedido' },
-  { chave: 'cliente', rotulo: 'Cliente' },
-  { chave: 'data', rotulo: 'Data' },
-  { chave: 'status', rotulo: 'Status' },
-  { chave: 'valor', rotulo: 'Valor', alinhamento: 'right' },
-];
 
 const STATUS_ROTULO: Record<PedidoStatus, string> = {
   pendente: 'Pendente',
@@ -65,7 +50,6 @@ const CLIENTES: readonly string[] = [
   'Leonor Costa', 'Marco Antunes', 'Nádia Ferreira', 'Otávio Ramos', 'Paula Mendes',
 ];
 
-const PAGINA_TAMANHO = 10;
 const DIA_MS = 24 * 60 * 60 * 1000;
 
 function gerarPedidos(total: number): PedidoExemplo[] {
@@ -85,20 +69,58 @@ function semAcento(texto: string): string {
   return texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
+function dataFormatada(iso: string): string {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('pt-PT', { timeZone: 'UTC' });
+}
+
+function valorFormatado(valor: number): string {
+  return valor.toLocaleString('pt-PT', { style: 'currency', currency: 'EUR' });
+}
+
+const COLUNAS: DataTableColumn<PedidoExemplo>[] = [
+  { key: 'id', label: 'Pedido', sortable: true, format: (id) => `#${id}` },
+  { key: 'cliente', label: 'Cliente', sortable: true },
+  { key: 'data', label: 'Data', sortable: true, format: dataFormatada },
+  { key: 'status', label: 'Status', sortable: true, format: (status: PedidoStatus) => STATUS_ROTULO[status] },
+  { key: 'valor', label: 'Valor', sortable: true, align: 'end', format: valorFormatado },
+];
+
+const ROTULOS: Partial<DataTableLabels<PedidoExemplo>> = {
+  select: 'Selecionar',
+  selectAll: 'Selecionar todos os pedidos desta página',
+  selectRow: (pedido) => `Selecionar pedido ${pedido.id}`,
+  actions: 'Ações',
+  loading: 'Carregando pedidos…',
+  sortBy: 'Ordenar por',
+  unsorted: 'Ordem original',
+  ascending: 'crescente',
+  descending: 'decrescente',
+  firstPage: 'Primeira página',
+  previousPage: 'Página anterior',
+  nextPage: 'Próxima página',
+  lastPage: 'Última página',
+  range: (inicio, fim, total) => (total ? `${inicio}–${fim} de ${total}` : 'Nenhum resultado'),
+};
+
+// O md-menu-item não dispara `click` com Enter nem Espaço; o template ouve os três.
+const ACOES_DA_LINHA: readonly { status: PedidoStatus; rotulo: string }[] = [
+  { status: 'enviado', rotulo: 'Marcar como enviado' },
+  { status: 'entregue', rotulo: 'Marcar como entregue' },
+  { status: 'cancelado', rotulo: 'Cancelar pedido' },
+];
+
 @Component({
   selector: 'app-exemplo-tabela',
   standalone: true,
   imports: [
     RouterLink,
     ButtonComponent,
-    CheckboxComponent,
     ChipSetComponent,
+    DataTableComponent,
     EmptyStateComponent,
     IconButtonComponent,
     InputComponent,
     MenuComponent,
-    PaginatorComponent,
-    ProgressComponent,
   ],
   templateUrl: './exemplo-tabela.html',
   styleUrl: './exemplo-tabela.scss',
@@ -114,6 +136,8 @@ export class ExemploTabelaComponent {
   protected readonly copiarAnuncio = signal('');
 
   protected readonly colunas = COLUNAS;
+  protected readonly rotulos = ROTULOS;
+  protected readonly acoesDaLinha = ACOES_DA_LINHA;
 
   protected readonly estado = signal<ExemploTabelaEstado>('dados');
   protected readonly estados: readonly { valor: ExemploTabelaEstado; rotulo: string }[] = [
@@ -126,9 +150,7 @@ export class ExemploTabelaComponent {
   protected readonly busca = signal('');
   protected readonly statusSelecionados = signal<PedidoStatus[]>([]);
   protected readonly paginaAtual = signal(0);
-  protected readonly sortCol = signal<ColunaChave | null>(null);
-  protected readonly sortDir = signal<OrdemDirecao>(null);
-  protected readonly selecionados = signal<Set<number>>(new Set());
+  protected readonly selecionados = signal<ReadonlySet<number>>(new Set());
   protected readonly menuAbertoId = signal<number | null>(null);
   protected readonly anuncio = signal('');
 
@@ -154,43 +176,7 @@ export class ExemploTabelaComponent {
     });
   });
 
-  protected readonly ordenados = computed<PedidoExemplo[]>(() => {
-    const col = this.sortCol();
-    const dir = this.sortDir();
-    const linhas = this.filtrados();
-    if (!col || !dir) return linhas;
-    const sinal = dir === 'asc' ? 1 : -1;
-    return [...linhas].sort((a, b) => {
-      const av = a[col];
-      const bv = b[col];
-      if (typeof av === 'number' && typeof bv === 'number') return (av - bv) * sinal;
-      return String(av).localeCompare(String(bv)) * sinal;
-    });
-  });
-
-  protected readonly totalPaginas = computed(() =>
-    Math.max(1, Math.ceil(this.ordenados().length / PAGINA_TAMANHO)),
-  );
-
-  protected readonly paginaItens = computed<PedidoExemplo[]>(() => {
-    const ultima = this.totalPaginas() - 1;
-    const pagina = Math.min(this.paginaAtual(), ultima);
-    const inicio = pagina * PAGINA_TAMANHO;
-    return this.ordenados().slice(inicio, inicio + PAGINA_TAMANHO);
-  });
-
   protected readonly temSelecao = computed(() => this.selecionados().size > 0);
-
-  protected readonly paginaTodaSelecionada = computed(() => {
-    const itens = this.paginaItens();
-    return itens.length > 0 && itens.every((p) => this.selecionados().has(p.id));
-  });
-
-  protected readonly paginaIndeterminada = computed(() => {
-    const itens = this.paginaItens();
-    const marcados = itens.filter((p) => this.selecionados().has(p.id));
-    return marcados.length > 0 && marcados.length < itens.length;
-  });
 
   protected readonly selecionadosLinhas = computed<PedidoExemplo[]>(() =>
     this.pedidos().filter((p) => this.selecionados().has(p.id)),
@@ -204,17 +190,8 @@ export class ExemploTabelaComponent {
     this.estado.set(novoEstado);
   }
 
-  statusRotulo(status: PedidoStatus): string {
-    return STATUS_ROTULO[status];
-  }
-
-  valorFormatado(valor: number): string {
-    return valor.toLocaleString('pt-PT', { style: 'currency', currency: 'EUR' });
-  }
-
-  dataFormatada(iso: string): string {
-    return new Date(`${iso}T00:00:00Z`).toLocaleDateString('pt-PT', { timeZone: 'UTC' });
-  }
+  protected readonly classeDaLinha = (): string => 'exemplo-tabela__row';
+  protected readonly porId = (pedido: PedidoExemplo): number => pedido.id;
 
   onBuscaInput(valor: string): void {
     this.busca.set(valor);
@@ -229,54 +206,13 @@ export class ExemploTabelaComponent {
     this.paginaAtual.set(0);
   }
 
-  onPaginaChange(): void {
-    this.menuAbertoId.set(null);
-  }
-
-  ariaSortFor(chave: ColunaChave): 'ascending' | 'descending' | 'none' {
-    if (this.sortCol() !== chave || !this.sortDir()) return 'none';
-    return this.sortDir() === 'asc' ? 'ascending' : 'descending';
-  }
-
-  sortIconFor(chave: ColunaChave): string {
-    if (this.sortCol() !== chave) return 'unfold_more';
-    return this.sortDir() === 'asc' ? 'arrow_upward' : 'arrow_downward';
-  }
-
-  cycleSort(chave: ColunaChave): void {
-    if (this.sortCol() !== chave) {
-      this.sortCol.set(chave);
-      this.sortDir.set('asc');
-    } else if (this.sortDir() === 'asc') {
-      this.sortDir.set('desc');
-    } else {
-      this.sortCol.set(null);
-      this.sortDir.set(null);
-    }
+  onOrdenar({ column, direction }: SortState): void {
+    const coluna = COLUNAS.find((c) => c.key === column)?.label;
     this.anuncio.set(
-      this.sortDir()
-        ? `Tabela ordenada por ${COLUNAS.find((c) => c.chave === this.sortCol())?.rotulo} (${this.sortDir() === 'asc' ? 'crescente' : 'decrescente'}).`
-        : 'Ordenação removida.',
+      direction === 'none'
+        ? 'Ordenação removida.'
+        : `Tabela ordenada por ${coluna} (${direction === 'asc' ? 'crescente' : 'decrescente'}).`,
     );
-  }
-
-  linhaSelecionada(pedido: PedidoExemplo): boolean {
-    return this.selecionados().has(pedido.id);
-  }
-
-  onLinhaCheckChange(pedido: PedidoExemplo, marcado: boolean): void {
-    const next = new Set(this.selecionados());
-    if (marcado) next.add(pedido.id);
-    else next.delete(pedido.id);
-    this.selecionados.set(next);
-  }
-
-  onSelecionarTodosPaginaChange(marcado: boolean): void {
-    const ids = this.paginaItens().map((p) => p.id);
-    const next = new Set(this.selecionados());
-    if (marcado) ids.forEach((id) => next.add(id));
-    else ids.forEach((id) => next.delete(id));
-    this.selecionados.set(next);
   }
 
   limparSelecao(): void {

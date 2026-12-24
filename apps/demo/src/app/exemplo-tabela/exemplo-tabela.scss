@@ -84,15 +84,6 @@ h1 {
   color: var(--md-sys-color-on-surface-variant, #49454f);
 }
 
-.exemplo-tabela__carregando {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 32px 0;
-  color: var(--md-sys-color-on-surface-variant, #49454f);
-}
-
 .exemplo-tabela__lote {
   display: flex;
   flex-wrap: wrap;
@@ -109,90 +100,6 @@ h1 {
   font-size: 0.875rem;
   font-weight: 600;
   margin-right: auto;
-}
-
-.exemplo-tabela__scroll {
-  overflow-x: auto;
-  border: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
-  border-radius: 12px;
-}
-
-.exemplo-tabela__table {
-  width: 100%;
-  border-collapse: collapse;
-
-  th,
-  td {
-    padding: 10px 14px;
-    text-align: left;
-    font-size: 0.875rem;
-  }
-
-  thead {
-    background: var(--md-sys-color-surface-container-low, #f7f2fa);
-  }
-
-  th {
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--md-sys-color-on-surface-variant, #49454f);
-    white-space: nowrap;
-  }
-
-  tbody tr {
-    border-top: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
-  }
-
-  tbody tr.exemplo-tabela__row--selecionada {
-    background: var(--md-sys-color-secondary-container, #e8def8);
-  }
-}
-
-.exemplo-tabela__th-check {
-  width: 1%;
-}
-
-.exemplo-tabela__sort-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  padding: 4px;
-  margin: -4px;
-  border-radius: 6px;
-  font: inherit;
-  font-weight: inherit;
-  text-transform: inherit;
-  letter-spacing: inherit;
-  color: inherit;
-
-  &:hover,
-  &:focus-visible {
-    background: var(--md-sys-color-surface-container-highest, #e6e0e9);
-  }
-}
-
-.exemplo-tabela__sort-icon {
-  font-size: 16px;
-}
-
-.exemplo-tabela__td--right {
-  text-align: right;
-}
-
-.exemplo-tabela__td-acoes {
-  position: relative;
-  text-align: right;
-}
-
-.exemplo-tabela__sem-resultado {
-  text-align: center;
-  padding: 32px 0;
-  color: var(--md-sys-color-on-surface-variant, #49454f);
 }
 
 .exemplo-tabela__status {
@@ -220,70 +127,6 @@ h1 {
   &--cancelado {
     background: var(--md-sys-color-error-container, #f9dedc);
     color: var(--md-sys-color-on-error-container, #410e0b);
-  }
-}
-
-// ── 360px: tabela vira cartões, sem rolagem lateral ──
-@media (max-width: 599px) {
-  .exemplo-tabela__scroll {
-    overflow-x: visible;
-  }
-
-  .exemplo-tabela__table {
-    display: block;
-    width: 100%;
-
-    thead {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      padding: 0;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    tbody {
-      display: block;
-    }
-
-    tbody tr {
-      display: block;
-      border: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
-      border-top: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
-      border-radius: 12px;
-      padding: 8px 12px;
-      margin-bottom: 12px;
-    }
-
-    td {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 6px 0;
-      text-align: right;
-      white-space: normal;
-    }
-
-    td[data-label]::before {
-      content: attr(data-label);
-      flex-shrink: 0;
-      text-align: left;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--md-sys-color-on-surface-variant, #49454f);
-    }
-
-    .exemplo-tabela__td-acoes {
-      justify-content: flex-end;
-
-      &::before {
-        content: none;
-      }
-    }
   }
 }
 
