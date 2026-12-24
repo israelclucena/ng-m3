@@ -18,6 +18,9 @@
 //   5. axe-core (@axe-core/playwright) nos 2 temas × 3 cores (6
 //      combinações) — zero violação de impacto serious/critical.
 //   6. 360px de largura: sem overflow horizontal.
+//   7. Contraste do rótulo do botão, medido no elemento da tela: cores
+//      difíceis aqui e todas as paletas do ThemeService em /theme-guide, nos
+//      2 temas — 4,5:1 ou mais.
 //
 // Uso:
 //   node tools/eval-tema-ao-vivo.mjs [--port 4361]
@@ -90,6 +93,23 @@ async function tabAteTexto(page, textoAlvo, maxTabs = 60) {
     await page.keyboard.press('Tab');
   }
   return false;
+}
+
+/** Contraste entre o rótulo e o fundo de um md-filled-button, com as cores que o navegador pintou. */
+async function contrasteDoBotao(botao) {
+  await botao.page().mouse.move(0, 0);
+  await botao.page().waitForTimeout(300);
+  return botao.evaluate((el) => {
+    const cor = (seletor, prop) => getComputedStyle(el.shadowRoot.querySelector(seletor))[prop].match(/[\d.]+/g).slice(0, 3).map(Number);
+    const luminancia = (rgb) => {
+      const [r, g, b] = rgb.map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const texto = cor('.label', 'color');
+    const fundo = cor('.background', 'backgroundColor');
+    const [a, b] = [luminancia(texto), luminancia(fundo)].sort((x, y) => y - x);
+    return { razao: (a + 0.05) / (b + 0.05), texto: texto.join(), fundo: fundo.join() };
+  });
 }
 
 async function main() {
@@ -241,9 +261,44 @@ async function main() {
       falhas.push(`360px: overflow horizontal (scrollWidth=${overflow.scrollWidth} > clientWidth=${overflow.clientWidth})`);
     }
 
+    // ── 7. Contraste do botão de verdade ─────────────────────────────────
+    let menor = Infinity;
+    let medidos = 0;
+    const medir = async (nome, botao) => {
+      const { razao, texto, fundo } = await contrasteDoBotao(botao);
+      medidos++;
+      menor = Math.min(menor, razao);
+      console.log(`botão ${nome}: ${razao.toFixed(2)}:1 (texto ${texto} sobre ${fundo})`);
+      if (razao < 4.5) falhas.push(`botão: ${nome} com ${razao.toFixed(2)}:1`);
+      return fundo;
+    };
+    await page.setViewportSize({ width: 1280, height: 900 });
+    for (const modoInfo of MODOS_EVAL) {
+      await page.getByRole('button', { name: modoInfo.botao }).click();
+      for (const [nome, hex] of [['amarelo claro', '#FFF59D'], ['cinza médio', '#808080'], ['azul escuro', '#0D1B4C']]) {
+        await page.locator('.hex-field input').fill(hex);
+        await page.locator('.hex-field input').press('Enter');
+        const fundo = await medir(`${modoInfo.nome}/${nome}`, page.locator('.stage md-filled-button'));
+        const esperado = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join();
+        if (fundo !== esperado) falhas.push(`botão: fundo devia ser ${esperado}, achei ${fundo}`);
+      }
+    }
+    await page.goto(`http://localhost:${PORT}/theme-guide`, { waitUntil: 'networkidle' });
+    for (const modo of ['Claro', 'Escuro']) {
+      await page.getByRole('button', { name: new RegExp(modo) }).first().click();
+      const fundos = new Set();
+      for (const paleta of ['Default', 'Ocean', 'Forest', 'Sunset', 'LisboaRent']) {
+        await page.getByRole('button', { name: paleta }).click();
+        fundos.add(await medir(`${modo.toLowerCase()}/paleta ${paleta}`, page.locator('.theme-guide md-filled-button').first()));
+      }
+      // Ocean e LisboaRent têm o mesmo primary.
+      if (fundos.size !== 4) falhas.push(`botão: esperava 4 fundos diferentes nas 5 paletas, achei ${fundos.size}`);
+    }
+
     await browser.close();
 
     console.log('--- resultado ---');
+    console.log(`contraste do botão: menor ${menor.toFixed(2)}:1 em ${medidos} medições`);
     console.log(`cor troca variáveis do palco: ${falhas.some((f) => f.startsWith('cor:')) ? 'FALHOU' : 'OK'}`);
     console.log(`copiar código (fonte única): ${falhas.some((f) => f.startsWith('copiar:')) ? 'FALHOU' : 'OK'}`);
     console.log(`aviso de contraste em texto: ${falhas.some((f) => f.startsWith('contraste:')) ? 'FALHOU' : 'OK'}`);

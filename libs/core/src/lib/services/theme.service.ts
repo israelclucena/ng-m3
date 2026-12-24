@@ -1,5 +1,6 @@
 import { signal, computed, effect, Service } from '@angular/core';
 import { EXPRESSIVE_TOKENS } from '../tokens/expressive.tokens';
+import { onColor } from '../utils/on-color';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 
@@ -56,7 +57,8 @@ const STORAGE_KEY_EXPRESSIVE = 'm3-expressive';
  * ThemeService — M3 theme switching with signals.
  *
  * Manages light/dark/system mode and custom color palettes.
- * Persists to localStorage. Applies CSS custom properties to :root.
+ * Persists to localStorage. Applies CSS custom properties to :root, including
+ * the matching `on-*` text colors, black or white, with at least 4.5:1.
  *
  * @example
  * ```typescript
@@ -154,9 +156,12 @@ export class ThemeService {
     if (typeof document === 'undefined') return;
     const root = document.documentElement;
     root.classList.toggle('dark-theme', isDark);
-    root.style.setProperty('--md-sys-color-primary', palette.primary);
-    root.style.setProperty('--md-sys-color-secondary', palette.secondary);
-    root.style.setProperty('--md-sys-color-tertiary', palette.tertiary);
+    for (const role of ['primary', 'secondary', 'tertiary'] as const) {
+      const color = palette[role];
+      root.style.setProperty(`--md-sys-color-${role}`, color);
+      // `null` (cor não hexadecimal) remove a propriedade e devolve a da página.
+      root.style.setProperty(`--md-sys-color-on-${role}`, onColor(color));
+    }
     this._applyExpressive(root, expressive);
   }
 
