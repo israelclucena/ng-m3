@@ -30,6 +30,24 @@ repositório.
 `PageEvent` continuam em `ng-m3`; o arquivo mudou para `ng-m3/data-table`, que
 também os exporta.
 
+- **stepper:** o indicador horizontal mostra o rótulo de cada passo; antes só a
+  bolinha aparecia. Abaixo de 600px os passos ficam na vertical.
+- **stepper:** os passos são botões numa lista, com `aria-current="step"` no
+  atual. Antes eram `role="tab"`; quem busca por `tab`/`tablist` ou por
+  `aria-selected` nos testes precisa ajustar.
+- **stepper:** `activeStep` agora aceita `[(activeStep)]` e o componente troca de
+  passo sozinho. Quem liga `(stepChange)` e atualiza o valor não muda nada; quem
+  usava o evento para barrar a troca passa a declarar `fields` ou `invalid` no
+  passo.
+- **stepper:** clicar no passo atual não emite mais `(stepChange)`; e, ao trocar
+  de passo, o foco vai para o conteúdo projetado, que agora aparece também na
+  horizontal.
+- **stepper:** no modo livre, um passo pulado não aparece como concluído.
+
+`StepperComponent`, `StepperStep`, `StepperOrientation`, `StepperMode` e
+`StepChangeEvent` continuam em `ng-m3`; o arquivo mudou para `ng-m3/stepper`,
+que também os exporta.
+
 ### 🐛 Fixes
 
 - **data-table:** a ordenação funciona pelo teclado e é anunciada
@@ -38,6 +56,10 @@ também os exporta.
   e não enviam mais o formulário em volta.
 - **data-table:** quando `data` encolhe, aparece a última página que existe, não
   uma página vazia.
+- **stepper:** todo passo liberado é alcançável pelo teclado; antes só o atual
+  recebia foco.
+- **stepper:** a cor da marca trocada pelo `ThemeService` não deixa mais o número
+  do passo ilegível no tema escuro.
 - **input:** com `[formField]`, a mensagem de erro aparece sozinha quando o
   campo é tocado e está inválido. Faltavam `touched`, `invalid`, `errors` e
   `touch`; era preciso ligar `(blurred)` e `[errorMessage]` à mão. Quem passa a
@@ -121,6 +143,13 @@ também os exporta.
   `labels` para traduzir os textos.
 - **data-table:** ponto de entrada `ng-m3/data-table`, que registra só o
   `md-checkbox`.
+- **stepper:** validação por passo com `fields` (Signal Forms) ou `invalid` (sem
+  formulário): no modo linear, o passo inválido não avança, avisa por
+  `(refused)`, é anunciado e leva o foco ao primeiro campo inválido. Também
+  novos: `[(activeStep)]`, `disabled`, `goTo()`, `reset()`, anúncio da troca de
+  passo e `labels` para traduzir os textos.
+- **stepper:** ponto de entrada `ng-m3/stepper`, que registra só os elementos do
+  botão.
 - **select/checkbox/switch/slider/radio-group:** ganham `focus()`, então
   `focusBoundControl()` do Signal Forms leva ao campo inválido em qualquer um
   dos seis controles. No grupo de rádio o foco vai à opção marcada ou à primeira
