@@ -59,7 +59,9 @@ estado, foco e mensagem de erro sem adaptador nem `ControlValueAccessor`. A
 mensagem também chega ao leitor de tela: um
 [teste no navegador](tools/eval-contrato-formulario.mjs) confere isso na árvore
 de acessibilidade. API dos seis:
-[tabela no README do pacote](libs/core/README.md#form-controls).
+[tabela no README do pacote](libs/core/README.md#form-controls). Cada um funcionando, com
+código para copiar:
+[guia de formulários](https://israelclucena.github.io/ng-m3/guia-formularios/).
 
 **3. Um componente profundo em vez de vários rasos.**
 Cartão de ação, de perfil e de indicador já foram três componentes separados.
@@ -153,8 +155,11 @@ servida; exemplo = existe story. A lista completa está no
   são definidas pelo app ([exemplo](apps/demo/src/styles.scss)).
 - **Dependência:** o `@material/web` está em modo de manutenção.
 - **Contraste:** o axe confere cada história do Storybook, no claro e no escuro,
-  com os tokens base do Material 3. Com a sua paleta, o contraste depende das
-  cores que você escolher. O axe não mede texto sobre degradê ou imagem.
+  com os tokens base do Material 3. As paletas do `ThemeService` também chegam a
+  4,5:1 nas superfícies e no botão principal. No escuro, alguns módulos
+  experimentais (painel de administração, vistorias, mensagens, painel do
+  inquilino) e o item ativo do `iu-timeline` ficam em 3,45:1. Com cores suas no
+  CSS, depende das que você escolher. O axe não mede texto sobre degradê ou imagem.
 
 ## Rodar o projeto
 
