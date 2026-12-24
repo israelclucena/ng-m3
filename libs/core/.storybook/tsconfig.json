@@ -19,6 +19,7 @@
     "../map/src/**/*.stories.jsx",
     "../map/src/**/*.stories.tsx",
     "../map/src/**/*.stories.mdx",
+    "../stepper/src/**/*.stories.ts",
     "*.js",
     "*.ts"
   ]

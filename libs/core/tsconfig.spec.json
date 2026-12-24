@@ -27,6 +27,9 @@
     "input/src/**/*.d.ts",
     "data-table/src/**/*.test.ts",
     "data-table/src/**/*.spec.ts",
-    "data-table/src/**/*.d.ts"
+    "data-table/src/**/*.d.ts",
+    "stepper/src/**/*.test.ts",
+    "stepper/src/**/*.spec.ts",
+    "stepper/src/**/*.d.ts"
   ]
 }
