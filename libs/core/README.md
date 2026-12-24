@@ -104,7 +104,7 @@ Without it you will see the icon name as text (`home`, `check_circle`). Add it t
 ### Data & search
 | Component | Description |
 |-----------|-------------|
-| 📊 `DataTableComponent` | Sortable, paginated data table with M3 styling |
+| 📊 `DataTableComponent` | Data table: sorting, pagination, row selection, loading and empty states, cards below 600px ([usage](#data-table)) |
 | 🔍 `SearchComponent` | Search with autocomplete suggestions |
 | 🗳️ `EmptyStateComponent` | Empty state illustration with CTA |
 | ⌨️ `KeyboardShortcutService` + `ShortcutHelpOverlayComponent` | Global keyboard shortcut manager |
@@ -267,6 +267,77 @@ export class UsersComponent {
   ];
 }
 ```
+
+#### Data table
+
+Sorting, pagination and selection run over the rows you pass in `data`; there is no server-side
+mode. The bulk action lives in your page and reads `selected`. The entry point `ng-m3/data-table`
+registers only the checkbox from `@material/web`; importing from `ng-m3` still works. Selection,
+loading, `labels`, templates and the entry point are not on npm yet.
+
+<!-- readme-example:id=data-table-selection -->
+```typescript
+import { Component, signal } from '@angular/core';
+import { DataTableColumn, DataTableComponent } from 'ng-m3/data-table';
+
+interface Order {
+  id: number;
+  customer: string;
+  paid: boolean;
+}
+
+@Component({
+  selector: 'app-orders',
+  imports: [DataTableComponent],
+  template: `
+    <button type="button" [disabled]="!selected().size" (click)="markAsPaid()">
+      Mark {{ selected().size }} as paid
+    </button>
+    <iu-data-table
+      caption="Orders"
+      [columns]="columns"
+      [data]="orders()"
+      [selectable]="true"
+      [trackBy]="byId"
+      [(selected)]="selected"
+    />
+  `,
+})
+export class OrdersComponent {
+  readonly columns: DataTableColumn<Order>[] = [
+    { key: 'id', label: 'Order', sortable: true, format: (id) => `#${id}` },
+    { key: 'customer', label: 'Customer', sortable: true },
+    { key: 'paid', label: 'Paid', format: (paid) => (paid ? 'Yes' : 'No') },
+  ];
+  readonly orders = signal<Order[]>([
+    { id: 1, customer: 'Ana', paid: false },
+    { id: 2, customer: 'Bruno', paid: false },
+  ]);
+  readonly selected = signal<ReadonlySet<number>>(new Set());
+  readonly byId = (order: Order) => order.id;
+
+  markAsPaid() {
+    const ids = this.selected();
+    this.orders.update((orders) => orders.map((o) => (ids.has(o.id) ? { ...o, paid: true } : o)));
+    this.selected.set(new Set());
+  }
+}
+```
+
+| Need | API |
+|---|---|
+| Know or set the page | `[(pageIndex)]`, `pageSize`, `[paginated]="false"`, `(pageChange)` |
+| Know or set the order | `[(sortState)]`, `(sortChange)` |
+| Select rows | `selectable`, `trackBy`, `[(selected)]`: a `Set` of keys, across all pages |
+| States | `loading`, `emptyMessage` |
+| Change what a cell shows | `format` in the column, or `cellTemplate` (`$implicit` is the row, plus `column` and `text`) |
+| Actions per row | `rowActions` (`$implicit` is the row) |
+| Translate | `labels`, `emptyMessage`, `filterPlaceholder` |
+
+- Filtering `data` yourself? Set `pageIndex` back to 0.
+- `(rowClick)` only answers to the mouse. For keyboard users, put a button in `rowActions`.
+- An `iu-menu` inside `rowActions` needs `positioning="popover"`, or the edge of the table cuts it.
+- Below 600px each row becomes a card, and sorting moves to a picker above them.
 
 ### 3. Named imports
 

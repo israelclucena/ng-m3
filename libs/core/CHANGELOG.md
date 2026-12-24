@@ -17,8 +17,27 @@ repositório.
 - **input:** `errorMessage` → `errorText` e `hint` → `supportingText`, os nomes
   que o select já usava. Se os dois forem passados, vale o novo.
 
+### ⚠️ Muda sem você mexer no código
+
+- **data-table:** abaixo de 600px cada linha vira um cartão, com um seletor de
+  ordenação no lugar do cabeçalho. Antes a tabela rolava para o lado.
+- **data-table:** o rótulo da coluna ordenável agora é um `<button>` dentro do
+  `<th>`; quem estiliza ou testa `.iu-data-table__header-content` como `<span>`
+  precisa ajustar o seletor. Clicar em qualquer ponto do `<th>` continua
+  ordenando.
+
+`DataTableComponent`, `DataTableColumn`, `SortState`, `SortDirection` e
+`PageEvent` continuam em `ng-m3`; o arquivo mudou para `ng-m3/data-table`, que
+também os exporta.
+
 ### 🐛 Fixes
 
+- **data-table:** a ordenação funciona pelo teclado e é anunciada
+  (`aria-sort`). Antes só o clique do mouse ordenava.
+- **data-table:** os botões de página e o de limpar o filtro têm nome acessível
+  e não enviam mais o formulário em volta.
+- **data-table:** quando `data` encolhe, aparece a última página que existe, não
+  uma página vazia.
 - **input:** com `[formField]`, a mensagem de erro aparece sozinha quando o
   campo é tocado e está inválido. Faltavam `touched`, `invalid`, `errors` e
   `touch`; era preciso ligar `(blurred)` e `[errorMessage]` à mão. Quem passa a
@@ -96,6 +115,12 @@ repositório.
 
 ### 🚀 Features
 
+- **data-table:** seleção de linhas (`selectable`, `trackBy`, `[(selected)]`)
+  com "todas desta página" e estado parcial; `loading`; `[(pageIndex)]` e
+  `[(sortState)]`; `cellTemplate`, `rowActions` e `rowClass`; `caption`; e
+  `labels` para traduzir os textos.
+- **data-table:** ponto de entrada `ng-m3/data-table`, que registra só o
+  `md-checkbox`.
 - **select/checkbox/switch/slider/radio-group:** ganham `focus()`, então
   `focusBoundControl()` do Signal Forms leva ao campo inválido em qualquer um
   dos seis controles. No grupo de rádio o foco vai à opção marcada ou à primeira
