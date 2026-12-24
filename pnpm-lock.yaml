@@ -37,8 +37,8 @@ importers:
         specifier: ^22.0.0
         version: 22.0.0(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@module-federation/enhanced@2.4.0(@rspack/core@2.1.4(@module-federation/runtime-tools@2.4.0(node-fetch@3.3.2))(@swc/helpers@0.5.24))(node-fetch@3.3.2)(typescript@6.0.3)(webpack@5.109.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.5.35)))(@module-federation/runtime-core@2.4.0(node-fetch@3.3.2))
       '@angular-architects/native-federation':
-        specifier: ^22.3.2
-        version: 22.3.2(@angular/build@22.3.2(cda45acee99f6d31b93ea9e1076c5da4))
+        specifier: ^22.3.3
+        version: 22.3.3(@angular/build@22.3.2(cda45acee99f6d31b93ea9e1076c5da4))
       '@angular/common':
         specifier: 22.3.4
         version: 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2)
@@ -273,8 +273,8 @@ packages:
   '@angular-architects/module-federation@22.0.0':
     resolution: {integrity: sha512-nXpt1MIzwU6F2A2CikO+wmLds4rA5L9E/MIax7P3Z6+MH8neKcno5WHgZh2xZBt4d0xcT/Pb1oY1MbH/dVNi2w==}
 
-  '@angular-architects/native-federation@22.3.2':
-    resolution: {integrity: sha512-xKN/1vVfvPR7YRI4sswTJErPxA1A//QEfaRRPZiRaronvTHLuODnp+9g2HQXkT10tXGNxybMfH+v3dyQg5lVTw==}
+  '@angular-architects/native-federation@22.3.3':
+    resolution: {integrity: sha512-VaXbdDj1Zf4PJtBgf+A5ojuoks0Y8JsOcS+ZFyLMw/a23n1ovAI+JMpSr8bQp4kGbF9oQaIk48i4qNyR77cJBw==}
     peerDependencies:
       '@angular/build': ~22.3.0
 
@@ -4244,8 +4244,8 @@ packages:
   '@softarc/native-federation-runtime@3.5.5':
     resolution: {integrity: sha512-CNn1b9LtZvhxica0h4Yoj3zngIaTuYvm/ZSL8KqL696E6NL1nX5rkzFE6NONg1q14kbZ87lWYiy1SyDXFj60Bg==}
 
-  '@softarc/native-federation@4.13.0':
-    resolution: {integrity: sha512-nndeNXQDJD9B11il2bBNO3ph68KLmoqOk207e1zLwiJ5pp26kYj85kwCT5VcIASeEEbZRn/JKsDKynAYiViuAQ==}
+  '@softarc/native-federation@4.14.0':
+    resolution: {integrity: sha512-HnxnUfoGdl531CTj+7cQx9Rm/REiOANO70r2iiyRq+WFpCUlk1Y9tf2GsMGBasyHmRWDoWnltX25D6NITxDxGw==}
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
@@ -9710,15 +9710,15 @@ snapshots:
       - '@module-federation/enhanced'
       - '@module-federation/runtime-core'
 
-  '@angular-architects/native-federation@22.3.2(@angular/build@22.3.2(cda45acee99f6d31b93ea9e1076c5da4))':
+  '@angular-architects/native-federation@22.3.3(@angular/build@22.3.2(cda45acee99f6d31b93ea9e1076c5da4))':
     dependencies:
       '@angular-devkit/architect': 0.2203.2(chokidar@6.0.0)
       '@angular-devkit/core': 22.3.2(chokidar@6.0.0)
       '@angular-devkit/schematics': 22.3.2
       '@angular/build': 22.3.2(cda45acee99f6d31b93ea9e1076c5da4)
       '@chialab/esbuild-plugin-commonjs': 0.19.1
-      '@softarc/native-federation': 4.13.0
-      '@softarc/native-federation-orchestrator': 4.11.0(@softarc/native-federation@4.13.0)
+      '@softarc/native-federation': 4.14.0
+      '@softarc/native-federation-orchestrator': 4.11.0(@softarc/native-federation@4.14.0)
       es-module-shims: 2.8.4
       esbuild: 0.28.2
       jsonc-parser: 3.3.1
@@ -13576,17 +13576,17 @@ snapshots:
       '@softarc/native-federation-runtime': 3.5.5
       tslib: 2.9.1
 
-  '@softarc/native-federation-orchestrator@4.11.0(@softarc/native-federation@4.13.0)':
+  '@softarc/native-federation-orchestrator@4.11.0(@softarc/native-federation@4.14.0)':
     dependencies:
       semver: 7.8.6
     optionalDependencies:
-      '@softarc/native-federation': 4.13.0
+      '@softarc/native-federation': 4.14.0
 
   '@softarc/native-federation-runtime@3.5.5':
     dependencies:
       tslib: 2.9.1
 
-  '@softarc/native-federation@4.13.0':
+  '@softarc/native-federation@4.14.0':
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
       '@sheriff-arch/sheriff-core': 0.21.1(typescript@6.0.3)
