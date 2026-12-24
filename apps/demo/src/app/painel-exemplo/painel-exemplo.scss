@@ -273,11 +273,7 @@ h1 {
     }
 
     &.active {
-      // --md-sys-color-primary direto sobre surface-container não é par
-      // garantido pelo M3 (mesmo caso documentado em theme-guide.scss —
-      // cai abaixo de 4.5:1 em paletas escuras); on-surface é o par neutro
-      // sempre AA contra surface/surface-container. O ícone continua
-      // herdando a cor (abaixo), que é conteúdo não-textual — 3:1 basta.
+      // Rótulo neutro; a cor da marca fica no ícone.
       color: var(--md-sys-color-on-surface, #1d1b20);
       font-weight: 600;
 

@@ -104,10 +104,7 @@ h1 {
   padding: 0;
   font-size: 0.875rem;
   font-weight: 600;
-  // --md-sys-color-primary NÃO é usada aqui de propósito — a paleta é
-  // escolhível pelo utilizador (tema-ao-vivo) e sobre fundo escuro pode cair
-  // abaixo de 4.5:1 (mesma nota de theme-guide.scss .inline-link).
-  // on-surface-variant é neutro e sempre AA nos dois temas, com qualquer paleta.
+  // Neutro de propósito: ação secundária, ao lado do botão na cor da marca.
   color: var(--md-sys-color-on-surface-variant, #49454f);
   cursor: pointer;
   text-decoration: underline;

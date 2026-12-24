@@ -88,6 +88,10 @@ function startServer(root) {
 }
 
 async function aplicarTema(page, tema) {
+  // Páginas com ThemeService seguem a preferência do sistema e trocam também as
+  // cores da marca; nas outras, a classe basta.
+  await page.emulateMedia({ colorScheme: tema });
+  await page.waitForTimeout(50);
   if (tema === 'dark') {
     await page.evaluate(() => document.documentElement.classList.add('dark-theme'));
   } else {

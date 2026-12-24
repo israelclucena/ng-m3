@@ -1,6 +1,6 @@
 import { signal, computed, effect, Service } from '@angular/core';
 import { EXPRESSIVE_TOKENS } from '../tokens/expressive.tokens';
-import { onColor } from '../utils/on-color';
+import { darkTone, onColor } from '../utils/on-color';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 
@@ -59,6 +59,10 @@ const STORAGE_KEY_EXPRESSIVE = 'm3-expressive';
  * Manages light/dark/system mode and custom color palettes.
  * Persists to localStorage. Applies CSS custom properties to :root, including
  * the matching `on-*` text colors, black or white, with at least 4.5:1.
+ *
+ * In dark mode the palette colors are lightened just enough to be readable as
+ * text (4.5:1 on the M3 dark surfaces). `iu-button` keeps the exact brand color
+ * as its fill, through `--iu-brand-primary`.
  *
  * @example
  * ```typescript
@@ -157,11 +161,15 @@ export class ThemeService {
     const root = document.documentElement;
     root.classList.toggle('dark-theme', isDark);
     for (const role of ['primary', 'secondary', 'tertiary'] as const) {
-      const color = palette[role];
+      const color = isDark ? darkTone(palette[role]) : palette[role];
       root.style.setProperty(`--md-sys-color-${role}`, color);
       // `null` (cor não hexadecimal) remove a propriedade e devolve a da página.
       root.style.setProperty(`--md-sys-color-on-${role}`, onColor(color));
     }
+    // Só quando o tom mudou: sem elas, o botão usa `primary` como todo o resto.
+    const lightened = isDark && darkTone(palette.primary) !== palette.primary;
+    root.style.setProperty('--iu-brand-primary', lightened ? palette.primary : null);
+    root.style.setProperty('--iu-on-brand-primary', lightened ? onColor(palette.primary) : null);
     this._applyExpressive(root, expressive);
   }
 
