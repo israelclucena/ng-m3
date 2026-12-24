@@ -44,7 +44,7 @@ export const Guided: Story = {
   render: () => ({
     template: `
       <iu-signal-forms-roster (submitted)="onSubmit($event)" />
-      <p style="margin-top:1rem;max-width:34rem;font:0.8125rem system-ui;color:#666">
+      <p style="margin-top:1rem;max-width:34rem;font:0.8125rem system-ui;color:var(--md-sys-color-on-surface-variant)">
         Cada inquilino precisa de nome + email válido; as quotas têm de somar
         <b>100&nbsp;%</b>. Adicione um inquilino para ver a regra cruzada re-armar
         (ex.: 50&nbsp;% + 50&nbsp;%), depois <b>Guardar contrato</b>.
@@ -65,7 +65,7 @@ export const Guided: Story = {
 export const OnDarkSurface: Story = {
   render: () => ({
     template: `
-      <div style="padding:2rem;background:#1c1b1f;border-radius:1rem">
+      <div class="dark-theme" style="padding:2rem;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);border-radius:1rem">
         <iu-signal-forms-roster />
       </div>
     `,

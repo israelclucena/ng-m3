@@ -41,7 +41,7 @@ export const PreFilled: Story = {
     template: `
       <iu-signal-forms-listing
         (submitted)="onSubmit($event)" />
-      <p style="margin-top:1rem;max-width:32rem;font:0.8125rem system-ui;color:#666">
+      <p style="margin-top:1rem;max-width:32rem;font:0.8125rem system-ui;color:var(--md-sys-color-on-surface-variant)">
         Título (≥8), tipo, renda ≥ €100 e caução entre 1× e 3× a renda,
         área ≥ 10&nbsp;m², data futura → <b>Publicar</b>.
         Experimente pôr a caução acima de 3× a renda para ver a validação cruzada.
@@ -62,7 +62,7 @@ export const PreFilled: Story = {
 export const OnDarkSurface: Story = {
   render: () => ({
     template: `
-      <div style="padding:2rem;background:#1c1b1f;border-radius:1rem">
+      <div class="dark-theme" style="padding:2rem;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);border-radius:1rem">
         <iu-signal-forms-listing />
       </div>
     `,

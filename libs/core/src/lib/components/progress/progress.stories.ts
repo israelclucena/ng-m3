@@ -108,20 +108,20 @@ export const AllTypes: Story = {
     template: `
       <div style="display: flex; flex-direction: column; gap: 16px; width: 320px;">
         <div>
-          <p style="margin: 0 0 8px; font-size: 12px; color: #666;">Linear Determinate (60%)</p>
+          <p style="margin: 0 0 8px; font-size: 12px; color:var(--md-sys-color-on-surface-variant);">Linear Determinate (60%)</p>
           <iu-progress type="linear" [value]="0.6"></iu-progress>
         </div>
         <div>
-          <p style="margin: 0 0 8px; font-size: 12px; color: #666;">Linear Indeterminate</p>
+          <p style="margin: 0 0 8px; font-size: 12px; color:var(--md-sys-color-on-surface-variant);">Linear Indeterminate</p>
           <iu-progress type="linear" [indeterminate]="true"></iu-progress>
         </div>
         <div style="display: flex; gap: 16px; align-items: center;">
           <div style="text-align: center;">
-            <p style="margin: 0 0 8px; font-size: 12px; color: #666;">Circular 70%</p>
+            <p style="margin: 0 0 8px; font-size: 12px; color:var(--md-sys-color-on-surface-variant);">Circular 70%</p>
             <iu-progress type="circular" [value]="0.7"></iu-progress>
           </div>
           <div style="text-align: center;">
-            <p style="margin: 0 0 8px; font-size: 12px; color: #666;">Circular ∞</p>
+            <p style="margin: 0 0 8px; font-size: 12px; color:var(--md-sys-color-on-surface-variant);">Circular ∞</p>
             <iu-progress type="circular" [indeterminate]="true"></iu-progress>
           </div>
         </div>
