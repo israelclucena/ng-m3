@@ -1,0 +1,226 @@
+<div class="iu-data-table">
+  @if (filterable()) {
+    <div class="iu-data-table__toolbar">
+      <div class="iu-data-table__search">
+        <span class="material-symbols-outlined iu-data-table__search-icon" aria-hidden="true">search</span>
+        <input
+          #filterInput
+          type="text"
+          class="iu-data-table__search-input"
+          [placeholder]="filterPlaceholder()"
+          [attr.aria-label]="filterPlaceholder()"
+          [value]="filterText()"
+          (input)="onFilterInput($event)"
+        />
+        @if (filterText()) {
+          <button
+            type="button"
+            class="iu-data-table__clear"
+            [attr.aria-label]="text().clearFilter"
+            (click)="clearFilter(); filterInput.focus()"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- Below 600px the header row is gone: these controls take its place. -->
+  @if (selectable() || sortableColumns().length) {
+    <div class="iu-data-table__card-controls">
+      @if (selectable()) {
+        <md-checkbox
+          [checked]="allSelectedOnPage()"
+          [indeterminate]="someSelectedOnPage()"
+          [disabled]="!hasVisibleRows()"
+          [attr.aria-label]="text().selectAll"
+          (change)="onSelectAllChange($event)"
+        ></md-checkbox>
+      }
+      @if (sortableColumns().length) {
+        <label class="iu-data-table__card-sort">
+          <span>{{ text().sortBy }}</span>
+          <select class="iu-data-table__card-sort-select" (change)="onCardSortChange($event)">
+            <option value="" [selected]="sortState().direction === 'none'">{{ text().unsorted }}</option>
+            @for (col of sortableColumns(); track col.key) {
+              <option [value]="'asc:' + col.key" [selected]="ariaSort(col) === 'ascending'">
+                {{ col.label }} ({{ text().ascending }})
+              </option>
+              <option [value]="'desc:' + col.key" [selected]="ariaSort(col) === 'descending'">
+                {{ col.label }} ({{ text().descending }})
+              </option>
+            }
+          </select>
+        </label>
+      }
+    </div>
+  }
+
+  <span class="iu-data-table__visually-hidden" role="status">{{ loading() ? text().loading : '' }}</span>
+
+  <div class="iu-data-table__container">
+    <table class="iu-data-table__table" [attr.aria-busy]="loading() || null">
+      @if (caption()) {
+        <caption class="iu-data-table__visually-hidden">{{ caption() }}</caption>
+      }
+      <thead>
+        <tr>
+          @if (selectable()) {
+            <th scope="col" class="iu-data-table__header iu-data-table__header--select">
+              <span class="iu-data-table__visually-hidden">{{ text().select }}</span>
+              <md-checkbox
+                [checked]="allSelectedOnPage()"
+                [indeterminate]="someSelectedOnPage()"
+                [disabled]="!hasVisibleRows()"
+                [attr.aria-label]="text().selectAll"
+                (change)="onSelectAllChange($event)"
+              ></md-checkbox>
+            </th>
+          }
+          @for (col of columns(); track col.key) {
+            <th
+              scope="col"
+              class="iu-data-table__header"
+              [class.iu-data-table__header--sortable]="col.sortable"
+              [class.iu-data-table__header--sorted]="sortState().column === col.key && sortState().direction !== 'none'"
+              [style.width]="col.width || 'auto'"
+              [style.text-align]="col.align || 'start'"
+              [attr.aria-sort]="ariaSort(col)"
+              (click)="col.sortable ? toggleSort(col.key) : null"
+            >
+              @if (col.sortable) {
+                <!-- The click bubbles to the <th>, so the whole cell stays clickable. -->
+                <button type="button" class="iu-data-table__header-content iu-data-table__sort-button">
+                  {{ col.label }}
+                  <span class="material-symbols-outlined iu-data-table__sort-icon" aria-hidden="true">
+                    {{ getSortIcon(col.key) }}
+                  </span>
+                </button>
+              } @else {
+                <span class="iu-data-table__header-content">{{ col.label }}</span>
+              }
+            </th>
+          }
+          @if (rowActions()) {
+            <th scope="col" class="iu-data-table__header iu-data-table__header--actions">
+              <span class="iu-data-table__visually-hidden">{{ text().actions }}</span>
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (loading()) {
+          <tr>
+            <td [attr.colspan]="columnCount()" class="iu-data-table__loading">
+              <span class="iu-data-table__spinner" aria-hidden="true"></span>
+              {{ text().loading }}
+            </td>
+          </tr>
+        } @else {
+          @for (row of paginatedData(); track rowTrack($index, row)) {
+            <tr
+              class="iu-data-table__row"
+              [class.iu-data-table__row--selected]="selectable() && isSelected(row)"
+              [class]="rowClass()?.(row)"
+              (click)="rowClick.emit(row)"
+            >
+              @if (selectable()) {
+                <td
+                  class="iu-data-table__cell iu-data-table__cell--select"
+                  [attr.data-label]="text().select"
+                  (click)="$event.stopPropagation()"
+                >
+                  <md-checkbox
+                    [checked]="isSelected(row)"
+                    [attr.aria-label]="text().selectRow(row)"
+                    (change)="onRowSelectChange($event, row)"
+                  ></md-checkbox>
+                </td>
+              }
+              @for (col of columns(); track col.key) {
+                <td
+                  class="iu-data-table__cell"
+                  [style.text-align]="col.align || 'start'"
+                  [attr.data-label]="col.label"
+                >
+                  @if (cellTemplate(); as template) {
+                    <ng-container
+                      *ngTemplateOutlet="template; context: { $implicit: row, column: col, text: getCellValue(row, col) }"
+                    ></ng-container>
+                  } @else {
+                    {{ getCellValue(row, col) }}
+                  }
+                </td>
+              }
+              @if (rowActions(); as template) {
+                <td
+                  class="iu-data-table__cell iu-data-table__cell--actions"
+                  [attr.data-label]="text().actions"
+                  (click)="$event.stopPropagation()"
+                >
+                  <ng-container *ngTemplateOutlet="template; context: { $implicit: row }"></ng-container>
+                </td>
+              }
+            </tr>
+          } @empty {
+            <tr>
+              <td [attr.colspan]="columnCount()" class="iu-data-table__empty">
+                {{ emptyMessage() }}
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (paginated()) {
+    <div class="iu-data-table__pagination">
+      <span class="iu-data-table__pagination-info" aria-live="polite">
+        {{ loading() ? '' : paginationInfo() }}
+      </span>
+      <div class="iu-data-table__pagination-controls">
+        <button
+          type="button"
+          class="iu-data-table__page-btn"
+          [disabled]="loading() || visiblePage() === 0"
+          [attr.aria-label]="text().firstPage"
+          (click)="goToPage(0)"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">first_page</span>
+        </button>
+        <button
+          type="button"
+          class="iu-data-table__page-btn"
+          [disabled]="loading() || visiblePage() === 0"
+          [attr.aria-label]="text().previousPage"
+          (click)="goToPage(visiblePage() - 1)"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+        </button>
+        <span class="iu-data-table__page-number">
+          {{ visiblePage() + 1 }} / {{ totalPages() }}
+        </span>
+        <button
+          type="button"
+          class="iu-data-table__page-btn"
+          [disabled]="loading() || visiblePage() >= totalPages() - 1"
+          [attr.aria-label]="text().nextPage"
+          (click)="goToPage(visiblePage() + 1)"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+        </button>
+        <button
+          type="button"
+          class="iu-data-table__page-btn"
+          [disabled]="loading() || visiblePage() >= totalPages() - 1"
+          [attr.aria-label]="text().lastPage"
+          (click)="goToPage(totalPages() - 1)"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">last_page</span>
+        </button>
+      </div>
+    </div>
+  }
+</div>

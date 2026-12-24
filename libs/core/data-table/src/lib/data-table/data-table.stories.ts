@@ -62,3 +62,45 @@ export const SmallPage: Story = {
     emptyMessage: 'No users found',
   },
 };
+
+export const Selectable: Story = {
+  render: (args) => ({
+    props: { ...args, selected: new Set<string>(), byEmail: (user: User) => user.email },
+    template: `
+      <p role="status">{{ selected.size }} selected</p>
+      <iu-data-table
+        [columns]="columns"
+        [data]="data"
+        [pageSize]="pageSize"
+        [selectable]="true"
+        [trackBy]="byEmail"
+        [labels]="labels"
+        [(selected)]="selected"
+      />
+    `,
+  }),
+  args: {
+    columns: [
+      { key: 'name', label: 'Name', sortable: true },
+      { key: 'role', label: 'Role', sortable: true },
+      { key: 'status', label: 'Status' },
+    ],
+    data: sampleData,
+    pageSize: 3,
+    labels: { selectRow: (user) => `Select ${user.name}` },
+  },
+};
+
+export const Loading: Story = {
+  args: { ...Default.args, data: [], loading: true },
+};
+
+export const Empty: Story = {
+  args: { ...Default.args, data: [], emptyMessage: 'No users found' },
+};
+
+/** Below 600px each row becomes a card; open it on a narrow viewport. */
+export const Cards: Story = {
+  ...Selectable,
+  globals: { viewport: { value: 'mobile1', isRotated: false } },
+};
