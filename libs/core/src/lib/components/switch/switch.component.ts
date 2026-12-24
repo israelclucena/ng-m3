@@ -5,6 +5,7 @@ import {
   Component,
   ElementRef,
   ViewEncapsulation,
+  afterRenderEffect,
   computed,
   effect,
   input,
@@ -40,7 +41,8 @@ import { linkErrorToControl } from '../../utils/control-error';
   host: { '[attr.aria-disabled]': "disabled() ? 'true' : null" },
 })
 export class SwitchComponent {
-  private readonly control = viewChild<ElementRef<HTMLElement>>('control');
+  private readonly control =
+    viewChild<ElementRef<HTMLElement & { selected?: boolean; updateComplete?: Promise<unknown> }>>('control');
 
   // --- Inputs ---
   /** @deprecated use [formField] or [checked] — kept for backward compat. */
@@ -76,6 +78,17 @@ export class SwitchComponent {
     effect(() => {
       const legacy = this.selected();
       if (legacy !== undefined) this.checked.set(legacy);
+    });
+    // Depois que a pessoa usa a chave, o `md-switch` não leva mais `selected` ao
+    // `<input>` de dentro: sem isto, um reset do formulário deixa o leitor de
+    // tela no valor antigo e o clique seguinte se perde.
+    afterRenderEffect(() => {
+      this.checked();
+      const host = this.control()?.nativeElement;
+      void host?.updateComplete?.then(() => {
+        const input = host.shadowRoot?.querySelector('input');
+        if (input) input.checked = !!host.selected;
+      });
     });
   }
 

@@ -96,6 +96,22 @@ describe('SwitchComponent', () => {
     expect(spy).toHaveBeenCalledWith(true);
   });
 
+  it('writes a value set by code to the inner input even after user interaction', async () => {
+    const el = fixture.nativeElement.querySelector('md-switch') as MdSwitchEl & { updateComplete?: Promise<void> };
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.checked = true; // o que sobra do clique da pessoa
+    el.attachShadow({ mode: 'open' }).appendChild(input);
+    el.updateComplete = Promise.resolve();
+
+    component.checked.set(true);
+    fixture.detectChanges();
+    component.checked.set(false);
+    fixture.detectChanges();
+    await el.updateComplete;
+    expect(input.checked).toBe(false);
+  });
+
   it('onChange handler should emit target.selected directly', () => {
     const spy = jest.fn();
     component.change.subscribe(spy);
