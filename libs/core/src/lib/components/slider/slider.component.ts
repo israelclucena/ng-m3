@@ -35,6 +35,7 @@ import { linkErrorToControl } from '../../utils/control-error';
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  host: { '[attr.aria-disabled]': "disabled() ? 'true' : null" },
 })
 export class SliderComponent implements AfterViewInit {
   /** Current value (single slider) — FormValueControl contract */

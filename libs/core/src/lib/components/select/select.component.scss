@@ -9,8 +9,8 @@ iu-select {
     --md-filled-select-text-field-container-height: 56px;
   }
 
+  // O Material Web já aplica 38% ao conteúdo desabilitado.
   .iu-select--disabled {
-    opacity: 0.38;
     pointer-events: none;
   }
 }

@@ -41,6 +41,7 @@ export type InputType = 'text' | 'password' | 'email' | 'number' | 'search' | 't
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  host: { '[attr.aria-disabled]': "disabled() ? 'true' : null" },
 })
 export class InputComponent {
   // --- Native field ref (Signal Forms `FormUiControl.focus` contract) ---
