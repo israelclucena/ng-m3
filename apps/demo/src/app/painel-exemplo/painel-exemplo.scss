@@ -5,12 +5,7 @@
   z-index: 1000;
   padding: 8px 16px;
   border-radius: 8px;
-  // primary/on-primary NÃO é par garantido aqui: a cor de marca é
-  // escolhível pelo usuário (página /tema-ao-vivo, persistida via
-  // ThemeService) e algumas paletas prontas caem abaixo de 4.5:1 — mesmo
-  // problema documentado em theme-guide.scss. inverse-surface/
-  // inverse-on-surface é neutro (não varia com a paleta escolhida) e já
-  // provado AA no code-box de showcase/tema-ao-vivo.
+  // Neutro de propósito: não varia com a cor da marca escolhida.
   background: var(--md-sys-color-inverse-surface, #322f35);
   color: var(--md-sys-color-inverse-on-surface, #f5eff7);
   text-decoration: none;
@@ -213,10 +208,7 @@ h1 {
   padding: 6px 12px;
   border: none;
   border-radius: 8px;
-  // surface-container-highest/on-surface (neutro) em vez de primary/on-primary:
-  // mesma nota de lista-exemplo.scss — ThemeService não reescreve
-  // --md-sys-color-on-primary, então primary/on-primary cai abaixo de AA no
-  // tema escuro. Tokens neutros são AA nos 2 temas com qualquer paleta.
+  // Neutro de propósito: ação secundária, AA nos 2 temas com qualquer paleta.
   background: var(--md-sys-color-surface-container-highest, #e6e0e9);
   color: var(--md-sys-color-on-surface, #1d1b20);
   font-size: 0.75rem;

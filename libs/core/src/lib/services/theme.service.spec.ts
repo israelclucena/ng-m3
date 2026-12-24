@@ -1,6 +1,17 @@
 import { TestBed } from '@angular/core/testing';
 import { THEME_PALETTES, ThemeService, type ThemeMode } from './theme.service';
 
+function contrast(a: string, b: string): number {
+  const luminance = (hex: string) => {
+    const [r, g, bl] = [1, 3, 5]
+      .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
 interface FakeMediaQueryList {
   matches: boolean;
   addEventListener: jest.Mock;
@@ -157,6 +168,45 @@ describe('ThemeService', () => {
     expect(root.style.getPropertyValue('--md-sys-color-primary')).toBe(THEME_PALETTES['forest'].primary);
     expect(root.style.getPropertyValue('--md-sys-color-secondary')).toBe(THEME_PALETTES['forest'].secondary);
     expect(root.style.getPropertyValue('--md-sys-color-tertiary')).toBe(THEME_PALETTES['forest'].tertiary);
+  });
+
+  describe('cor do texto sobre a cor da marca', () => {
+    const hard = {
+      name: 'Hard',
+      primary: '#FFF59D', // amarelo claro
+      secondary: '#808080', // cinza médio
+      tertiary: '#0D1B4C', // azul escuro
+    };
+    const value = (name: string) =>
+      document.documentElement.style.getPropertyValue(`--md-sys-color-${name}`);
+
+    afterEach(() => {
+      delete THEME_PALETTES['hard'];
+    });
+
+    it.each(['light', 'dark'] as const)('%s: todas as paletas chegam a 4,5:1', (mode) => {
+      THEME_PALETTES['hard'] = hard;
+      const service = createService();
+      service.setMode(mode);
+      for (const key of Object.keys(THEME_PALETTES)) {
+        service.setPalette(key);
+        TestBed.tick();
+        for (const role of ['primary', 'secondary', 'tertiary'] as const) {
+          expect(value(role)).toBe(THEME_PALETTES[key][role]);
+          expect(contrast(value(role), value(`on-${role}`))).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+    });
+
+    it('cor que não é hexadecimal deixa valer o on-* da página', () => {
+      const service = createService();
+      expect(value('on-primary')).toBe('#FFFFFF');
+      THEME_PALETTES['hard'] = { ...hard, primary: 'rebeccapurple' };
+      service.setPalette('hard');
+      TestBed.tick();
+      expect(value('primary')).toBe('rebeccapurple');
+      expect(value('on-primary')).toBe('');
+    });
   });
 
   it('removes dark-theme class when switching back to light mode', () => {

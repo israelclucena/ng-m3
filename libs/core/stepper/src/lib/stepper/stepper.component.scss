@@ -4,7 +4,7 @@ iu-stepper {
 }
 
 // Bubbles use a tint and a border, not `on-primary`/`on-error` text over a solid
-// color: a brand color set at runtime doesn't bring its `on-` pair with it.
+// color: a page that overrides only `primary` or `error` keeps them readable.
 .iu-stepper {
   --st-line: var(--md-sys-color-outline-variant, #cac4d0);
   --st-surface: var(--md-sys-color-surface, #fffbfe);
