@@ -165,9 +165,16 @@ describe('ThemeService', () => {
 
     const root = document.documentElement;
     expect(root.classList.contains('dark-theme')).toBe(true);
+    expect(root.style.getPropertyValue('--md-sys-color-primary')).toBe('#75A978');
+    expect(root.style.getPropertyValue('--iu-brand-primary')).toBe(THEME_PALETTES['forest'].primary);
+
+    service.setMode('light');
+    TestBed.tick();
     expect(root.style.getPropertyValue('--md-sys-color-primary')).toBe(THEME_PALETTES['forest'].primary);
     expect(root.style.getPropertyValue('--md-sys-color-secondary')).toBe(THEME_PALETTES['forest'].secondary);
     expect(root.style.getPropertyValue('--md-sys-color-tertiary')).toBe(THEME_PALETTES['forest'].tertiary);
+    expect(root.style.getPropertyValue('--iu-brand-primary')).toBe('');
+    expect(root.style.getPropertyValue('--iu-on-brand-primary')).toBe('');
   });
 
   describe('cor do texto sobre a cor da marca', () => {
@@ -192,10 +199,50 @@ describe('ThemeService', () => {
         service.setPalette(key);
         TestBed.tick();
         for (const role of ['primary', 'secondary', 'tertiary'] as const) {
-          expect(value(role)).toBe(THEME_PALETTES[key][role]);
+          if (mode === 'light') expect(value(role)).toBe(THEME_PALETTES[key][role]);
           expect(contrast(value(role), value(`on-${role}`))).toBeGreaterThanOrEqual(4.5);
         }
       }
+    });
+
+    it('escuro: a cor da marca chega a 4,5:1 como texto nas superfícies do M3', () => {
+      THEME_PALETTES['hard'] = hard;
+      const service = createService();
+      service.setMode('dark');
+      for (const key of Object.keys(THEME_PALETTES)) {
+        service.setPalette(key);
+        TestBed.tick();
+        for (const role of ['primary', 'secondary', 'tertiary'] as const) {
+          for (const surface of ['#0F0D13', '#141218', '#211F26', '#2B2930', '#36343B']) {
+            expect(contrast(value(role), surface)).toBeGreaterThanOrEqual(4.5);
+          }
+        }
+      }
+    });
+
+    it('escuro: o preenchimento guarda a cor exata da marca, com texto a 4,5:1', () => {
+      const service = createService();
+      service.setMode('dark');
+      for (const key of Object.keys(THEME_PALETTES)) {
+        service.setPalette(key);
+        TestBed.tick();
+        const fill = document.documentElement.style.getPropertyValue('--iu-brand-primary');
+        const text = document.documentElement.style.getPropertyValue('--iu-on-brand-primary');
+        expect(fill).toBe(THEME_PALETTES[key].primary);
+        expect(contrast(fill, text)).toBeGreaterThanOrEqual(4.5);
+      }
+    });
+
+    it('escuro: cor que já se lê não muda e dispensa a cópia para o preenchimento', () => {
+      THEME_PALETTES['hard'] = hard;
+      const service = createService();
+      service.setMode('dark');
+      service.setPalette('forest');
+      TestBed.tick();
+      service.setPalette('hard');
+      TestBed.tick();
+      expect(value('primary')).toBe(hard.primary);
+      expect(document.documentElement.style.getPropertyValue('--iu-brand-primary')).toBe('');
     });
 
     it('cor que não é hexadecimal deixa valer o on-* da página', () => {

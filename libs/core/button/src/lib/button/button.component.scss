@@ -74,6 +74,10 @@ iu-button {
   display: inline-block;
   vertical-align: middle;
 
+  // Copies for `.iu-btn--primary` to fall back to: a custom property can't refer to itself.
+  --iu-btn-primary: var(--md-sys-color-primary);
+  --iu-btn-on-primary: var(--md-sys-color-on-primary);
+
   &:has(.iu-btn--full-width) {
     display: block;
     width: 100%;
@@ -138,6 +142,13 @@ md-text-button {
   }
 
   // ---- Semantic variants (token overrides) ----
+
+  // Primary: in dark mode ThemeService lightens `primary` so it reads as text; a
+  // fill doesn't need that and keeps the brand color.
+  &.iu-btn--primary {
+    --md-sys-color-primary: var(--iu-brand-primary, var(--iu-btn-primary));
+    --md-sys-color-on-primary: var(--iu-on-brand-primary, var(--iu-btn-on-primary));
+  }
 
   // Danger: uses M3 error color scheme
   &.iu-btn--danger {

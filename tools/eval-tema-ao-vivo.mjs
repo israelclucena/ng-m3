@@ -21,6 +21,9 @@
 //   7. Contraste do rótulo do botão, medido no elemento da tela: cores
 //      difíceis aqui e todas as paletas do ThemeService em /theme-guide, nos
 //      2 temas — 4,5:1 ou mais.
+//   8. Cor da marca como texto (botão "Voltar" de /exemplo-entrar) com todas
+//      as paletas, nos 2 temas — 4,5:1 ou mais; no botão principal ao lado, o
+//      fundo é a cor exata da paleta.
 //
 // Uso:
 //   node tools/eval-tema-ao-vivo.mjs [--port 4361]
@@ -111,6 +114,24 @@ async function contrasteDoBotao(botao) {
     return { razao: (a + 0.05) / (b + 0.05), texto: texto.join(), fundo: fundo.join() };
   });
 }
+
+/** Contraste entre o rótulo de um md-text-button e o fundo da página atrás dele. */
+async function contrasteDoTexto(botao, fundoDe) {
+  await botao.page().waitForTimeout(300);
+  const fundo = await botao.page().locator(fundoDe).evaluate((el) => getComputedStyle(el).backgroundColor);
+  return botao.evaluate((el, corFundo) => {
+    const canais = (cor) => cor.match(/[\d.]+/g).slice(0, 3).map(Number);
+    const luminancia = (rgb) => {
+      const [r, g, b] = rgb.map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const texto = canais(getComputedStyle(el.shadowRoot.querySelector('.label')).color);
+    const [a, b] = [luminancia(texto), luminancia(canais(corFundo))].sort((x, y) => y - x);
+    return { razao: (a + 0.05) / (b + 0.05), texto: texto.join() };
+  }, fundo);
+}
+
+const PALETAS = { default: '103,80,164', ocean: '21,101,192', forest: '46,125,50', sunset: '197,70,0', lisboaRent: '21,101,192' };
 
 async function main() {
   const falhas = [];
@@ -293,6 +314,23 @@ async function main() {
       }
       // Ocean e LisboaRent têm o mesmo primary.
       if (fundos.size !== 4) falhas.push(`botão: esperava 4 fundos diferentes nas 5 paletas, achei ${fundos.size}`);
+    }
+
+    // ── 8. Cor da marca como texto ───────────────────────────────────────
+    for (const modo of ['light', 'dark']) {
+      for (const [paleta, marca] of Object.entries(PALETAS)) {
+        await page.evaluate(([m, p]) => {
+          localStorage.setItem('m3-theme', m);
+          localStorage.setItem('m3-palette', p);
+        }, [modo, paleta]);
+        await page.goto(`http://localhost:${PORT}/exemplo-entrar`, { waitUntil: 'networkidle' });
+        await page.getByRole('button', { name: 'Esqueci a senha' }).click();
+        const { razao, texto } = await contrasteDoTexto(page.locator('md-text-button'), '.exemplo-entrar');
+        console.log(`texto na cor da marca ${modo}/${paleta}: ${razao.toFixed(2)}:1 (${texto})`);
+        if (razao < 4.5) falhas.push(`texto: ${modo}/${paleta} com ${razao.toFixed(2)}:1`);
+        const fundo = await medir(`principal ${modo}/${paleta}`, page.locator('.exemplo-entrar md-filled-button'));
+        if (fundo !== marca) falhas.push(`botão: ${modo}/${paleta} devia guardar a cor da marca ${marca}, achei ${fundo}`);
+      }
     }
 
     await browser.close();

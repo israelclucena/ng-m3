@@ -133,6 +133,10 @@
 // modos (não dependem do tema global da app ambiente) + a cor escolhida
 // aplicada por cima via [style.--md-sys-color-*] no template. ═══
 .stage {
+  // A cor escolhida aqui vale também no botão, não a da paleta do ThemeService.
+  --iu-brand-primary: initial;
+  --iu-on-brand-primary: initial;
+
   --md-sys-color-surface: #fffbfe;
   --md-sys-color-on-surface: #1d1b20;
   --md-sys-color-on-surface-variant: #49454f;

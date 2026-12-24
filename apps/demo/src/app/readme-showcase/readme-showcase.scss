@@ -8,6 +8,9 @@
   transition: background 0.2s ease, color 0.2s ease;
 
   &.theme-dark {
+    // Cores próprias desta página, não as da paleta do ThemeService.
+    --iu-brand-primary: initial;
+    --iu-on-brand-primary: initial;
     --md-sys-color-primary: #d0bcff;
     --md-sys-color-on-primary: #381e72;
     --md-sys-color-surface: #141218;
