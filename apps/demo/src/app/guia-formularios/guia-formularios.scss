@@ -1,0 +1,140 @@
+.guia {
+  display: block;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  box-sizing: border-box;
+  background: var(--md-sys-color-surface, #fffbfe);
+  color: var(--md-sys-color-on-surface, #1d1b20);
+  line-height: 1.5;
+
+  @media (max-width: 599px) {
+    padding: 24px 16px 48px;
+  }
+
+  a {
+    color: var(--md-sys-color-primary, #6750a4);
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  }
+
+  code {
+    font: 0.875em 'Roboto Mono', ui-monospace, monospace;
+  }
+
+  p {
+    max-width: 68ch;
+    margin: 0 0 16px;
+  }
+}
+
+.guia__voltar {
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+h1 {
+  margin: 16px 0 8px;
+  font-size: 2.25rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+h3 {
+  margin: 32px 0 8px;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.guia__resumo {
+  font-size: 1.125rem;
+}
+
+.guia__versao {
+  color: var(--md-sys-color-on-surface-variant, #49454f);
+}
+
+.guia__barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin: 24px 0 0;
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li a {
+    display: inline-block;
+    padding: 6px 0;
+    font-size: 0.875rem;
+  }
+}
+
+.guia__tema {
+  min-height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--md-sys-color-outline, #79747e);
+  border-radius: 18px;
+  background: transparent;
+  color: var(--md-sys-color-on-surface, #1d1b20);
+  font: 500 0.875rem 'Roboto', sans-serif;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary, #6750a4);
+    outline-offset: 2px;
+  }
+}
+
+section {
+  margin-top: 40px;
+  scroll-margin-top: 72px;
+}
+
+// Destino dos links do índice: recebe o foco, mas não é um controle.
+section:focus,
+app-controle:focus {
+  outline: none;
+}
+
+app-controle {
+  margin-top: 40px;
+}
+
+.guia__colunas {
+  display: grid;
+  gap: 16px;
+
+  > * {
+    min-width: 0;
+  }
+
+  @media (min-width: 900px) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 32px;
+  }
+}
+
+footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
+}

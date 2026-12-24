@@ -109,6 +109,7 @@ async function main() {
 
     // ── 1. Links levam às rotas certas ─────────────────────────────────
     const ROTAS_ESPERADAS = [
+      '/guia-formularios',
       '/exemplo-cadastro',
       '/exemplo-lista',
       '/exemplo-painel',

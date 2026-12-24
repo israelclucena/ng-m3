@@ -44,6 +44,14 @@ export const appRoutes: Route[] = [
       import('./tema-ao-vivo/tema-ao-vivo').then((m) => m.TemaAoVivoComponent),
     title: 'Tema ao vivo — ng-m3',
   },
+  // Guia de formulários: cada controle ligado ao Signal Forms, com o estado do
+  // campo ao vivo, o código que a própria página executa e os erros comuns.
+  {
+    path: 'guia-formularios',
+    loadComponent: () =>
+      import('./guia-formularios/guia-formularios').then((m) => m.GuiaFormulariosComponent),
+    title: 'Formulários — ng-m3',
+  },
   // Formulário completo (texto, select, chips, checkbox, botões) feito só
   // com componentes do ng-m3 — validação via Signal Forms oficial.
   {

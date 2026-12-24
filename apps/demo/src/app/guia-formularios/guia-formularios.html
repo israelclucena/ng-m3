@@ -1,0 +1,166 @@
+<main class="guia">
+  <a routerLink="/" class="guia__voltar">&larr; Início</a>
+
+  <h1>Formulários</h1>
+  <p class="guia__resumo">
+    Os seis controles entram no Signal Forms do Angular com <code>[formField]</code>. Valor,
+    desabilitado e mensagem de erro vêm do <code>form()</code>, sem adaptador.
+  </p>
+  <p class="guia__versao">
+    <strong>Vale para a 0.2.0, que ainda não está no npm.</strong> A versão publicada, 0.1.1, não
+    tem este suporte.
+  </p>
+
+  <div class="guia__barra">
+    <nav aria-label="Nesta página">
+      <ul>
+        @for (item of indice; track item.id) {
+          <li>
+            <a routerLink="." [fragment]="item.id" (click)="irPara(item.id)">{{ item.nome }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+    <button type="button" class="guia__tema" (click)="alternarTema()">
+      {{ isDark() ? 'Ver no tema claro' : 'Ver no tema escuro' }}
+    </button>
+  </div>
+
+  <section id="formulario-completo" tabindex="-1">
+    <h2>Formulário completo</h2>
+    <p>
+      Envie vazio: os erros aparecem e o foco vai para o primeiro campo inválido. Enter dentro de um
+      campo também envia.
+    </p>
+    <div class="guia__colunas">
+      <app-formulario-completo />
+      <app-bloco-de-codigo nome="Formulário completo" [codigo]="codigo['formulario-completo']" />
+    </div>
+  </section>
+
+  <section aria-labelledby="titulo-controles">
+    <h2 id="titulo-controles">Um controle por vez</h2>
+    <p>
+      Mexa no controle e saia dele com Tab, ou use <strong>Validar</strong>. O erro só aparece depois
+      que o campo é tocado.
+    </p>
+
+    <app-controle
+      id="campo-de-texto"
+      tabindex="-1"
+      nome="Campo de texto"
+      seletor="iu-input"
+      [codigo]="codigo['campo-de-texto']"
+      [campo]="texto.f.email"
+      [bloqueado]="texto.bloqueado"
+    >
+      <app-campo-de-texto #texto />
+    </app-controle>
+
+    <app-controle
+      id="selecao"
+      tabindex="-1"
+      nome="Seleção"
+      seletor="iu-select"
+      [codigo]="codigo['selecao']"
+      [campo]="selecao.f.pais"
+      [bloqueado]="selecao.bloqueado"
+    >
+      <app-selecao #selecao />
+    </app-controle>
+
+    <app-controle
+      id="caixa-de-marcar"
+      tabindex="-1"
+      nome="Caixa de marcar"
+      seletor="iu-checkbox"
+      [codigo]="codigo['caixa-de-marcar']"
+      [campo]="caixa.f.termos"
+      [bloqueado]="caixa.bloqueado"
+    >
+      <p nota>Aqui <code>required</code> quer dizer “precisa estar marcada”.</p>
+      <app-caixa-de-marcar #caixa />
+    </app-controle>
+
+    <app-controle
+      id="chave"
+      tabindex="-1"
+      nome="Chave"
+      seletor="iu-switch"
+      [codigo]="codigo['chave']"
+      [campo]="chave.f.duasEtapas"
+      [bloqueado]="chave.bloqueado"
+    >
+      <p nota>Enter liga e desliga a chave; não envia o formulário.</p>
+      <app-chave #chave />
+    </app-controle>
+
+    <app-controle
+      id="opcao"
+      tabindex="-1"
+      nome="Opção"
+      seletor="iu-radio-group"
+      [codigo]="codigo['opcao']"
+      [campo]="opcao.f.entrega"
+      [bloqueado]="opcao.bloqueado"
+    >
+      <p nota>O <code>[formField]</code> vai no grupo, não em cada <code>iu-radio</code>.</p>
+      <app-opcao #opcao />
+    </app-controle>
+
+    <app-controle
+      id="controle-deslizante"
+      tabindex="-1"
+      nome="Controle deslizante"
+      seletor="iu-slider"
+      [codigo]="codigo['controle-deslizante']"
+      [campo]="deslizante.f.horas"
+      [bloqueado]="deslizante.bloqueado"
+    >
+      <p nota>Não há rótulo visível: escreva o seu e passe <code>ariaLabel</code>.</p>
+      <app-controle-deslizante #deslizante />
+    </app-controle>
+  </section>
+
+  <section id="erros-comuns" tabindex="-1">
+    <h2>Erros comuns</h2>
+
+    <h3>1. Esquecer de importar <code>FormField</code></h3>
+    <div class="guia__colunas">
+      <div>
+        <p>
+          O Angular costuma avisar com o erro NG8002. Mas, se o componente tem
+          <code>CUSTOM_ELEMENTS_SCHEMA</code>, que o <code>iu-select</code> pede, ele não avisa nada.
+          Digite e veja o valor parado:
+        </p>
+        <app-sem-form-field />
+      </div>
+      <app-bloco-de-codigo nome="importar FormField" [codigo]="importarFormField" />
+    </div>
+
+    <h3>2. Repetir no template o que é do formulário</h3>
+    <div class="guia__colunas">
+      <p>
+        <code>value</code>, <code>disabled</code>, <code>required</code>, <code>min</code> e
+        <code>max</code> não podem ficar no mesmo elemento que <code>[formField]</code>. Declare a
+        regra no <code>form()</code>.
+      </p>
+      <app-bloco-de-codigo nome="regra no form()" [codigo]="regraNoEsquema" />
+    </div>
+
+    <h3>3. Validar sem mensagem</h3>
+    <div class="guia__colunas">
+      <p>O controle mostra a mensagem do primeiro erro. Sem <code>message</code>, não há texto.</p>
+      <app-bloco-de-codigo nome="mensagem de erro" [codigo]="mensagem" />
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      Várias etapas? O <code>iu-stepper</code> segura quem tenta avançar com campo inválido:
+      <a routerLink="/exemplo-formulario-etapas">formulário em etapas</a>. Todas as propriedades dos
+      seis controles:
+      <a href="https://github.com/israelclucena/ng-m3/blob/main/libs/core/README.md#form-controls">tabela no README</a>.
+    </p>
+  </footer>
+</main>
