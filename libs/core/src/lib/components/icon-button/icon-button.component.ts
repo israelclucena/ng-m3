@@ -51,6 +51,9 @@ export class IconButtonComponent {
   /** Selected state (only meaningful when toggle=true) */
   selected = input<boolean>(false);
 
+  /** `submit` sends the surrounding form */
+  type = input<'button' | 'submit' | 'reset'>('button');
+
   /** Accessible label */
   ariaLabel = input<string>('');
 

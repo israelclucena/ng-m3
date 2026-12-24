@@ -6,6 +6,9 @@
 // `aria-describedby` escrito do lado de fora aparece no DOM sem nunca chegar
 // ao leitor de tela.
 //
+// Confere também o envio pela tecla Enter, que o navegador não faz sozinho pelo
+// mesmo motivo.
+//
 // Uso:
 //   node tools/eval-contrato-formulario.mjs [--port 4372] [--sem-build]
 import { execFileSync } from 'node:child_process';
@@ -153,7 +156,7 @@ async function main() {
 
     // ── rótulo de cada opção do grupo ───────────────────────────────────
     const { nodes } = await cdp.send('Accessibility.getFullAXTree');
-    const opcoes = nodes.filter((n) => n.role?.value === 'radio').map((n) => n.name?.value);
+    const opcoes = nodes.filter((n) => n.role?.value === 'radio').map((n) => n.name?.value).filter((n) => n !== 'Opção');
     conferir('radio: cada opção tem nome próprio', opcoes, ['Azul', 'Verde']);
 
     // ── nomes antigos e novos ───────────────────────────────────────────
@@ -183,6 +186,72 @@ async function main() {
       const { descricao, invalido } = (await focar(`#faixa input.${ponta}`)) ?? {};
       conferir(`slider em faixa: ponta ${ponta}`, [descricao, invalido], ['Faixa larga demais', true]);
     }
+
+    // ── Enter envia o formulário em volta ───────────────────────────────
+    const registrado = async (acao) => {
+      const ler = async () => (await page.locator('#envios').textContent()).split(' ').filter(Boolean);
+      const antes = (await ler()).length;
+      await acao();
+      await page.waitForTimeout(250);
+      return (await ler()).slice(antes);
+    };
+    const enterEm = (seletor) => () => page.locator(seletor).press('Enter');
+    const ENVIOU = ['clicked', 'submit:completo'];
+    conferir('enter: iu-input envia uma vez, pelo iu-button', await registrado(enterEm('#e-texto input')), ['entered', ...ENVIOU]);
+    conferir(
+      'enter: o foco continua no campo',
+      await page.evaluate(() => document.activeElement.closest('iu-input')?.id),
+      'e-texto',
+    );
+    conferir('enter: variante filled', await registrado(enterEm('#e-filled input')), ENVIOU);
+    conferir('enter: campo de senha', await registrado(enterEm('#e-senha input')), ENVIOU);
+    conferir('enter: botão de mostrar a senha não envia', await registrado(enterEm('#e-senha md-icon-button button')), []);
+    conferir('clique em mostrar a senha não envia', await registrado(() => page.locator('#e-senha md-icon-button').click()), []);
+    conferir('enter: textarea não envia', await registrado(enterEm('#e-area textarea')), []);
+    conferir('enter: checkbox envia', await registrado(enterEm('#e-checkbox input')), ENVIOU);
+    conferir('enter: radio envia', await registrado(enterEm('#e-radio md-radio')), ENVIOU);
+    conferir('enter: switch liga, não envia', [
+      await registrado(enterEm('#e-switch input')),
+      await page.locator('#e-switch md-switch').evaluate((el) => el.selected),
+    ], [[], true]);
+    conferir('enter: select abre, não envia', [
+      await registrado(enterEm('#e-select [role=combobox]')),
+      await page.locator('#e-select md-outlined-select').evaluate((el) => el.open),
+    ], [[], true]);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(400);
+
+    const composicao = (init) => () =>
+      page.locator('#e-texto input').evaluate(
+        (el, i) => el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, composed: true, cancelable: true, ...i })),
+        init,
+      );
+    conferir('enter: durante composição de texto não envia', await registrado(composicao({ isComposing: true })), ['entered']);
+    await page.locator('#e-texto input').focus();
+    const tecla229 = () => cdp.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 229 });
+    conferir('enter: tecla 229 (fim de composição) não envia', await registrado(tecla229), ['entered']);
+
+    const botao = page.locator('#e-enviar md-filled-button');
+    conferir('iu-button submit: clique envia', await registrado(() => botao.click()), ENVIOU);
+    conferir('iu-button submit: Enter envia', await registrado(() => botao.press('Enter')), ENVIOU);
+    conferir('iu-button submit: Espaço envia', await registrado(() => botao.press('Space')), ENVIOU);
+    conferir('iu-icon-button: clique não envia', await registrado(() => page.locator('#completo > iu-icon-button').click()), ['limpar']);
+
+    for (const [id, nome] of [['travar', 'desabilitado'], ['carregar', 'carregando']]) {
+      await page.locator(`#${id}`).click();
+      conferir(`enter: botão ${nome} não envia`, await registrado(enterEm('#e-texto input')), ['entered']);
+      conferir(`enter: botão ${nome} não envia pelo checkbox`, await registrado(enterEm('#e-checkbox input')), []);
+      conferir(`iu-button ${nome}: clique não envia`, await registrado(() => botao.click({ force: true })), []);
+      // Carregando, o botão continua focável; desabilitado, não recebe a tecla.
+      conferir(`iu-button ${nome}: Enter nele não envia`, await registrado(async () => {
+        await botao.evaluate((el) => el.focus());
+        if (id === 'carregar') await page.keyboard.press('Enter');
+      }), []);
+      await page.locator(`#${id}`).click();
+    }
+    conferir('enter: botão nativo', await registrado(enterEm('#e-nativo input')), ['submit:nativo']);
+    conferir('enter: sem botão, campo único envia', await registrado(enterEm('#e-um input')), ['submit:um-campo']);
+    conferir('enter: sem botão, dois campos não enviam', await registrado(enterEm('#e-dois input')), []);
 
     // A faixa fica de fora: o `md-slider` põe `tabindex=1` na ponta inicial por dentro.
     const axe = await new AxeBuilder({ page }).exclude('#faixa').analyze();

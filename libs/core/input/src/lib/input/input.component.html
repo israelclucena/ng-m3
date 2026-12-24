@@ -26,7 +26,7 @@
         <md-icon slot="leading-icon">{{ prefixIcon() }}</md-icon>
       }
       @if (type() === 'password') {
-        <md-icon-button slot="trailing-icon" (click)="togglePassword()" [attr.aria-label]="showPassword() ? 'Ocultar password' : 'Mostrar password'">
+        <md-icon-button type="button" slot="trailing-icon" (click)="togglePassword()" [attr.aria-label]="showPassword() ? 'Ocultar password' : 'Mostrar password'">
           <md-icon>{{ passwordIcon() }}</md-icon>
         </md-icon-button>
       } @else if (suffixIcon()) {
@@ -61,7 +61,7 @@
         <md-icon slot="leading-icon">{{ prefixIcon() }}</md-icon>
       }
       @if (type() === 'password') {
-        <md-icon-button slot="trailing-icon" (click)="togglePassword()" [attr.aria-label]="showPassword() ? 'Ocultar password' : 'Mostrar password'">
+        <md-icon-button type="button" slot="trailing-icon" (click)="togglePassword()" [attr.aria-label]="showPassword() ? 'Ocultar password' : 'Mostrar password'">
           <md-icon>{{ passwordIcon() }}</md-icon>
         </md-icon-button>
       } @else if (suffixIcon()) {

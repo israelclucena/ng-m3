@@ -6,3 +6,5 @@
 import './lib/material-web-input';
 
 export * from './lib/input/input.component';
+// Interno: o checkbox e o radio usam o mesmo comportamento.
+export { submitFormOnEnter as ɵsubmitFormOnEnter } from './lib/submit-on-enter';
