@@ -1,0 +1,75 @@
+<ol
+  class="iu-stepper"
+  [class.iu-stepper--horizontal]="orientation() === 'horizontal'"
+  [class.iu-stepper--vertical]="orientation() === 'vertical'"
+  [attr.aria-label]="text().steps"
+>
+  @for (step of steps(); track $index; let i = $index) {
+    <li class="iu-stepper__item" [class.iu-stepper__item--completed]="isCompleted(i)">
+      <button
+        type="button"
+        class="iu-stepper__step"
+        [class.iu-stepper__step--active]="i === current()"
+        [class.iu-stepper__step--completed]="isCompleted(i)"
+        [class.iu-stepper__step--error]="hasError(i)"
+        [class.iu-stepper__step--clickable]="isClickable(i) && !disabled()"
+        [disabled]="!isClickable(i) || disabled()"
+        [attr.aria-current]="i === current() ? 'step' : null"
+        (click)="onStepClick(i)"
+      >
+        <span class="iu-stepper__bubble" aria-hidden="true">
+          @if (hasError(i)) {
+            <span class="material-symbols-outlined">priority_high</span>
+          } @else if (isCompleted(i)) {
+            <span class="material-symbols-outlined">check</span>
+          } @else if (step.icon) {
+            <span class="material-symbols-outlined">{{ step.icon }}</span>
+          } @else {
+            {{ i + 1 }}
+          }
+        </span>
+
+        <span class="iu-stepper__labels">
+          <span class="iu-stepper__label" [id]="id + '-label-' + i">{{ step.label }}</span>
+          @if (step.optional) {
+            <span class="iu-stepper__optional">{{ text().optional }}</span>
+          }
+          @if (step.description) {
+            <span class="iu-stepper__description">{{ step.description }}</span>
+          }
+          @if (hasError(i)) {
+            <span class="iu-stepper__visually-hidden">{{ text().error }}</span>
+          } @else if (isCompleted(i)) {
+            <span class="iu-stepper__visually-hidden">{{ text().completed }}</span>
+          }
+        </span>
+      </button>
+    </li>
+  }
+</ol>
+
+<div
+  #panel
+  class="iu-stepper__content"
+  role="group"
+  tabindex="-1"
+  [attr.aria-labelledby]="steps().length ? id + '-label-' + current() : null"
+><ng-content /></div>
+
+@if (showControls()) {
+  <div class="iu-stepper__nav">
+    <iu-button
+      variant="text"
+      [label]="text().back"
+      [disabled]="current() === 0 || disabled()"
+      (clicked)="back()"
+    />
+    @if (current() < steps().length - 1) {
+      <iu-button [label]="text().next" [disabled]="disabled()" (clicked)="next()" />
+    } @else {
+      <iu-button [label]="text().finish" [disabled]="disabled()" (clicked)="finish()" />
+    }
+  </div>
+}
+
+<div class="iu-stepper__visually-hidden" aria-live="polite">{{ announcement() }}</div>

@@ -1,13 +1,23 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
+  Injector,
   ViewEncapsulation,
+  afterNextRender,
   computed,
+  effect,
+  inject,
   input,
+  linkedSignal,
+  model,
   output,
   signal,
+  untracked,
+  viewChild,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import type { FieldTree } from '@angular/forms/signals';
+import { ButtonComponent } from 'ng-m3/button';
 
 export interface StepperStep {
   /** Step label */
@@ -16,10 +26,18 @@ export interface StepperStep {
   description?: string;
   /** Material Symbols icon (overrides step number) */
   icon?: string;
-  /** Whether this step is optional */
+  /** Shows the "optional" text; whether it can be left empty is up to its validation */
   optional?: boolean;
-  /** Whether this step has an error */
+  /** Shows the error state. Only visual: use `invalid` or `fields` to hold the user back */
   hasError?: boolean;
+  /**
+   * Signal Forms fields of this step, in screen order. The step is valid when
+   * all of them are; when it refuses to advance they are marked as touched and
+   * the first invalid one gets focus.
+   */
+  fields?: readonly FieldTree<unknown>[];
+  /** Same as `fields`, for a step without a form (e.g. nothing picked yet) */
+  invalid?: boolean;
 }
 
 export type StepperOrientation = 'horizontal' | 'vertical';
@@ -30,394 +48,299 @@ export interface StepChangeEvent {
   currentIndex: number;
 }
 
+export interface StepRefusedEvent {
+  /** The step that is not valid yet; it is the one on screen */
+  index: number;
+}
+
+/** Every text the stepper writes on its own. */
+export interface StepperLabels {
+  /** Accessible name of the list of steps */
+  steps: string;
+  optional: string;
+  /** Read by screen readers after the step label */
+  completed: string;
+  /** Read by screen readers after the step label */
+  error: string;
+  back: string;
+  next: string;
+  finish: string;
+  /** Announced when the step changes; `position` is 1-based */
+  stepChanged: (label: string, position: number, total: number) => string;
+  /** Announced when an invalid step refuses to advance */
+  refused: (label: string) => string;
+  /** Announced when async validation of the step is still running */
+  pending: (label: string) => string;
+}
+
+const DEFAULT_LABELS: StepperLabels = {
+  steps: 'Steps',
+  optional: 'Optional',
+  completed: 'Completed',
+  error: 'Has errors',
+  back: 'Back',
+  next: 'Next',
+  finish: 'Finish',
+  stepChanged: (label, position, total) => `Step ${position} of ${total}: ${label}`,
+  refused: (label) => `${label} has errors`,
+  pending: (label) => `${label} is still being checked`,
+};
+
+let nextId = 0;
+
 /**
- * Stepper — Multi-step wizard with linear and free navigation modes.
+ * Stepper — a task split into steps, linear or free. Below 600px the steps
+ * stack vertically.
  *
- * Supports horizontal/vertical orientation, optional steps, error states,
- * and custom icons. Uses Angular Signals; no RxJS.
+ * The content is yours: project the current step, switching on `activeStep`.
+ * A linear stepper doesn't leave an invalid step going forward; going back is
+ * always allowed. A free one goes anywhere, and only `finish()` requires every
+ * step to be valid.
  *
  * @example
  * ```html
- * <iu-stepper
- *   [steps]="steps"
- *   [activeStep]="currentStep"
- *   orientation="horizontal"
- *   mode="linear"
- *   (stepChange)="onStepChange($event)"
- * />
+ * <iu-stepper [steps]="steps()" [(activeStep)]="step" (finished)="send()">
+ *   @switch (step()) {
+ *     @case (0) { <iu-input label="Name" [formField]="f.name" /> }
+ *     @case (1) { <iu-input label="City" [formField]="f.city" /> }
+ *   }
+ * </iu-stepper>
  * ```
  */
 @Component({
   selector: 'iu-stepper',
   standalone: true,
-  imports: [CommonModule],
-  template: `
-    <div
-      class="iu-stepper"
-      [class.iu-stepper--horizontal]="orientation() === 'horizontal'"
-      [class.iu-stepper--vertical]="orientation() === 'vertical'"
-      [class.iu-stepper--linear]="mode() === 'linear'"
-      role="tablist"
-      [attr.aria-orientation]="orientation()"
-    >
-      @for (step of steps(); track step.label; let i = $index) {
-        <!-- Step indicator row -->
-        <div
-          class="iu-stepper__step"
-          [class.iu-stepper__step--active]="i === activeStep()"
-          [class.iu-stepper__step--completed]="isCompleted(i)"
-          [class.iu-stepper__step--error]="step.hasError"
-          [class.iu-stepper__step--clickable]="isClickable(i)"
-          role="tab"
-          [attr.aria-selected]="i === activeStep()"
-          [attr.aria-label]="i + 1 + '. ' + step.label"
-          (click)="onStepClick(i)"
-          (keydown.enter)="onStepClick(i)"
-          [attr.tabindex]="i === activeStep() ? 0 : -1"
-        >
-          <!-- Step bubble: número/ícone é visível na tela (pintado mesmo com
-               aria-hidden) — axe label-content-name-mismatch compara contra
-               texto VISÍVEL, não contra a árvore de acessibilidade, então
-               esconder do leitor de tela não bastava: o aria-label do tab
-               (acima) precisa incluir o número também. -->
-          <div class="iu-stepper__bubble" aria-hidden="true">
-            @if (step.hasError) {
-              <span class="material-symbols-outlined">error</span>
-            } @else if (isCompleted(i)) {
-              <span class="material-symbols-outlined">check</span>
-            } @else if (step.icon) {
-              <span class="material-symbols-outlined">{{ step.icon }}</span>
-            } @else {
-              <span class="iu-stepper__number">{{ i + 1 }}</span>
-            }
-          </div>
-
-          <!-- Step labels -->
-          <div class="iu-stepper__labels">
-            <span class="iu-stepper__label">{{ step.label }}</span>
-            @if (step.optional) {
-              <span class="iu-stepper__optional">Optional</span>
-            }
-            @if (step.description) {
-              <span class="iu-stepper__description">{{ step.description }}</span>
-            }
-          </div>
-
-          <!-- Connector line (not after last step) -->
-          @if (i < steps().length - 1) {
-            <div class="iu-stepper__connector"></div>
-          }
-        </div>
-      }
-    </div>
-
-    <!-- Step content slot (vertical mode) -->
-    @if (orientation() === 'vertical') {
-      <div class="iu-stepper__content">
-        <ng-content />
-      </div>
-    }
-
-    <!-- Navigation controls -->
-    @if (showControls()) {
-      <div class="iu-stepper__nav">
-        <button
-          class="iu-stepper__btn iu-stepper__btn--back"
-          [disabled]="activeStep() === 0"
-          (click)="back()"
-        >
-          <span class="material-symbols-outlined">arrow_back</span>
-          Back
-        </button>
-
-        @if (activeStep() < steps().length - 1) {
-          <button
-            class="iu-stepper__btn iu-stepper__btn--next"
-            (click)="next()"
-          >
-            Next
-            <span class="material-symbols-outlined">arrow_forward</span>
-          </button>
-        } @else {
-          <button
-            class="iu-stepper__btn iu-stepper__btn--finish"
-            (click)="finish()"
-          >
-            <span class="material-symbols-outlined">check</span>
-            Finish
-          </button>
-        }
-      </div>
-    }
-  `,
-  styles: [`
-    :host { display: block; }
-
-    .iu-stepper {
-      display: flex;
-
-      &.iu-stepper--horizontal {
-        flex-direction: row;
-        align-items: flex-start;
-        gap: 0;
-      }
-
-      &.iu-stepper--vertical {
-        flex-direction: column;
-        gap: 0;
-      }
-    }
-
-    /* ── Step ── */
-    .iu-stepper__step {
-      display: flex;
-      align-items: center;
-      flex: 1;
-      gap: 12px;
-      cursor: default;
-      outline: none;
-
-      .iu-stepper--vertical & {
-        flex-direction: row;
-        align-items: flex-start;
-        flex: none;
-        padding: 0 0 24px 0;
-        position: relative;
-      }
-
-      &.iu-stepper__step--clickable {
-        cursor: pointer;
-
-        &:hover .iu-stepper__bubble {
-          box-shadow: 0 0 0 4px var(--md-sys-color-primary-container, #eaddff);
-        }
-      }
-    }
-
-    /* ── Bubble ── */
-    .iu-stepper__bubble {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-size: 14px;
-      font-weight: 600;
-      background: var(--md-sys-color-outline-variant, #cac4d0);
-      color: var(--md-sys-color-on-surface-variant, #49454f);
-      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
-
-      .material-symbols-outlined { font-size: 18px; }
-
-      .iu-stepper__step--active & {
-        background: var(--md-sys-color-primary, #6750a4);
-        color: var(--md-sys-color-on-primary, #fff);
-      }
-
-      .iu-stepper__step--completed & {
-        background: var(--md-sys-color-primary, #6750a4);
-        color: var(--md-sys-color-on-primary, #fff);
-      }
-
-      .iu-stepper__step--error & {
-        background: var(--md-sys-color-error, #b3261e);
-        color: var(--md-sys-color-on-error, #fff);
-      }
-    }
-
-    /* ── Labels ── */
-    .iu-stepper__labels {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      flex: 1;
-
-      .iu-stepper--horizontal & {
-        display: none; /* hidden in compact horizontal mode */
-      }
-    }
-
-    .iu-stepper__label {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--md-sys-color-on-surface-variant, #49454f);
-
-      .iu-stepper__step--active & {
-        color: var(--md-sys-color-primary, #6750a4);
-        font-weight: 600;
-      }
-
-      .iu-stepper__step--completed & {
-        color: var(--md-sys-color-on-surface, #1c1b1f);
-      }
-    }
-
-    .iu-stepper__optional {
-      font-size: 11px;
-      color: var(--md-sys-color-on-surface-variant, #49454f);
-      font-style: italic;
-    }
-
-    .iu-stepper__description {
-      font-size: 12px;
-      color: var(--md-sys-color-on-surface-variant, #49454f);
-    }
-
-    /* ── Connector ── */
-    .iu-stepper__connector {
-      flex: 1;
-      height: 2px;
-      background: var(--md-sys-color-outline-variant, #cac4d0);
-      transition: background 0.3s;
-
-      .iu-stepper--horizontal & {
-        margin: 0 8px;
-        margin-top: 16px;
-        align-self: flex-start;
-        flex: 1;
-      }
-
-      .iu-stepper--vertical & {
-        width: 2px;
-        height: auto;
-        flex: none;
-        position: absolute;
-        left: 15px;
-        top: 32px;
-        bottom: 0;
-      }
-
-      .iu-stepper__step--completed ~ .iu-stepper__step & {
-        background: var(--md-sys-color-primary, #6750a4);
-      }
-    }
-
-    /* ── Navigation ── */
-    .iu-stepper__nav {
-      display: flex;
-      gap: 12px;
-      margin-top: 24px;
-      padding-top: 16px;
-      border-top: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
-    }
-
-    .iu-stepper__btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 24px;
-      border-radius: 20px;
-      border: none;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.2s;
-
-      .material-symbols-outlined { font-size: 18px; }
-    }
-    .iu-stepper__btn--back {
-      background: transparent;
-      color: var(--md-sys-color-on-surface-variant, #49454f);
-      border: 1px solid var(--md-sys-color-outline, #79747e);
-    }
-    .iu-stepper__btn--back:hover:not(:disabled) {
-      background: var(--md-sys-color-surface-container, #f3edf7);
-    }
-    .iu-stepper__btn--back:disabled {
-      opacity: 0.38;
-      cursor: not-allowed;
-    }
-    .iu-stepper__btn--next {
-      background: var(--md-sys-color-primary, #6750a4);
-      color: var(--md-sys-color-on-primary, #fff);
-      margin-left: auto;
-    }
-    .iu-stepper__btn--next:hover {
-      background: var(--md-sys-color-primary, #7965af);
-    }
-    .iu-stepper__btn--finish {
-      background: var(--md-sys-color-tertiary, #7d5260);
-      color: var(--md-sys-color-on-tertiary, #fff);
-      margin-left: auto;
-    }
-    .iu-stepper__btn--finish:hover {
-      background: var(--md-sys-color-tertiary, #6b4252);
-    }
-
-    .iu-stepper__content {
-      margin-left: 44px;
-      padding: 16px 0;
-    }
-  `],
+  imports: [ButtonComponent],
+  templateUrl: './stepper.component.html',
+  styleUrl: './stepper.component.scss',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StepperComponent {
+  private readonly injector = inject(Injector);
+  private readonly panel = viewChild.required<ElementRef<HTMLElement>>('panel');
+
   /** Step definitions */
   steps = input<StepperStep[]>([]);
-  /** Currently active step index (0-based) */
-  activeStep = input<number>(0);
-  /** Orientation */
+  /** Current step (0-based). Setting it from outside skips validation and doesn't move focus */
+  activeStep = model(0);
+  /** Orientation from 600px up; below that it is always vertical */
   orientation = input<StepperOrientation>('horizontal');
   /** Navigation mode */
   mode = input<StepperMode>('linear');
-  /** Whether to show built-in navigation buttons */
-  showControls = input<boolean>(true);
+  /** Shows the Back / Next / Finish buttons */
+  showControls = input(true);
+  /** Disables the steps and the built-in buttons, e.g. while sending */
+  disabled = input(false);
+  /** Texts to translate; the ones left out keep the English default */
+  labels = input<Partial<StepperLabels>>({});
 
-  /** Emits when the active step changes */
+  /** Emits when the user or a method of the stepper changes the step */
   stepChange = output<StepChangeEvent>();
-  /** Emits when the last step's Finish button is clicked */
+  /** Emits when an invalid step refuses to advance or finish */
+  refused = output<StepRefusedEvent>();
+  /** Emits on finish, once every step is valid */
   finished = output<void>();
 
-  readonly _activeStep = signal(0);
+  protected readonly id = `iu-stepper-${nextId++}`;
+  protected readonly text = computed<StepperLabels>(() => ({ ...DEFAULT_LABELS, ...this.labels() }));
+  protected readonly announcement = signal('');
+
+  /** Step on screen: `activeStep` kept inside the range when `steps` shrinks. */
+  protected readonly current = computed(() =>
+    Math.max(0, Math.min(this.activeStep(), this.steps().length - 1)),
+  );
+
+  /** -1 until there are steps, so that starting on a later step is not a change. */
+  private readonly position = computed(() => (this.steps().length ? this.current() : -1));
+
+  /** Furthest step seen; a linear stepper lets the user go back up to it. */
+  private readonly furthest = linkedSignal<number, number>({
+    source: this.position,
+    computation: (position, previous) => Math.max(position, previous?.value ?? 0),
+  });
+
+  /** Steps left behind going forward. Starting on a later step counts the ones before it. */
+  private readonly passed = linkedSignal<number, ReadonlySet<number>>({
+    source: this.position,
+    computation: (position, previous) => {
+      const passed = new Set(previous?.value);
+      const from = previous?.source ?? -1;
+      if (this.mode() === 'free' && from >= 0) {
+        if (position > from) passed.add(from);
+      } else {
+        for (let i = 0; i < position; i++) passed.add(i);
+      }
+      return passed;
+    },
+  });
 
   constructor() {
-    // Sync external activeStep input to internal signal
-    // Note: In production, use model() when Angular 17.1+ available
+    let announced = -1;
+    effect(() => {
+      const position = this.position();
+      untracked(() => {
+        if (announced >= 0 && position >= 0 && position !== announced) {
+          const total = this.steps().length;
+          this.announce(this.text().stepChanged(this.steps()[position].label, position + 1, total));
+        }
+        announced = position;
+      });
+    });
   }
 
-  /** @internal */
+  /** Whether the step was left behind and is still valid */
   isCompleted(index: number): boolean {
-    return index < (this.activeStep());
+    return (
+      index !== this.current() && this.passed().has(index) && !this.hasError(index) && this.isValid(this.steps()[index])
+    );
   }
 
-  /** @internal */
+  /** Whether the step shows the error state */
+  hasError(index: number): boolean {
+    const step = this.steps()[index];
+    if (!step) return false;
+    return (
+      !!step.hasError ||
+      (!!step.invalid && this.passed().has(index)) ||
+      !!step.fields?.some((field) => field().touched() && field().invalid())
+    );
+  }
+
+  /** Whether the user can go to the step by clicking on it */
   isClickable(index: number): boolean {
-    if (this.mode() === 'free') return true;
-    // Linear: only completed and active are reachable
-    return index <= this.activeStep();
+    return this.mode() === 'free' || index <= this.furthest();
   }
 
   /** @internal */
   onStepClick(index: number): void {
-    if (!this.isClickable(index)) return;
-    this.stepChange.emit({ previousIndex: this.activeStep(), currentIndex: index });
+    if (this.isClickable(index)) this.goTo(index);
   }
 
-  /** @internal — built-in nav */
+  /** Go to the next step; in a linear stepper, only if this one is valid */
   next(): void {
-    if (this.activeStep() < this.steps().length - 1) {
-      this.stepChange.emit({
-        previousIndex: this.activeStep(),
-        currentIndex: this.activeStep() + 1,
-      });
-    }
+    this.goTo(this.current() + 1);
   }
 
-  /** @internal — built-in nav */
+  /** Go to the previous step */
   back(): void {
-    if (this.activeStep() > 0) {
-      this.stepChange.emit({
-        previousIndex: this.activeStep(),
-        currentIndex: this.activeStep() - 1,
-      });
-    }
+    this.goTo(this.current() - 1);
   }
 
-  /** @internal — finish */
-  finish(): void {
-    this.finished.emit();
+  /**
+   * Go to a step. Going forward, a linear stepper stops at the first invalid
+   * step in between.
+   */
+  goTo(index: number): void {
+    const from = this.current();
+    if (index === from || !this.steps()[index]) return;
+    if (this.mode() === 'linear') {
+      for (let i = from; i < index; i++) {
+        if (!this.check(i)) return this.refuse(i);
+      }
+    } else if (index > from) {
+      this.check(from);
+    }
+    this.move(index);
+    this.afterRender(() => this.focusPanel());
   }
+
+  /** Emits `finished` if every step is valid; otherwise stops at the first that isn't */
+  finish(): void {
+    const invalid = this.steps().findIndex((_, i) => !this.check(i));
+    if (invalid >= 0) this.refuse(invalid);
+    else this.finished.emit();
+  }
+
+  /** Back to the first step, forgetting which ones were completed. Resetting the form is up to you */
+  reset(): void {
+    this.activeStep.set(0);
+    this.furthest.set(0);
+    this.passed.set(new Set());
+  }
+
+  private isValid(step: StepperStep | undefined): boolean {
+    // Not `!invalid()`: a field with async validation running is neither.
+    return !!step && !step.invalid && !step.fields?.some((field) => !field().valid());
+  }
+
+  /** Whether the step is valid, showing its errors if it isn't. */
+  private check(index: number): boolean {
+    const step = this.steps()[index];
+    if (this.isValid(step)) return true;
+    step.fields?.forEach((field) => field().markAsTouched());
+    this.passed.update((passed) => new Set(passed).add(index));
+    return false;
+  }
+
+  private move(index: number): void {
+    const previousIndex = this.current();
+    this.activeStep.set(index);
+    this.stepChange.emit({ previousIndex, currentIndex: index });
+  }
+
+  private refuse(index: number): void {
+    if (index !== this.current()) this.move(index);
+    this.refused.emit({ index });
+    // After rendering: the step may have just changed, and the page may only
+    // show its errors now.
+    this.afterRender(() => {
+      const step = this.steps()[index];
+      if (!step) return;
+      const { refused, pending } = this.text();
+      const hasErrors = step.invalid || step.fields?.some((field) => field().invalid());
+      this.announce((hasErrors ? refused : pending)(step.label));
+      this.focusFirstInvalid(step);
+    });
+  }
+
+  private announce(message: string): void {
+    // The same text twice wouldn't be read again.
+    this.announcement.update((last) => (last === message ? `${message}\u00a0` : message));
+  }
+
+  private afterRender(callback: () => void): void {
+    afterNextRender(callback, { injector: this.injector });
+  }
+
+  private focusPanel(): void {
+    // Without projected content the panel is hidden and focus stays where it is.
+    this.panel().nativeElement.focus();
+  }
+
+  private focusFirstInvalid(step: StepperStep): void {
+    const panel = this.panel().nativeElement;
+    const root = panel.getRootNode() as Document | ShadowRoot;
+
+    for (const field of step.fields ?? []) {
+      const [error] = field().errorSummary();
+      if (!error) continue;
+      error.fieldTree().focusBoundControl();
+      if (panel.contains(root.activeElement)) return;
+    }
+
+    for (const element of panel.querySelectorAll<HTMLElement>('*')) {
+      if (!isInvalidControl(element)) continue;
+      // An invalid group (e.g. of radios) can't take focus, but what is inside can.
+      for (const target of [element, ...element.querySelectorAll<HTMLElement>('*')]) {
+        target.focus();
+        if (root.activeElement === target) return;
+      }
+    }
+  }
+}
+
+function isInvalidControl(element: HTMLElement): boolean {
+  const { error, validity, willValidate } = element as HTMLElement & {
+    error?: unknown;
+    validity?: ValidityState;
+    willValidate?: boolean;
+  };
+  return (
+    element.getAttribute('aria-invalid') === 'true' ||
+    // @material/web moves aria-* from the host to data-aria-*.
+    element.getAttribute('data-aria-invalid') === 'true' ||
+    error === true ||
+    (validity?.valid === false && willValidate !== false)
+  );
 }
