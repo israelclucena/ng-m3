@@ -180,7 +180,7 @@ export class SignupComponent {
 |-----------|-------------|
 | 🧑 `AvatarComponent` | User avatar (image, initials, icon) |
 | 🏷️ `TagInputComponent` | Multi-value tag/chip input |
-| 🪜 `StepperComponent` | Horizontal/vertical stepper |
+| 🪜 `StepperComponent` | Steps, linear or free: validation per step, error and optional states, vertical below 600px ([usage](#stepper)) |
 | 🕐 `TimelineComponent` | Timeline of events, vertical or horizontal |
 | 📅 `DatePickerComponent` | M3 date picker with calendar |
 | 🎨 `ColorPickerComponent` | Color selection with optional opacity |
@@ -338,6 +338,70 @@ export class OrdersComponent {
 - `(rowClick)` only answers to the mouse. For keyboard users, put a button in `rowActions`.
 - An `iu-menu` inside `rowActions` needs `positioning="popover"`, or the edge of the table cuts it.
 - Below 600px each row becomes a card, and sorting moves to a picker above them.
+
+#### Stepper
+
+You declare the steps and project the content of the current one. A linear stepper (the default)
+doesn't leave an invalid step going forward: it marks its fields as touched, announces the refusal
+and focuses the first invalid one. The entry point `ng-m3/stepper` registers only the buttons from
+`@material/web`; importing from `ng-m3` still works. `fields`, `invalid`, `[(activeStep)]`, `labels`
+and the entry point are not on npm yet.
+
+<!-- readme-example:id=stepper-form -->
+```typescript
+import { Component, signal } from '@angular/core';
+import { FormField, form, required } from '@angular/forms/signals';
+import { InputComponent } from 'ng-m3/input';
+import { StepperComponent, StepperStep } from 'ng-m3/stepper';
+
+@Component({
+  selector: 'app-sign-up',
+  imports: [StepperComponent, InputComponent, FormField],
+  template: `
+    <iu-stepper [steps]="steps" [(activeStep)]="step" (finished)="send()">
+      @switch (step()) {
+        @case (0) { <iu-input label="Name" [formField]="f.name" /> }
+        @case (1) { <iu-input label="City" [formField]="f.city" /> }
+        @case (2) { <p>{{ f.name().value() }}, {{ f.city().value() }}</p> }
+      }
+    </iu-stepper>
+  `,
+})
+export class SignUpComponent {
+  readonly step = signal(0);
+  readonly sent = signal(false);
+  readonly f = form(signal({ name: '', city: '' }), (path) => {
+    required(path.name, { message: 'Enter your name' });
+    required(path.city, { message: 'Enter your city' });
+  });
+  readonly steps: StepperStep[] = [
+    { label: 'You', fields: [this.f.name] },
+    { label: 'Address', fields: [this.f.city] },
+    { label: 'Review' },
+  ];
+
+  send() {
+    this.sent.set(true);
+  }
+}
+```
+
+| Need | API |
+|---|---|
+| Know or set the step | `[(activeStep)]`, `(stepChange)` |
+| Hold the user on an invalid step | `fields` in the step (Signal Forms), or `invalid` without a form |
+| React to a refusal | `(refused)`: `index` is the invalid step |
+| Any order | `mode="free"`; only finishing requires every step to be valid |
+| States | `optional`, `hasError` (visual only), `disabled` on the stepper while sending |
+| Your own buttons | `[showControls]="false"`, then call `next()`, `back()`, `goTo(index)`, `finish()` or `reset()` |
+| Translate | `labels` |
+
+- Inside a `<form>`, use your own submit button and call `next()` or `finish()` on `(submit)`. Enter
+  submits from a native `<input>`, but not from inside an `iu-input`.
+- Without `fields`, focus goes to the first control in the step with `aria-invalid="true"` or that
+  the browser itself considers invalid.
+- Setting `activeStep` yourself skips validation and doesn't move focus; `goTo(index)` does both.
+- Below 600px the steps stack vertically, whatever the `orientation`.
 
 ### 3. Named imports
 
