@@ -32,6 +32,12 @@ também os exporta.
 
 - **theme:** o `ThemeService` passa a escrever `on-primary`, `on-secondary` e
   `on-tertiary` no `<html>`, por cima dos que estiverem na sua folha de estilo.
+- **theme:** no tema escuro, o `ThemeService` clareia `primary`, `secondary` e
+  `tertiary` só o necessário para chegarem a 4,5:1 como texto nas superfícies
+  escuras do Material 3. Botão de texto, link, chave, rádio e slider ficam mais
+  claros; o botão principal (`iu-button`) guarda a cor exata da marca. Quem troca
+  `--md-sys-color-primary` só num trecho da página precisa também pôr
+  `--iu-brand-primary` e `--iu-on-brand-primary` como `initial` ali.
 - **input:** quem já enviava o formulário por `(entered)` passa a enviar duas
   vezes: tire essa ligação ou chame `preventDefault()` no evento.
 - **icon-button:** dentro de um formulário, não envia mais ao ser clicado; para
@@ -56,6 +62,9 @@ que também os exporta.
 
 ### 🐛 Fixes
 
+- **switch:** o valor trocado pelo código (um reset do formulário, por exemplo)
+  chega ao leitor de tela mesmo depois de a pessoa ter usado a chave. Antes ele
+  continuava anunciando o valor antigo e o clique seguinte não fazia nada.
 - **rating-display:** o leitor de tela lê a nota ("4.5 de 5 estrelas") em vez do nome de
   cada ícone de estrela.
 - **data-table:** a ordenação funciona pelo teclado e é anunciada

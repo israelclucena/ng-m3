@@ -128,6 +128,8 @@ Without it you will see the icon name as text (`home`, `check_circle`). Add it t
 The six controls implement the Signal Forms contract. Bind `[formField]` and the first error
 message shows up once the field is touched and invalid. The message is linked to the inner
 control for screen readers, and `focusBoundControl()` moves focus to it. Not on npm yet.
+Each control live, with its code and the common mistakes (in Portuguese):
+[forms guide](https://israelclucena.github.io/ng-m3/guia-formularios/).
 
 | | `iu-input` | `iu-select` | `iu-checkbox` | `iu-switch` | `iu-slider` | `iu-radio-group` |
 |---|---|---|---|---|---|---|
@@ -500,15 +502,19 @@ mode, no JS required):
 ...or pick one of the built-in M3 palettes at runtime with
 `setPalette(key)` — it writes `--md-sys-color-primary/secondary/tertiary`
 and the matching `on-*` text colors (black or white, at least 4.5:1) onto
-`<html>` for you:
+`<html>` for you. In dark mode it lightens the three colors just enough to
+read as text on the M3 dark surfaces (4.5:1), as Material 3 does; the primary
+`iu-button` keeps the exact brand color as its fill. On a `*-container` color, use the matching
+`on-*-container` for text:
 
 ```typescript
 this.theme.setPalette('ocean'); // 'default' | 'ocean' | 'forest' | 'sunset' | 'lisboaRent'
 ```
 
 The initial palette is `lisboaRent` (blue). These inline values win over the same tokens in your
-stylesheet. The brand color itself, used as text on a dark surface (text buttons, links), may still
-fall below 4.5:1.
+stylesheet. Using your own `primary` for one part of the page? In that same rule, also set
+`--iu-brand-primary` and `--iu-on-brand-primary` to `initial`, or in dark mode the primary button
+there keeps the palette color.
 
 **3. Follow the system preference**
 
