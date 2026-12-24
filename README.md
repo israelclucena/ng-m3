@@ -152,9 +152,9 @@ servida; exemplo = existe story. A lista completa está no
 - **Tema escuro:** o `ThemeService` liga a classe `dark-theme`; as cores escuras
   são definidas pelo app ([exemplo](apps/demo/src/styles.scss)).
 - **Dependência:** o `@material/web` está em modo de manutenção.
-- **CI:** testes unitários, ponta a ponta e acessibilidade de todas as rotas da
-  demo bloqueiam. Os testes do Storybook rodam só localmente: ainda há falhas de
-  contraste a corrigir.
+- **Contraste:** o axe confere cada história do Storybook, no claro e no escuro,
+  com os tokens base do Material 3. Com a sua paleta, o contraste depende das
+  cores que você escolher. O axe não mede texto sobre degradê ou imagem.
 
 ## Rodar o projeto
 
