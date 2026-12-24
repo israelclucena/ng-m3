@@ -5,10 +5,10 @@ import {
   computed,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
-  FieldTree,
   FormField,
   disabled,
   email,
@@ -23,7 +23,7 @@ import {
   SelectComponent,
   StepperComponent,
   ThemeService,
-  type StepChangeEvent,
+  type StepperLabels,
   type StepperStep,
 } from 'ng-m3';
 import { FORMULARIO_ETAPAS_EXEMPLO_CODIGO } from './formulario-etapas-exemplo-codigo.generated';
@@ -49,8 +49,13 @@ const ESTADO_OPCOES = [
   { value: 'BA', label: 'Bahia' },
 ] as const;
 
-const ETAPA_ROTULOS = ['Dados pessoais', 'Endereço', 'Revisão'] as const;
-const TOTAL_ETAPAS = ETAPA_ROTULOS.length;
+const ROTULOS: Partial<StepperLabels> = {
+  steps: 'Etapas do cadastro',
+  completed: 'Concluída',
+  error: 'Com erro',
+  stepChanged: (rotulo, posicao, total) => `Etapa ${posicao} de ${total}: ${rotulo}`,
+  refused: (rotulo) => `Corrija os campos de ${rotulo} para avançar`,
+};
 
 type ResultadoSimulado = 'sucesso' | 'erro';
 
@@ -86,10 +91,10 @@ export class FormularioEtapasExemploComponent {
   protected readonly copiarAnuncio = signal('');
 
   protected readonly estadoOpcoes = ESTADO_OPCOES;
-  protected readonly totalEtapas = TOTAL_ETAPAS;
+  protected readonly rotulos = ROTULOS;
 
   protected readonly etapaAtual = signal(0);
-  protected readonly etapaAnuncio = signal(`Etapa 1 de ${TOTAL_ETAPAS}: ${ETAPA_ROTULOS[0]}`);
+  private readonly stepper = viewChild(StepperComponent);
 
   protected readonly enviando = signal(false);
   protected readonly erroEnvio = signal(false);
@@ -121,11 +126,12 @@ export class FormularioEtapasExemploComponent {
     required(path.estado, { message: 'Selecione um estado.' });
   });
 
-  protected readonly etapasVisiveis = computed<StepperStep[]>(() => [
-    { label: ETAPA_ROTULOS[0], hasError: this.etapaTemErro(0) },
-    { label: ETAPA_ROTULOS[1], hasError: this.etapaTemErro(1) },
-    { label: ETAPA_ROTULOS[2] },
-  ]);
+  /** A validação de cada etapa são os próprios campos; a revisão não tem nenhum. */
+  protected readonly etapas: StepperStep[] = [
+    { label: 'Dados pessoais', fields: [this.f.nome, this.f.email] },
+    { label: 'Endereço', fields: [this.f.cidade, this.f.estado] },
+    { label: 'Revisão' },
+  ];
 
   protected readonly estadoLabel = computed(
     () => this.estadoOpcoes.find((o) => o.value === this.f.estado().value())?.label ?? '',
@@ -150,41 +156,18 @@ export class FormularioEtapasExemploComponent {
   }
 
   /**
-   * Único handler de submit do formulário inteiro — o botão visível em
-   * cada etapa muda ("Avançar" nas 2 primeiras, "Enviar" na revisão), mas
-   * os dois são `type="submit"` (nunca os dois ao mesmo tempo), então o
-   * Enter no teclado dentro de qualquer campo cai sempre aqui e se comporta
-   * como o botão realmente visível naquela etapa.
+   * Único handler de submit do formulário inteiro: o botão visível muda
+   * ("Avançar" nas 2 primeiras etapas, "Enviar" na revisão), mas os dois são
+   * `type="submit"` e nunca aparecem ao mesmo tempo.
    */
   aoSubmeter(event: Event): void {
     event.preventDefault();
-    if (this.etapaAtual() < this.totalEtapas - 1) {
-      this.avancar();
-      return;
-    }
-    void this.enviar();
-  }
-
-  private avancar(): void {
-    if (this.validarEtapaAtual()) {
-      this.focarPrimeiroInvalidoDaEtapa();
-      return;
-    }
-    this.etapaAtual.update((e) => e + 1);
-    this.anunciarEtapa();
+    if (this.etapaAtual() < this.etapas.length - 1) this.stepper()?.next();
+    else this.stepper()?.finish();
   }
 
   voltar(): void {
-    if (this.etapaAtual() === 0 || this.enviando()) return;
-    this.etapaAtual.update((e) => e - 1);
-    this.anunciarEtapa();
-  }
-
-  /** `iu-stepper` em `mode="linear"` só deixa clicar em etapas concluídas/atual — nunca avança por aqui. */
-  irParaEtapa(evento: StepChangeEvent): void {
-    if (evento.currentIndex >= this.etapaAtual() || this.enviando()) return;
-    this.etapaAtual.set(evento.currentIndex);
-    this.anunciarEtapa();
+    this.stepper()?.back();
   }
 
   async enviar(): Promise<void> {
@@ -210,40 +193,5 @@ export class FormularioEtapasExemploComponent {
     this.etapaAtual.set(0);
     this.erroEnvio.set(false);
     this.simularResultado.set('sucesso');
-    this.anunciarEtapa();
-  }
-
-  private camposDaEtapa(etapa: number): FieldTree<unknown>[] {
-    if (etapa === 0) return [this.f.nome, this.f.email];
-    if (etapa === 1) return [this.f.cidade, this.f.estado];
-    return [];
-  }
-
-  private etapaTemErro(etapa: number): boolean {
-    return this.camposDaEtapa(etapa).some((campo) => {
-      const estado = campo();
-      return estado.touched() && estado.invalid();
-    });
-  }
-
-  private validarEtapaAtual(): boolean {
-    let invalido = false;
-    for (const campo of this.camposDaEtapa(this.etapaAtual())) {
-      campo().markAsTouched();
-      if (campo().invalid()) invalido = true;
-    }
-    return invalido;
-  }
-
-  /** Teste do fluxo só por teclado: move o foco pro 1º campo inválido da etapa atual, na ordem visual. */
-  private focarPrimeiroInvalidoDaEtapa(): void {
-    this.camposDaEtapa(this.etapaAtual())
-      .find((campo) => campo().invalid())?.()
-      .focusBoundControl();
-  }
-
-  private anunciarEtapa(): void {
-    const rotulo = ETAPA_ROTULOS[this.etapaAtual()];
-    this.etapaAnuncio.set(`Etapa ${this.etapaAtual() + 1} de ${this.totalEtapas}: ${rotulo}`);
   }
 }

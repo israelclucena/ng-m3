@@ -34,99 +34,99 @@
             <iu-button variant="outlined" label="Preencher novamente" (clicked)="reiniciar()"></iu-button>
           </div>
         } @else {
-          <iu-stepper
-            [steps]="etapasVisiveis()"
-            [activeStep]="etapaAtual()"
-            orientation="horizontal"
-            mode="linear"
-            [showControls]="false"
-            (stepChange)="irParaEtapa($event)"
-          ></iu-stepper>
-
           <form class="formulario-etapas-exemplo__form" (submit)="aoSubmeter($event)" novalidate>
-            @switch (etapaAtual()) {
-              @case (0) {
-                <div class="formulario-etapas-exemplo__etapa">
-                  <h2>Dados pessoais</h2>
-                  <iu-input
-                    variant="outlined"
-                    label="Nome completo"
-                    placeholder="Como você se chama"
-                    [formField]="f.nome"
-                  ></iu-input>
+            <iu-stepper
+              [steps]="etapas"
+              [(activeStep)]="etapaAtual"
+              [labels]="rotulos"
+              [showControls]="false"
+              [disabled]="enviando()"
+              (finished)="enviar()"
+            >
+              @switch (etapaAtual()) {
+                @case (0) {
+                  <div class="formulario-etapas-exemplo__etapa">
+                    <h2>Dados pessoais</h2>
+                    <iu-input
+                      variant="outlined"
+                      label="Nome completo"
+                      placeholder="Como você se chama"
+                      [formField]="f.nome"
+                    ></iu-input>
 
-                  <iu-input
-                    variant="outlined"
-                    label="Email"
-                    type="email"
-                    prefixIcon="mail"
-                    placeholder="voce@exemplo.com"
-                    [formField]="f.email"
-                  ></iu-input>
-                </div>
-              }
-              @case (1) {
-                <div class="formulario-etapas-exemplo__etapa">
-                  <h2>Endereço</h2>
-                  <iu-input
-                    variant="outlined"
-                    label="Cidade"
-                    placeholder="Sua cidade"
-                    [formField]="f.cidade"
-                  ></iu-input>
+                    <iu-input
+                      variant="outlined"
+                      label="Email"
+                      type="email"
+                      prefixIcon="mail"
+                      placeholder="voce@exemplo.com"
+                      [formField]="f.email"
+                    ></iu-input>
+                  </div>
+                }
+                @case (1) {
+                  <div class="formulario-etapas-exemplo__etapa">
+                    <h2>Endereço</h2>
+                    <iu-input
+                      variant="outlined"
+                      label="Cidade"
+                      placeholder="Sua cidade"
+                      [formField]="f.cidade"
+                    ></iu-input>
 
-                  <iu-select
-                    variant="outlined"
-                    label="Estado"
-                    [formField]="f.estado"
-                  >
-                    <md-select-option value=""><div slot="headline">Selecione…</div></md-select-option>
-                    @for (opcao of estadoOpcoes; track opcao.value) {
-                      <md-select-option [value]="opcao.value"><div slot="headline">{{ opcao.label }}</div></md-select-option>
+                    <iu-select
+                      variant="outlined"
+                      label="Estado"
+                      [formField]="f.estado"
+                    >
+                      <md-select-option value=""><div slot="headline">Selecione…</div></md-select-option>
+                      @for (opcao of estadoOpcoes; track opcao.value) {
+                        <md-select-option [value]="opcao.value"><div slot="headline">{{ opcao.label }}</div></md-select-option>
+                      }
+                    </iu-select>
+                  </div>
+                }
+                @case (2) {
+                  <div class="formulario-etapas-exemplo__etapa formulario-etapas-exemplo__revisao">
+                    <h2>Revisão</h2>
+                    <dl class="formulario-etapas-exemplo__resumo">
+                      <dt>Nome</dt>
+                      <dd>{{ f.nome().value() || '—' }}</dd>
+                      <dt>Email</dt>
+                      <dd>{{ f.email().value() || '—' }}</dd>
+                      <dt>Cidade</dt>
+                      <dd>{{ f.cidade().value() || '—' }}</dd>
+                      <dt>Estado</dt>
+                      <dd>{{ estadoLabel() || '—' }}</dd>
+                    </dl>
+
+                    <fieldset class="formulario-etapas-exemplo__simulacao">
+                      <legend>Simular resultado do envio (demonstração)</legend>
+                      <iu-radio
+                        name="formulario-etapas-exemplo-resultado"
+                        value="sucesso"
+                        label="Sucesso"
+                        [checked]="simularResultado() === 'sucesso'"
+                        (change)="atualizarSimulacao($event)"
+                      ></iu-radio>
+                      <iu-radio
+                        name="formulario-etapas-exemplo-resultado"
+                        value="erro"
+                        label="Erro"
+                        [checked]="simularResultado() === 'erro'"
+                        (change)="atualizarSimulacao($event)"
+                      ></iu-radio>
+                    </fieldset>
+
+                    @if (erroEnvio()) {
+                      <p class="formulario-etapas-exemplo__erro-envio" role="alert">
+                        Não foi possível enviar. Tente novamente.
+                      </p>
                     }
-                  </iu-select>
-                </div>
+                  </div>
+                }
               }
-              @case (2) {
-                <div class="formulario-etapas-exemplo__etapa formulario-etapas-exemplo__revisao">
-                  <h2>Revisão</h2>
-                  <dl class="formulario-etapas-exemplo__resumo">
-                    <dt>Nome</dt>
-                    <dd>{{ f.nome().value() || '—' }}</dd>
-                    <dt>Email</dt>
-                    <dd>{{ f.email().value() || '—' }}</dd>
-                    <dt>Cidade</dt>
-                    <dd>{{ f.cidade().value() || '—' }}</dd>
-                    <dt>Estado</dt>
-                    <dd>{{ estadoLabel() || '—' }}</dd>
-                  </dl>
-
-                  <fieldset class="formulario-etapas-exemplo__simulacao">
-                    <legend>Simular resultado do envio (demonstração)</legend>
-                    <iu-radio
-                      name="formulario-etapas-exemplo-resultado"
-                      value="sucesso"
-                      label="Sucesso"
-                      [checked]="simularResultado() === 'sucesso'"
-                      (change)="atualizarSimulacao($event)"
-                    ></iu-radio>
-                    <iu-radio
-                      name="formulario-etapas-exemplo-resultado"
-                      value="erro"
-                      label="Erro"
-                      [checked]="simularResultado() === 'erro'"
-                      (change)="atualizarSimulacao($event)"
-                    ></iu-radio>
-                  </fieldset>
-
-                  @if (erroEnvio()) {
-                    <p class="formulario-etapas-exemplo__erro-envio" role="alert">
-                      Não foi possível enviar. Tente novamente.
-                    </p>
-                  }
-                </div>
-              }
-            }
+            </iu-stepper>
 
             <div class="formulario-etapas-exemplo__acoes">
               <iu-button
@@ -136,7 +136,7 @@
                 [disabled]="etapaAtual() === 0 || enviando()"
                 (clicked)="voltar()"
               ></iu-button>
-              @if (etapaAtual() < totalEtapas - 1) {
+              @if (etapaAtual() < etapas.length - 1) {
                 <iu-button type="submit" variant="primary" label="Avançar"></iu-button>
               } @else {
                 <iu-button
@@ -163,5 +163,4 @@
   </section>
 
   <p class="visually-hidden" aria-live="polite">{{ copiarAnuncio() }}</p>
-  <p class="visually-hidden" aria-live="polite">{{ etapaAnuncio() }}</p>
 </div>

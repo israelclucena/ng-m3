@@ -62,7 +62,7 @@ describe('FormularioEtapasExemploComponent', () => {
     expect(component['etapaAtual']()).toBe(0);
     expect(host.querySelectorAll('iu-input').length).toBe(2);
     expect(host.querySelector('iu-stepper')).toBeTruthy();
-    expect(component['etapasVisiveis']().length).toBe(3);
+    expect(component['etapas'].length).toBe(3);
     expect(host.querySelector('.formulario-etapas-exemplo__sucesso')).toBeFalsy();
   });
 
@@ -189,15 +189,24 @@ describe('FormularioEtapasExemploComponent', () => {
   });
 
   it('anuncia a etapa atual (aria-live) ao avançar e ao voltar', () => {
-    expect(component['etapaAnuncio']()).toContain('Etapa 1 de 3');
+    const anuncio = () => host.querySelector('iu-stepper [aria-live]')?.textContent?.trim();
 
     component['f'].nome().value.set('Israel Lucena');
     component['f'].email().value.set('israel@exemplo.com');
     submeter();
-    expect(component['etapaAnuncio']()).toContain('Etapa 2 de 3');
+    expect(anuncio()).toBe('Etapa 2 de 3: Endereço');
 
     component.voltar();
-    expect(component['etapaAnuncio']()).toContain('Etapa 1 de 3');
+    fixture.detectChanges();
+    expect(anuncio()).toBe('Etapa 1 de 3: Dados pessoais');
+  });
+
+  it('enquanto envia, o indicador de etapas fica desabilitado', async () => {
+    await preencherEChegarNaRevisao();
+    submeter();
+
+    const botoes = Array.from(host.querySelectorAll<HTMLButtonElement>('.iu-stepper__step'));
+    expect(botoes.map((b) => b.disabled)).toEqual([true, true, true]);
   });
 
   it('"Preencher novamente" após sucesso volta à etapa 1, vazia e sem touched', async () => {
