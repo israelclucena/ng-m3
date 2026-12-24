@@ -1,0 +1,211 @@
+iu-stepper {
+  position: relative;
+  display: block;
+}
+
+// Bubbles use a tint and a border, not `on-primary`/`on-error` text over a solid
+// color: a brand color set at runtime doesn't bring its `on-` pair with it.
+.iu-stepper {
+  --st-line: var(--md-sys-color-outline-variant, #cac4d0);
+  --st-surface: var(--md-sys-color-surface, #fffbfe);
+  --st-on-surface: var(--md-sys-color-on-surface, #1d1b20);
+  --st-on-surface-variant: var(--md-sys-color-on-surface-variant, #49454f);
+  --st-primary: var(--md-sys-color-primary, #6750a4);
+  --st-error: var(--md-sys-color-error, #b3261e);
+
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    position: relative;
+  }
+
+  &__step {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    padding: 8px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--st-on-surface-variant);
+    font: inherit;
+    cursor: default;
+
+    &--clickable:not(&--active) {
+      cursor: pointer;
+
+      &:hover {
+        background: color-mix(in srgb, var(--st-on-surface) 8%, transparent);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--st-on-surface);
+      outline-offset: -2px;
+    }
+  }
+
+  &__bubble {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    overflow: hidden;
+    border: 1px solid var(--md-sys-color-outline, #79747e);
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 500;
+
+    .material-symbols-outlined {
+      font-size: 18px;
+    }
+  }
+
+  &__step--completed &__bubble,
+  &__step--active &__bubble {
+    border-color: var(--st-primary);
+    background: color-mix(in srgb, var(--st-primary) 20%, var(--st-surface));
+    color: var(--st-on-surface);
+  }
+
+  &__step--active &__bubble {
+    border-width: 2px;
+    font-weight: 700;
+  }
+
+  &__step--error &__bubble {
+    border-color: var(--st-error);
+    background: transparent;
+    color: var(--st-error);
+  }
+
+  &__labels {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__label {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+
+  &__step--completed &__label,
+  &__step--active &__label {
+    color: var(--st-on-surface);
+  }
+
+  &__step--active &__label {
+    font-weight: 700;
+  }
+
+  &__optional,
+  &__description {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  // Line to the next step.
+  &__item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    background: var(--st-line);
+    pointer-events: none;
+  }
+
+  &__item--completed:not(:last-child)::after {
+    background: var(--st-primary);
+  }
+
+  &--horizontal {
+    .iu-stepper__item {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    .iu-stepper__step {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .iu-stepper__item:not(:last-child)::after {
+      top: 23px;
+      inset-inline-start: calc(50% + 24px);
+      width: calc(100% - 48px);
+      height: 2px;
+    }
+  }
+
+  &__content {
+    margin-top: 24px;
+    outline: none;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  &__visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+@mixin vertical {
+  flex-direction: column;
+
+  .iu-stepper__step {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 48px;
+    text-align: start;
+  }
+
+  .iu-stepper__labels {
+    padding-top: 6px;
+  }
+
+  .iu-stepper__item:not(:last-child)::after {
+    top: 44px;
+    bottom: -4px;
+    inset-inline-start: 23px;
+    width: 2px;
+    height: auto;
+  }
+}
+
+.iu-stepper--vertical {
+  @include vertical;
+}
+
+// Below 600px the steps stack, whatever the orientation.
+@media (max-width: 599px) {
+  .iu-stepper--horizontal {
+    @include vertical;
+  }
+}
