@@ -16,6 +16,13 @@ interface ExemploCard {
 
 const EXEMPLOS: readonly ExemploCard[] = [
   {
+    route: '/guia-formularios',
+    titulo: 'Guia de formulários',
+    descricao:
+      'Os 6 controles ligados ao Signal Forms, com o estado ao vivo, código para copiar e os erros comuns.',
+    icon: 'dynamic_form',
+  },
+  {
     route: '/exemplo-cadastro',
     titulo: 'Cadastro',
     descricao:

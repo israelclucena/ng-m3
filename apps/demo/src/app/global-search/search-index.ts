@@ -32,6 +32,10 @@ const ROTA_INFO: Readonly<Record<string, { readonly label: string; readonly keyw
   'readme-demo': { label: 'README demo', keywords: 'npm captura de tela screenshot' },
   'theme-guide': { label: 'Guia de tema', keywords: 'tema claro escuro cor da marca guia' },
   'tema-ao-vivo': { label: 'Tema ao vivo', keywords: 'tema cor claro escuro variaveis css' },
+  'guia-formularios': {
+    label: 'Guia de formulários',
+    keywords: 'form formulario signal forms formfield validacao erro mensagem desabilitado campo controle codigo guia',
+  },
   'exemplo-cadastro': { label: 'Exemplo: cadastro', keywords: 'form formulario cadastro validacao' },
   'exemplo-lista': { label: 'Exemplo: lista', keywords: 'lista busca filtro chips' },
   'exemplo-painel': { label: 'Exemplo: painel', keywords: 'painel navegacao abas dashboard' },

@@ -1,0 +1,27 @@
+<h3>{{ nome() }} <code>{{ seletor() }}</code></h3>
+<ng-content select="[nota]" />
+
+<div class="controle__colunas">
+  <div>
+    <div class="controle__palco">
+      <ng-content />
+    </div>
+    <dl>
+      <div><dt>value()</dt><dd data-estado="valor">{{ valor() }}</dd></div>
+      <div><dt>invalid()</dt><dd data-estado="invalido">{{ campo()().invalid() }}</dd></div>
+      <div><dt>touched()</dt><dd data-estado="tocado">{{ campo()().touched() }}</dd></div>
+      <div><dt>disabled()</dt><dd data-estado="desabilitado">{{ campo()().disabled() }}</dd></div>
+    </dl>
+    <div class="controle__acoes" role="group" [attr.aria-label]="'Testar: ' + nome()">
+      <iu-button size="sm" variant="outlined" label="Validar" (clicked)="validar()" />
+      <iu-button
+        size="sm"
+        variant="text"
+        [label]="bloqueado()() ? 'Habilitar' : 'Desabilitar'"
+        (clicked)="bloqueado().set(!bloqueado()())"
+      />
+      <iu-button size="sm" variant="text" label="Recomeçar" (clicked)="recomecar()" />
+    </div>
+  </div>
+  <app-bloco-de-codigo [nome]="nome()" [codigo]="codigo()" />
+</div>
