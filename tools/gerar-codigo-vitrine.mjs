@@ -39,6 +39,7 @@ const EXTRA_COMPONENT_ROOTS = [
   join(ROOT, 'libs/core/chip/src/lib'),
   join(ROOT, 'libs/core/input/src/lib'),
   join(ROOT, 'libs/core/data-table/src/lib'),
+  join(ROOT, 'libs/core/stepper/src/lib'),
 ];
 
 function construirMapaSeletorParaClasse() {
