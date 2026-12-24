@@ -31,12 +31,12 @@ export const THEME_PALETTES: Record<string, ThemePalette> = {
   forest: {
     name: 'Forest',
     primary: '#2E7D32',
-    secondary: '#558B2F',
+    secondary: '#50832C',
     tertiary: '#33691E',
   },
   sunset: {
     name: 'Sunset',
-    primary: '#E65100',
+    primary: '#C54600',
     secondary: '#BF360C',
     tertiary: '#B71C1C',
   },

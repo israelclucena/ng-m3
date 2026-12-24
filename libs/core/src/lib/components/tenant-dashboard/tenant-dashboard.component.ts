@@ -728,7 +728,7 @@ import {
     }
     .td-status-pending {
       background: #fff3e0;
-      color: #e65100;
+      color: #c54600;
     }
     .td-status-overdue {
       background: var(--md-sys-color-error-container, #ffdad6);
@@ -746,7 +746,9 @@ import {
       border-bottom: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
     }
     .td-fav-card:nth-child(4n) { border-right: none; }
-    .td-fav-unavailable { opacity: 0.6; }
+    .td-fav-unavailable .td-fav-placeholder { opacity: 0.6; }
+    .td-fav-unavailable .td-fav-title,
+    .td-fav-unavailable .td-fav-rent { color: var(--md-sys-color-on-surface-variant, #49454f); }
     .td-fav-header {
       position: relative;
       height: 90px;

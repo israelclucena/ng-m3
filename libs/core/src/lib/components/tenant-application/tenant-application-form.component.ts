@@ -359,6 +359,8 @@ type Step = 'personal' | 'employment' | 'references' | 'cover' | 'review';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [`
+    input::placeholder,
+    textarea::placeholder { color: var(--md-sys-color-on-surface-variant, #49454f); opacity: 1; }
     .taf-container {
       background: var(--md-sys-color-surface);
       border-radius: 16px;

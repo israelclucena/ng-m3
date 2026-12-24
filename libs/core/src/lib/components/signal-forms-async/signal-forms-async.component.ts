@@ -153,6 +153,7 @@ const DEFAULT_TAKEN = new Set(['lisboarent', 'admin', 'arroios-t3', 'demo']);
   `,
   styles: [
     `
+    input::placeholder { color: var(--md-sys-color-on-surface-variant, #49454f); opacity: 1; }
       .sfa {
         display: flex;
         flex-direction: column;

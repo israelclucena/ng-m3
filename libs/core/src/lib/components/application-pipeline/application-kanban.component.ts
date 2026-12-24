@@ -198,6 +198,7 @@ import { TenantApplication } from '../../services/tenant-application.service';
     </div>
   `,
   styles: [`
+    textarea::placeholder { color: var(--md-sys-color-on-surface-variant, #49454f); opacity: 1; }
     .ak-board {
       background: var(--md-sys-color-surface);
       border-radius: 20px;
@@ -335,10 +336,10 @@ import { TenantApplication } from '../../services/tenant-application.service';
     .ak-reject-btns { display: flex; gap: 6px; justify-content: flex-end; }
     .ak-empty-col {
       display: flex; flex-direction: column; align-items: center; gap: 6px;
-      padding: 24px; color: var(--md-sys-color-on-surface-variant); opacity: 0.5;
+      padding: 24px; color: var(--md-sys-color-on-surface-variant);
       font-size: 13px; text-align: center;
     }
-    .ak-empty-col .material-symbols-outlined { font-size: 28px; }
+    .ak-empty-col .material-symbols-outlined { font-size: 28px; opacity: 0.5; }
     .ak-empty-col p { margin: 0; }
   `],
 })

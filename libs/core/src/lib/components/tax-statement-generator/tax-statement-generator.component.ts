@@ -238,6 +238,7 @@ const CATEGORIES: ReadonlyArray<CategoryMeta> = [
     </div>
   `,
   styles: [`
+    input::placeholder { color: var(--md-sys-color-on-surface-variant, #49454f); opacity: 1; }
     :host { display: block; }
 
     .tsg-root {
@@ -327,7 +328,7 @@ const CATEGORIES: ReadonlyArray<CategoryMeta> = [
       font-size: 11px;
       color: var(--md-sys-color-on-surface-variant, #49454f);
     }
-    .tsg-card--net .tsg-card-sub { color: inherit; opacity: 0.7; }
+    .tsg-card--net .tsg-card-sub { color: inherit; }
 
     .tsg-section-head { margin-bottom: 8px; }
     .tsg-section-title {

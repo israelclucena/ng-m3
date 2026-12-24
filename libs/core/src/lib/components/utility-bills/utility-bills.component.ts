@@ -4,6 +4,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { UtilityBillsService } from '../../services/utility-bills.service';
 import type { UtilityBill, BillStatus, UtilityType } from '../../services/utility-bills.service';
+import { statusTone } from '../../utils/status-tone';
 
 const STATUS_LABELS: Record<BillStatus, string> = {
   pending: 'Pending',
@@ -124,8 +125,8 @@ const TYPE_LABELS: Record<UtilityType, string> = {
                   }
                   <span
                     class="ub-status-badge"
-                    [style.background]="svc.statusColor(bill.status) + '22'"
-                    [style.color]="svc.statusColor(bill.status)"
+                    [style.background]="tone(svc.statusColor(bill.status)).container"
+                    [style.color]="tone(svc.statusColor(bill.status)).onContainer"
                   >{{ statusLabel(bill.status) }}</span>
                 </div>
               </div>
@@ -203,7 +204,7 @@ const TYPE_LABELS: Record<UtilityType, string> = {
     .ub-kpi-value.overdue { color: #D32F2F; }
     .ub-kpi-value.paid    { color: #388E3C; }
     .ub-kpi-value.warn    { color: #E65100; }
-    .ub-kpi-value.disputed{ color: #7B1FA2; }
+    .ub-kpi-value.disputed{ color: color-mix(in srgb, #7B1FA2 70%, var(--md-sys-color-on-surface, #1c1b1f)); }
     .ub-kpi-label {
       font-size: 12px;
       color: var(--md-sys-color-on-surface-variant, #49454f);
@@ -325,7 +326,7 @@ const TYPE_LABELS: Record<UtilityType, string> = {
     .ub-btn:hover { opacity: 0.85; }
     .ub-disputed-label {
       font-size: 13px;
-      color: #7B1FA2;
+      color: color-mix(in srgb, #7B1FA2 55%, var(--md-sys-color-on-surface, #1c1b1f));
       font-style: italic;
     }
     .ub-empty {
@@ -345,6 +346,7 @@ const TYPE_LABELS: Record<UtilityType, string> = {
 })
 export class UtilityBillsComponent {
   readonly svc = inject(UtilityBillsService);
+  protected readonly tone = statusTone;
 
   readonly statusOpts: { value: 'all' | import('../../services/utility-bills.service').BillStatus; label: string }[] = [
     { value: 'all', label: 'All' },

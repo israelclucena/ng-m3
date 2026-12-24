@@ -314,6 +314,8 @@ const TIME_SLOTS = [
     </div>
   `,
   styles: [`
+    iu-property-booking input::placeholder,
+    iu-property-booking textarea::placeholder { color: var(--md-sys-color-on-surface-variant, #49454f); opacity: 1; }
     .iu-pb {
       position: fixed;
       inset: 0;

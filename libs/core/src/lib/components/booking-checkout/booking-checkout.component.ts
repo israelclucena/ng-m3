@@ -516,6 +516,7 @@ function formatDate(d: Date): string {
     </div><!-- /checkout -->
   `,
   styles: [`
+    iu-booking-checkout input::placeholder { color: var(--md-sys-color-on-surface-variant, #49454f); opacity: 1; }
     /* ── Checkout Container ──────────────────────────────────────────────── */
     .iu-checkout {
       position: fixed;
@@ -598,7 +599,7 @@ function formatDate(d: Date): string {
       align-items: center;
       gap: 8px;
       flex-direction: column;
-      color: var(--md-sys-color-outline);
+      color: var(--md-sys-color-on-surface-variant);
       font-size: 12px;
     }
 
@@ -724,7 +725,6 @@ function formatDate(d: Date): string {
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: .5px;
-      opacity: .7;
     }
 
     .iu-checkout__date-value {

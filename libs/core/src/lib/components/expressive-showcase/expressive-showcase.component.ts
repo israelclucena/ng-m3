@@ -64,6 +64,7 @@ interface DemoCard {
     <section class="iu-expressive"
              [class.iu-expressive--baseline]="isBaseline()"
              [style.--iu-exp-primary]="palette().primary"
+             [style.--iu-exp-primary-text]="palette().primaryText"
              [style.--iu-exp-secondary]="palette().secondary"
              [style.--iu-exp-tertiary]="palette().tertiary">
       <header class="iu-expressive__header">

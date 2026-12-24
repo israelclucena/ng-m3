@@ -232,6 +232,8 @@ export interface MaintenanceRequestModel {
     </div>
   `,
   styles: [`
+    iu-maintenance-request-signal-form input::placeholder,
+    iu-maintenance-request-signal-form textarea::placeholder { color: var(--md-sys-color-on-surface-variant, #49454f); opacity: 1; }
     .mrsf-container {
       background: var(--md-sys-color-surface-container-low, #f3eff4);
       border-radius: 16px;
@@ -326,7 +328,7 @@ export interface MaintenanceRequestModel {
     }
     .mrsf-char-count {
       font-size: 11px;
-      color: var(--md-sys-color-outline, #79747e);
+      color: var(--md-sys-color-on-surface-variant, #49454f);
     }
     .mrsf-actions {
       display: flex;

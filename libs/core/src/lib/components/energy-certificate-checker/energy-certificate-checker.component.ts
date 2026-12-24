@@ -265,10 +265,16 @@ const CLASS_BADGE_COLORS: Readonly<Record<EnergyClass, { bg: string; fg: string 
     }
     .ec-out--ok {
       background: #e6f4ea;
+      /* Fundo claro nos dois temas: o texto também não muda com o tema. */
+      --md-sys-color-on-surface: #1c1b1f;
+      --md-sys-color-on-surface-variant: #49454f;
       border-left: 4px solid #1f9d1f;
     }
     .ec-out--alert {
       background: #fde8e6;
+      /* Fundo claro nos dois temas: o texto também não muda com o tema. */
+      --md-sys-color-on-surface: #1c1b1f;
+      --md-sys-color-on-surface-variant: #49454f;
       border-left: 4px solid #c0392b;
     }
     .ec-out--legal {

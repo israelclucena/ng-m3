@@ -249,6 +249,9 @@ import { CommonModule } from '@angular/common';
     }
     .yc-out--alert {
       background: #FFF3E0;
+      /* Fundo claro nos dois temas: o texto também não muda com o tema. */
+      --md-sys-color-on-surface: #1c1b1f;
+      --md-sys-color-on-surface-variant: #49454f;
     }
     .yc-out-label {
       font-size: 11px;

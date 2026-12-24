@@ -229,6 +229,7 @@ import {
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [`
+    textarea::placeholder { color: var(--md-sys-color-on-surface-variant, #49454f); opacity: 1; }
     .as-container {
       background: var(--md-sys-color-surface);
       border-radius: 16px;

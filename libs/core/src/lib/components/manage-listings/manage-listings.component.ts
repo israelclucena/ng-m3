@@ -422,8 +422,10 @@ export type ListingBulkAction = 'pause' | 'activate' | 'delete';
 
     .listing-row:hover { background: var(--md-sys-color-surface-container-lowest, #fffbfe); }
 
-    .listing-row.row-paused { opacity: 0.65; }
-    .listing-row.row-rented { background: #f3faf3; }
+    .listing-row.row-paused .prop-thumb { opacity: 0.65; }
+    .listing-row.row-paused .prop-title,
+    .listing-row.row-paused .price-val { color: var(--md-sys-color-on-surface-variant, #49454f); }
+    .listing-row.row-rented { background: color-mix(in srgb, #4caf50 12%, transparent); }
 
     .ml-table td { padding: 14px 16px; vertical-align: middle; }
 

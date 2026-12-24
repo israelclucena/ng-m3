@@ -233,13 +233,13 @@ describe('AuthRegisterComponent', () => {
 
   it('maps strength levels to colours (weak=red, mid=orange, strong=green)', () => {
     component.form.fields['password'].setValue('a');
-    expect(component.strengthColor()).toBe('#b3261e');
+    expect(component.strengthColor()).toContain('#b3261e');
     component.form.fields['password'].setValue('Abcdefgh');
-    expect(component.strengthColor()).toBe('#e65100');
+    expect(component.strengthColor()).toContain('#e65100');
     component.form.fields['password'].setValue('Abcdefg1');
-    expect(component.strengthColor()).toBe('#2e7d32');
+    expect(component.strengthColor()).toContain('#2e7d32');
     component.form.fields['password'].setValue('Abcdefg1!');
-    expect(component.strengthColor()).toBe('#1b5e20');
+    expect(component.strengthColor()).toContain('#1f7a1f');
   });
 
   it('shows the confirm-password error when confirm is empty and touched', () => {

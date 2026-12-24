@@ -227,6 +227,7 @@ export type FilterValues = Record<string, string | string[] | FilterDateRange>;
     </div>
   `,
   styles: [`
+    iu-filter-bar input::placeholder { color: var(--md-sys-color-on-surface-variant, #49454f); opacity: 1; }
     /* ── FilterBar ── */
     .iu-filter-bar {
       display: flex;

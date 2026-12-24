@@ -199,6 +199,7 @@ export interface AuthLoginModel {
     </div>
   `,
   styles: [`
+    iu-auth-login-signal-form input::placeholder { color: var(--md-sys-color-on-surface-variant, #49454f); opacity: 1; }
     .iu-alsf {
       display: flex;
       flex-direction: column;

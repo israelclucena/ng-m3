@@ -31,6 +31,32 @@ repositório.
   `ariaLabel`, o leitor de tela não anunciava nome nenhum.
 - **slider:** sair do controle marca o campo como tocado, como nos outros; antes
   só mudar o valor marcava.
+- **contraste:** o texto dos componentes passa de 4,5:1 com os tokens base do
+  Material 3, no claro e no escuro, em todas as histórias do Storybook. O que
+  muda na tela:
+  - texto secundário (contador, data, dica, passo do checkout, dia da semana)
+    usa `on-surface-variant` no lugar de `outline`, que é tom de borda;
+  - item concluído, cancelado, pausado ou indisponível deixa de ficar
+    transparente por inteiro: o texto usa `on-surface-variant` e só a imagem ou
+    o ícone fica esmaecido;
+  - selo de estado (contas, visitas, carteira, renovação, atrasos) usa um par
+    fixo de fundo claro e texto escuro da mesma cor, no lugar da cor sobre ela
+    mesma a 13%;
+  - o laranja de aviso sobre fundo claro vai de `#E65100` para `#C54600`, e o
+    verde dos botões, de `#388E3C` para `#358639`;
+  - o texto de exemplo dos campos nativos usa `on-surface-variant`; antes ficava
+    no cinza do navegador, que não muda com o tema;
+  - o select desabilitado deixa de aplicar os 38% de opacidade duas vezes.
+- **theme/expressive:** ajuste de tom nas paletas em que branco sobre a cor não
+  chegava a 4,5:1: `sunset` primary `#E65100` → `#C54600`, `forest` secondary
+  `#558B2F` → `#50832C`, `citrus` primary `#F4511E` → `#DB3C0B` e tertiary
+  `#43A047` → `#38863C`, `bloom` tertiary `#0288D1` → `#027CBF`.
+- **notification-preferences/auth-register:** `urgencyColor()` e
+  `strengthColor()` devolvem expressões CSS ligadas ao tema (`var()`,
+  `color-mix()`), não mais só hex.
+- **input/select/checkbox/switch/slider/radio:** desabilitado, o componente
+  expõe `aria-disabled` no host, que cobre também o rótulo.
+- **lease-agreement:** o texto dos termos, que rola, recebe foco pelo teclado.
 - **input/select:** erro de validação sem mensagem também pinta o campo e o
   marca como inválido.
 - **checkbox/switch/radio/slider/tabs/select:** `(change)` (e `(input)` no

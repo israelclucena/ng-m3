@@ -164,12 +164,12 @@ describe('NotificationPreferencesService', () => {
     expect(email.enabled).toBe(8);
   });
 
-  it('urgencyColor returns hex codes for all 4 urgency levels', () => {
+  it('urgencyColor segue os tokens do tema nos 4 níveis', () => {
     const svc = createService();
-    expect(svc.urgencyColor('critical')).toBe('#D32F2F');
-    expect(svc.urgencyColor('high')).toBe('#E65100');
-    expect(svc.urgencyColor('normal')).toBe('#1976D2');
-    expect(svc.urgencyColor('low')).toBe('#757575');
+    expect(svc.urgencyColor('critical')).toContain('var(--md-sys-color-error,');
+    expect(svc.urgencyColor('high')).toMatch(/^color-mix\(in srgb, #E65100 .*--md-sys-color-on-surface,/);
+    expect(svc.urgencyColor('normal')).toMatch(/^color-mix\(in srgb, #1976D2 .*--md-sys-color-on-surface,/);
+    expect(svc.urgencyColor('low')).toContain('var(--md-sys-color-on-surface-variant,');
   });
 
   it('channelLabel returns human-friendly name for each channel', () => {

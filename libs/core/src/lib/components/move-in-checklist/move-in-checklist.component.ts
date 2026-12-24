@@ -231,10 +231,8 @@ const CATEGORY_ORDER: ReadonlyArray<CategoryMeta> = [
     .mc-item:hover {
       background: var(--md-sys-color-surface-container-high, #ece6f0);
     }
-    .mc-item.done {
-      opacity: 0.6;
-    }
     .mc-item.done .mc-task-label {
+      color: var(--md-sys-color-on-surface-variant, #49454f);
       text-decoration: line-through;
     }
 
@@ -291,6 +289,10 @@ const CATEGORY_ORDER: ReadonlyArray<CategoryMeta> = [
       border-radius: 8px;
       align-self: center;
       flex-shrink: 0;
+    }
+    .mc-item.done .mc-task-when {
+      color: var(--md-sys-color-on-surface-variant, #49454f);
+      background: var(--md-sys-color-surface-container-highest, #e6e0e9);
     }
   `],
 })

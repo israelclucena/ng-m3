@@ -2,6 +2,7 @@
   --dt-border: var(--md-sys-color-outline-variant, #c4c7c5);
   --dt-surface: var(--md-sys-color-surface, #fafafa);
   --dt-on-surface: var(--md-sys-color-on-surface, #1c1b1f);
+  --dt-on-surface-variant: var(--md-sys-color-on-surface-variant, #49454f);
   --dt-primary: var(--md-sys-color-primary, #1565c0);
   --dt-hover: var(--md-sys-color-surface-container-highest, #e6e0e9);
   --dt-header-bg: var(--md-sys-color-surface-container, #f3edf7);
@@ -43,8 +44,8 @@
     color: var(--dt-on-surface);
 
     &::placeholder {
-      color: var(--dt-on-surface);
-      opacity: 0.5;
+      color: var(--dt-on-surface-variant);
+      opacity: 1;
     }
   }
 
@@ -81,8 +82,7 @@
     font-size: 12px;
     font-weight: 500;
     letter-spacing: 0.1px;
-    color: var(--dt-on-surface);
-    opacity: 0.7;
+    color: var(--dt-on-surface-variant);
     text-transform: uppercase;
     background: var(--dt-header-bg);
     border-bottom: 1px solid var(--dt-border);
@@ -93,13 +93,12 @@
       cursor: pointer;
 
       &:hover {
-        opacity: 1;
+        color: var(--dt-on-surface);
         background: var(--dt-hover);
       }
     }
 
     &--sorted {
-      opacity: 1;
       color: var(--dt-primary);
     }
   }
@@ -139,7 +138,7 @@
     padding: 48px 16px;
     text-align: center;
     font-size: 14px;
-    opacity: 0.5;
+    color: var(--dt-on-surface-variant);
   }
 
   &__pagination {
@@ -152,7 +151,7 @@
   }
 
   &__pagination-info {
-    opacity: 0.7;
+    color: var(--dt-on-surface-variant);
   }
 
   &__pagination-controls {

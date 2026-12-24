@@ -277,9 +277,9 @@ import { AppNotification, NotificationCategory } from '../notification-bell/noti
     .nc-empty {
       display: flex; flex-direction: column; align-items: center; gap: 10px;
       padding: 48px 16px; text-align: center;
-      color: var(--md-sys-color-on-surface-variant); opacity: 0.6;
+      color: var(--md-sys-color-on-surface-variant);
     }
-    .nc-empty-icon { font-size: 40px; }
+    .nc-empty-icon { font-size: 40px; opacity: 0.6; }
     .nc-empty p { margin: 0; font-size: 14px; }
     /* Items */
     .nc-item {
@@ -312,7 +312,7 @@ import { AppNotification, NotificationCategory } from '../notification-bell/noti
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .nc-item-time { font-size: 11px; color: var(--md-sys-color-on-surface-variant); margin-top: 4px; opacity: 0.7; }
+    .nc-item-time { font-size: 11px; color: var(--md-sys-color-on-surface-variant); margin-top: 4px; }
     .nc-item-meta { display: flex; flex-direction: column; align-items: center; gap: 6px; flex-shrink: 0; padding-top: 2px; }
     .nc-unread-dot {
       width: 8px; height: 8px; border-radius: 50%;

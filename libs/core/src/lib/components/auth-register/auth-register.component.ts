@@ -266,6 +266,7 @@ import {
     </div>
   `,
   styles: [`
+    iu-auth-register input::placeholder { color: var(--md-sys-color-on-surface-variant, #49454f); opacity: 1; }
     .iu-ar {
       display: flex;
       flex-direction: column;
@@ -594,10 +595,12 @@ export class AuthRegisterComponent {
   /** Colour associated with current strength level. */
   readonly strengthColor = computed(() => {
     const s = this.passwordStrength();
-    if (s <= 1) return '#b3261e';
-    if (s === 2) return '#e65100';
-    if (s === 3) return '#2e7d32';
-    return '#1b5e20';
+    // Também é a cor do rótulo: a mistura com on-surface passa de 4,5:1 nos dois temas.
+    const onSurface = 'var(--md-sys-color-on-surface, #1d1b20)';
+    if (s <= 1) return 'var(--md-sys-color-error, #b3261e)';
+    if (s === 2) return `color-mix(in srgb, #e65100 75%, ${onSurface})`;
+    if (s === 3) return `color-mix(in srgb, #2e7d32 68%, ${onSurface})`;
+    return `color-mix(in srgb, #1f7a1f 65%, ${onSurface})`;
   });
 
   /** True when all validations pass and terms are accepted. */

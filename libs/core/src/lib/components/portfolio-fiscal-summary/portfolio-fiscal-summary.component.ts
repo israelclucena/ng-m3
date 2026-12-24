@@ -292,15 +292,17 @@ const MAINTENANCE_RATE = 0.005;
       color: var(--md-sys-color-on-primary, #fff);
     }
     .pfs-scenario-badge.muted {
-      background: var(--md-sys-color-outline, #79747e);
+      background: var(--md-sys-color-on-surface-variant, #49454f);
+      color: var(--md-sys-color-surface, #fef7ff);
     }
     .pfs-scenario-line {
       display: flex; justify-content: space-between; align-items: baseline;
       font-size: .875rem;
     }
     .pfs-scenario-line.delta { font-size: .8125rem; }
-    .pfs-delta-positive { color: #1f7a1f; }
-    .pfs-delta-negative { color: #b3261e; }
+    .pfs-delta-positive { color: #1d721d; }
+    :host-context(.dark-theme) .pfs-delta-positive { color: #a5d6a7; }
+    .pfs-delta-negative { color: var(--md-sys-color-error, #b3261e); }
 
     .pfs-recommendation {
       margin: .75rem 0 0; padding: .75rem 1rem;

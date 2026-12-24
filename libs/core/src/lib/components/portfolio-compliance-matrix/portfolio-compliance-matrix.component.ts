@@ -280,7 +280,7 @@ const WARNING_WINDOW_DAYS = 60;
     .pcm-state[data-state='warning'] { background: #fff4ce; color: #614500; }
     .pcm-state[data-state='expired'] { background: #fde7e9; color: #842029; }
     .pcm-state-sub {
-      font-size: .6875rem; opacity: .75; font-weight: 400;
+      font-size: .6875rem; font-weight: 400;
     }
 
     .pcm-section-title {

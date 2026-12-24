@@ -256,7 +256,9 @@ const MAINTENANCE_RATE = 0.005;
       color: var(--md-sys-color-on-primary-container, #21005d);
     }
     .ptl-kpi-muted {
-      opacity: .6;
+      background: transparent;
+      box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant, #cac4d0);
+      color: var(--md-sys-color-on-surface-variant, #49454f);
     }
     .ptl-kpi-label {
       font-size: .75rem; text-transform: uppercase; letter-spacing: .05em;

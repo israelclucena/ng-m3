@@ -221,6 +221,7 @@ export interface SignalFormsRoster {
   `,
   styles: [
     `
+    input::placeholder { color: var(--md-sys-color-on-surface-variant, #49454f); opacity: 1; }
       .sfr {
         display: flex;
         flex-direction: column;

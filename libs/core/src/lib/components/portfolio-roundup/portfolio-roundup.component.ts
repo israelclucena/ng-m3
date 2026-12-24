@@ -266,8 +266,8 @@ interface YieldEntry {
       flex-shrink: 0; font-weight: 500;
       color: var(--md-sys-color-on-surface-variant, #49454f);
     }
-    .pru-line-pct.positive { color: #1f7a1f; }
-    .pru-line-pct.negative { color: #b3261e; }
+    .pru-line-pct.positive { color: color-mix(in srgb, #1f7a1f 65%, var(--md-sys-color-on-surface, #1c1b1f)); }
+    .pru-line-pct.negative { color: var(--md-sys-color-error, #b3261e); }
 
     .pru-card-foot {
       margin-top: auto;

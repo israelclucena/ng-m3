@@ -170,6 +170,7 @@ import {
     </div>
   `,
   styles: [`
+    iu-auth-login input::placeholder { color: var(--md-sys-color-on-surface-variant, #49454f); opacity: 1; }
     .iu-al {
       display: flex;
       flex-direction: column;

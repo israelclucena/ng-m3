@@ -128,7 +128,7 @@ import {
         <!-- Terms text -->
         <div class="lav-section">
           <h3 class="lav-section-title">Termos e Condições</h3>
-          <div class="lav-terms-text">{{ lease()!.terms }}</div>
+          <div class="lav-terms-text" tabindex="0" role="region" aria-label="Termos do contrato">{{ lease()!.terms }}</div>
         </div>
 
         <!-- Documents -->

@@ -382,7 +382,7 @@ const SEVERITY_BADGE_CLASS: Record<ConditionDeltaSeverity, string> = {
     }
     .sev-wear {
       background: var(--md-sys-color-warning-container, #FFF8E1);
-      color: var(--md-sys-color-on-warning-container, #B26A00);
+      color: var(--md-sys-color-on-warning-container, #A26000);
     }
     .sev-damage {
       background: var(--md-sys-color-error-container, #FFE6E0);

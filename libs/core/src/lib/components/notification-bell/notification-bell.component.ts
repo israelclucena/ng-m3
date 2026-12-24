@@ -341,7 +341,7 @@ const CATEGORY_CLASS: Record<string, string> = {
     }
     .iu-notif-item__time {
       font-size: 11px;
-      color: var(--md-sys-color-outline);
+      color: var(--md-sys-color-on-surface-variant);
       margin-top: 2px;
     }
 

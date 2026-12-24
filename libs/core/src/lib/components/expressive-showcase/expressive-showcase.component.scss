@@ -2,6 +2,7 @@
   --iu-exp-primary: #5e35b1;
   --iu-exp-secondary: #00897b;
   --iu-exp-tertiary: #d81b60;
+  --iu-exp-text: var(--iu-exp-primary-text, var(--iu-exp-primary));
 
   display: flex;
   flex-direction: column;
@@ -49,7 +50,7 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    opacity: 0.6;
+    color: var(--md-sys-color-on-surface-variant, #49454f);
   }
 
   &__shapes {
@@ -170,18 +171,18 @@
     }
 
     &--tonal {
-      color: var(--iu-exp-primary);
+      color: var(--iu-exp-text);
       background: color-mix(in srgb, var(--iu-exp-primary) 16%, transparent);
     }
 
     &--outlined {
-      color: var(--iu-exp-primary);
+      color: var(--iu-exp-text);
       background: transparent;
       box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--iu-exp-primary) 55%, transparent);
     }
 
     &--text {
-      color: var(--iu-exp-primary);
+      color: var(--iu-exp-text);
       background: transparent;
       padding-inline: 12px;
     }
@@ -196,7 +197,7 @@
     border-radius: 18px;
     color: #fff;
     cursor: pointer;
-    background: linear-gradient(135deg, var(--iu-exp-secondary), var(--iu-exp-primary));
+    background: linear-gradient(135deg, var(--iu-exp-secondary), var(--iu-exp-primary) 45%);
     box-shadow: 0 6px 16px color-mix(in srgb, var(--iu-exp-secondary) 32%, transparent);
     will-change: border-radius, transform;
 
@@ -244,7 +245,7 @@
     margin: 0;
     font-size: 1rem;
     font-weight: 600;
-    color: var(--iu-exp-primary);
+    color: var(--iu-exp-text);
   }
 
   &__card-body {
@@ -387,4 +388,10 @@
       transform: none;
     }
   }
+}
+
+// No escuro o primary vibrante some na superfície: o texto sobe para um tom claro
+// da mesma cor.
+.dark-theme .iu-expressive {
+  --iu-exp-text: color-mix(in srgb, var(--iu-exp-primary) 54%, var(--md-sys-color-on-surface, #e6e0e9));
 }

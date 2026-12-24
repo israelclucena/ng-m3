@@ -204,12 +204,10 @@ interface VitalTile {
 
     .iu-wv-tile__desc {
       font-size: 0.6875rem;
-      opacity: 0.8;
     }
 
     .iu-wv-tile__threshold {
       font-size: 0.625rem;
-      opacity: 0.6;
       margin-top: 2px;
     }
 

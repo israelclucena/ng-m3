@@ -182,6 +182,8 @@ import { createSignalForm, required, minLength, maxLength } from '../../utils/si
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [`
+    input::placeholder,
+    textarea::placeholder { color: var(--md-sys-color-on-surface-variant, #49454f); opacity: 1; }
     .mrf-container {
       background: var(--md-sys-color-surface-container-low, #f3eff4);
       border-radius: 16px;
@@ -266,7 +268,7 @@ import { createSignalForm, required, minLength, maxLength } from '../../utils/si
     }
     .mrf-char-count {
       font-size: 11px;
-      color: var(--md-sys-color-outline, #79747e);
+      color: var(--md-sys-color-on-surface-variant, #49454f);
     }
     .mrf-actions {
       display: flex;

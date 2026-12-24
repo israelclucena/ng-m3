@@ -152,7 +152,11 @@ import { AnnualPropertyTaxBurdenService } from '../../services/annual-property-t
       background: var(--md-sys-color-primary-container, #eaddff);
       color: var(--md-sys-color-on-primary-container, #21005d);
     }
-    .aptb-kpi-muted { opacity: .55; }
+    .aptb-kpi-muted {
+      background: transparent;
+      box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant, #cac4d0);
+      color: var(--md-sys-color-on-surface-variant, #49454f);
+    }
     .aptb-kpi-label {
       font-size: .75rem; text-transform: uppercase; letter-spacing: .05em;
       color: var(--md-sys-color-on-surface-variant, #49454f);

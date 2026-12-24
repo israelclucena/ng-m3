@@ -37,6 +37,7 @@ export type AvatarShape = 'circle' | 'rounded' | 'square';
       class="iu-avatar"
       [class]="avatarClasses()"
       [style.background-color]="!src() ? colorFromName() : null"
+      [style.color]="!src() ? '#fff' : null"
       [title]="name()"
       [attr.aria-label]="name() || 'Avatar'"
       role="img"
@@ -158,8 +159,8 @@ export class AvatarComponent {
   /** Deterministic color from name (M3-palette-inspired) */
   readonly colorFromName = computed(() => {
     const palette = [
-      '#6750a4', '#7965af', '#8b7ebb', '#958da5',
-      '#006874', '#4a9c9c', '#006e1c', '#386a20',
+      '#6750a4', '#7965af', '#7b6cb1', '#7c7290',
+      '#006874', '#3d8181', '#006e1c', '#386a20',
       '#9c4146', '#c0282d', '#8c4a2f', '#984061',
     ];
     if (!this.name()) return palette[0];
