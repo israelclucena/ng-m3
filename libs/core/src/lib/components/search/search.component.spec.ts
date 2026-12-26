@@ -190,16 +190,18 @@ describe('SearchComponent', () => {
     expect(component.showResults()).toBe(false);
   });
 
-  it('renders "No results found" when query >= minChars and results empty', () => {
+  it('só diz "No results found" depois de procurar', () => {
+    const field = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+    const vazio = () => fixture.nativeElement.querySelector('.iu-search__no-results')?.textContent?.trim();
     component.focused.set(true);
-    component.query.set('xyz');
-    fixture.componentRef.setInput('results', []);
-    fixture.componentRef.setInput('loading', false);
+    field.value = 'xyz';
+    field.dispatchEvent(new Event('input'));
     fixture.detectChanges();
+    expect(vazio()).toBeUndefined();
 
-    const empty = fixture.nativeElement.querySelector('.iu-search__no-results') as HTMLElement;
-    expect(empty).toBeTruthy();
-    expect(empty.textContent?.trim()).toBe('No results found');
+    jest.advanceTimersByTime(300);
+    fixture.detectChanges();
+    expect(vazio()).toBe('No results found');
   });
 
   it('renders result rows with active class on activeIndex match', () => {

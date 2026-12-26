@@ -128,11 +128,14 @@ export class SearchComponent {
   focused = signal(false);
   activeIndex = signal(-1);
 
+  /** Last query sent through `search`: before that, nothing was looked up yet. */
+  private readonly searched = signal('');
+
   private debounceTimer: ReturnType<typeof setTimeout> | null = null;
   private inputRef = viewChild<ElementRef<HTMLInputElement>>('searchInput');
 
   showResults = computed(() =>
-    this.focused() && this.query().length >= this.minChars() && (this.results().length > 0 || !this.loading())
+    this.focused() && this.query().length >= this.minChars() && (this.results().length > 0 || (!this.loading() && this.searched() === this.query()))
   );
 
   onInput(event: Event): void {
@@ -144,6 +147,7 @@ export class SearchComponent {
 
     if (value.length >= this.minChars()) {
       this.debounceTimer = setTimeout(() => {
+        this.searched.set(value);
         this.search.emit(value);
       }, this.debounceMs());
     }
