@@ -213,7 +213,7 @@ export interface PaginatorPageEvent {
             aria-label="Itens por página"
           >
             @for (size of pageSizeOptions(); track size) {
-              <option [value]="size">{{ size }}</option>
+              <option [value]="size" [selected]="size === pageSize()">{{ size }}</option>
             }
           </select>
         </div>

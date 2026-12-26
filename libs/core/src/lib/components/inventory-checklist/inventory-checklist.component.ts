@@ -127,7 +127,7 @@ const SEVERITY_BADGE_CLASS: Record<ConditionDeltaSeverity, string> = {
                       >
                         <option value="" disabled>—</option>
                         @for (opt of conditionOptions; track opt.value) {
-                          <option [value]="opt.value">{{ opt.label }}</option>
+                          <option [value]="opt.value" [selected]="opt.value === item.conditionAtMoveOut">{{ opt.label }}</option>
                         }
                       </select>
                     </label>

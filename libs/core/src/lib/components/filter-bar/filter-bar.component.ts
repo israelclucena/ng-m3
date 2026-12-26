@@ -147,7 +147,7 @@ export type FilterValues = Record<string, string | string[] | FilterDateRange>;
               >
                 <option value="">{{ filter.placeholder ?? 'All' }}</option>
                 @for (opt of asSelect(filter).options; track opt.value) {
-                  <option [value]="opt.value">{{ opt.label }}</option>
+                  <option [value]="opt.value" [selected]="opt.value === getTextValue(filter.key)">{{ opt.label }}</option>
                 }
               </select>
             }

@@ -95,7 +95,7 @@ const CATEGORIES: ReadonlyArray<CategoryMeta> = [
             (change)="setCategory($event)"
           >
             @for (c of categories; track c.id) {
-              <option [value]="c.id">{{ c.icon }} {{ c.label }}</option>
+              <option [value]="c.id" [selected]="c.id === draftCategory()">{{ c.icon }} {{ c.label }}</option>
             }
           </select>
           <button type="button" class="dre-add-btn" (click)="addItem()" [disabled]="!canAdd()">

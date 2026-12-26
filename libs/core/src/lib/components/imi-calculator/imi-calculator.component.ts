@@ -52,7 +52,7 @@ const CONCELHO_OPTIONS = [
             <span class="imi-label">Concelho</span>
             <select class="imi-input" [value]="svc.concelho()" (change)="setConcelho($event)">
               @for (c of concelhos; track c) {
-                <option [value]="c">{{ c }}</option>
+                <option [value]="c" [selected]="c === svc.concelho()">{{ c }}</option>
               }
             </select>
             <span class="imi-helper">Taxa actual: {{ taxaPctTxt() }}</span>

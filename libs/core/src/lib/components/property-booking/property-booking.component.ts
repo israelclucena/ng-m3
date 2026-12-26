@@ -252,7 +252,7 @@ const TIME_SLOTS = [
                   >
                     <option value="">-- Escolher período --</option>
                     @for (slot of timeSlots; track slot.value) {
-                      <option [value]="slot.value">{{ slot.label }}</option>
+                      <option [value]="slot.value" [selected]="slot.value === form.fields.visitTimeSlot.value()">{{ slot.label }}</option>
                     }
                   </select>
                 </div>

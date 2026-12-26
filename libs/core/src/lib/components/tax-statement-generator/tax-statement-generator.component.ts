@@ -172,7 +172,7 @@ const CATEGORIES: ReadonlyArray<CategoryMeta> = [
             (change)="setExpCategory($event)"
           >
             @for (c of categories; track c.id) {
-              <option [value]="c.id">{{ c.icon }} {{ c.label }}</option>
+              <option [value]="c.id" [selected]="c.id === expCategory()">{{ c.icon }} {{ c.label }}</option>
             }
           </select>
           <input

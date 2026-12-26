@@ -139,4 +139,12 @@ describe('PaginatorComponent', () => {
     const sizeSelect = fixture.nativeElement.querySelector('.iu-paginator__size-select');
     expect(sizeSelect).toBeNull();
   });
+
+  it('a lista mostra o tamanho de página que está valendo', () => {
+    const f = TestBed.createComponent(PaginatorComponent);
+    f.componentRef.setInput('length', 100);
+    f.componentRef.setInput('pageSize', 12);
+    f.detectChanges();
+    expect(f.nativeElement.querySelector('.iu-paginator__size-select select').value).toBe('12');
+  });
 });

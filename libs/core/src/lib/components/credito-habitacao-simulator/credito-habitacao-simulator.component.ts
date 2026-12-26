@@ -62,7 +62,7 @@ const INDEXANTE_OPTIONS: readonly { value: MortgageIndexante; label: string }[] 
             <span class="ch-label">Indexante</span>
             <select class="ch-input" [value]="svc.indexante()" (change)="setIndexante($event)">
               @for (o of indexantes; track o.value) {
-                <option [value]="o.value">{{ o.label }}</option>
+                <option [value]="o.value" [selected]="o.value === svc.indexante()">{{ o.label }}</option>
               }
             </select>
             <span class="ch-helper">{{ indexanteHelper() }}</span>

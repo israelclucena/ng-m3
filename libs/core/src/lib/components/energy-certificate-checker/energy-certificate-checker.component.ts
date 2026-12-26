@@ -61,7 +61,7 @@ const CLASS_BADGE_COLORS: Readonly<Record<EnergyClass, { bg: string; fg: string 
             <span class="ec-label">Classe energética</span>
             <select class="ec-input" [value]="svc.classe()" (change)="setClasse($event)">
               @for (c of classes; track c) {
-                <option [value]="c">{{ c }}</option>
+                <option [value]="c" [selected]="c === svc.classe()">{{ c }}</option>
               }
             </select>
           </label>
@@ -76,7 +76,7 @@ const CLASS_BADGE_COLORS: Readonly<Record<EnergyClass, { bg: string; fg: string 
             <span class="ec-label">Tipo de imóvel</span>
             <select class="ec-input" [value]="svc.tipoImovel()" (change)="setTipo($event)">
               @for (t of tipos; track t.value) {
-                <option [value]="t.value">{{ t.label }}</option>
+                <option [value]="t.value" [selected]="t.value === svc.tipoImovel()">{{ t.label }}</option>
               }
             </select>
             <span class="ec-helper">Validade default: habitação 10 anos · comércio/serviços 6 anos</span>
