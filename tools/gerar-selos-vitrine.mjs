@@ -2,8 +2,9 @@
 // Gera apps/demo/src/app/showcase/showcase-selos.generated.ts a partir de
 // dados reais do repo — nenhum selo é escrito à mão no componente.
 //
-// Para cada item da vitrine (SHOWCASE_ITEMS, id === nome do diretório em
-// libs/core/src/lib/components/<id>):
+// Para cada item da vitrine (SHOWCASE_ITEMS, id === nome do diretório do
+// componente: libs/core/<id>/src/lib/<id> quando ele é um entry point próprio,
+// senão libs/core/src/lib/components/<id>):
 //   - temTeste:   existe *.spec.ts no diretório do componente
 //   - temExemplo: existe *.stories.ts no diretório do componente (demo real
 //                 usado no Storybook, não o snippet de código da própria
@@ -30,12 +31,15 @@
 // mesmo em erro (--skip-axe pula essa parte inteira, útil pra iterar rápido
 // na parte de fs — mas aí não há garantia nenhuma, só escreve passaAxe=null).
 import { execSync, spawn } from 'node:child_process';
-import { readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const COMPONENTS_DIR = join(ROOT, 'libs/core/src/lib/components');
+const diretoriosPossiveis = (id) => [
+  join(ROOT, 'libs/core', id, 'src/lib', id),
+  join(ROOT, 'libs/core/src/lib/components', id),
+];
 const OUT_FILE = join(
   ROOT,
   'apps/demo/src/app/showcase/showcase-selos.generated.ts',
@@ -65,21 +69,15 @@ const SHOWCASE_IDS = [
   'dialog',
 ];
 
-function temArquivoComSufixo(dir, sufixo) {
-  let entradas;
-  try {
-    entradas = readdirSync(dir);
-  } catch {
-    return false;
-  }
-  return entradas.some((f) => f.endsWith(sufixo));
-}
-
 function computarFsSelos(id) {
-  const dir = join(COMPONENTS_DIR, id);
+  // Diretório sumido é erro, não selo falso: sem isto, mover um componente
+  // de pasta o marcaria como "sem teste" em silêncio.
+  const dir = diretoriosPossiveis(id).find((d) => existsSync(d));
+  if (!dir) throw new Error(`componente "${id}" não encontrado em libs/core`);
+  const arquivos = readdirSync(dir);
   return {
-    temTeste: temArquivoComSufixo(dir, '.spec.ts'),
-    temExemplo: temArquivoComSufixo(dir, '.stories.ts'),
+    temTeste: arquivos.some((f) => f.endsWith('.spec.ts')),
+    temExemplo: arquivos.some((f) => f.endsWith('.stories.ts')),
   };
 }
 
