@@ -23,8 +23,9 @@ export type SelectVariant = 'outlined' | 'filled';
 /** O que se usa de `md-*-select` aqui. */
 type MdSelect = HTMLElement & {
   value: string;
-  readonly options?: readonly { value: string }[];
-  readonly selectedOptions?: readonly { selected: boolean }[];
+  readonly options?: readonly { value: string; updateComplete?: Promise<unknown> }[];
+  readonly selectedOptions?: readonly { value: string; selected: boolean }[];
+  select?(value: string): void;
 };
 
 /**
@@ -112,16 +113,34 @@ export class SelectComponent {
     // `md-*-select` já descreve o combobox com a mensagem, mas não o marca como inválido.
     linkErrorToControl({ host: this.field, control: '[role="combobox"]', invalid: this.hasError });
 
-    // `md-*-select` ignora um valor sem opção correspondente, e o vazio de um
-    // reset é um deles: a opção antiga ficava na tela e escolhê-la de novo não
-    // emitia nada. Depois do binding de `[value]`, desmarca o que sobrou.
+    // `md-*-select` só procura a opção no instante em que o valor muda. Depois do
+    // binding de `[value]`, e a cada vez que as opções mudam, acerta a tela.
     afterRenderEffect(() => {
-      const value = this.value() ?? '';
-      const select = this.field()?.nativeElement as MdSelect | undefined;
-      if (!select?.value || select.value === value) return;
-      if (select.options?.some((option) => option.value === value)) return;
-      for (const option of select.selectedOptions ?? []) option.selected = false;
+      this.value();
+      this.syncSelection();
     });
+    afterRenderEffect((onCleanup) => {
+      const select = this.field()?.nativeElement;
+      if (!select) return;
+      const observer = new MutationObserver(() => void this.syncSelection());
+      observer.observe(select, { childList: true, subtree: true });
+      onCleanup(() => observer.disconnect());
+    });
+  }
+
+  /** Marca a opção de `value`; sem nenhuma com esse valor, desmarca a que estiver. */
+  private async syncSelection(): Promise<void> {
+    const select = this.field()?.nativeElement as MdSelect | undefined;
+    if (!select?.options) return;
+    // O texto da opção só existe depois que ela se desenha.
+    await Promise.all(select.options.map((option) => option.updateComplete));
+
+    const value = this.value() ?? '';
+    if (select.options.some((option) => option.value === value)) {
+      if (!select.selectedOptions?.some((option) => option.value === value)) select.select?.(value);
+    } else {
+      for (const option of select.selectedOptions ?? []) option.selected = false;
+    }
   }
 
   onChange(e: Event): void {
