@@ -12,6 +12,11 @@ repositório.
   build de quem usa quebrava, porque o pacote depende de API que só existe no
   22. O `rxjs` 7 passa a constar como peer.
 
+### ⚠️ Removido
+
+- **core:** `Core` (`<lib-core>`) sai da API pública. Era o componente de exemplo
+  do gerador de projeto: só mostrava "Core works!".
+
 ### ⚠️ Obsoletos (continuam funcionando)
 
 - **input:** `errorMessage` → `errorText` e `hint` → `supportingText`, os nomes
@@ -38,6 +43,15 @@ também os exporta.
   claros; o botão principal (`iu-button`) guarda a cor exata da marca. Quem troca
   `--md-sys-color-primary` só num trecho da página precisa também pôr
   `--iu-brand-primary` e `--iu-on-brand-primary` como `initial` ali.
+- **input:** o botão que mostra a senha passa a se chamar "Show password" e "Hide
+  password", em inglês como os outros textos padrão. Para trocar, use
+  `showPasswordLabel` e `hidePasswordLabel`.
+- **dialog:** `type="alert"` não fecha mais com Esc nem com clique fora, como a
+  documentação já dizia. Se o seu não tem botão, inclua um em `slot="actions"`.
+- **date-picker:** ao abrir, o foco vai para o calendário; os dias são
+  `role="gridcell"` com `aria-selected`, e os bloqueados usam `aria-disabled` em
+  vez de `disabled`. Quem busca por `button` ou `aria-pressed` nos testes precisa
+  ajustar.
 - **input:** quem já enviava o formulário por `(entered)` passa a enviar duas
   vezes: tire essa ligação ou chame `preventDefault()` no evento.
 - **icon-button:** dentro de um formulário, não envia mais ao ser clicado; para
@@ -62,6 +76,18 @@ que também os exporta.
 
 ### 🐛 Fixes
 
+- **select:** limpar o formulário limpa também a tela, com Signal Forms e com
+  Reactive Forms. Antes a opção antiga continuava visível e escolhê-la de novo
+  não emitia nada.
+- **select:** `variant="filled"` mostra as opções; a lista abria vazia.
+- **dialog:** o `icon` aparece.
+- **date-picker:** o teclado funciona como a documentação dizia: setas, Home/End,
+  PageUp/PageDown (com Shift, o ano), Enter e Esc. O dia de `minDate` pode ser
+  escolhido mesmo quando a data traz hora.
+- **button, icon-button:** `ariaHasPopup` e `ariaExpanded`, para o botão que abre
+  menu ou diálogo dizer isso ao leitor de tela.
+- **formulários:** os botões internos dos componentes têm `type="button"` e não
+  enviam mais o formulário em volta.
 - **switch:** o valor trocado pelo código (um reset do formulário, por exemplo)
   chega ao leitor de tela mesmo depois de a pessoa ter usado a chave. Antes ele
   continuava anunciando o valor antigo e o clique seguinte não fazia nada.

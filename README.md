@@ -146,8 +146,10 @@ servida; exemplo = existe story. A lista completa está no
 - **O npm está atrás do repositório.** A versão publicada é a `0.1.1`; a `0.2.0`
   ainda não saiu. Só existem aqui, por enquanto: o contrato de
   formulário dos seis controles da decisão 2, `iu-radio-group` e os pontos de
-  entrada `ng-m3/button`, `ng-m3/chip` e `ng-m3/input`.
-- **Angular 22 é obrigatório:** o npm recusa a instalação em outras versões.
+  entrada `ng-m3/button`, `ng-m3/chip`, `ng-m3/input`, `ng-m3/data-table` e
+  `ng-m3/stepper`.
+- **Use com Angular 22.** A `0.1.1` ainda se deixa instalar do 17 em diante, mas
+  o build só passa no 22. A partir da `0.2.0` o npm recusa as outras versões.
 - **Formulários:** `errorText` e `supportingText` só existem em `iu-input` e
   `iu-select`; nos outros quatro a mensagem vem do campo ligado. `iu-slider` com
   `range` não aceita `[formField]`.
@@ -177,4 +179,4 @@ apps/dashboard/   app maior, usado para testar os componentes em conjunto
 examples/         app mínimo que instala o pacote pelo npm
 ```
 
-[Como contribuir](CONTRIBUTING.md) · Licença [MIT](libs/core/LICENSE) © Israel Lucena
+[Como contribuir](CONTRIBUTING.md) · Licença [MIT](LICENSE) © Israel Lucena
