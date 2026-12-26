@@ -21,7 +21,7 @@ const meta: Meta<PortfolioTaxLifecycleWidgetComponent> = {
           'configured in the mock. Optional projected events: a one-shot sale → ' +
           'mais-valias estimate (residente, 50% tributável, taxa autónoma 28%), and ' +
           'a one-shot purchase → IMT + IS estimate (HPP or outros, tabelas 2026). ' +
-          'Surfaces calculators numa única vista de carga fiscal.',
+          'Shows the calculators in a single tax view.',
       },
     },
   },

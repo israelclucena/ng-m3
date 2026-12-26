@@ -19,7 +19,7 @@ const meta: Meta<PortfolioFiscalSummaryComponent> = {
           'For each property: rendimento bruto, dedutíveis (IMI + manutenção + outras), ' +
           'rendimento líquido, IRS no regime actual. Compares portfolio-wide actual vs ' +
           '"todas autónoma 28%" vs "todas englobamento" (escalões 2026) — recommends the ' +
-          'cheaper portfolio-wide regime. Surfaces calculators numa única vista.',
+          'cheaper portfolio-wide regime. Shows the calculators in a single view.',
       },
     },
   },

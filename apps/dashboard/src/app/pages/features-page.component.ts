@@ -1595,7 +1595,7 @@ const SEARCH_DATA: SearchResult[] = [
           <p class="desc">
             <strong>&lt;iu-payment kind="receipt"&gt;</strong> + <strong>InvoiceService</strong> —
             Post-payment receipt with printable M3 layout, IVA breakdown, PDF download link,
-            and status badge (paid/pending). the former
+            and status badge (paid/pending). The former
             <code>PaymentReceiptComponent</code> wrapper is folded into the unified
             <code>&lt;iu-payment&gt;</code> as its <code>receipt</code> kind — one deep
             component, narrower barrel. InvoiceService generates INV-YYYY-NNNN references
