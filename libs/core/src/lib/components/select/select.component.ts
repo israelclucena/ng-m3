@@ -1,12 +1,14 @@
 import '@material/web/select/outlined-select.js';
 import '@material/web/select/filled-select.js';
 import '@material/web/select/select-option.js';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   CUSTOM_ELEMENTS_SCHEMA,
   ChangeDetectionStrategy,
   Component,
   ElementRef,
   ViewEncapsulation,
+  afterRenderEffect,
   computed,
   input,
   model,
@@ -17,6 +19,13 @@ import type { ValidationError } from '@angular/forms/signals';
 import { linkErrorToControl } from '../../utils/control-error';
 
 export type SelectVariant = 'outlined' | 'filled';
+
+/** O que se usa de `md-*-select` aqui. */
+type MdSelect = HTMLElement & {
+  value: string;
+  readonly options?: readonly { value: string }[];
+  readonly selectedOptions?: readonly { selected: boolean }[];
+};
 
 /**
  * IU Select — Angular wrapper over @material/web select.
@@ -36,6 +45,7 @@ export type SelectVariant = 'outlined' | 'filled';
 @Component({
   selector: 'iu-select',
   standalone: true,
+  imports: [NgTemplateOutlet],
   templateUrl: './select.component.html',
   styleUrl: './select.component.scss',
   encapsulation: ViewEncapsulation.None,
@@ -101,6 +111,17 @@ export class SelectComponent {
   constructor() {
     // `md-*-select` já descreve o combobox com a mensagem, mas não o marca como inválido.
     linkErrorToControl({ host: this.field, control: '[role="combobox"]', invalid: this.hasError });
+
+    // `md-*-select` ignora um valor sem opção correspondente, e o vazio de um
+    // reset é um deles: a opção antiga ficava na tela e escolhê-la de novo não
+    // emitia nada. Depois do binding de `[value]`, desmarca o que sobrou.
+    afterRenderEffect(() => {
+      const value = this.value() ?? '';
+      const select = this.field()?.nativeElement as MdSelect | undefined;
+      if (!select?.value || select.value === value) return;
+      if (select.options?.some((option) => option.value === value)) return;
+      for (const option of select.selectedOptions ?? []) option.selected = false;
+    });
   }
 
   onChange(e: Event): void {

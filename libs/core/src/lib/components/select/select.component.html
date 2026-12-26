@@ -1,3 +1,8 @@
+<!-- Um só <ng-content>: com um em cada variante, só a última receberia as opções. -->
+<ng-template #options>
+  <ng-content />
+</ng-template>
+
 @switch (variant()) {
 
   @case ('filled') {
@@ -16,7 +21,7 @@
       (input)="onInput($event)"
       (blur)="onBlur()"
     >
-      <ng-content />
+      <ng-container *ngTemplateOutlet="options" />
     </md-filled-select>
   }
 
@@ -36,7 +41,7 @@
       (input)="onInput($event)"
       (blur)="onBlur()"
     >
-      <ng-content />
+      <ng-container *ngTemplateOutlet="options" />
     </md-outlined-select>
   }
 

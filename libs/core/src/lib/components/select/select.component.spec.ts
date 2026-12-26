@@ -2,6 +2,7 @@ jest.mock('@material/web/select/outlined-select.js', () => ({}));
 jest.mock('@material/web/select/filled-select.js', () => ({}));
 jest.mock('@material/web/select/select-option.js', () => ({}));
 
+import { CUSTOM_ELEMENTS_SCHEMA, Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SelectComponent } from './select.component';
 
@@ -13,6 +14,20 @@ type MdSelectEl = HTMLElement & {
   supportingText?: string;
   error?: boolean;
 };
+
+@Component({
+  imports: [SelectComponent],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: `
+    <iu-select [variant]="variant" [(value)]="value">
+      <md-select-option value="pt"><div slot="headline">Portugal</div></md-select-option>
+    </iu-select>
+  `,
+})
+class HostComOpcoes {
+  variant: 'outlined' | 'filled' = 'outlined';
+  value = signal('');
+}
 
 describe('SelectComponent', () => {
   let fixture: ComponentFixture<SelectComponent>;
@@ -155,5 +170,29 @@ describe('SelectComponent', () => {
     const evt = new Event('change', { bubbles: true });
     el.dispatchEvent(evt);
     expect(spy).toHaveBeenCalledWith(evt);
+  });
+
+  it.each(['outlined', 'filled'] as const)('%s: entrega as opções ao select', async (variant) => {
+    const host = TestBed.createComponent(HostComOpcoes);
+    host.componentInstance.variant = variant;
+    await host.whenStable();
+    expect(host.nativeElement.querySelectorAll(`md-${variant}-select > md-select-option`).length).toBe(1);
+  });
+
+  // O `md-*-select` guarda a opção quando recebe um valor que não existe na lista.
+  it('valor sem opção correspondente desmarca a que estava escolhida', async () => {
+    const host = TestBed.createComponent(HostComOpcoes);
+    host.componentInstance.value.set('pt');
+    await host.whenStable();
+    const portugal = { value: 'pt', selected: true };
+    Object.defineProperties(host.nativeElement.querySelector('md-outlined-select'), {
+      value: { get: () => (portugal.selected ? 'pt' : ''), set: () => undefined },
+      options: { value: [portugal] },
+      selectedOptions: { get: () => (portugal.selected ? [portugal] : []) },
+    });
+
+    host.componentInstance.value.set('');
+    await host.whenStable();
+    expect(portugal.selected).toBe(false);
   });
 });
