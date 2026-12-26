@@ -1,0 +1,24 @@
+{
+  "name": "eval-primeiro-uso",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "tools/eval-primeiro-uso",
+  "tags": [],
+  "targets": {
+    "bundle": {
+      "executor": "@angular/build:application",
+      "dependsOn": [],
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/eval-primeiro-uso",
+        "browser": "tools/eval-primeiro-uso/main.ts",
+        "index": "apps/demo/src/index.html",
+        "tsConfig": "tools/eval-primeiro-uso/tsconfig.json",
+        "inlineStyleLanguage": "scss",
+        "styles": ["apps/demo/src/styles.scss"],
+        "optimization": false,
+        "extractLicenses": false
+      }
+    }
+  }
+}
