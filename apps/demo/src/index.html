@@ -5,6 +5,15 @@
     <title>demo</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Antes da primeira pintura: a mesma regra do ThemeService, que assume depois. -->
+    <script>
+      try {
+        var modo = localStorage.getItem('m3-theme');
+      } catch (e) {}
+      if (modo === 'dark' || (modo !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark-theme');
+      }
+    </script>
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
