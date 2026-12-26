@@ -72,7 +72,7 @@ const MONTHS = [
           <span class="iu-date-picker__value">{{ displayValue() }}</span>
         </div>
         @if (hasValue()) {
-          <button class="iu-date-picker__clear" (click)="clear($event)" [attr.aria-label]="'Clear date'">
+          <button type="button" class="iu-date-picker__clear" (click)="clear($event)" [attr.aria-label]="'Clear date'">
             <span class="material-symbols-outlined">close</span>
           </button>
         }
@@ -83,14 +83,14 @@ const MONTHS = [
         <div class="iu-date-picker__overlay" role="dialog" [attr.aria-label]="label()">
           <!-- Header: month/year nav -->
           <div class="iu-date-picker__header">
-            <button class="iu-date-picker__nav" (click)="prevMonth()" aria-label="Previous month">
+            <button type="button" class="iu-date-picker__nav" (click)="prevMonth()" aria-label="Previous month">
               <span class="material-symbols-outlined">chevron_left</span>
             </button>
-            <button class="iu-date-picker__month-btn" (click)="toggleYearView()">
+            <button type="button" class="iu-date-picker__month-btn" (click)="toggleYearView()">
               {{ MONTHS[viewMonth()] }} {{ viewYear() }}
               <span class="material-symbols-outlined">arrow_drop_down</span>
             </button>
-            <button class="iu-date-picker__nav" (click)="nextMonth()" aria-label="Next month">
+            <button type="button" class="iu-date-picker__nav" (click)="nextMonth()" aria-label="Next month">
               <span class="material-symbols-outlined">chevron_right</span>
             </button>
           </div>
@@ -106,7 +106,7 @@ const MONTHS = [
             <!-- Calendar grid -->
             <div class="iu-date-picker__grid">
               @for (cell of calendarCells(); track $index) {
-                <button
+                <button type="button"
                   class="iu-date-picker__cell"
                   [class.iu-date-picker__cell--empty]="!cell"
                   [class.iu-date-picker__cell--today]="cell && isToday(cell)"
@@ -136,7 +136,7 @@ const MONTHS = [
             <!-- Year/month selector -->
             <div class="iu-date-picker__year-grid">
               @for (month of MONTHS; track month; let i = $index) {
-                <button
+                <button type="button"
                   class="iu-date-picker__month-cell"
                   [class.iu-date-picker__month-cell--active]="i === viewMonth()"
                   (click)="selectMonth(i)"
@@ -144,11 +144,11 @@ const MONTHS = [
               }
             </div>
             <div class="iu-date-picker__year-nav">
-              <button class="iu-date-picker__nav" (click)="prevYear()">
+              <button type="button" class="iu-date-picker__nav" (click)="prevYear()">
                 <span class="material-symbols-outlined">chevron_left</span>
               </button>
               <span>{{ viewYear() }}</span>
-              <button class="iu-date-picker__nav" (click)="nextYear()">
+              <button type="button" class="iu-date-picker__nav" (click)="nextYear()">
                 <span class="material-symbols-outlined">chevron_right</span>
               </button>
             </div>

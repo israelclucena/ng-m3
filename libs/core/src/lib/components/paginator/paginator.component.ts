@@ -154,7 +154,7 @@ export interface PaginatorPageEvent {
       }
 
       <!-- First / Prev buttons -->
-      <button
+      <button type="button"
         class="iu-paginator__btn iu-paginator__btn--nav"
         (click)="first()"
         [disabled]="pageIndex() === 0"
@@ -162,7 +162,7 @@ export interface PaginatorPageEvent {
         aria-label="Primeira página"
       >«</button>
 
-      <button
+      <button type="button"
         class="iu-paginator__btn iu-paginator__btn--nav"
         (click)="prev()"
         [disabled]="pageIndex() === 0"
@@ -175,7 +175,7 @@ export interface PaginatorPageEvent {
         @if (page === -1) {
           <span class="iu-paginator__ellipsis">…</span>
         } @else {
-          <button
+          <button type="button"
             class="iu-paginator__btn"
             [class.iu-paginator__btn--active]="page === pageIndex()"
             (click)="goTo(page)"
@@ -186,7 +186,7 @@ export interface PaginatorPageEvent {
       }
 
       <!-- Next / Last buttons -->
-      <button
+      <button type="button"
         class="iu-paginator__btn iu-paginator__btn--nav"
         (click)="next()"
         [disabled]="pageIndex() >= lastPage()"
@@ -194,7 +194,7 @@ export interface PaginatorPageEvent {
         aria-label="Próxima página"
       >›</button>
 
-      <button
+      <button type="button"
         class="iu-paginator__btn iu-paginator__btn--nav"
         (click)="last()"
         [disabled]="pageIndex() >= lastPage()"

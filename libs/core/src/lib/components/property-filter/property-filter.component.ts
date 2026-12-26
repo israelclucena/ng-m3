@@ -91,7 +91,7 @@ const PRICE_PRESETS: { label: string; min: number | null; max: number | null }[]
         <span class="material-symbols-outlined iu-pf__header-icon">tune</span>
         <h2 class="iu-pf__title">Filtros</h2>
         @if (hasActiveFilters()) {
-          <button class="iu-pf__clear-btn" (click)="clearAll()" aria-label="Limpar filtros">
+          <button type="button" class="iu-pf__clear-btn" (click)="clearAll()" aria-label="Limpar filtros">
             <span class="material-symbols-outlined">filter_list_off</span>
             Limpar
           </button>
@@ -113,7 +113,7 @@ const PRICE_PRESETS: { label: string; min: number | null; max: number | null }[]
         <h3 class="iu-pf__section-title">Tipo de imóvel</h3>
         <div class="iu-pf__type-grid">
           @for (t of propertyTypes; track t.value) {
-            <button
+            <button type="button"
               class="iu-pf__type-chip"
               [class.iu-pf__type-chip--active]="selectedTypes().includes(t.value)"
               (click)="toggleType(t.value)"
@@ -134,7 +134,7 @@ const PRICE_PRESETS: { label: string; min: number | null; max: number | null }[]
         <h3 class="iu-pf__section-title">Preço / mês</h3>
         <div class="iu-pf__price-presets">
           @for (p of pricePresets; track p.label) {
-            <button
+            <button type="button"
               class="iu-pf__preset"
               [class.iu-pf__preset--active]="isPricePresetActive(p)"
               (click)="applyPricePreset(p)"
@@ -182,14 +182,14 @@ const PRICE_PRESETS: { label: string; min: number | null; max: number | null }[]
       <section class="iu-pf__section">
         <h3 class="iu-pf__section-title">Quartos (mínimo)</h3>
         <div class="iu-pf__bedroom-row">
-          <button
+          <button type="button"
             class="iu-pf__bedroom-btn"
             [class.iu-pf__bedroom-btn--active]="bedroomsMin() === null"
             (click)="setBedroomsMin(null)"
             aria-label="Qualquer número de quartos"
           >Todos</button>
           @for (opt of bedroomOptions; track opt.value) {
-            <button
+            <button type="button"
               class="iu-pf__bedroom-btn"
               [class.iu-pf__bedroom-btn--active]="bedroomsMin() === opt.value"
               (click)="setBedroomsMin(opt.value)"
@@ -284,7 +284,7 @@ const PRICE_PRESETS: { label: string; min: number | null; max: number | null }[]
           @for (chip of activeFilterChips(); track chip.key) {
             <span class="iu-pf__active-chip">
               {{ chip.label }}
-              <button class="iu-pf__active-chip-remove" (click)="removeFilter(chip.key)" [attr.aria-label]="'Remover filtro ' + chip.label">
+              <button type="button" class="iu-pf__active-chip-remove" (click)="removeFilter(chip.key)" [attr.aria-label]="'Remover filtro ' + chip.label">
                 <span class="material-symbols-outlined">close</span>
               </button>
             </span>

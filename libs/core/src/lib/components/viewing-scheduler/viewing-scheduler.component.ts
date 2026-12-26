@@ -72,7 +72,7 @@ const STATUS_COLORS: Record<ViewingStatus, string> = {
       <!-- Filter Bar -->
       <div class="vs-filters">
         @for (f of filters; track f.value) {
-          <button class="vs-filter-btn"
+          <button type="button" class="vs-filter-btn"
                   [class.vs-filter-active]="svc.filter() === f.value"
                   (click)="svc.setFilter(f.value)">
             {{ f.label }}
@@ -138,27 +138,27 @@ const STATUS_COLORS: Record<ViewingStatus, string> = {
               @if (mode === 'landlord') {
               <div class="vs-action-btns">
                 @if (v.status === 'pending') {
-                  <button class="vs-btn vs-btn-confirm"
+                  <button type="button" class="vs-btn vs-btn-confirm"
                           (click)="svc.confirm(v.id)">
                     <span class="material-symbols-outlined">check_circle</span>
                     Confirm
                   </button>
                 }
                 @if (v.status === 'confirmed') {
-                  <button class="vs-btn vs-btn-complete"
+                  <button type="button" class="vs-btn vs-btn-complete"
                           (click)="svc.complete(v.id)">
                     <span class="material-symbols-outlined">task_alt</span>
                     Complete
                   </button>
                 }
                 @if (v.status === 'confirmed') {
-                  <button class="vs-btn vs-btn-noshow"
+                  <button type="button" class="vs-btn vs-btn-noshow"
                           (click)="svc.markNoShow(v.id)">
                     No Show
                   </button>
                 }
                 @if (v.status === 'pending' || v.status === 'confirmed') {
-                  <button class="vs-btn vs-btn-cancel"
+                  <button type="button" class="vs-btn vs-btn-cancel"
                           (click)="svc.cancel(v.id)">
                     <span class="material-symbols-outlined">cancel</span>
                     Cancel
@@ -169,7 +169,7 @@ const STATUS_COLORS: Record<ViewingStatus, string> = {
               @if (mode === 'tenant') {
               <div class="vs-action-btns">
                 @if (v.status === 'pending' || v.status === 'confirmed') {
-                  <button class="vs-btn vs-btn-cancel"
+                  <button type="button" class="vs-btn vs-btn-cancel"
                           (click)="svc.cancel(v.id)">
                     <span class="material-symbols-outlined">cancel</span>
                     Cancel

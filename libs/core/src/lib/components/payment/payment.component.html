@@ -207,18 +207,18 @@
         <!-- ── Actions ── -->
         <div class="iu-booking-conf__actions">
           @if (data.status === 'confirmed' || data.status === 'pending') {
-            <button class="iu-booking-conf__btn iu-booking-conf__btn--primary" (click)="contactLandlord.emit()">
+            <button type="button" class="iu-booking-conf__btn iu-booking-conf__btn--primary" (click)="contactLandlord.emit()">
               <span class="material-symbols-outlined">chat</span>
               Contactar Senhorio
             </button>
           }
           @if (data.status === 'failed') {
-            <button class="iu-booking-conf__btn iu-booking-conf__btn--primary" (click)="retryPayment.emit()">
+            <button type="button" class="iu-booking-conf__btn iu-booking-conf__btn--primary" (click)="retryPayment.emit()">
               <span class="material-symbols-outlined">refresh</span>
               Tentar novamente
             </button>
           }
-          <button class="iu-booking-conf__btn iu-booking-conf__btn--secondary" (click)="backToSearch.emit()">
+          <button type="button" class="iu-booking-conf__btn iu-booking-conf__btn--secondary" (click)="backToSearch.emit()">
             <span class="material-symbols-outlined">search</span>
             Ver mais imóveis
           </button>

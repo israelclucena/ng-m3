@@ -25,7 +25,7 @@ import { ExportService, ExportFormat } from './export.service';
 
       <div class="export-toolbar__actions">
         @for (btn of buttons; track btn.format) {
-          <button
+          <button type="button"
             class="export-btn"
             [class.export-btn--loading]="svc.exporting()"
             [disabled]="svc.exporting()"

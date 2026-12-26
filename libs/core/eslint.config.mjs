@@ -49,6 +49,8 @@ export default [
   {
     files: ['**/*.html'],
     rules: {
+      // Sem `type`, o botão é `submit`: dentro de um <form>, envia ao ser clicado.
+      '@angular-eslint/template/button-has-type': 'error',
       // `iu-switch`/`iu-radio`/`iu-checkbox` wrap Material Web form-associated
       // custom elements (`md-switch`/`md-radio`/`md-checkbox`) inside a
       // `<label>` — the intended M3 pattern (clicking the text toggles the

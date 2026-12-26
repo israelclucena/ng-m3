@@ -61,7 +61,7 @@ export type ListingBulkAction = 'pause' | 'activate' | 'delete';
           </div>
         </div>
         <div class="header-actions">
-          <button class="btn-primary" (click)="addNew.emit()">
+          <button type="button" class="btn-primary" (click)="addNew.emit()">
             <span class="material-symbols-outlined">add_home</span>
             Novo Imóvel
           </button>
@@ -71,7 +71,7 @@ export type ListingBulkAction = 'pause' | 'activate' | 'delete';
       <!-- ── Status tabs ── -->
       <div class="status-tabs" role="tablist">
         @for (tab of statusTabs; track tab.key) {
-          <button
+          <button type="button"
             class="status-tab"
             [class.active]="activeStatus() === tab.key"
             (click)="activeStatus.set(tab.key)"
@@ -116,7 +116,7 @@ export type ListingBulkAction = 'pause' | 'activate' | 'delete';
             }
           </p>
           @if (listings().length === 0) {
-            <button class="btn-primary" (click)="addNew.emit()">
+            <button type="button" class="btn-primary" (click)="addNew.emit()">
               <span class="material-symbols-outlined">add</span>
               Adicionar primeiro imóvel
             </button>
@@ -196,20 +196,20 @@ export type ListingBulkAction = 'pause' | 'activate' | 'delete';
                   <!-- Actions -->
                   <td class="td-actions">
                     <div class="action-group">
-                      <button class="action-btn edit" (click)="edit.emit(listing)" title="Editar">
+                      <button type="button" class="action-btn edit" (click)="edit.emit(listing)" title="Editar">
                         <span class="material-symbols-outlined">edit</span>
                       </button>
                       @if (listing.status === 'active') {
-                        <button class="action-btn pause" (click)="pause.emit(listing)" title="Pausar">
+                        <button type="button" class="action-btn pause" (click)="pause.emit(listing)" title="Pausar">
                           <span class="material-symbols-outlined">pause_circle</span>
                         </button>
                       }
                       @if (listing.status === 'paused' || listing.status === 'draft') {
-                        <button class="action-btn activate" (click)="activate.emit(listing)" title="Activar">
+                        <button type="button" class="action-btn activate" (click)="activate.emit(listing)" title="Activar">
                           <span class="material-symbols-outlined">play_circle</span>
                         </button>
                       }
-                      <button class="action-btn del" (click)="delete.emit(listing)" title="Remover">
+                      <button type="button" class="action-btn del" (click)="delete.emit(listing)" title="Remover">
                         <span class="material-symbols-outlined">delete</span>
                       </button>
                     </div>

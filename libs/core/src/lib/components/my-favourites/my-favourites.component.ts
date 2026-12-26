@@ -78,7 +78,7 @@ import { PropertyData } from '../property-card/property-card.component';
                 <span class="type-badge">{{ typeLabel(prop.type) }}</span>
 
                 <!-- Remove button -->
-                <button
+                <button type="button"
                   class="remove-btn"
                   (click)="remove.emit(prop)"
                   aria-label="Remover dos favoritos"
@@ -109,7 +109,7 @@ import { PropertyData } from '../property-card/property-card.component';
 
                 <div class="fav-footer">
                   <span class="fav-price">€{{ prop.priceMonthly | number:'1.0-0' }}<span class="price-unit">/mês</span></span>
-                  <button class="view-btn" (click)="viewDetail.emit(prop)">
+                  <button type="button" class="view-btn" (click)="viewDetail.emit(prop)">
                     <span class="material-symbols-outlined">open_in_new</span>
                     Ver
                   </button>

@@ -76,7 +76,7 @@ const STATUS_LABELS: Record<ArrearsStatus, string> = {
       <!-- Filter Bar -->
       <div class="ra-filters">
         @for (f of filters; track f.value) {
-          <button class="ra-filter-btn"
+          <button type="button" class="ra-filter-btn"
                   [class.ra-filter-active]="svc.filter() === f.value"
                   (click)="svc.setFilter(f.value)">
             {{ f.label }}
@@ -157,33 +157,33 @@ const STATUS_LABELS: Record<ArrearsStatus, string> = {
               @if (r.status !== 'resolved') {
               <div class="ra-action-btns">
                 @if (r.status !== 'reminder_sent' && r.status !== 'legal') {
-                  <button class="ra-btn ra-btn-remind"
+                  <button type="button" class="ra-btn ra-btn-remind"
                           (click)="svc.sendReminder(r.id)">
                     <span class="material-symbols-outlined">notifications</span>
                     Remind
                   </button>
                 }
                 @if (r.status === 'reminder_sent') {
-                  <button class="ra-btn ra-btn-remind ra-btn-disabled" disabled>
+                  <button type="button" class="ra-btn ra-btn-remind ra-btn-disabled" disabled>
                     <span class="material-symbols-outlined">check</span>
                     Reminder Sent ({{ r.reminderCount }}×)
                   </button>
                 }
                 @if (!r.paymentPlanActive && r.status !== 'legal') {
-                  <button class="ra-btn ra-btn-plan"
+                  <button type="button" class="ra-btn ra-btn-plan"
                           (click)="openPlanForm(r)">
                     <span class="material-symbols-outlined">payments</span>
                     Payment Plan
                   </button>
                 }
                 @if (r.status !== 'legal' && r.daysOverdue > 45) {
-                  <button class="ra-btn ra-btn-legal"
+                  <button type="button" class="ra-btn ra-btn-legal"
                           (click)="svc.escalateToLegal(r.id)">
                     <span class="material-symbols-outlined">gavel</span>
                     Escalate
                   </button>
                 }
-                <button class="ra-btn ra-btn-resolve"
+                <button type="button" class="ra-btn ra-btn-resolve"
                         (click)="svc.markResolved(r.id)">
                   <span class="material-symbols-outlined">check_circle</span>
                   Resolve
@@ -208,11 +208,11 @@ const STATUS_LABELS: Record<ArrearsStatus, string> = {
                 </p>
               }
               <div class="ra-plan-actions">
-                <button class="ra-btn ra-btn-plan" (click)="submitPlan(r)">
+                <button type="button" class="ra-btn ra-btn-plan" (click)="submitPlan(r)">
                   <span class="material-symbols-outlined">check</span>
                   Activate Plan
                 </button>
-                <button class="ra-btn ra-btn-ghost" (click)="planFormId.set(null)">Cancel</button>
+                <button type="button" class="ra-btn ra-btn-ghost" (click)="planFormId.set(null)">Cancel</button>
               </div>
             </div>
             }

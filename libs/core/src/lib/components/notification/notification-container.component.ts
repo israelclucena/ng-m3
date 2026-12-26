@@ -26,11 +26,11 @@ import { NotificationService } from './notification.service';
         <span class="iu-notification__icon material-symbols-outlined">{{ icon() }}</span>
         <span class="iu-notification__message">{{ notif.message }}</span>
         @if (notif.action) {
-          <button class="iu-notification__action" (click)="service.triggerAction()">
+          <button type="button" class="iu-notification__action" (click)="service.triggerAction()">
             {{ notif.action }}
           </button>
         }
-        <button class="iu-notification__close" (click)="service.dismiss()" aria-label="Dismiss">
+        <button type="button" class="iu-notification__close" (click)="service.dismiss()" aria-label="Dismiss">
           <span class="material-symbols-outlined">close</span>
         </button>
       </div>

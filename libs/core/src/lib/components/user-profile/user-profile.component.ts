@@ -55,7 +55,7 @@ export interface UserProfileStats {
           </div>
         }
         @if (editable()) {
-          <button class="avatar-edit-btn" (click)="editAvatar.emit()" aria-label="Alterar foto de perfil">
+          <button type="button" class="avatar-edit-btn" (click)="editAvatar.emit()" aria-label="Alterar foto de perfil">
             <span class="material-symbols-outlined">photo_camera</span>
           </button>
         }
@@ -97,11 +97,11 @@ export interface UserProfileStats {
         <!-- ── Actions ── -->
         @if (editable()) {
           <div class="profile-actions">
-            <button class="btn-filled" (click)="editProfile.emit()">
+            <button type="button" class="btn-filled" (click)="editProfile.emit()">
               <span class="material-symbols-outlined">edit</span>
               Editar Perfil
             </button>
-            <button class="btn-text danger" (click)="logout.emit()">
+            <button type="button" class="btn-text danger" (click)="logout.emit()">
               <span class="material-symbols-outlined">logout</span>
               Sair
             </button>

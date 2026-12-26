@@ -77,7 +77,7 @@ import {
           <p class="iu-ar__success-body">
             Bem-vindo, {{ form.fields.name.value() }}! A sua conta foi criada com sucesso.
           </p>
-          <button class="iu-ar__submit" (click)="loginRequested.emit()">
+          <button type="button" class="iu-ar__submit" (click)="loginRequested.emit()">
             <span class="material-symbols-outlined">login</span>
             Ir para o início
           </button>

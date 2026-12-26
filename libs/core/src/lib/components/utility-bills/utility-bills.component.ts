@@ -73,7 +73,7 @@ const TYPE_LABELS: Record<UtilityType, string> = {
           <span class="ub-filter-label" id="ub-status-label">Status</span>
           <div class="ub-chips" role="group" aria-labelledby="ub-status-label">
             @for (opt of statusOpts; track opt.value) {
-              <button
+              <button type="button"
                 class="ub-chip"
                 [class.active]="svc.filterStatus() === opt.value"
                 (click)="svc.setFilterStatus(opt.value)"
@@ -85,7 +85,7 @@ const TYPE_LABELS: Record<UtilityType, string> = {
           <span class="ub-filter-label" id="ub-type-label">Type</span>
           <div class="ub-chips" role="group" aria-labelledby="ub-type-label">
             @for (opt of typeOpts; track opt.value) {
-              <button
+              <button type="button"
                 class="ub-chip"
                 [class.active]="svc.filterType() === opt.value"
                 (click)="svc.setFilterType(opt.value)"
@@ -144,10 +144,10 @@ const TYPE_LABELS: Record<UtilityType, string> = {
               @if (bill.status !== 'paid') {
                 <div class="ub-actions">
                   @if (bill.status !== 'disputed') {
-                    <button class="ub-btn primary" (click)="svc.markPaid(bill.id)">
+                    <button type="button" class="ub-btn primary" (click)="svc.markPaid(bill.id)">
                       ✓ Mark Paid
                     </button>
-                    <button class="ub-btn ghost" (click)="svc.disputeBill(bill.id, 'Disputed — under review')">
+                    <button type="button" class="ub-btn ghost" (click)="svc.disputeBill(bill.id, 'Disputed — under review')">
                       ⚠ Dispute
                     </button>
                   } @else {

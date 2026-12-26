@@ -98,7 +98,7 @@ export interface DataTableV2RowExpandEvent<T> {
             aria-label="Filter rows"
           />
           @if (filterQuery()) {
-            <button class="iu-dtv2__clear-btn" (click)="clearFilter()" aria-label="Clear filter">
+            <button type="button" class="iu-dtv2__clear-btn" (click)="clearFilter()" aria-label="Clear filter">
               <span class="material-symbols-outlined">close</span>
             </button>
           }
@@ -113,7 +113,7 @@ export interface DataTableV2RowExpandEvent<T> {
           </span>
           <div class="iu-dtv2__bulk-actions">
             @for (action of bulkActions(); track action.id) {
-              <button
+              <button type="button"
                 class="iu-dtv2__bulk-btn"
                 [class.iu-dtv2__bulk-btn--danger]="action.variant === 'danger'"
                 (click)="onBulkActionClick(action.id)"
@@ -126,7 +126,7 @@ export interface DataTableV2RowExpandEvent<T> {
               </button>
             }
           </div>
-          <button class="iu-dtv2__bulk-btn iu-dtv2__bulk-btn--clear" (click)="clearSelection()" aria-label="Clear selection">
+          <button type="button" class="iu-dtv2__bulk-btn iu-dtv2__bulk-btn--clear" (click)="clearSelection()" aria-label="Clear selection">
             <span class="material-symbols-outlined">close</span>
             Deselect all
           </button>
@@ -220,7 +220,7 @@ export interface DataTableV2RowExpandEvent<T> {
                 <!-- Expand toggle -->
                 @if (expandable()) {
                   <td class="iu-dtv2__td iu-dtv2__td--expand" (click)="toggleExpand(row); $event.stopPropagation()">
-                    <button class="iu-dtv2__expand-btn" [attr.aria-expanded]="isExpanded(row)" [attr.aria-label]="isExpanded(row) ? 'Collapse row' : 'Expand row'">
+                    <button type="button" class="iu-dtv2__expand-btn" [attr.aria-expanded]="isExpanded(row)" [attr.aria-label]="isExpanded(row) ? 'Collapse row' : 'Expand row'">
                       <span class="material-symbols-outlined iu-dtv2__expand-icon" [class.iu-dtv2__expand-icon--open]="isExpanded(row)">
                         chevron_right
                       </span>
@@ -263,7 +263,7 @@ export interface DataTableV2RowExpandEvent<T> {
             {{ pageStart() }}–{{ pageEnd() }} of {{ filteredData().length }}
           </span>
           <div class="iu-dtv2__page-controls">
-            <button
+            <button type="button"
               class="iu-dtv2__page-btn"
               [disabled]="currentPage() === 0"
               (click)="goToPage(0)"
@@ -271,7 +271,7 @@ export interface DataTableV2RowExpandEvent<T> {
             >
               <span class="material-symbols-outlined">first_page</span>
             </button>
-            <button
+            <button type="button"
               class="iu-dtv2__page-btn"
               [disabled]="currentPage() === 0"
               (click)="goToPage(currentPage() - 1)"
@@ -280,7 +280,7 @@ export interface DataTableV2RowExpandEvent<T> {
               <span class="material-symbols-outlined">chevron_left</span>
             </button>
             <span class="iu-dtv2__page-label">{{ currentPage() + 1 }} / {{ totalPages() }}</span>
-            <button
+            <button type="button"
               class="iu-dtv2__page-btn"
               [disabled]="currentPage() >= totalPages() - 1"
               (click)="goToPage(currentPage() + 1)"
@@ -288,7 +288,7 @@ export interface DataTableV2RowExpandEvent<T> {
             >
               <span class="material-symbols-outlined">chevron_right</span>
             </button>
-            <button
+            <button type="button"
               class="iu-dtv2__page-btn"
               [disabled]="currentPage() >= totalPages() - 1"
               (click)="goToPage(totalPages() - 1)"

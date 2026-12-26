@@ -38,7 +38,7 @@ import { KeyboardShortcutService } from './keyboard-shortcut.service';
         <div class="iu-shortcut-overlay__panel" (click)="$event.stopPropagation()">
           <div class="iu-shortcut-overlay__header">
             <h2 class="iu-shortcut-overlay__title">Keyboard Shortcuts</h2>
-            <button class="iu-shortcut-overlay__close" (click)="service.helpVisible.set(false)">
+            <button type="button" class="iu-shortcut-overlay__close" (click)="service.helpVisible.set(false)">
               <span class="material-symbols-outlined">close</span>
             </button>
           </div>

@@ -21,7 +21,7 @@ import { I18nService, SupportedLocale } from '../../services/i18n.service';
   template: `
     <div class="locale-switcher" role="group" aria-label="Language selector">
       @for (opt of locales; track opt.code) {
-        <button
+        <button type="button"
           class="locale-btn"
           [class.locale-btn--active]="i18n.locale() === opt.code"
           [attr.aria-pressed]="i18n.locale() === opt.code"

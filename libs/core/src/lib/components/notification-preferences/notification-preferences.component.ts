@@ -28,7 +28,7 @@ import type { NotificationChannel, NotificationCategory } from '../../services/n
           <h2 class="np-title">Notification Preferences</h2>
           <p class="np-subtitle">Choose how and when you receive notifications</p>
         </div>
-        <button
+        <button type="button"
           class="np-save-btn"
           [class.saved]="svc.saved()"
           (click)="svc.save()"
@@ -48,7 +48,7 @@ import type { NotificationChannel, NotificationCategory } from '../../services/n
               <div class="np-ch-count">{{ ch.enabled }}/{{ ch.total }} categories</div>
             </div>
             <div class="np-ch-global-toggle">
-              <button
+              <button type="button"
                 class="np-toggle-all"
                 (click)="svc.setChannelGlobal(ch.channel, ch.enabled < ch.total)"
                 [title]="ch.enabled < ch.total ? 'Enable all' : 'Disable all'"
@@ -88,7 +88,7 @@ import type { NotificationChannel, NotificationCategory } from '../../services/n
             </div>
             @for (ch of channels; track ch) {
               <div class="np-col-toggle">
-                <button
+                <button type="button"
                   class="np-toggle"
                   [class.on]="pref.channels[ch]"
                   (click)="svc.toggleChannel(pref.category, ch)"

@@ -122,7 +122,7 @@ import type { InspectionReport, RoomCondition } from '../../services/property-in
                   [value]="notesBuffers[report.id]"
                   (input)="notesBuffers[report.id] = $any($event.target).value"
                 ></textarea>
-                <button
+                <button type="button"
                   class="pi-complete-btn"
                   [disabled]="!notesBuffers[report.id]"
                   (click)="onComplete(report.id)"
@@ -154,12 +154,12 @@ import type { InspectionReport, RoomCondition } from '../../services/property-in
                 </div>
                 <div class="pi-sign-actions">
                   @if (!report.tenantSigned) {
-                    <button class="pi-sign-btn pi-sign-btn--tenant" (click)="svc.sign(report.id, 'tenant')">
+                    <button type="button" class="pi-sign-btn pi-sign-btn--tenant" (click)="svc.sign(report.id, 'tenant')">
                       Sign as Tenant
                     </button>
                   }
                   @if (!report.landlordSigned) {
-                    <button class="pi-sign-btn pi-sign-btn--landlord" (click)="svc.sign(report.id, 'landlord')">
+                    <button type="button" class="pi-sign-btn pi-sign-btn--landlord" (click)="svc.sign(report.id, 'landlord')">
                       Sign as Landlord
                     </button>
                   }

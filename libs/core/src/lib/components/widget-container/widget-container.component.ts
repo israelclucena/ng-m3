@@ -84,7 +84,7 @@ export interface WidgetRefreshEvent {
           }
 
           @if (refreshable() && !loading()) {
-            <button
+            <button type="button"
               class="iu-widget__action-btn"
               (click)="onRefresh()"
               title="Refresh"
@@ -97,7 +97,7 @@ export interface WidgetRefreshEvent {
           @if (resizable()) {
             <div class="iu-widget__size-group" role="group" aria-label="Widget size">
               @for (s of sizes; track s.value) {
-                <button
+                <button type="button"
                   class="iu-widget__size-btn"
                   [class.iu-widget__size-btn--active]="currentSize() === s.value"
                   (click)="setSize(s.value)"
@@ -112,7 +112,7 @@ export interface WidgetRefreshEvent {
           }
 
           @if (collapsible()) {
-            <button
+            <button type="button"
               class="iu-widget__action-btn"
               (click)="toggleCollapse()"
               [attr.aria-expanded]="!collapsed()"
@@ -126,7 +126,7 @@ export interface WidgetRefreshEvent {
           }
 
           @if (closable()) {
-            <button
+            <button type="button"
               class="iu-widget__action-btn iu-widget__action-btn--close"
               (click)="onClose()"
               title="Close"

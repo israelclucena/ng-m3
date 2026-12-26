@@ -107,7 +107,7 @@ const TIME_SLOTS = [
         <!-- Header -->
         <div class="iu-pb__header">
           <span class="iu-pb__header-title">Contactar Proprietário</span>
-          <button class="iu-pb__close" (click)="onClose()" aria-label="Fechar">
+          <button type="button" class="iu-pb__close" (click)="onClose()" aria-label="Fechar">
             <span class="material-symbols-outlined">close</span>
           </button>
         </div>
@@ -143,13 +143,13 @@ const TIME_SLOTS = [
             <p class="iu-pb__success-body">
               Entraremos em contacto brevemente para confirmar.
             </p>
-            <button class="iu-pb__btn iu-pb__btn--filled" (click)="onClose()">Fechar</button>
+            <button type="button" class="iu-pb__btn iu-pb__btn--filled" (click)="onClose()">Fechar</button>
           </div>
         } @else {
 
           <!-- Booking Type Tabs -->
           <div class="iu-pb__tabs" role="tablist">
-            <button
+            <button type="button"
               class="iu-pb__tab"
               [class.iu-pb__tab--active]="bookingType() === 'visit'"
               role="tab"
@@ -159,7 +159,7 @@ const TIME_SLOTS = [
               <span class="material-symbols-outlined">calendar_month</span>
               Agendar Visita
             </button>
-            <button
+            <button type="button"
               class="iu-pb__tab"
               [class.iu-pb__tab--active]="bookingType() === 'inquiry'"
               role="tab"

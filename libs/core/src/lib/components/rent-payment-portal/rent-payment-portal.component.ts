@@ -92,14 +92,14 @@ import type { RentPayment } from '../../services/rent-payment-portal.service';
               @if (mode === 'tenant') {
                 <span class="rpp-action-cell" role="cell">
                   @if (payment.status === 'pending' || payment.status === 'overdue') {
-                    <button class="rpp-pay-btn" (click)="onPay(payment)">
+                    <button type="button" class="rpp-pay-btn" (click)="onPay(payment)">
                       <span class="material-symbols-outlined" style="font-size:16px">payments</span>
                       Pay Now
                     </button>
                   } @else if (payment.status === 'partial') {
-                    <button class="rpp-pay-btn rpp-pay-btn--partial" (click)="onPay(payment)">Pay Rest</button>
+                    <button type="button" class="rpp-pay-btn rpp-pay-btn--partial" (click)="onPay(payment)">Pay Rest</button>
                   } @else if (payment.receiptId) {
-                    <button class="rpp-receipt-btn" (click)="onReceipt(payment)">
+                    <button type="button" class="rpp-receipt-btn" (click)="onReceipt(payment)">
                       <span class="material-symbols-outlined" style="font-size:16px">receipt_long</span>
                       Receipt
                     </button>

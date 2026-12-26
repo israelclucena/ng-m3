@@ -77,15 +77,15 @@ export interface PropertyDetail extends PropertyData {
 
       <!-- ── Header bar ──────────────────────────────────────────── -->
       <div class="iu-pd__topbar">
-        <button class="iu-pd__back" (click)="onClose()" aria-label="Back to listings">
+        <button type="button" class="iu-pd__back" (click)="onClose()" aria-label="Back to listings">
           <span class="material-symbols-outlined">arrow_back</span>
           <span>Listagens</span>
         </button>
         <div class="iu-pd__topbar-actions">
-          <button class="iu-pd__icon-btn" (click)="onShare()" aria-label="Share">
+          <button type="button" class="iu-pd__icon-btn" (click)="onShare()" aria-label="Share">
             <span class="material-symbols-outlined">share</span>
           </button>
-          <button
+          <button type="button"
             class="iu-pd__icon-btn iu-pd__icon-btn--fav"
             [class.iu-pd__icon-btn--fav-active]="favourited()"
             (click)="onFavClick()"
@@ -122,11 +122,11 @@ export interface PropertyDetail extends PropertyData {
 
           <!-- Prev/Next arrows -->
           @if (allImages().length > 1) {
-            <button class="iu-pd__gallery-arrow iu-pd__gallery-arrow--prev"
+            <button type="button" class="iu-pd__gallery-arrow iu-pd__gallery-arrow--prev"
               (click)="prevImage()" aria-label="Previous image" [disabled]="activeIndex() === 0">
               <span class="material-symbols-outlined">chevron_left</span>
             </button>
-            <button class="iu-pd__gallery-arrow iu-pd__gallery-arrow--next"
+            <button type="button" class="iu-pd__gallery-arrow iu-pd__gallery-arrow--next"
               (click)="nextImage()" aria-label="Next image" [disabled]="activeIndex() === allImages().length - 1">
               <span class="material-symbols-outlined">chevron_right</span>
             </button>
@@ -137,7 +137,7 @@ export interface PropertyDetail extends PropertyData {
         @if (allImages().length > 1) {
           <div class="iu-pd__thumbs">
             @for (img of allImages(); track img; let i = $index) {
-              <button
+              <button type="button"
                 class="iu-pd__thumb"
                 [class.iu-pd__thumb--active]="i === activeIndex()"
                 (click)="setImage(i)"
@@ -312,11 +312,11 @@ export interface PropertyDetail extends PropertyData {
               <div class="iu-pd__price-summary-unit">por mês</div>
             </div>
 
-            <button class="iu-pd__cta-btn iu-pd__cta-btn--primary" (click)="onContact()">
+            <button type="button" class="iu-pd__cta-btn iu-pd__cta-btn--primary" (click)="onContact()">
               <span class="material-symbols-outlined">message</span>
               Enviar Mensagem
             </button>
-            <button class="iu-pd__cta-btn iu-pd__cta-btn--secondary" (click)="onSchedule()">
+            <button type="button" class="iu-pd__cta-btn iu-pd__cta-btn--secondary" (click)="onSchedule()">
               <span class="material-symbols-outlined">calendar_month</span>
               Agendar Visita
             </button>
@@ -344,13 +344,13 @@ export interface PropertyDetail extends PropertyData {
           <div class="iu-pd__share-card">
             <h3>Partilhar</h3>
             <div class="iu-pd__share-btns">
-              <button class="iu-pd__share-btn" (click)="onShare()" aria-label="Copy link">
+              <button type="button" class="iu-pd__share-btn" (click)="onShare()" aria-label="Copy link">
                 <span class="material-symbols-outlined">link</span>
               </button>
-              <button class="iu-pd__share-btn" aria-label="Share on WhatsApp">
+              <button type="button" class="iu-pd__share-btn" aria-label="Share on WhatsApp">
                 <span class="material-symbols-outlined">chat</span>
               </button>
-              <button class="iu-pd__share-btn" aria-label="Share by email">
+              <button type="button" class="iu-pd__share-btn" aria-label="Share by email">
                 <span class="material-symbols-outlined">mail</span>
               </button>
             </div>

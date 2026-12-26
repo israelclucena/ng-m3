@@ -175,17 +175,17 @@ export interface NewPropertyForm {
               <div class="field-group">
                 <span class="field-label" id="ap-bedrooms-label">Quartos</span>
                 <div class="number-control" role="group" aria-labelledby="ap-bedrooms-label">
-                  <button class="num-btn" (click)="adjust('bedrooms', -1)" [disabled]="bedrooms() <= 0">−</button>
+                  <button type="button" class="num-btn" (click)="adjust('bedrooms', -1)" [disabled]="bedrooms() <= 0">−</button>
                   <span class="num-val">{{ bedrooms() === 0 ? 'Studio' : bedrooms() }}</span>
-                  <button class="num-btn" (click)="adjust('bedrooms', 1)" [disabled]="bedrooms() >= 10">+</button>
+                  <button type="button" class="num-btn" (click)="adjust('bedrooms', 1)" [disabled]="bedrooms() >= 10">+</button>
                 </div>
               </div>
               <div class="field-group">
                 <span class="field-label" id="ap-bathrooms-label">WC</span>
                 <div class="number-control" role="group" aria-labelledby="ap-bathrooms-label">
-                  <button class="num-btn" (click)="adjust('bathrooms', -1)" [disabled]="bathrooms() <= 1">−</button>
+                  <button type="button" class="num-btn" (click)="adjust('bathrooms', -1)" [disabled]="bathrooms() <= 1">−</button>
                   <span class="num-val">{{ bathrooms() }}</span>
-                  <button class="num-btn" (click)="adjust('bathrooms', 1)" [disabled]="bathrooms() >= 5">+</button>
+                  <button type="button" class="num-btn" (click)="adjust('bathrooms', 1)" [disabled]="bathrooms() >= 5">+</button>
                 </div>
               </div>
               <div class="field-group">
@@ -325,7 +325,7 @@ export interface NewPropertyForm {
 
       <!-- ── Navigation ── -->
       <div class="form-nav">
-        <button class="nav-btn secondary" (click)="onBack()" [disabled]="currentStep() === 0">
+        <button type="button" class="nav-btn secondary" (click)="onBack()" [disabled]="currentStep() === 0">
           <span class="material-symbols-outlined">arrow_back</span>
           Anterior
         </button>
@@ -337,12 +337,12 @@ export interface NewPropertyForm {
         </div>
 
         @if (currentStep() < steps.length - 1) {
-          <button class="nav-btn primary" (click)="onNext()">
+          <button type="button" class="nav-btn primary" (click)="onNext()">
             Seguinte
             <span class="material-symbols-outlined">arrow_forward</span>
           </button>
         } @else {
-          <button class="nav-btn success" (click)="onSubmit()" [disabled]="!isValid()">
+          <button type="button" class="nav-btn success" (click)="onSubmit()" [disabled]="!isValid()">
             <span class="material-symbols-outlined">publish</span>
             Publicar Imóvel
           </button>
@@ -351,7 +351,7 @@ export interface NewPropertyForm {
 
       <!-- Cancel -->
       <div class="cancel-wrap">
-        <button class="cancel-btn" (click)="cancelled.emit()">Cancelar</button>
+        <button type="button" class="cancel-btn" (click)="cancelled.emit()">Cancelar</button>
       </div>
 
     </div>

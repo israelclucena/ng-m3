@@ -73,7 +73,7 @@ import {
       <!-- ── Tab Bar ─────────────────────────────────────────────── -->
       <div class="tab-bar" role="tablist">
         @for (tab of tabs; track tab.key) {
-          <button
+          <button type="button"
             class="tab-btn"
             [class.tab-btn--active]="activeTab() === tab.key"
             role="tab"
@@ -99,7 +99,7 @@ import {
               <span class="section-count">{{ inquiries().length }} inquérito(s)</span>
               <div class="filter-chips">
                 @for (f of inquiryFilters; track f.value) {
-                  <button
+                  <button type="button"
                     class="filter-chip"
                     [class.filter-chip--active]="inquiryFilter() === f.value"
                     (click)="inquiryFilter.set(f.value)"
@@ -131,15 +131,15 @@ import {
                       <p class="inq-message">{{ inq.message }}</p>
                       <div class="inq-actions">
                         <div class="status-badge status-badge--{{ inq.status }}">{{ statusLabel(inq.status) }}</div>
-                        <button class="action-btn action-btn--primary" (click)="emit('inquiryAction', { inquiry: inq, action: 'reply' })">
+                        <button type="button" class="action-btn action-btn--primary" (click)="emit('inquiryAction', { inquiry: inq, action: 'reply' })">
                           <span class="material-symbols-outlined">reply</span> Responder
                         </button>
                         @if (inq.unread) {
-                          <button class="action-btn" (click)="emit('inquiryAction', { inquiry: inq, action: 'mark_read' })">
+                          <button type="button" class="action-btn" (click)="emit('inquiryAction', { inquiry: inq, action: 'mark_read' })">
                             <span class="material-symbols-outlined">mark_email_read</span> Lido
                           </button>
                         }
-                        <button class="action-btn action-btn--muted" (click)="emit('inquiryAction', { inquiry: inq, action: 'archive' })">
+                        <button type="button" class="action-btn action-btn--muted" (click)="emit('inquiryAction', { inquiry: inq, action: 'archive' })">
                           <span class="material-symbols-outlined">archive</span> Arquivar
                         </button>
                       </div>
@@ -158,7 +158,7 @@ import {
               <span class="section-count">{{ bookings().length }} reserva(s)</span>
               <div class="filter-chips">
                 @for (f of bookingFilters; track f.value) {
-                  <button
+                  <button type="button"
                     class="filter-chip"
                     [class.filter-chip--active]="bookingFilter() === f.value"
                     (click)="bookingFilter.set(f.value)"
@@ -215,16 +215,16 @@ import {
                       <div class="status-badge status-badge--{{ bk.status }}">{{ bookingStatusLabel(bk.status) }}</div>
                       @if (bk.status === 'pending_approval') {
                         <div class="bk-actions">
-                          <button class="action-btn action-btn--success" (click)="emit('bookingAction', { booking: bk, action: 'approve' })">
+                          <button type="button" class="action-btn action-btn--success" (click)="emit('bookingAction', { booking: bk, action: 'approve' })">
                             <span class="material-symbols-outlined">check_circle</span> Aprovar
                           </button>
-                          <button class="action-btn action-btn--danger" (click)="emit('bookingAction', { booking: bk, action: 'reject' })">
+                          <button type="button" class="action-btn action-btn--danger" (click)="emit('bookingAction', { booking: bk, action: 'reject' })">
                             <span class="material-symbols-outlined">cancel</span> Rejeitar
                           </button>
                         </div>
                       }
                       @if (bk.status === 'approved') {
-                        <button class="action-btn action-btn--muted" (click)="emit('bookingAction', { booking: bk, action: 'cancel' })">
+                        <button type="button" class="action-btn action-btn--muted" (click)="emit('bookingAction', { booking: bk, action: 'cancel' })">
                           <span class="material-symbols-outlined">block</span> Cancelar
                         </button>
                       }
@@ -243,7 +243,7 @@ import {
               <span class="section-count">{{ reviews().length }} review(s)</span>
               <div class="filter-chips">
                 @for (f of reviewFilters; track f.value) {
-                  <button
+                  <button type="button"
                     class="filter-chip"
                     [class.filter-chip--active]="reviewFilter() === f.value"
                     (click)="reviewFilter.set(f.value)"
@@ -291,15 +291,15 @@ import {
                       }
                       <div class="rv-actions">
                         @if (rv.status === 'pending') {
-                          <button class="action-btn action-btn--success" (click)="emit('reviewAction', { review: rv, action: 'approve' })">
+                          <button type="button" class="action-btn action-btn--success" (click)="emit('reviewAction', { review: rv, action: 'approve' })">
                             <span class="material-symbols-outlined">check</span> Aprovar
                           </button>
-                          <button class="action-btn action-btn--danger" (click)="emit('reviewAction', { review: rv, action: 'reject' })">
+                          <button type="button" class="action-btn action-btn--danger" (click)="emit('reviewAction', { review: rv, action: 'reject' })">
                             <span class="material-symbols-outlined">block</span> Rejeitar
                           </button>
                         }
                         @if (!rv.flagged) {
-                          <button class="action-btn action-btn--warn" (click)="emit('reviewAction', { review: rv, action: 'flag' })">
+                          <button type="button" class="action-btn action-btn--warn" (click)="emit('reviewAction', { review: rv, action: 'flag' })">
                             <span class="material-symbols-outlined">flag</span> Sinalizar
                           </button>
                         }
@@ -319,7 +319,7 @@ import {
               <span class="section-count">{{ properties().length }} propriedade(s)</span>
               <div class="filter-chips">
                 @for (f of propertyFilters; track f.value) {
-                  <button
+                  <button type="button"
                     class="filter-chip"
                     [class.filter-chip--active]="propertyFilter() === f.value"
                     (click)="propertyFilter.set(f.value)"
@@ -369,20 +369,20 @@ import {
                     </div>
                     <div class="prop-cell prop-cell--actions">
                       @if (pr.status === 'pending_review') {
-                        <button class="action-btn action-btn--success" (click)="emit('propertyAction', { property: pr, action: 'approve' })">
+                        <button type="button" class="action-btn action-btn--success" (click)="emit('propertyAction', { property: pr, action: 'approve' })">
                           <span class="material-symbols-outlined">check</span>
                         </button>
-                        <button class="action-btn action-btn--danger" (click)="emit('propertyAction', { property: pr, action: 'reject' })">
+                        <button type="button" class="action-btn action-btn--danger" (click)="emit('propertyAction', { property: pr, action: 'reject' })">
                           <span class="material-symbols-outlined">close</span>
                         </button>
                       }
                       @if (pr.status === 'active') {
-                        <button class="action-btn action-btn--muted" (click)="emit('propertyAction', { property: pr, action: 'pause' })">
+                        <button type="button" class="action-btn action-btn--muted" (click)="emit('propertyAction', { property: pr, action: 'pause' })">
                           <span class="material-symbols-outlined">pause</span>
                         </button>
                       }
                       @if (pr.status === 'paused') {
-                        <button class="action-btn action-btn--primary" (click)="emit('propertyAction', { property: pr, action: 'activate' })">
+                        <button type="button" class="action-btn action-btn--primary" (click)="emit('propertyAction', { property: pr, action: 'activate' })">
                           <span class="material-symbols-outlined">play_arrow</span>
                         </button>
                       }

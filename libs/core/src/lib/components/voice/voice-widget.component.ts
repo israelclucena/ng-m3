@@ -31,7 +31,7 @@ import { VoiceCommandService } from './voice-command.service';
 
       @if (svc.isSupported()) {
         <!-- Mic Button -->
-        <button
+        <button type="button"
           class="voice-widget__mic"
           [class.voice-widget__mic--active]="svc.status() === 'listening'"
           (click)="svc.toggle()"

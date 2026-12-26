@@ -55,7 +55,7 @@ const FILE_ICONS: Record<string, string> = {
 
         <nav class="dv-nav" aria-label="Document categories">
           @for (cat of categories; track cat) {
-            <button
+            <button type="button"
               class="dv-nav-item"
               [class.dv-nav-item--active]="svc.activeCategory() === cat"
               (click)="svc.setCategory(cat)"
@@ -89,7 +89,7 @@ const FILE_ICONS: Record<string, string> = {
             <h3 class="dv-main-title">{{ formatCat(svc.activeCategory()) }}</h3>
             <span class="dv-doc-count">{{ svc.filteredDocuments().length }} document{{ svc.filteredDocuments().length !== 1 ? 's' : '' }}</span>
           </div>
-          <button class="dv-upload-btn" (click)="onUploadClick()">
+          <button type="button" class="dv-upload-btn" (click)="onUploadClick()">
             <span class="material-symbols-outlined">upload</span>
             Upload
           </button>
@@ -104,7 +104,7 @@ const FILE_ICONS: Record<string, string> = {
           <div class="dv-state">
             <span class="material-symbols-outlined dv-state-icon">folder_open</span>
             <p>No documents in this category yet.</p>
-            <button class="dv-upload-btn dv-upload-btn--outlined" (click)="onUploadClick()">
+            <button type="button" class="dv-upload-btn dv-upload-btn--outlined" (click)="onUploadClick()">
               <span class="material-symbols-outlined">upload</span>
               Upload your first document
             </button>
@@ -140,10 +140,10 @@ const FILE_ICONS: Record<string, string> = {
                   }
                 </div>
                 <div class="dv-doc-actions">
-                  <button class="dv-action-btn" title="Download" aria-label="Download {{ doc.title }}" (click)="onDownload(doc)">
+                  <button type="button" class="dv-action-btn" title="Download" aria-label="Download {{ doc.title }}" (click)="onDownload(doc)">
                     <span class="material-symbols-outlined">download</span>
                   </button>
-                  <button
+                  <button type="button"
                     class="dv-action-btn dv-action-delete"
                     title="Delete"
                     aria-label="Delete {{ doc.title }}"

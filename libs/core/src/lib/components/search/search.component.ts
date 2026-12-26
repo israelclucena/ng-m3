@@ -64,7 +64,7 @@ export interface SearchResult {
           <div class="iu-search__spinner"></div>
         }
         @if (query() && !loading()) {
-          <button class="iu-search__clear" (mousedown)="clear($event)">
+          <button type="button" class="iu-search__clear" (mousedown)="clear($event)">
             <span class="material-symbols-outlined">close</span>
           </button>
         }

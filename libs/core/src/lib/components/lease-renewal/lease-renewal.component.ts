@@ -83,7 +83,7 @@ const STATUS_LABELS: Record<RenewalStatus, string> = {
       <!-- Filter Bar -->
       <div class="lr-filters">
         @for (f of filters; track f.value) {
-          <button class="lr-filter-btn"
+          <button type="button" class="lr-filter-btn"
                   [class.lr-filter-active]="svc.filter() === f.value"
                   (click)="svc.setFilter(f.value)">
             {{ f.label }}
@@ -171,7 +171,7 @@ const STATUS_LABELS: Record<RenewalStatus, string> = {
               <!-- Landlord actions -->
               @if (mode === 'landlord') {
                 @if (r.status === 'expiring_soon') {
-                  <button class="lr-btn lr-btn-primary"
+                  <button type="button" class="lr-btn lr-btn-primary"
                           (click)="sendOffer(r)">
                     <span class="material-symbols-outlined">send</span>
                     Send Renewal Offer
@@ -182,14 +182,14 @@ const STATUS_LABELS: Record<RenewalStatus, string> = {
               <!-- Tenant actions -->
               @if (mode === 'tenant') {
                 @if (r.status === 'offer_sent') {
-                  <button class="lr-btn lr-btn-accept"
+                  <button type="button" class="lr-btn lr-btn-accept"
                           (click)="svc.accept(r.id)">
                     <span class="material-symbols-outlined">check_circle</span>
                     Accept
                   </button>
                 }
                 @if (r.status === 'offer_sent') {
-                  <button class="lr-btn lr-btn-decline"
+                  <button type="button" class="lr-btn lr-btn-decline"
                           (click)="svc.decline(r.id)">
                     <span class="material-symbols-outlined">cancel</span>
                     Decline
@@ -215,12 +215,12 @@ const STATUS_LABELS: Record<RenewalStatus, string> = {
                 </label>
               </div>
               <div class="lr-offer-actions">
-                <button class="lr-btn lr-btn-primary"
+                <button type="button" class="lr-btn lr-btn-primary"
                         (click)="submitOffer(r)">
                   <span class="material-symbols-outlined">send</span>
                   Send Offer
                 </button>
-                <button class="lr-btn lr-btn-ghost" (click)="offerFormId.set(null)">Cancel</button>
+                <button type="button" class="lr-btn lr-btn-ghost" (click)="offerFormId.set(null)">Cancel</button>
               </div>
             </div>
             }

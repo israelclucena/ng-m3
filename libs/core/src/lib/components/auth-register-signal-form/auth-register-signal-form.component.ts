@@ -124,7 +124,7 @@ export interface AuthRegisterModel {
           <p class="iu-arsf__success-body">
             Bem-vindo, {{ f.name().value() }}! A sua conta foi criada com sucesso.
           </p>
-          <button class="iu-arsf__submit" (click)="loginRequested.emit()">
+          <button type="button" class="iu-arsf__submit" (click)="loginRequested.emit()">
             <span class="material-symbols-outlined">login</span>
             Ir para o início
           </button>

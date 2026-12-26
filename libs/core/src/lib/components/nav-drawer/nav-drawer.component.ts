@@ -49,7 +49,7 @@ export interface NavDrawerItem {
           @if (item.section) {
             <div class="iu-nav-drawer__section">{{ item.section }}</div>
           } @else {
-            <button
+            <button type="button"
               class="iu-nav-drawer__item"
               [class.iu-nav-drawer__item--active]="item.active"
               (click)="onItemClick(i)">

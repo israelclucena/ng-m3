@@ -163,8 +163,8 @@ import {
               <div class="lav-sign-confirm">
                 <p>Confirma que leu e aceita todos os termos do contrato?</p>
                 <div class="lav-sign-confirm-actions">
-                  <button class="lav-btn lav-btn--text" (click)="signConfirming.set(false)">Cancelar</button>
-                  <button class="lav-btn lav-btn--filled" [disabled]="signing()" (click)="confirmSign()">
+                  <button type="button" class="lav-btn lav-btn--text" (click)="signConfirming.set(false)">Cancelar</button>
+                  <button type="button" class="lav-btn lav-btn--filled" [disabled]="signing()" (click)="confirmSign()">
                     @if (signing()) {
                       <span class="lav-spinner"></span>
                     } @else {
@@ -175,7 +175,7 @@ import {
                 </div>
               </div>
             } @else {
-              <button class="lav-btn lav-btn--filled lav-btn--sign" (click)="signConfirming.set(true)">
+              <button type="button" class="lav-btn lav-btn--filled lav-btn--sign" (click)="signConfirming.set(true)">
                 <span class="material-symbols-outlined">draw</span>
                 Assinar Contrato
               </button>

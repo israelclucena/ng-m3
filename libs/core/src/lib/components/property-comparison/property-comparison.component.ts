@@ -244,7 +244,7 @@ const COMPARISON_ROWS: ComparisonRow[] = [
           @for (p of properties(); track p.id) {
             <div class="iu-comparison__header-cell">
               @if (showRemove()) {
-                <button
+                <button type="button"
                   class="iu-comparison__remove-btn"
                   (click)="removeProperty.emit(p.id)"
                   [attr.aria-label]="'Remover ' + p.title"

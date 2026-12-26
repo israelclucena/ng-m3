@@ -66,7 +66,7 @@ export interface BookingRecord {
         <!-- Tab filter -->
         <div class="tab-bar" role="tablist">
           @for (tab of tabs; track tab.key) {
-            <button
+            <button type="button"
               class="tab-btn"
               [class.active]="activeTab() === tab.key"
               (click)="activeTab.set(tab.key)"
@@ -134,12 +134,12 @@ export interface BookingRecord {
                 </span>
                 <div class="booking-actions">
                   @if (booking.status === 'pending' || booking.status === 'confirmed') {
-                    <button class="action-btn cancel" (click)="cancel.emit(booking)" aria-label="Cancelar reserva">
+                    <button type="button" class="action-btn cancel" (click)="cancel.emit(booking)" aria-label="Cancelar reserva">
                       <span class="material-symbols-outlined">cancel</span>
                     </button>
                   }
                   @if (booking.status === 'confirmed') {
-                    <button class="action-btn info" (click)="view.emit(booking)" aria-label="Ver detalhes">
+                    <button type="button" class="action-btn info" (click)="view.emit(booking)" aria-label="Ver detalhes">
                       <span class="material-symbols-outlined">open_in_new</span>
                     </button>
                   }

@@ -70,7 +70,7 @@ const M3_PALETTE = [
           <!-- Palette -->
           <div class="iu-color-picker__palette">
             @for (color of palette; track color) {
-              <button
+              <button type="button"
                 class="iu-color-picker__swatch"
                 [style.background-color]="color"
                 [class.iu-color-picker__swatch--selected]="currentHex().toLowerCase() === color.toLowerCase()"
@@ -157,7 +157,7 @@ const M3_PALETTE = [
               <div class="iu-color-picker__preview-swatch" [style.background-color]="previewColor()"></div>
               <span class="iu-color-picker__preview-label">{{ previewColor() }}</span>
             </div>
-            <button class="iu-color-picker__confirm" (click)="confirm()">Apply</button>
+            <button type="button" class="iu-color-picker__confirm" (click)="confirm()">Apply</button>
           </div>
         </div>
       }

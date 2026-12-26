@@ -127,7 +127,7 @@ function formatDate(d: Date): string {
         <!-- ── Header ─────────────────────────────────────────────────── -->
         <div class="iu-checkout__header">
           @if (step() !== 'confirmation') {
-            <button class="iu-checkout__back"
+            <button type="button" class="iu-checkout__back"
                     (click)="onBack()"
                     [disabled]="step() === 'review'"
                     aria-label="Voltar">
@@ -136,7 +136,7 @@ function formatDate(d: Date): string {
           }
           <h2 class="iu-checkout__title">{{ stepTitle() }}</h2>
           @if (step() !== 'confirmation') {
-            <button class="iu-checkout__close" (click)="onCancel()" aria-label="Fechar">
+            <button type="button" class="iu-checkout__close" (click)="onCancel()" aria-label="Fechar">
               <span class="material-symbols-outlined">close</span>
             </button>
           }
@@ -231,12 +231,12 @@ function formatDate(d: Date): string {
 
             <!-- CTA -->
             <div class="iu-checkout__actions">
-              <button class="iu-checkout__btn iu-checkout__btn--primary"
+              <button type="button" class="iu-checkout__btn iu-checkout__btn--primary"
                       (click)="goToPayment()">
                 <span class="material-symbols-outlined">lock</span>
                 Continuar para Pagamento
               </button>
-              <button class="iu-checkout__btn iu-checkout__btn--ghost"
+              <button type="button" class="iu-checkout__btn iu-checkout__btn--ghost"
                       (click)="onCancel()">
                 Cancelar
               </button>
@@ -407,7 +407,7 @@ function formatDate(d: Date): string {
 
             <!-- Actions -->
             <div class="iu-checkout__actions">
-              <button class="iu-checkout__btn iu-checkout__btn--primary"
+              <button type="button" class="iu-checkout__btn iu-checkout__btn--primary"
                       [disabled]="isSubmitting()"
                       (click)="onSubmitPayment()">
                 @if (isSubmitting()) {
@@ -418,7 +418,7 @@ function formatDate(d: Date): string {
                   Pagar {{ totalAmount() | currency:'EUR':'symbol':'1.0-0' }}
                 }
               </button>
-              <button class="iu-checkout__btn iu-checkout__btn--ghost"
+              <button type="button" class="iu-checkout__btn iu-checkout__btn--ghost"
                       [disabled]="isSubmitting()"
                       (click)="goToReview()">
                 Voltar
@@ -494,17 +494,17 @@ function formatDate(d: Date): string {
             <!-- Actions -->
             <div class="iu-checkout__actions iu-checkout__actions--conf">
               @if (confirmation()!.status !== 'failed') {
-                <button class="iu-checkout__btn iu-checkout__btn--primary"
+                <button type="button" class="iu-checkout__btn iu-checkout__btn--primary"
                         (click)="checkoutComplete.emit({ step: 'confirmation', confirmation: confirmation()!, paymentData: lastPaymentData()! })">
                   Ver as Minhas Reservas
                 </button>
               } @else {
-                <button class="iu-checkout__btn iu-checkout__btn--primary"
+                <button type="button" class="iu-checkout__btn iu-checkout__btn--primary"
                         (click)="goToPayment()">
                   Tentar Novamente
                 </button>
               }
-              <button class="iu-checkout__btn iu-checkout__btn--ghost"
+              <button type="button" class="iu-checkout__btn iu-checkout__btn--ghost"
                       (click)="cancelled.emit()">
                 Fechar
               </button>

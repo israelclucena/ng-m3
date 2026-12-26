@@ -100,7 +100,7 @@ export interface PropertyData {
         }
 
         <!-- Favourite button -->
-        <button
+        <button type="button"
           class="iu-property-card__fav"
           [class.iu-property-card__fav--active]="favourited()"
           (click)="onFavClick($event)"

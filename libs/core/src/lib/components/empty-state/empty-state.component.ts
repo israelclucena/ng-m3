@@ -42,7 +42,7 @@ import { CommonModule } from '@angular/common';
         <p class="iu-empty-state__description">{{ description() }}</p>
       }
       @if (actionLabel()) {
-        <button class="iu-empty-state__action" (click)="actionClick.emit()">
+        <button type="button" class="iu-empty-state__action" (click)="actionClick.emit()">
           {{ actionLabel() }}
         </button>
       }

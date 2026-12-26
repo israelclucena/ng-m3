@@ -103,7 +103,7 @@
               <div class="m3-rail__sub-items" >
                 @for (child of item.children; track child.id) {
                   <div class="m3-rail__sub-group">
-                    <button
+                    <button type="button"
                       class="m3-rail__sub-item"
                       [class.m3-rail__sub-item--active]="isItemActive(child.id)"
                       [class.m3-rail__sub-item--expandable]="hasChildren(child)"
@@ -122,7 +122,7 @@
                     @if (hasChildren(child) && isGroupExpanded(child.id)) {
                       <div class="m3-rail__nested-items" >
                         @for (sub of child.children; track sub.id) {
-                          <button
+                          <button type="button"
                             class="m3-rail__nested-item"
                             [class.m3-rail__nested-item--active]="isItemActive(sub.id)"
                             (click)="onMenuItemClick(sub, 3)"
@@ -177,7 +177,7 @@
         
       >
         <!-- Flyout Header -->
-        <button class="m3-flyout__header" (click)="onMenuItemClick(item, 1)">
+        <button type="button" class="m3-flyout__header" (click)="onMenuItemClick(item, 1)">
           {{ getOverviewLabel(item) }}
         </button>
 
@@ -187,7 +187,7 @@
             @if (hasChildren(child)) {
               <!-- Expandable group -->
               <div class="m3-flyout__group" [class.m3-flyout__group--expanded]="isGroupExpanded(child.id)">
-                <button class="m3-flyout__item m3-flyout__item--expandable" (click)="toggleGroup(child.id)">
+                <button type="button" class="m3-flyout__item m3-flyout__item--expandable" (click)="toggleGroup(child.id)">
                   <span>{{ child.label }}</span>
                   <span class="material-symbols-outlined m3-flyout__chevron">expand_more</span>
                 </button>
@@ -195,7 +195,7 @@
                 @if (isGroupExpanded(child.id)) {
                   <div class="m3-flyout__sub-items" >
                     @for (sub of child.children; track sub.id) {
-                      <button
+                      <button type="button"
                         class="m3-flyout__item m3-flyout__item--nested"
                         [class.m3-flyout__item--active]="isItemActive(sub.id)"
                         (click)="onFlyoutItemClick(sub, 3)"
@@ -208,7 +208,7 @@
               </div>
             } @else {
               <!-- Simple item -->
-              <button
+              <button type="button"
                 class="m3-flyout__item"
                 [class.m3-flyout__item--active]="isItemActive(child.id)"
                 (click)="onFlyoutItemClick(child, 2)"

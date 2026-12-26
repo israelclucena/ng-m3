@@ -93,7 +93,7 @@ const PRIORITY_DOT: Record<MaintenancePriority, string> = {
         <!-- Filter tabs -->
         <div class="mrl-tabs" role="tablist">
           @for (tab of FILTER_TABS; track tab.value) {
-            <button
+            <button type="button"
               class="mrl-tab"
               role="tab"
               [class.mrl-tab-active]="activeFilter() === tab.value"
@@ -118,7 +118,7 @@ const PRIORITY_DOT: Record<MaintenancePriority, string> = {
           <span class="material-symbols-outlined mrl-empty-icon">build_circle</span>
           <p>No maintenance requests found.</p>
           @if (activeFilter() !== 'all') {
-            <button class="mrl-btn-text" (click)="activeFilter.set('all')">Show all</button>
+            <button type="button" class="mrl-btn-text" (click)="activeFilter.set('all')">Show all</button>
           }
         </div>
       }
@@ -195,20 +195,20 @@ const PRIORITY_DOT: Record<MaintenancePriority, string> = {
                   @if (view() === 'landlord' && req.status !== 'resolved' && req.status !== 'rejected') {
                     <div class="mrl-actions">
                       @if (req.status === 'pending') {
-                        <button
+                        <button type="button"
                           class="mrl-btn mrl-btn-info"
                           (click)="markInProgress(req.id); $event.stopPropagation()">
                           <span class="material-symbols-outlined">handyman</span>
                           Mark In Progress
                         </button>
                       }
-                      <button
+                      <button type="button"
                         class="mrl-btn mrl-btn-success"
                         (click)="markResolved(req.id); $event.stopPropagation()">
                         <span class="material-symbols-outlined">check_circle</span>
                         Mark Resolved
                       </button>
-                      <button
+                      <button type="button"
                         class="mrl-btn mrl-btn-error"
                         (click)="markRejected(req.id); $event.stopPropagation()">
                         <span class="material-symbols-outlined">cancel</span>

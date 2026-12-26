@@ -59,7 +59,7 @@ export interface TagInputChange {
         <span class="iu-tag-input__tag">
           <span class="iu-tag-input__tag-label">{{ tag.label || tag.value }}</span>
           @if (!disabled()) {
-            <button
+            <button type="button"
               class="iu-tag-input__tag-remove"
               (mousedown)="removeTag($event, tag)"
               [attr.aria-label]="'Remove ' + (tag.label || tag.value)"

@@ -58,7 +58,7 @@ import {
             <p class="td-subtitle">Your rental overview — trailing 12 months</p>
           </div>
         </div>
-        <button class="td-refresh-btn" (click)="refresh()" [disabled]="svc.isLoading()">
+        <button type="button" class="td-refresh-btn" (click)="refresh()" [disabled]="svc.isLoading()">
           <span class="material-symbols-outlined" [class.spinning]="svc.isLoading()">refresh</span>
           Refresh
         </button>
@@ -77,7 +77,7 @@ import {
         <div class="td-error">
           <span class="material-symbols-outlined">error</span>
           <p>{{ svc.error() }}</p>
-          <button class="td-error-retry" (click)="refresh()">Try again</button>
+          <button type="button" class="td-error-retry" (click)="refresh()">Try again</button>
         </div>
       }
 

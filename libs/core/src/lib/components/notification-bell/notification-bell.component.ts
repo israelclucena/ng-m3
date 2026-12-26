@@ -54,7 +54,7 @@ const CATEGORY_CLASS: Record<string, string> = {
   template: `
     <div class="iu-notification-bell" [class.iu-notification-bell--open]="open()">
       <!-- Bell button -->
-      <button
+      <button type="button"
         class="iu-notification-bell__btn"
         (click)="togglePanel($event)"
         [attr.aria-label]="'Notificações' + (svc.unreadCount() > 0 ? ' (' + svc.unreadCount() + ' não lidas)' : '')"
@@ -78,7 +78,7 @@ const CATEGORY_CLASS: Record<string, string> = {
           <div class="iu-notification-bell__panel-header">
             <span class="iu-notification-bell__panel-title">Notificações</span>
             @if (svc.hasUnread()) {
-              <button
+              <button type="button"
                 class="iu-notification-bell__mark-all"
                 (click)="markAll()"
               >
@@ -113,7 +113,7 @@ const CATEGORY_CLASS: Record<string, string> = {
                   <span class="iu-notif-item__text">{{ notif.body }}</span>
                   <span class="iu-notif-item__time">{{ formatTime(notif.timestamp) }}</span>
                 </div>
-                <button
+                <button type="button"
                   class="iu-notif-item__dismiss"
                   (click)="dismiss($event, notif.id)"
                   aria-label="Dispensar notificação"
