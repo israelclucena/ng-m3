@@ -199,4 +199,27 @@ describe('FormBuilderComponent', () => {
     component.onCheckboxChange('terms', { target: { checked: true } } as unknown as Event);
     expect(component.getValue('terms')).toBe(true);
   });
+
+  it('clicar em enviar emite submitted e não recarrega a página', () => {
+    setup([{ key: 'name', type: 'text', label: 'Nome', defaultValue: 'Ana' }]);
+    const spy = jest.fn();
+    component.submitted_event.subscribe(spy);
+    const form: HTMLFormElement = fixture.nativeElement.querySelector('form');
+    const evento = new Event('submit', { cancelable: true, bubbles: true });
+    form.dispatchEvent(evento);
+    expect(spy).toHaveBeenCalledWith({ values: { name: 'Ana' }, isValid: true });
+    expect(evento.defaultPrevented).toBe(true);
+  });
+
+  it('campos que chegam depois trazem o valor padrão sem apagar o que foi preenchido', () => {
+    setup([]);
+    setup([{ key: 'name', type: 'text', label: 'Nome', defaultValue: 'Ana' }]);
+    expect(component.getValue('name')).toBe('Ana');
+    component.setValue('name', 'Bia');
+    setup([
+      { key: 'name', type: 'text', label: 'Nome', defaultValue: 'Ana' },
+      { key: 'city', type: 'text', label: 'Cidade', defaultValue: 'Lisboa' },
+    ]);
+    expect([component.getValue('name'), component.getValue('city')]).toEqual(['Bia', 'Lisboa']);
+  });
 });

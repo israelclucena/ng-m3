@@ -4,7 +4,8 @@ import {
   output,
   signal,
   computed,
-  OnInit,
+  effect,
+  untracked,
   ChangeDetectionStrategy
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -34,7 +35,7 @@ import {
   standalone: true,
   imports: [CommonModule],
   template: `
-    <form class="iu-form" (ngSubmit)="submit()" novalidate>
+    <form class="iu-form" (submit)="submit($event)" novalidate>
 
       @for (field of fields(); track field.key) {
         <div class="iu-form__field" [class.iu-form__field--error]="hasError(field.key)">
@@ -459,8 +460,8 @@ import {
     @keyframes spin { to { transform: rotate(360deg); } }
   `],
 })
-export class FormBuilderComponent implements OnInit {
-  /** Form field schema */
+export class FormBuilderComponent {
+  /** Form field schema. It may change later: what the person already filled in stays. */
   readonly fields = input<FormField[]>([]);
 
   /** Submit button label */
@@ -487,13 +488,35 @@ export class FormBuilderComponent implements OnInit {
 
   readonly isValid = computed(() => Object.keys(this._errors()).length === 0);
 
-  ngOnInit(): void {
-    // Seed default values
-    const defaults: Record<string, unknown> = {};
-    for (const f of this.fields()) {
-      defaults[f.key] = f.defaultValue ?? (f.type === 'checkbox' || f.type === 'toggle' ? false : '');
-    }
-    this._values.set(defaults);
+  /** Defaults already applied, to tell them from what the person filled in. */
+  private _defaults: Record<string, unknown> = {};
+
+  constructor() {
+    effect(() => {
+      this.fields();
+      untracked(() => this._seed());
+    });
+  }
+
+  private _defaultsOf(fields: FormField[]): Record<string, unknown> {
+    return Object.fromEntries(
+      fields.map((f) => [f.key, f.defaultValue ?? (f.type === 'checkbox' || f.type === 'toggle' ? false : '')]),
+    );
+  }
+
+  private _seed(): void {
+    const defaults = this._defaultsOf(this.fields());
+    const current = this._values();
+    this._values.set(
+      Object.fromEntries(
+        Object.entries(defaults).map(([key, value]) => {
+          const filled = key in current && current[key] !== this._defaults[key];
+          return [key, filled ? current[key] : value];
+        }),
+      ),
+    );
+    this._defaults = defaults;
+    this._errors.set({});
     this._validateAll();
   }
 
@@ -541,7 +564,8 @@ export class FormBuilderComponent implements OnInit {
   }
 
   /** Submit the form */
-  submit(): void {
+  submit(event?: Event): void {
+    event?.preventDefault(); // senão o navegador envia o <form> e recarrega a página
     this.submitted.set(true);
     // Touch all fields
     const touched = new Set(this.fields().map(f => f.key));
@@ -559,11 +583,7 @@ export class FormBuilderComponent implements OnInit {
     this.submitted.set(false);
     this._touched.set(new Set());
     this._errors.set({});
-    const defaults: Record<string, unknown> = {};
-    for (const f of this.fields()) {
-      defaults[f.key] = f.defaultValue ?? (f.type === 'checkbox' || f.type === 'toggle' ? false : '');
-    }
-    this._values.set(defaults);
+    this._values.set(this._defaultsOf(this.fields()));
   }
 
   // ── Validation ────────────────────────────────────────────────────
