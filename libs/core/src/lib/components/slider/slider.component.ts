@@ -6,6 +6,7 @@ import {
   Component,
   ElementRef,
   ViewEncapsulation,
+  afterRenderEffect,
   computed,
   input,
   model,
@@ -109,6 +110,15 @@ export class SliderComponent implements AfterViewInit {
       control: 'input',
       invalid: this.showError,
       message: this.firstErrorMessage,
+    });
+
+    // Um valor fora dos limites é cortado na tela. Quando os limites mudam, o
+    // `md-slider` parte do valor cortado: pede que ele releia o de verdade.
+    afterRenderEffect(() => {
+      this.effectiveMin();
+      this.effectiveMax();
+      const el = this.sliderRef()?.nativeElement;
+      for (const name of this.range() ? ['valueStart', 'valueEnd'] : ['value']) el?.requestUpdate?.(name, null);
     });
   }
 

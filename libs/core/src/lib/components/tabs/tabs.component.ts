@@ -9,6 +9,7 @@ import {
   Component,
   ElementRef,
   ViewEncapsulation,
+  afterRenderEffect,
   input,
   output,
   viewChild,
@@ -38,7 +39,10 @@ export class TabsComponent implements AfterViewInit {
   /** primary uses md-primary-tab, secondary uses md-secondary-tab */
   variant = input<TabVariant>('primary');
 
-  /** Index of the initially active tab */
+  /**
+   * Index of the active tab. Until the person picks one, it also holds for tabs
+   * that are added later.
+   */
   activeTabIndex = input<number>(0);
 
   /** Emits the new active tab index on change */
@@ -46,6 +50,42 @@ export class TabsComponent implements AfterViewInit {
   change = output<number>();
 
   tabsRef = viewChild<ElementRef>('tabsEl');
+
+  /** `activeTabIndex` ainda não achou a aba dele. */
+  private pending = true;
+  private syncing = false;
+
+  constructor() {
+    // `md-tabs` ignora um índice sem aba. Se as abas chegam depois, tenta de novo.
+    afterRenderEffect(() => {
+      this.activeTabIndex();
+      this.pending = true;
+      void this.activatePending();
+    });
+    afterRenderEffect((onCleanup) => {
+      const el = this.tabsRef()?.nativeElement;
+      if (!el) return;
+      const observer = new MutationObserver(() => void this.activatePending());
+      observer.observe(el, { childList: true });
+      onCleanup(() => observer.disconnect());
+    });
+  }
+
+  private async activatePending(): Promise<void> {
+    const el = this.tabsRef()?.nativeElement;
+    await el?.updateComplete;
+    // Uma aba nova só é reconhecida pelo `md-tabs` depois que se desenha.
+    await Promise.all(Array.from<{ updateComplete?: Promise<unknown> }>(el?.children ?? []).map((tab) => tab.updateComplete));
+    // Sem aba ativa (todas foram trocadas), volta a valer o índice pedido.
+    if (!el?.tabs?.length || (!this.pending && el.activeTab)) return;
+
+    const found = this.activeTabIndex() < el.tabs.length;
+    this.syncing = true;
+    if (found) el.activeTabIndex = this.activeTabIndex();
+    else if (!el.activeTab) el.activeTabIndex = 0;
+    this.syncing = false;
+    this.pending = !found;
+  }
 
   ngAfterViewInit(): void {
     const el = this.tabsRef()?.nativeElement;
@@ -56,6 +96,8 @@ export class TabsComponent implements AfterViewInit {
         if (event.target !== el) return;
         // O evento nativo borbulharia até o host e chegaria a quem usa `(change)`.
         event.stopPropagation();
+        if (this.syncing) return;
+        this.pending = false;
         this.change.emit(el.activeTabIndex);
       });
     }
