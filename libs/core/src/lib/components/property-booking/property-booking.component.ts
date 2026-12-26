@@ -70,7 +70,7 @@ const TIME_SLOTS = [
  * - Success confirmation state after submit
  *
  * Uses `createSignalForm()` for signal-based form state + validation.
- * No RxJS, no ReactiveFormsModule. Sprint 025 migration.
+ * No RxJS, no ReactiveFormsModule.
  *
  * Feature flag: `PROPERTY_BOOKING`
  *
@@ -613,7 +613,7 @@ export class PropertyBookingComponent {
 
   /**
    * Signal-based form using createSignalForm().
-   * Replaces raw signal fields + manual computed validators (Sprint 025).
+   * Replaces raw signal fields + manual computed validators.
    */
   readonly form = createSignalForm({
     name:          { value: '', validators: [required('Nome é obrigatório.'), minLength(2, 'Nome deve ter pelo menos 2 caracteres.')] },

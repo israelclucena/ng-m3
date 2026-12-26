@@ -1,5 +1,5 @@
 /**
- * @fileoverview PaymentService — Sprint 029
+ * @fileoverview PaymentService
  *
  * Mock Stripe-compatible payment gateway service using Angular Signals.
  * Provides a real interface (matching Stripe's API shape) with mock data —

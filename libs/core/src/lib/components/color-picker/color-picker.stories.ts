@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/angular';
 import { ColorPickerComponent } from '@israel-ui/core';
 
 const meta: Meta<ColorPickerComponent> = {
-  title: 'Sprint 007/ColorPicker',
+  title: 'Components/ColorPicker',
   component: ColorPickerComponent,
   tags: ['autodocs'],
   argTypes: {

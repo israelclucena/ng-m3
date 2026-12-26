@@ -3,12 +3,12 @@ import { Router } from '@angular/router';
 import { CardComponent, PortfolioTaxLifecycleWidgetComponent } from '@israel-ui/core';
 
 /**
- * Dashboard wrapper around the shared `PortfolioTaxLifecycleWidgetComponent`
- * (Sprint 049). Surfaces aggregate recurring annual tax burden across the
+ * Dashboard wrapper around the shared `PortfolioTaxLifecycleWidgetComponent`.
+ * Surfaces aggregate recurring annual tax burden across the
  * 8-property portfolio (IMI + AIMI + IRS Cat. F) on the main dashboard, and
  * routes through to the full catalog view on click.
  *
- * Sprint 052 — gated by `DASHBOARD_TAX_LIFECYCLE_WIDGET`.
+ * Gated by `DASHBOARD_TAX_LIFECYCLE_WIDGET`.
  */
 @Component({
   selector: 'app-portfolio-tax-lifecycle-widget',

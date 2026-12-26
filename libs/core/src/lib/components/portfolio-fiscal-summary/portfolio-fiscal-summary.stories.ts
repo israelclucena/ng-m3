@@ -8,7 +8,7 @@ import {
 } from '../../services/portfolio-mock.service';
 
 const meta: Meta<PortfolioFiscalSummaryComponent> = {
-  title: 'Sprint 045 (Dashboard Consumer)/PortfolioFiscalSummary',
+  title: 'LisboaRent/PortfolioFiscalSummary',
   component: PortfolioFiscalSummaryComponent,
   parameters: {
     layout: 'fullscreen',
@@ -19,7 +19,7 @@ const meta: Meta<PortfolioFiscalSummaryComponent> = {
           'For each property: rendimento bruto, dedutíveis (IMI + manutenção + outras), ' +
           'rendimento líquido, IRS no regime actual. Compares portfolio-wide actual vs ' +
           '"todas autónoma 28%" vs "todas englobamento" (escalões 2026) — recommends the ' +
-          'cheaper portfolio-wide regime. Surfaces calculators de Sprint 042/043/044 numa única vista.',
+          'cheaper portfolio-wide regime. Surfaces calculators numa única vista.',
       },
     },
   },

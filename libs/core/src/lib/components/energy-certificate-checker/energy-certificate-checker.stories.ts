@@ -64,7 +64,7 @@ class WrapperEficienteAplus {
 }
 
 const meta: Meta = {
-  title: 'Sprint 044/EnergyCertificateChecker',
+  title: 'LisboaRent/EnergyCertificateChecker',
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',

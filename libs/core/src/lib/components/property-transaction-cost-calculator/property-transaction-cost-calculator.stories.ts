@@ -61,7 +61,7 @@ class WrapperNaoResidenteSeller {
 }
 
 const meta: Meta = {
-  title: 'Sprint 052/PropertyTransactionCostCalculator',
+  title: 'LisboaRent/PropertyTransactionCostCalculator',
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',

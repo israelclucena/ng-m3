@@ -1,5 +1,5 @@
 /**
- * @fileoverview ApplicationStatusComponent — Sprint 035
+ * @fileoverview ApplicationStatusComponent
  *
  * `iu-application-status` — Landlord review panel for tenant applications.
  *

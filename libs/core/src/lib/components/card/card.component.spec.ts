@@ -363,7 +363,7 @@ describe('CardComponent', () => {
   // ------------------------------------------------------------------
   // ARIA invariants — the manual stand-in for an axe run.
   // `@axe-core/playwright` is Playwright-only and `axe-core` is not a direct
-  // dependency, so no new package is installed for this (see NG-02 report).
+  // dependency, so no new package is installed for this.
   // ------------------------------------------------------------------
   describe('a11y invariants', () => {
     const assertInvariants = (el: HTMLElement) => {

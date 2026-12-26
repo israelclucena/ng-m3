@@ -4,7 +4,7 @@ import { PropertyAvailabilityComponent } from './property-availability.component
 interface DateRange { start: Date; end: Date; }
 
 const meta: Meta<PropertyAvailabilityComponent> = {
-  title: 'Sprint 027/PropertyAvailability',
+  title: 'LisboaRent/PropertyAvailability',
   component: PropertyAvailabilityComponent,
   tags: ['autodocs'],
   argTypes: {

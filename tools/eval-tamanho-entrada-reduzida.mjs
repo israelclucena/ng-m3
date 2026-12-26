@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * eval-tamanho-entrada-reduzida.mjs — prova do card
- * "ng-m3: quem usa um botão não carrega a biblioteca inteira".
+ * eval-tamanho-entrada-reduzida.mjs — prova de
+ * que quem usa um botão não carrega a biblioteca inteira.
  *
  * Cria um app Angular MÍNIMO temporário (apps/__tmp-ngm3-size-eval, dentro do
  * workspace Nx só para o build real ter contexto de tsconfig/nx; apagado no
@@ -67,8 +67,8 @@ function writeApp() {
   // dependência no projeto 'core' e reconstrói em modo dev por cima do FESM
   // de produção; @angular/build:application tem dependsOn: ['^build']).
   // Resolução por node_modules + 'exports' do package.json (não tsconfig
-  // paths) replica o consumidor real: coding/categorizador-transacoes
-  // instala "ng-m3" como dependência npm normal.
+  // paths) replica quem instala "ng-m3" como
+  // dependência npm normal.
   mkdirSync(join(APP_DIR, 'node_modules'), { recursive: true });
   cpSync(join(REPO, 'dist/libs/core'), join(APP_DIR, 'node_modules/ng-m3'), {
     recursive: true,
@@ -136,7 +136,7 @@ function writeApp() {
 
   // 'paths' aponta para o PACOTE BUILDADO (dist/libs/core), não para o source
   // via tsconfig.base.json: é assim que um consumidor real instala 'ng-m3'
-  // (ex.: coding/categorizador-transacoes, "ng-m3": "^0.1.1" no
+  // (ex.: "ng-m3": "^0.1.1" no
   // package.json) — resolução por node_modules/exports, não por path do
   // monorepo. Replica o cenário real onde o rollup da própria lib já
   // colapsou o array de registo (ver comentário no topo do ficheiro).

@@ -8,7 +8,7 @@ import {
 } from '../../services/annual-property-tax-burden.service';
 
 const meta: Meta<AnnualPropertyTaxBurdenComponent> = {
-  title: 'Sprint 053/AnnualPropertyTaxBurden',
+  title: 'LisboaRent/AnnualPropertyTaxBurden',
   component: AnnualPropertyTaxBurdenComponent,
   parameters: {
     layout: 'fullscreen',
@@ -17,8 +17,8 @@ const meta: Meta<AnnualPropertyTaxBurdenComponent> = {
         component:
           'Hybrid KPI + calendar view of the four annual PT real-estate taxes ' +
           '(IMI · AIMI · IRS Cat. F · Mais-Valias) for a single fiscal year. ' +
-          'Consumes `AnnualPropertyTaxBurdenService` (Sprint 053). Differs from ' +
-          '`PortfolioTaxLifecycleWidget` (Sprint 049) by focusing on the time ' +
+          'Consumes `AnnualPropertyTaxBurdenService`. Differs from ' +
+          '`PortfolioTaxLifecycleWidget` by focusing on the time ' +
           'axis: KPIs are secondary, the sorted dated payment timeline is primary.',
       },
     },

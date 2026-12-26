@@ -1,7 +1,7 @@
 /**
  * @fileoverview BookingCheckoutSignalFormComponent — Signal Forms migration #7
  *
- * Faithful twin of {@link BookingCheckoutComponent} (Sprint 028) whose ONLY
+ * Faithful twin of {@link BookingCheckoutComponent} whose ONLY
  * difference is the engine behind the **Payment** step's form: the bespoke
  * `createSignalForm({ … })` util is replaced by the official
  * `form(model, schema)` API from `@angular/forms/signals`. Every other surface —

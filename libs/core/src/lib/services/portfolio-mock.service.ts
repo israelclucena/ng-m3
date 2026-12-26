@@ -1,5 +1,5 @@
 /**
- * @fileoverview PortfolioMockService — Sprint 045
+ * @fileoverview PortfolioMockService
  *
  * Signal-based mock dataset of 8 Lisbon properties for the Dashboard
  * consumer trilogy (PortfolioYieldOverview, PortfolioFiscalSummary,

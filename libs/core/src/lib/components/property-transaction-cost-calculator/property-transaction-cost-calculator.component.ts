@@ -13,7 +13,7 @@ import type { MVResidencia } from '../../services/mais-valias-imobiliarias.servi
  * Closes the quadrado: compra (IMT+IS) × venda (Mais-Valias) ×
  * titularidade (IMI+AIMI) × disposição operacional (Lifecycle).
  *
- * Feature flag: `PROPERTY_TRANSACTION_COST_CALCULATOR`. Sprint 052.
+ * Feature flag: `PROPERTY_TRANSACTION_COST_CALCULATOR`.
  *
  * @example
  * <iu-property-transaction-cost-calculator />

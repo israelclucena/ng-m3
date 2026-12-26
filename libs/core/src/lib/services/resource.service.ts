@@ -1,12 +1,12 @@
 /**
- * @fileoverview resource() API service utility — Sprint 027 / Sprint 031
+ * @fileoverview resource() API service utility
  *
  * Wraps Angular's `resource()` / `httpResource()` APIs with common patterns
  * for error handling, loading states, and retry logic.
  *
  * Uses Angular 21's signal-based resource APIs (no RxJS).
  *
- * Sprint 031 additions (RESOURCE_SNAPSHOT flag):
+ * Additions (RESOURCE_SNAPSHOT flag):
  * - `ResourceSnapshot<T>` — unified frozen-state type (preserves last data across reloads)
  * - `snapshot` field on `ResourceState<T>` — exposes current state as a snapshot signal
  * - `resourceFromSnapshots<T>()` — compose multiple snapshot signals into one derived resource
@@ -48,7 +48,7 @@ import { lastValueFrom } from 'rxjs';
 export type ResourceStatus = 'idle' | 'loading' | 'success' | 'error';
 
 /**
- * ResourceSnapshot<T> — Sprint 031 (RESOURCE_SNAPSHOT)
+ * ResourceSnapshot<T>
  *
  * A frozen point-in-time view of the resource state. Unlike `data` (which goes
  * `undefined` during a reload), `snapshot.data` is preserved across refreshes —
@@ -97,7 +97,7 @@ export interface ResourceState<T> {
   /**
    * Snapshot signal — exposes all resource state in one unified object.
    * The `data` field is preserved across reloads (no flicker).
-   * Sprint 031 — RESOURCE_SNAPSHOT.
+   * RESOURCE_SNAPSHOT.
    */
   readonly snapshot: Signal<ResourceSnapshot<T>>;
   /** Trigger a manual reload */
@@ -219,7 +219,7 @@ export function createHttpResource<T>(
 
   const data = computed<T | undefined>(() => ref.value() ?? defaultValue);
 
-  // ── Snapshot — Sprint 031 (RESOURCE_SNAPSHOT) ─────────────────────────────
+  // ── Snapshot ─────────────────────────────
   //
   // The `_lastData` writeable signal holds the most-recent successfully
   // fetched value. It is intentionally NOT cleared when a new fetch starts,
@@ -287,7 +287,7 @@ export function createHttpResource<T>(
 // ─── resourceFromSnapshots ────────────────────────────────────────────────────
 
 /**
- * resourceFromSnapshots — Sprint 031 (RESOURCE_SNAPSHOT)
+ * resourceFromSnapshots
  *
  * Composes multiple `ResourceSnapshot<T>` signals into a single derived
  * snapshot. Useful for merging parallel resource streams (e.g. combining

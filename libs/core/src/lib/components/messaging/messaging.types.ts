@@ -1,6 +1,6 @@
 /**
  * @file messaging.types.ts
- * Shared types for the Messaging module (Sprint 018).
+ * Shared types for the Messaging module.
  */
 
 /** A single chat message in a thread. */

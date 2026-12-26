@@ -1,6 +1,6 @@
 /**
  * @file notification-bell.types.ts
- * Types for the NotificationBell component (Sprint 018).
+ * Types for the NotificationBell component.
  */
 
 /** Category of a notification for icon/colour theming. */

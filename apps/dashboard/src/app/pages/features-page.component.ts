@@ -24,7 +24,6 @@ import {
   FormBuilderComponent,
   FormField,
   FormSubmitEvent,
-  // Sprint 007
   AvatarComponent,
   AvatarGroupComponent,
   TagInputComponent,
@@ -35,54 +34,43 @@ import {
   TimelineItem,
   DatePickerComponent,
   ColorPickerComponent,
-  // Sprint 008
   DataTableV2Component,
   DataTableV2Column,
   DataTableV2BulkAction,
   WidgetContainerComponent,
   WidgetGridComponent,
-  // Sprint 010
   PropertyCardComponent,
   PropertyData,
-  // Estudo Onda 9c (opção A) — <iu-card> genérico, comparado lado a lado
+  // Estudo — <iu-card> genérico, comparado lado a lado
   CardComponent,
-  // Sprint 011
   PropertyDetailComponent,
   PropertyResourceService,
-  // Sprint 012
   PropertyFilterComponent,
   PropertyFilterState,
   FavouritesService,
-  // Sprint 013
   PropertyComparisonComponent,
   PaginatorComponent,
   PaginatorPageEvent,
-  // Sprint 014
   PropertyBookingComponent,
   BookingSubmitEvent,
-  // Sprint 015
   AuthLoginComponent,
   AuthRegisterComponent,
   AuthUser,
-  // Sprint 016
   UserProfileComponent,
   UserProfileStats,
   MyBookingsComponent,
   BookingRecord,
   MyFavouritesComponent,
-  // Sprint 017
   AddPropertyComponent,
   NewPropertyForm,
   ManageListingsComponent,
   LandlordListing,
-  // Sprint 018
   MessageListComponent,
   MessageThreadComponent,
   MessagingService,
   MessageThread,
   NotificationBellComponent,
   NotificationBellService,
-  // Sprint 019
   GlobalSearchComponent,
   GlobalSearchSelectEvent,
   GlobalSearchSubmitEvent,
@@ -90,7 +78,6 @@ import {
   PropertyReviewsComponent,
   PropertyReview,
   RatingDisplayComponent,
-  // Sprint 020
   PaymentComponent,
   BookingPaymentSummary,
   BookingConfirmationData,
@@ -101,7 +88,6 @@ import {
   OccupancySummary,
   RevenueSummary,
   ListingStats,
-  // Sprint 021
   AdminPanelComponent,
   AdminInquiry,
   AdminBooking,
@@ -113,74 +99,54 @@ import {
   AdminPropertyActionEvent,
   LocaleSwitcherComponent,
   I18nService,
-  // Sprint 023
   NotFoundPageComponent,
   ErrorPageComponent,
   HttpErrorService,
-  // Sprint 024
   WebVitalsWidgetComponent,
-  // Sprint 027
   PropertyAvailabilityComponent,
-  // Sprint 028
   BookingCheckoutComponent,
-  // Sprint 029
   PaymentService,
-  // Sprint 030
   LandlordRevenueComponent,
   InvoiceService,
-  // Sprint 033
   TenantDashboardComponent,
-  // Sprint 034
   MaintenanceRequestFormComponent,
   MaintenanceRequestListComponent,
   DocumentUploadComponent,
-  // Sprint 035
   LeaseAgreementFormComponent,
   LeaseAgreementViewerComponent,
   TenantApplicationFormComponent,
   ApplicationStatusComponent,
-  // Sprint 036
   SignaturePadComponent,
   LeaseSigningFlowComponent,
   ApplicationKanbanComponent,
   NotificationCenterComponent,
-  // Sprint 037
   RentPaymentPortalComponent,
   PropertyInspectionComponent,
   DocumentVaultComponent,
-  // Sprint 038
   ViewingSchedulerComponent,
   LeaseRenewalComponent,
   RentArrearsComponent,
-  // Sprint 039
   UtilityBillsComponent,
   PortfolioOverviewComponent,
   NotificationPreferencesComponent,
-  // Sprint 040
   YieldCalculatorComponent,
   MoveInChecklistComponent,
-  // Sprint 045 — Dashboard consumer trilogy
+  // Dashboard consumer trilogy
   PortfolioYieldOverviewComponent,
   PortfolioFiscalSummaryComponent,
   PortfolioComplianceMatrixComponent,
   PortfolioRoundupComponent,
-  // Sprint 050
   MoveOutChecklistComponent,
   InventoryChecklistComponent,
-  // Sprint 049
   PortfolioTaxLifecycleWidgetComponent,
-  // Sprint 051
   PortfolioLifecycleWidgetComponent,
-  // Sprint 052
   PropertyTransactionCostCalculatorComponent,
-  // Sprint 053
   MaisValiasImobiliariasCalculatorComponent,
   AIMICalculatorComponent,
   IMTCalculatorComponent,
   AnnualPropertyTaxBurdenComponent,
-  // Sprint 054
   InsuranceTrackerComponent,
-  // Sprint 055 — Catalog wiring de tools/calculators standalone órfãos
+  // Catalog wiring das calculadoras
   IMICalculatorComponent,
   IRSCategoriaFCalculatorComponent,
   CreditoHabitacaoSimulatorComponent,
@@ -258,7 +224,6 @@ const SEARCH_DATA: SearchResult[] = [
     ExportToolbarComponent,
     VoiceWidgetComponent,
     FormBuilderComponent,
-    // Sprint 007
     AvatarComponent,
     AvatarGroupComponent,
     TagInputComponent,
@@ -266,113 +231,80 @@ const SEARCH_DATA: SearchResult[] = [
     TimelineComponent,
     DatePickerComponent,
     ColorPickerComponent,
-    // Sprint 008
     DataTableV2Component,
     WidgetContainerComponent,
     WidgetGridComponent,
-    // Sprint 010
     PropertyCardComponent,
-    // Sprint 011
     PropertyDetailComponent,
-    // Sprint 012
     PropertyFilterComponent,
-    // Sprint 013
     PropertyMapComponent,
     PropertyComparisonComponent,
     PaginatorComponent,
-    // Sprint 014
     PropertyBookingComponent,
-    // Sprint 015
     AuthLoginComponent,
     AuthRegisterComponent,
-    // Sprint 016
     UserProfileComponent,
     MyBookingsComponent,
     MyFavouritesComponent,
-    // Sprint 017
     AddPropertyComponent,
     ManageListingsComponent,
-    // Sprint 018
     MessageListComponent,
     MessageThreadComponent,
     NotificationBellComponent,
-    // Sprint 019
     GlobalSearchComponent,
     PropertyReviewsComponent,
     RatingDisplayComponent,
-    // Sprint 020
     OccupancyChartComponent,
     RevenueWidgetComponent,
     ListingStatsCardComponent,
-    // Sprint 021
     AdminPanelComponent,
     LocaleSwitcherComponent,
-    // Sprint 023
     NotFoundPageComponent,
     ErrorPageComponent,
-    // Sprint 024
     WebVitalsWidgetComponent,
-    // Sprint 027
     PropertyAvailabilityComponent,
-    // Sprint 028
     BookingCheckoutComponent,
-    // Sprint 029
     PaymentComponent,
-    // Sprint 030
     LandlordRevenueComponent,
-    // Sprint 033
     TenantDashboardComponent,
-    // Sprint 034
     MaintenanceRequestFormComponent,
     MaintenanceRequestListComponent,
     DocumentUploadComponent,
-    // Sprint 035
     LeaseAgreementFormComponent,
     LeaseAgreementViewerComponent,
     TenantApplicationFormComponent,
     ApplicationStatusComponent,
-    // Sprint 036
     SignaturePadComponent,
     LeaseSigningFlowComponent,
     ApplicationKanbanComponent,
     NotificationCenterComponent,
-    // Sprint 037
     RentPaymentPortalComponent,
     PropertyInspectionComponent,
     DocumentVaultComponent,
-    // Sprint 038
     ViewingSchedulerComponent,
     LeaseRenewalComponent,
     RentArrearsComponent,
-    // Sprint 039
     UtilityBillsComponent,
     PortfolioOverviewComponent,
     NotificationPreferencesComponent,
-    // Sprint 040
     YieldCalculatorComponent,
     MoveInChecklistComponent,
-    // Sprint 045 — Dashboard consumer trilogy
+    // Dashboard consumer trilogy
     PortfolioYieldOverviewComponent,
     PortfolioFiscalSummaryComponent,
     PortfolioComplianceMatrixComponent,
     PortfolioRoundupComponent,
-    // Sprint 050
     MoveOutChecklistComponent,
     InventoryChecklistComponent,
-    // Sprint 049
     PortfolioTaxLifecycleWidgetComponent,
-    // Sprint 051
     PortfolioLifecycleWidgetComponent,
-    // Sprint 052
     PropertyTransactionCostCalculatorComponent,
-    // Sprint 053
     MaisValiasImobiliariasCalculatorComponent,
     AIMICalculatorComponent,
     IMTCalculatorComponent,
     AnnualPropertyTaxBurdenComponent,
-    // Sprint 054
     InsuranceTrackerComponent,
-    // Sprint 055 — Catalog wiring de tools/calculators standalone órfãos
+    // Catalog wiring das calculadoras
     IMICalculatorComponent,
     IRSCategoriaFCalculatorComponent,
     CreditoHabitacaoSimulatorComponent,
@@ -382,17 +314,17 @@ const SEARCH_DATA: SearchResult[] = [
     DepositReturnEstimatorComponent,
     EnergyCertificateCheckerComponent,
     CommunicationCenterComponent,
-    // Sprint 056 — Signal Forms PoC (Angular 22 GA)
+    // Signal Forms PoC (Angular 22 GA)
     SignalFormsPocComponent,
-    // Sprint 057 — Signal Forms cross-field (Angular 22)
+    // Signal Forms cross-field (Angular 22)
     SignalFormsListingComponent,
-    // Sprint 058 — Signal Forms dynamic arrays (Angular 22)
+    // Signal Forms dynamic arrays (Angular 22)
     SignalFormsRosterComponent,
-    // Sprint 059 — Signal Forms async validation (Angular 22)
+    // Signal Forms async validation (Angular 22)
     SignalFormsAsyncComponent,
-    // Sprint 060 — Signal Forms migration #1: real product form (auth-register)
+    // Signal Forms migration #1: real product form (auth-register)
     AuthRegisterSignalFormComponent,
-    // Sprint 061 — Signal Forms migration #2: real product form (tenant-application)
+    // Signal Forms migration #2: real product form (tenant-application)
     TenantApplicationSignalFormComponent,
   ],
   template: `
@@ -632,7 +564,6 @@ const SEARCH_DATA: SearchResult[] = [
 
       <iu-divider></iu-divider>
 
-      <!-- ═══ SPRINT 007 ═══ -->
       @if (flags.AVATAR) {
         <section id="feat-avatar">
           <h2>Avatar</h2>
@@ -776,7 +707,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ═══ SPRINT 010+011 — PROPERTY LISTING + DETAIL ═══ -->
+      <!-- ═══ PROPERTY LISTING + DETAIL ═══ -->
       @if (flags.PROPERTY_LISTING) {
         <section id="feat-property-listing">
           <h2>🏠 LisboaRent — Property System</h2>
@@ -810,7 +741,7 @@ const SEARCH_DATA: SearchResult[] = [
             <!-- ── Filter + Grid Layout ── -->
             <div class="property-layout">
 
-              <!-- Filter Sidebar (Sprint 012) -->
+              <!-- Filter Sidebar -->
               @if (flags.PROPERTY_FILTER_SIDEBAR) {
                 <iu-property-filter
                   [resultCount]="filteredProperties().length"
@@ -853,7 +784,7 @@ const SEARCH_DATA: SearchResult[] = [
             </div>
           }
 
-          <!-- ═══ ESTUDO Onda 9c (opção A, sem push) — <iu-card> vs iu-property-card bespoke ═══ -->
+          <!-- ═══ Estudo — <iu-card> vs iu-property-card bespoke ═══ -->
           @if (!selectedProperty() && filteredProperties().length > 0) {
             <div class="demo-block" style="margin-top: 24px; border-top: 1px dashed var(--md-sys-color-outline-variant, #ccc); padding-top: 20px;">
               <h4 style="margin: 0 0 8px;">🔬 Estudo — <code>&lt;iu-card&gt;</code> em vez de <code>iu-property-card</code> bespoke</h4>
@@ -892,7 +823,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ═══ SPRINT 013 — PROPERTY MAP ═══ -->
+      <!-- ═══ PROPERTY MAP ═══ -->
       @if (flags.PROPERTY_MAP) {
         <section id="feat-property-map">
           <h2>🗺️ Property Map</h2>
@@ -919,7 +850,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ═══ SPRINT 013 — PROPERTY COMPARISON ═══ -->
+      <!-- ═══ PROPERTY COMPARISON ═══ -->
       @if (flags.PROPERTY_COMPARISON) {
         <section id="feat-property-comparison">
           <h2>🔍 Property Comparison</h2>
@@ -947,7 +878,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ═══ SPRINT 013 — PAGINATOR ═══ -->
+      <!-- ═══ PAGINATOR ═══ -->
       @if (flags.PAGINATOR) {
         <section id="feat-paginator">
           <h2>📄 Paginator</h2>
@@ -979,7 +910,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ── Sprint 014 — Property Booking ──────────────────────── -->
+      <!-- ── Property Booking ──────────────────────── -->
       @if (flags.PROPERTY_BOOKING) {
         <section id="feat-property-booking">
           <h2>📅 Property Booking</h2>
@@ -1022,7 +953,7 @@ const SEARCH_DATA: SearchResult[] = [
         />
       }
 
-      <!-- ── Sprint 015 — Auth Module ─────────────────────────────── -->
+      <!-- ── Auth Module ─────────────────────────────── -->
       @if (flags.AUTH_MODULE) {
         <section id="feat-auth">
           <h2>🔐 Auth Module</h2>
@@ -1052,7 +983,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ── Sprint 016 — User Profile ──────────────────────────── -->
+      <!-- ── User Profile ──────────────────────────── -->
       @if (flags.USER_PROFILE) {
         <iu-divider></iu-divider>
         <section id="feat-user-profile">
@@ -1087,7 +1018,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ── Sprint 016 — My Bookings ────────────────────────────── -->
+      <!-- ── My Bookings ────────────────────────────── -->
       @if (flags.MY_BOOKINGS) {
         <iu-divider></iu-divider>
         <section id="feat-my-bookings">
@@ -1109,7 +1040,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ── Sprint 016 — My Favourites ──────────────────────────── -->
+      <!-- ── My Favourites ──────────────────────────── -->
       @if (flags.MY_FAVOURITES) {
         <iu-divider></iu-divider>
         <section id="feat-my-favourites">
@@ -1131,7 +1062,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ── Sprint 017 — Manage Listings ────────────────────────── -->
+      <!-- ── Manage Listings ────────────────────────── -->
       @if (flags.MANAGE_LISTINGS) {
         <iu-divider></iu-divider>
         <section id="feat-manage-listings">
@@ -1156,7 +1087,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ── Sprint 017 — Add Property ───────────────────────────── -->
+      <!-- ── Add Property ───────────────────────────── -->
       @if (flags.ADD_PROPERTY) {
         <iu-divider></iu-divider>
         <section id="feat-add-property">
@@ -1210,7 +1141,7 @@ const SEARCH_DATA: SearchResult[] = [
         </div>
       }
 
-      <!-- ── Sprint 018 — Messaging Module ────────────────────────── -->
+      <!-- ── Messaging Module ────────────────────────── -->
       @if (flags.MESSAGING_MODULE) {
         <iu-divider></iu-divider>
         <section id="feat-messaging">
@@ -1244,7 +1175,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ── Sprint 018 — Notification Bell ───────────────────────── -->
+      <!-- ── Notification Bell ───────────────────────── -->
       @if (flags.NOTIFICATION_BELL) {
         <iu-divider></iu-divider>
         <section id="feat-notification-bell">
@@ -1266,7 +1197,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ── Sprint 019 — Global Search ────────────────────────────── -->
+      <!-- ── Global Search ────────────────────────────── -->
       @if (flags.GLOBAL_SEARCH) {
         <iu-divider></iu-divider>
         <section id="feat-global-search">
@@ -1312,7 +1243,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ── Sprint 019 — Reviews Module ───────────────────────────── -->
+      <!-- ── Reviews Module ───────────────────────────── -->
       @if (flags.REVIEWS_MODULE) {
         <iu-divider></iu-divider>
         <section id="feat-reviews">
@@ -1343,7 +1274,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ── Sprint 020 — Payment / Checkout Flow ────────────────────── -->
+      <!-- ── Payment / Checkout Flow ────────────────────── -->
       @if (flags.PAYMENT_MODULE) {
         <section class="feature-section" id="payment">
           <h2>💳 Payment / Checkout Flow</h2>
@@ -1380,7 +1311,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ── Sprint 020 — Landlord Analytics ───────────────────────── -->
+      <!-- ── Landlord Analytics ───────────────────────── -->
       @if (flags.LANDLORD_ANALYTICS) {
         <section class="feature-section" id="landlord-analytics">
           <h2>📊 Landlord Analytics Dashboard</h2>
@@ -1403,7 +1334,7 @@ const SEARCH_DATA: SearchResult[] = [
             }
           </div>
 
-          <!-- ═══ ESTUDO Onda 9c (opção A, sem push) — <iu-card> vs iu-listing-stats-card bespoke ═══ -->
+          <!-- ═══ Estudo — <iu-card> vs iu-listing-stats-card bespoke ═══ -->
           @if (analyticsListings.length > 0) {
             <div class="demo-block" style="margin-top: 24px; border-top: 1px dashed var(--md-sys-color-outline-variant, #ccc); padding-top: 20px;">
               <h4 style="margin: 0 0 8px;">🔬 Estudo — <code>&lt;iu-card&gt;</code> em vez de <code>iu-listing-stats-card</code> bespoke</h4>
@@ -1441,7 +1372,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ── Sprint 021 — i18n ─────────────────────────────────────── -->
+      <!-- ── i18n ─────────────────────────────────────── -->
       @if (flags.I18N_PT) {
         <iu-divider></iu-divider>
         <section class="feature-section" id="i18n">
@@ -1479,7 +1410,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ── Sprint 021 — Admin Panel ──────────────────────────────── -->
+      <!-- ── Admin Panel ──────────────────────────────── -->
       @if (flags.ADMIN_PANEL) {
         <iu-divider></iu-divider>
         <section class="feature-section" id="admin-panel">
@@ -1502,7 +1433,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ── Sprint 023 — Error Pages ──────────────────────────────────── -->
+      <!-- ── Error Pages ──────────────────────────────────── -->
       @if (flags.ERROR_PAGES) {
         <iu-divider></iu-divider>
         <section class="feature-section" id="error-pages">
@@ -1534,7 +1465,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ── Sprint 023 — SSR + Hydration ──────────────────────────────── -->
+      <!-- ── SSR + Hydration ──────────────────────────────── -->
       @if (flags.SSR_MODULE) {
         <iu-divider></iu-divider>
         <section class="feature-section" id="ssr">
@@ -1566,7 +1497,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ── Sprint 024 — Web Vitals ───────────────────────────────────── -->
+      <!-- ── Web Vitals ───────────────────────────────────── -->
       @if (flags.WEB_VITALS) {
         <iu-divider></iu-divider>
         <section class="feature-section" id="web-vitals">
@@ -1581,7 +1512,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ── Sprint 027 — Property Availability Calendar ─────────────────── -->
+      <!-- ── Property Availability Calendar ─────────────────── -->
       @if (flags.AVAILABILITY_CALENDAR) {
         <iu-divider></iu-divider>
         <section class="feature-section" id="availability-calendar">
@@ -1603,7 +1534,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ── Sprint 028 — Booking Checkout Flow ──────────────────────────── -->
+      <!-- ── Booking Checkout Flow ──────────────────────────── -->
       @if (flags.BOOKING_CONFIRMATION_FLOW) {
         <iu-divider></iu-divider>
         <section class="feature-section" id="booking-checkout">
@@ -1631,7 +1562,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ── Sprint 029 — Payment Gateway (Mock Stripe) ───────────────────── -->
+      <!-- ── Payment Gateway (Mock Stripe) ───────────────────── -->
       @if (flags.PAYMENT_GATEWAY) {
         <iu-divider></iu-divider>
         <section class="feature-section" id="payment-gateway">
@@ -1646,7 +1577,7 @@ const SEARCH_DATA: SearchResult[] = [
             Gateway status: <strong>{{ paymentStatus() }}</strong>
           </p>
           <p class="desc">
-            Onda 9b (NG-06): the standalone <code>iu-payment-gateway-demo</code> dev harness was
+            the standalone <code>iu-payment-gateway-demo</code> dev harness was
             retired (archived) — the gateway now drives the unified <code>&lt;iu-payment&gt;</code>
             lifecycle end-to-end. See the full proof surface:
           </p>
@@ -1656,7 +1587,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ── Sprint 030 — Payment Receipt ─────────────────────────────────── -->
+      <!-- ── Payment Receipt ─────────────────────────────────── -->
       @if (flags.PAYMENT_RECEIPT) {
         <iu-divider></iu-divider>
         <section class="feature-section" id="payment-receipt">
@@ -1664,7 +1595,7 @@ const SEARCH_DATA: SearchResult[] = [
           <p class="desc">
             <strong>&lt;iu-payment kind="receipt"&gt;</strong> + <strong>InvoiceService</strong> —
             Post-payment receipt with printable M3 layout, IVA breakdown, PDF download link,
-            and status badge (paid/pending). Onda 9b (NG-06): the former
+            and status badge (paid/pending). the former
             <code>PaymentReceiptComponent</code> wrapper is folded into the unified
             <code>&lt;iu-payment&gt;</code> as its <code>receipt</code> kind — one deep
             component, narrower barrel. InvoiceService generates INV-YYYY-NNNN references
@@ -1675,7 +1606,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ── Sprint 030 — Landlord Revenue Dashboard ───────────────────────── -->
+      <!-- ── Landlord Revenue Dashboard ───────────────────────── -->
       @if (flags.LANDLORD_REVENUE) {
         <iu-divider></iu-divider>
         <section class="feature-section" id="landlord-revenue">
@@ -1707,7 +1638,6 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ── Sprint 034 ── -->
 
       @if (flags.MAINTENANCE_MODULE) {
         <iu-divider></iu-divider>
@@ -1759,7 +1689,6 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ── Sprint 035 ── -->
 
       @if (flags.LEASE_MODULE) {
         <iu-divider></iu-divider>
@@ -1898,7 +1827,6 @@ const SEARCH_DATA: SearchResult[] = [
       }
 
       <!-- ═══════════════════════════════════════════════════════ -->
-      <!-- SPRINT 037 — Night Shift 2026-04-01                     -->
       <!-- ═══════════════════════════════════════════════════════ -->
 
       @if (flags.RENT_PAYMENT_PORTAL) {
@@ -1951,7 +1879,6 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ═══════════════ Sprint 038 ═══════════════ -->
 
       @if (flags.VIEWING_SCHEDULER) {
         <section class="feature-section" id="viewing-scheduler">
@@ -1992,7 +1919,6 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ═══════════════ Sprint 039 ═══════════════ -->
 
       @if (flags.UTILITY_BILLS) {
         <section class="feature-section" id="utility-bills">
@@ -2034,7 +1960,6 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ═══════════════ Sprint 040 ═══════════════ -->
 
       @if (flags.YIELD_CALCULATOR) {
         <section class="feature-section" id="yield-calculator">
@@ -2065,7 +1990,6 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ═══════════════ Sprint 050 ═══════════════ -->
 
       @if (flags.MOVE_OUT_CHECKLIST) {
         <section class="feature-section" id="move-out-checklist">
@@ -2096,7 +2020,6 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ═══════════════ Sprint 049 ═══════════════ -->
 
       @if (flags.PORTFOLIO_TAX_LIFECYCLE_WIDGET) {
         <section class="feature-section" id="portfolio-tax-lifecycle">
@@ -2106,21 +2029,20 @@ const SEARCH_DATA: SearchResult[] = [
             carga fiscal anual recorrente (IMI + AIMI portfolio-wide + IRS Cat. F por regime)
             sobre as 8 propriedades mock, com eventos projectados opcionais
             (venda → mais-valias residente / compra → IMT + IS). Fecha o gap deixado pelos
-            calculadores standalone do Sprint 048.
+            calculadores standalone.
             Feature flag: <code>PORTFOLIO_TAX_LIFECYCLE_WIDGET</code>.
           </p>
           <iu-portfolio-tax-lifecycle />
         </section>
       }
 
-      <!-- ═══════════════ Sprint 051 ═══════════════ -->
 
       @if (flags.PORTFOLIO_LIFECYCLE_WIDGET) {
         <section class="feature-section" id="portfolio-lifecycle">
           <h2>Portfolio Operational Lifecycle</h2>
           <p class="feature-desc">
             <strong>PortfolioLifecycleWidgetComponent</strong> — Counterpart operacional ao
-            <code>PortfolioTaxLifecycleWidget</code> (Sprint 049). Agrega, ao longo das 8
+            <code>PortfolioTaxLifecycleWidget</code>. Agrega, ao longo das 8
             propriedades mock, o stage de cada lease (move-in / steady / move-out), o número
             de itens com delta de inventário e a dedução sugerida — fechando o triângulo
             lifecycle × inventory × caução ao nível do portfolio.
@@ -2130,7 +2052,6 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ═══════════════ Sprint 052 ═══════════════ -->
 
       @if (flags.PROPERTY_TRANSACTION_COST_CALCULATOR) {
         <section class="feature-section" id="property-transaction-cost-calculator">
@@ -2148,7 +2069,7 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ═══════════════ Sprint 053 — Catalog wiring de calculators standalone ═══════════════ -->
+      <!-- ═══════════════ Catalog wiring de calculators standalone ═══════════════ -->
 
       @if (flags.MAIS_VALIAS_IMOBILIARIAS_CALCULATOR) {
         <section class="feature-section" id="mais-valias">
@@ -2157,8 +2078,7 @@ const SEARCH_DATA: SearchResult[] = [
             <strong>MaisValiasImobiliariasService + MaisValiasImobiliariasCalculatorComponent</strong> —
             Calculador IRS Cat. G para venda de imóvel: coeficiente desvalorização monetária
             (Portaria 314/2024), 50% tributável residente / 100% não-residente, escolha entre
-            taxa autónoma 28% e englobamento progressivo (escalões 2026). Sprint 047 sem entrada
-            navegável directa até agora.
+            taxa autónoma 28% e englobamento progressivo (escalões 2026).
             Feature flag: <code>MAIS_VALIAS_IMOBILIARIAS_CALCULATOR</code>.
           </p>
           <iu-mais-valias-imobiliarias-calculator />
@@ -2172,8 +2092,7 @@ const SEARCH_DATA: SearchResult[] = [
             <strong>AIMIService + AIMICalculatorComponent</strong> —
             Adicional ao IMI: dedução €600k singular / €1.2M casal conjunto / 0 sociedades,
             escalões progressivos 0.7%/1.0%/1.5% (singulares e casais) ou taxa fixa 0.4%
-            (sociedades), apenas urbano habitacional + terreno construção. Sprint 048 sem
-            secção própria até agora.
+            (sociedades), apenas urbano habitacional + terreno construção.
             Feature flag: <code>AIMI_CALCULATOR</code>.
           </p>
           <iu-aimi-calculator />
@@ -2187,8 +2106,7 @@ const SEARCH_DATA: SearchResult[] = [
             <strong>IMTService + IMTCalculatorComponent</strong> —
             Imposto Municipal sobre Transmissões Onerosas (compra): tabelas escalonadas 2026
             HPP (isento até ~€101.917) vs outros fins (1% inicial), taxa fixa 5% rústicos,
-            isenção jovens 1ª habitação até €316.772, IS 0.8% sempre devido. Sprint 048 sem
-            secção própria até agora.
+            isenção jovens 1ª habitação até €316.772, IS 0.8% sempre devido.
             Feature flag: <code>IMT_CALCULATOR</code>.
           </p>
           <iu-imt-calculator />
@@ -2204,7 +2122,7 @@ const SEARCH_DATA: SearchResult[] = [
             impostos prediais portugueses (IMI · AIMI · IRS Cat. F · Mais-Valias) e devolve
             também o calendário datado de pagamentos (regras AT 2026 para fraccionamento de
             IMI; AIMI 30 Set; IRS Cat. F Modelo 3 deadline 30 Jun ano seguinte). Complementa
-            <code>PortfolioTaxLifecycleWidget</code> (Sprint 049) com o eixo temporal explícito.
+            <code>PortfolioTaxLifecycleWidget</code> com o eixo temporal explícito.
             Feature flag: <code>ANNUAL_TAX_BURDEN_AGGREGATOR</code>.
           </p>
           <iu-annual-property-tax-burden />
@@ -2220,15 +2138,14 @@ const SEARCH_DATA: SearchResult[] = [
             three-tab layout (activas / a expirar em 30 dias / expiradas), cards agrupados
             por tipo, acções de renovar/remover e modal de adição. Service expõe buckets
             via signals computed (<code>activePolicies</code>, <code>expiringSoon</code>,
-            <code>expired</code>) directamente do registro persistido. Entry point criado
-            na Sprint 054 (carry-over de 3 noites desde Sprint 043).
+            <code>expired</code>) directamente do registro persistido.
             Feature flags: <code>INSURANCE_TRACKER_UI</code> + <code>INSURANCE_TRACKER_CATALOG_WIRING</code>.
           </p>
           <iu-insurance-tracker />
         </section>
       }
 
-      <!-- ═══════════════ Sprint 055 — Catalog wiring de tools/calculators standalone órfãos ═══════════════ -->
+      <!-- ═══════════════ Catalog wiring das calculadoras ═══════════════ -->
 
       @if (flags.IMI_CALCULATOR) {
         <section class="feature-section" id="imi-calculator">
@@ -2351,14 +2268,14 @@ const SEARCH_DATA: SearchResult[] = [
         </section>
       }
 
-      <!-- ═══════════════ Sprint 045 — Dashboard consumer trilogy ═══════════════ -->
+      <!-- ═══════════════ Dashboard consumer trilogy ═══════════════ -->
 
       @if (flags.PORTFOLIO_ROUNDUP) {
         <section class="feature-section" id="portfolio-roundup">
           <h2>Portfolio Roundup</h2>
           <p class="feature-desc">
             <strong>PortfolioRoundupComponent</strong> — Compact 3-card meta-consumer summarizing
-            the Sprint 045 trilogy: weighted net yield, IRS Cat. F best scenario, compliance %.
+            the portfolio trilogy: weighted net yield, IRS Cat. F best scenario, compliance %.
             Click any card to jump directly to the matching detailed section below.
             Feature flag: <code>PORTFOLIO_ROUNDUP</code>.
           </p>
@@ -2483,7 +2400,7 @@ const SEARCH_DATA: SearchResult[] = [
             <em>real product form</em> (the LisboaRent registration form) off the bespoke
             <code>createSignalForm</code> util onto Angular 22's official
             <code>@angular/forms/signals</code> <code>form()</code> API, after four PoCs
-            de-risked every surface. It's a faithful side-by-side twin of
+            proved every surface. It's a faithful side-by-side twin of
             <code>AuthRegister</code>: identical markup, styles, outputs and
             <code>AuthService</code> wiring — only the form engine differs. Confirm-password
             is now a first-class model field validated cross-field via
@@ -2662,7 +2579,7 @@ const SEARCH_DATA: SearchResult[] = [
       border-radius: 16px;
       padding: 24px;
     }
-    /* Sprint 015 — Auth overlay */
+    /* Auth overlay */
     .iu-auth-overlay {
       position: fixed;
       inset: 0;
@@ -2747,7 +2664,7 @@ const SEARCH_DATA: SearchResult[] = [
       font-size: 0.85em;
     }
 
-    /* Sprint 012 — Filter + Grid layout */
+    /* Filter + Grid layout */
     .property-layout {
       display: flex;
       gap: 24px;
@@ -2765,20 +2682,20 @@ export class FeaturesPageComponent implements OnInit, OnDestroy {
   private themeService = inject(ThemeService);
   private shortcuts = inject(KeyboardShortcutService);
 
-  // ── Sprint 011 — PropertyResource ─────────────────────────────
+  // ── PropertyResource ─────────────────────────────
   readonly propertyResource = inject(PropertyResourceService);
   /** Currently selected property for detail view (null = list view) */
   readonly selectedProperty = signal<PropertyData | null>(null);
 
-  // ── Sprint 012 — Favourites + Filter ──────────────────────────
+  // ── Favourites + Filter ──────────────────────────
   readonly favourites = inject(FavouritesService);
   readonly activeFilter = signal<PropertyFilterState | null>(null);
 
-  // ── Sprint 013 — Map ───────────────────────────────────────────
+  // ── Map ───────────────────────────────────────────
   readonly mapMarkers = signal<PropertyMapMarker[]>(MOCK_MAP_MARKERS);
   readonly lastMapClick = signal<PropertyData | null>(null);
 
-  // ── Sprint 013 — Comparison ────────────────────────────────────
+  // ── Comparison ────────────────────────────────────
   readonly removedFromComparison = signal<Set<string | number>>(new Set());
 
   readonly comparisonProperties = computed(() => {
@@ -2791,7 +2708,7 @@ export class FeaturesPageComponent implements OnInit, OnDestroy {
     return all.filter(p => !removed.has(p.id)).slice(0, 3);
   });
 
-  // ── Sprint 013 — Paginator ─────────────────────────────────────
+  // ── Paginator ─────────────────────────────────────
   readonly allProperties = signal<PropertyData[]>(MOCK_MAP_MARKERS.map(m => m.property));
   readonly paginatorPage = signal<number>(0);
   readonly paginatorPageSize = signal<number>(3);
@@ -2929,10 +2846,10 @@ export class FeaturesPageComponent implements OnInit, OnDestroy {
     }
   }
 
-  // ── Sprint 007 & 008 ──────────────────────────────────────────────────
+  // ── Timeline & tables ──────────────────────────────────────────────────
   readonly flags = FeatureFlags;
 
-  // ── Sprint 046 — Portfolio Roundup → trilogy section navigation ──
+  // ── Portfolio Roundup → trilogy section navigation ──
   onPortfolioRoundupDetail(key: 'yield' | 'fiscal' | 'compliance'): void {
     const targetId = {
       yield: 'portfolio-yield-overview',
@@ -2942,7 +2859,7 @@ export class FeaturesPageComponent implements OnInit, OnDestroy {
     document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  // ── Sprint 046 — Features page TOC quick-jump nav ──
+  // ── Features page TOC quick-jump nav ──
   readonly tocSections: ReadonlyArray<{ id: string; label: string; flag?: keyof typeof FeatureFlags }> = [
     { id: 'feat-data-table', label: 'Data Table' },
     { id: 'feat-search', label: 'Search — Autocomplete' },
@@ -3043,7 +2960,7 @@ export class FeaturesPageComponent implements OnInit, OnDestroy {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  // ── Sprint 008 — DataTableV2 ──
+  // ── DataTableV2 ──
   readonly dtv2Columns: DataTableV2Column<User>[] = [
     { key: 'id',     label: '#',      width: '60px', align: 'center' },
     { key: 'name',   label: 'Name',   sortable: true },
@@ -3086,10 +3003,10 @@ export class FeaturesPageComponent implements OnInit, OnDestroy {
   }
 
   timelineItems: TimelineItem[] = [
-    { title: 'Sprint 007 launched', description: 'Avatar, Tag Input, Stepper, Timeline, Date Picker, Color Picker.', date: 'Mar 4, 2026', icon: 'rocket_launch', color: 'primary', active: true },
-    { title: 'Sprint 006 — Form Builder', description: 'Schema-driven forms with validation.', date: 'Feb 25, 2026', icon: 'dynamic_form', color: 'success' },
-    { title: 'Sprint 005 — Charts', description: 'SVG charts, Export toolbar, Voice widget.', date: 'Feb 18, 2026', icon: 'bar_chart' },
-    { title: 'Sprint 001 — Foundation', description: 'Button, Input, Card, Dialog, Chip.', date: 'Jan 2026', icon: 'flag' },
+    { title: 'Inputs and pickers', description: 'Avatar, Tag Input, Stepper, Timeline, Date Picker, Color Picker.', date: 'Mar 4, 2026', icon: 'rocket_launch', color: 'primary', active: true },
+    { title: 'Form Builder', description: 'Schema-driven forms with validation.', date: 'Feb 25, 2026', icon: 'dynamic_form', color: 'success' },
+    { title: 'Charts', description: 'SVG charts, Export toolbar, Voice widget.', date: 'Feb 18, 2026', icon: 'bar_chart' },
+    { title: 'Foundation', description: 'Button, Input, Card, Dialog, Chip.', date: 'Jan 2026', icon: 'flag' },
   ];
 
   ngOnInit(): void {
@@ -3144,7 +3061,7 @@ export class FeaturesPageComponent implements OnInit, OnDestroy {
     this.shortcuts.toggleHelp();
   }
 
-  // ── Sprint 010 — Property Card ─────────────────────────────────
+  // ── Property Card ─────────────────────────────────
   readonly sampleProperties: PropertyData[] = [
     {
       id: 's1',
@@ -3249,7 +3166,7 @@ export class FeaturesPageComponent implements OnInit, OnDestroy {
     return this.favourites.isFavourited(id);
   }
 
-  // ── Sprint 013 handlers ─────────────────────────────────────────
+  // ── Map & comparison handlers ─────────────────────────────────────────
 
   onMapMarkerClick(property: PropertyData): void {
     this.lastMapClick.set(property);
@@ -3266,7 +3183,7 @@ export class FeaturesPageComponent implements OnInit, OnDestroy {
     this.paginatorPageSize.set(event.pageSize);
   }
 
-  // ── Sprint 014 — Property Booking ──────────────────────────────
+  // ── Property Booking ──────────────────────────────
 
   readonly bookingProperty = signal<PropertyData | null>(null);
 
@@ -3286,7 +3203,7 @@ export class FeaturesPageComponent implements OnInit, OnDestroy {
     });
   }
 
-  // ── Sprint 016 — User Profile ──────────────────────────────────
+  // ── User Profile ──────────────────────────────────
 
   readonly mockTenant = signal<AuthUser>({
     id: 'u1',
@@ -3313,7 +3230,7 @@ export class FeaturesPageComponent implements OnInit, OnDestroy {
     this.notif.show({ message: '👋 Sessão terminada.', type: 'success', duration: 2000 });
   }
 
-  // ── Sprint 016 — My Bookings ───────────────────────────────────
+  // ── My Bookings ───────────────────────────────────
 
   readonly mockBookings: BookingRecord[] = [
     {
@@ -3370,7 +3287,7 @@ export class FeaturesPageComponent implements OnInit, OnDestroy {
     this.notif.show({ message: `🤍 Removido dos favoritos: "${prop.title}"`, type: 'info', duration: 2000 });
   }
 
-  // ── Sprint 017 — Manage Listings ───────────────────────────────
+  // ── Manage Listings ───────────────────────────────
 
   readonly showAddProperty = signal(false);
 
@@ -3448,7 +3365,7 @@ export class FeaturesPageComponent implements OnInit, OnDestroy {
     this.notif.show({ message: `🏠 Imóvel "${form.title}" publicado com sucesso!`, type: 'success', duration: 4000 });
   }
 
-  // ── Sprint 015 — Auth ───────────────────────────────────────────
+  // ── Auth ───────────────────────────────────────────
 
   readonly authView = signal<'login' | 'register' | null>(null);
 
@@ -3465,7 +3382,7 @@ export class FeaturesPageComponent implements OnInit, OnDestroy {
     this.notif.show({ message: '🎉 Conta criada com sucesso!', type: 'success', duration: 3000 });
   }
 
-  // ── Sprint 018 — Messaging & Notifications ──────────────────────
+  // ── Messaging & Notifications ──────────────────────
 
   readonly messagingService = inject(MessagingService);
   readonly notificationService = inject(NotificationBellService);
@@ -3486,11 +3403,11 @@ export class FeaturesPageComponent implements OnInit, OnDestroy {
     this.notif.show({ message: `🔔 ${notif.title}`, type: 'info', duration: 3000 });
   }
 
-  // ── Sprint 019 — Global Search ──────────────────────────────────────────────
+  // ── Global Search ──────────────────────────────────────────────
   readonly searchService = inject(PropertySearchService);
   readonly globalSearchLog = signal('— sem pesquisa ainda —');
 
-  // ── Sprint 019 — Reviews Module ─────────────────────────────────────────────
+  // ── Reviews Module ─────────────────────────────────────────────
   readonly sampleReviews: PropertyReview[] = [
     {
       id: 'r1', authorName: 'Maria João Ferreira', rating: 5,
@@ -3536,7 +3453,7 @@ export class FeaturesPageComponent implements OnInit, OnDestroy {
     this.notif.show({ message: `🔍 ${event.count} resultado(s) para "${event.query}"`, type: 'info', duration: 3000 });
   }
 
-  // ── Sprint 020 — Payment Flow ────────────────────────────────────────────────
+  // ── Payment Flow ────────────────────────────────────────────────
 
   readonly paymentSummary: BookingPaymentSummary = {
     propertyTitle: 'Apartamento T2 no Chiado',
@@ -3577,7 +3494,7 @@ export class FeaturesPageComponent implements OnInit, OnDestroy {
     this.notif.show({ message: `💳 Pagamento submetido via ${event.form.method}`, type: 'success', duration: 4000 });
   }
 
-  // ── Sprint 021 — Admin Panel ─────────────────────────────────────────────
+  // ── Admin Panel ─────────────────────────────────────────────
 
   readonly adminInquiries: AdminInquiry[] = [
     {
@@ -3655,11 +3572,11 @@ export class FeaturesPageComponent implements OnInit, OnDestroy {
     },
   ];
 
-  // ── Sprint 021 — i18n ────────────────────────────────────────────────────
+  // ── i18n ────────────────────────────────────────────────────
 
   readonly i18n = inject(I18nService);
 
-  // Sprint 023 — HTTP Error Service (signal-based error state)
+  // HTTP Error Service (signal-based error state)
   readonly httpErrorService = inject(HttpErrorService);
 
   readonly i18nDemoKeys = [
@@ -3695,7 +3612,7 @@ export class FeaturesPageComponent implements OnInit, OnDestroy {
     this.notif.show({ message: `${labels[ev.action] ?? ev.action}: "${ev.property.title}"`, type: 'success', duration: 3000 });
   }
 
-  // ── Sprint 027 — Availability Calendar ──────────────────────────────────────
+  // ── Availability Calendar ──────────────────────────────────────
 
   private addDays(d: Date, n: number): Date {
     const r = new Date(d);
@@ -3723,7 +3640,7 @@ export class FeaturesPageComponent implements OnInit, OnDestroy {
     this.notif.show({ message: `🔍 Inquiry requested: ${fmt(range.start)} → ${fmt(range.end)} (${nights} nights)`, type: 'success', duration: 4000 });
   }
 
-  // ── Sprint 028 — Booking Checkout Flow ───────────────────────────────────────
+  // ── Booking Checkout Flow ───────────────────────────────────────
 
   readonly checkoutDemoOpen = signal(false);
 
@@ -3761,12 +3678,12 @@ export class FeaturesPageComponent implements OnInit, OnDestroy {
     });
   }
 
-  // ── Sprint 029 — Payment Gateway ─────────────────────────────────────────────
+  // ── Payment Gateway ─────────────────────────────────────────────
 
   private readonly paymentService = inject(PaymentService);
   readonly paymentStatus = computed<PaymentStatus>(() => this.paymentService.status());
 
-  // ── Sprint 030 — Payment Receipt ──────────────────────────────────────────────
+  // ── Payment Receipt ──────────────────────────────────────────────
 
   private readonly invoiceService = inject(InvoiceService);
 
@@ -3797,7 +3714,7 @@ export class FeaturesPageComponent implements OnInit, OnDestroy {
     pdfUrl: 'https://api.lisboarent.pt/invoices/pi_mock_demo12345.pdf',
   }));
 
-  // ── Sprint 020 — Landlord Analytics ─────────────────────────────────────────
+  // ── Landlord Analytics ─────────────────────────────────────────
 
   readonly occupancySummary: OccupancySummary = {
     propertyId: 'p1',

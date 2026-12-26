@@ -62,7 +62,7 @@ class WrapperCasalConjunto {
 }
 
 const meta: Meta = {
-  title: 'Sprint 048/AIMICalculator',
+  title: 'LisboaRent/AIMICalculator',
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',

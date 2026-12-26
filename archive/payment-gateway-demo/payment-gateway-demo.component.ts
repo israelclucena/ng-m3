@@ -1,11 +1,11 @@
 /**
- * @fileoverview PaymentGatewayDemoComponent — Sprint 029, Onda 9b collapse (NG-05).
+ * @fileoverview PaymentGatewayDemoComponent.
  *
  * Originally a bespoke harness for {@link PaymentService}. As the payment module
  * becomes a *deep* module the four sibling components collapse onto the single
  * `<iu-payment>`; this demo is now a thin wrapper that renders and drives the
  * unified component through the gateway seam. Kept only so existing app wiring
- * (`iu-payment-gateway-demo`) and the Features page keep working until NG-06
+ * (`iu-payment-gateway-demo`) and the Features page keep working until the wrappers are removed
  * removes the wrappers and shrinks the barrel.
  *
  * Feature flag: PAYMENT_GATEWAY
@@ -39,7 +39,7 @@ class DemoPaymentGateway implements PaymentGateway {
  * `<iu-payment-gateway-demo>` — interactive demo of the unified payment surface.
  *
  * @deprecated Use `<iu-payment>` directly. This component is now a thin demo
- * wrapper kept for backwards compatibility until NG-06 removes the payment
+ * wrapper kept for backwards compatibility until the cleanup of the payment
  * wrappers and the barrel shrinks to ≤5 public symbols.
  */
 @Component({

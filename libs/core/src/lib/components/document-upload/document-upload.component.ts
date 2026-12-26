@@ -1,5 +1,5 @@
 /**
- * @fileoverview DocumentUploadComponent — Sprint 034
+ * @fileoverview DocumentUploadComponent
  *
  * `iu-document-upload` — Drag-and-drop file upload with M3 styling.
  *

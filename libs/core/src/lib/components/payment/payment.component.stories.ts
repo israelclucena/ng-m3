@@ -4,7 +4,7 @@ import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { PaymentComponent } from './payment.component';
 
 /**
- * `<iu-payment>` — Onda 9b, gated by `PAYMENT_V2`.
+ * `<iu-payment>`, gated by `PAYMENT_V2`.
  *
  * The state machine is `idle → validating → ready → processing → success`, with
  * `error` (retry), and the terminal `expired`/`cancelled`. No money moves: the
@@ -94,7 +94,7 @@ export const FullFlow: Story = {
 };
 
 /**
- * Onda 9b (NG-06) `receipt` kind — a settled, printable post-payment receipt,
+ * `receipt` kind — a settled, printable post-payment receipt,
  * folded in from the former `<iu-payment-receipt>` wrapper. Presentational: it
  * seeds `success` and renders its own card chrome over an {@link Invoice}.
  */
@@ -141,7 +141,7 @@ export const ReceiptPending: Story = {
 };
 
 /**
- * Onda 9b (NG-06) `confirmation` kind — the post-payment booking confirmation
+ * `confirmation` kind — the post-payment booking confirmation
  * screen, folded in from the former `<iu-booking-confirmation>` wrapper.
  * Presentational: it seeds the lifecycle from the booking status and renders its
  * own card chrome over a {@link BookingConfirmationData}.
@@ -183,7 +183,7 @@ export const ConfirmationFailed: Story = {
 };
 
 /**
- * Onda 9b (NG-06) `summary` kind — the checkout collection form, folded in from
+ * `summary` kind — the checkout collection form, folded in from
  * the former `<iu-payment-summary-card>` wrapper. Unlike the presentational
  * kinds this one *is the flow*: it renders the booking breakdown + method
  * selector and drives the component's own lifecycle machine on **Confirmar e

@@ -1,5 +1,5 @@
 /**
- * @fileoverview MaintenanceRequestService — Sprint 034
+ * @fileoverview MaintenanceRequestService
  *
  * Mock CRUD service for maintenance requests in the LisboaRent platform.
  * Tenants submit requests; landlords view/update status.

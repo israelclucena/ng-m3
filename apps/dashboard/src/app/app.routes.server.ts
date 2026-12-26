@@ -1,5 +1,5 @@
 /**
- * Server-side route configuration — Sprint 023
+ * Server-side route configuration
  *
  * Defines SSR rendering strategy per route:
  * - Static shell routes → RenderMode.Prerender (build-time HTML generation)

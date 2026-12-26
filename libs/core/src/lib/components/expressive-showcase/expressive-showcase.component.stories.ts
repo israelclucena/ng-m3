@@ -41,7 +41,7 @@ export const Baseline: Story = {
 
 /**
  * A/B side-by-side — the same surface rendered baseline (left) and Expressive
- * (right) so the difference can be judged at a glance before ratifying the
+ * (right) so the difference can be judged at a glance before adopting the
  * `M3_EXPRESSIVE_THEME` flag.
  */
 export const SideBySide: Story = {

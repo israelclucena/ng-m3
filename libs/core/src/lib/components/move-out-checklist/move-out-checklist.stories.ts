@@ -62,13 +62,13 @@ class WrapperComplete {
 }
 
 const meta: Meta = {
-  title: 'Sprint 050/MoveOutChecklist',
+  title: 'LisboaRent/MoveOutChecklist',
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',
     docs: {
       description: {
-        component: 'Tenant move-out checklist for PT rentals — symmetric counterpart to MoveInChecklist (Sprint 040). Covers contract denúncia (NRAU art. 1098.º — 30-120 day notice), utility termination, final walk-through, inventory verification, deposit reclaim (NRAU 30-day return window). Built only with `--md-sys-*` tokens (no @material/web components).',
+        component: 'Tenant move-out checklist for PT rentals — symmetric counterpart to MoveInChecklist. Covers contract denúncia (NRAU art. 1098.º — 30-120 day notice), utility termination, final walk-through, inventory verification, deposit reclaim (NRAU 30-day return window). Built only with `--md-sys-*` tokens (no @material/web components).',
       },
     },
   },

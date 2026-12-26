@@ -1,5 +1,5 @@
 /**
- * @fileoverview Maintenance Request stories — Sprint 034
+ * @fileoverview Maintenance Request stories
  *
  * CSF3 stories for MaintenanceRequestFormComponent and MaintenanceRequestListComponent.
  * Feature flag: MAINTENANCE_MODULE
@@ -56,7 +56,7 @@ class LandlordViewDemoComponent {}
 // ─── Meta ─────────────────────────────────────────────────────────────────────
 
 const meta: Meta<MaintenanceRequestFormComponent> = {
-  title: 'Sprint 034/MaintenanceRequest',
+  title: 'LisboaRent/MaintenanceRequest',
   component: MaintenanceRequestFormComponent,
   tags: ['autodocs'],
   decorators: [
@@ -69,7 +69,7 @@ const meta: Meta<MaintenanceRequestFormComponent> = {
     docs: {
       description: {
         component: `
-**Maintenance Request Module** — Sprint 034
+**Maintenance Request Module**
 
 Two-sided maintenance workflow for the LisboaRent platform:
 

@@ -1,5 +1,5 @@
 /**
- * @fileoverview SignaturePadComponent — Sprint 036
+ * @fileoverview SignaturePadComponent
  *
  * `iu-signature-pad` — Canvas-based signature pad with touch and mouse support.
  *

@@ -1,5 +1,5 @@
 /**
- * @fileoverview TenantDashboardComponent — Sprint 033
+ * @fileoverview TenantDashboardComponent
  *
  * `iu-tenant-dashboard` — signal-based renter analytics dashboard.
  *

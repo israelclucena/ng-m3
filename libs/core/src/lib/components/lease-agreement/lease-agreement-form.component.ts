@@ -1,5 +1,5 @@
 /**
- * @fileoverview LeaseAgreementFormComponent — Sprint 035
+ * @fileoverview LeaseAgreementFormComponent
  *
  * `iu-lease-agreement-form` — Landlord-facing form to create a new lease agreement.
  *

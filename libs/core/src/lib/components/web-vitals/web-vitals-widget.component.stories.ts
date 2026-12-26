@@ -1,7 +1,6 @@
 /**
  * Storybook stories for WebVitalsWidget
  * Feature flag: WEB_VITALS
- * Sprint 024 — Night Shift 2026-03-18
  */
 import type { Meta, StoryObj } from '@storybook/angular';
 import { applicationConfig, moduleMetadata } from '@storybook/angular';

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/angular';
 import { PortfolioOverviewComponent } from '@israel-ui/core';
 
 const meta: Meta<PortfolioOverviewComponent> = {
-  title: 'Sprint 039/PortfolioOverview',
+  title: 'LisboaRent/PortfolioOverview',
   component: PortfolioOverviewComponent,
   tags: ['autodocs'],
   parameters: {

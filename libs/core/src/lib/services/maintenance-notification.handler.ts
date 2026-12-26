@@ -1,5 +1,5 @@
 /**
- * @fileoverview MaintenanceNotificationHandler — Sprint 035
+ * @fileoverview MaintenanceNotificationHandler
  *
  * Bridges `MaintenanceRequestService` status transitions with `NotificationBellService`.
  * When a maintenance request status changes, the tenant receives an in-app notification.

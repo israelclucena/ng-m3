@@ -63,7 +63,7 @@ export interface TransactionBreakdown {
  * Reuses constants from `IMTService` and `MaisValiasImobiliariasService`
  * without mutating them — keeps each calculator independent.
  *
- * Pure signals — no RxJS. Sprint 052.
+ * Pure signals — no RxJS.
  */
 @Service()
 export class PropertyTransactionCostService {

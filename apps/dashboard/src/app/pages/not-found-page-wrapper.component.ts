@@ -1,7 +1,6 @@
 /**
  * NotFoundPageWrapperComponent — dashboard route wrapper for 404
  *
- * Sprint 023 — Night Shift 2026-03-17
  * Feature flag: ERROR_PAGES
  *
  * Thin wrapper around `iu-not-found-page` so the component is routable

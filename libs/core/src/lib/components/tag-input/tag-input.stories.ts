@@ -8,7 +8,7 @@ const TECH_SUGGESTIONS = [
 ];
 
 const meta: Meta<TagInputComponent> = {
-  title: 'Sprint 007/TagInput',
+  title: 'Components/TagInput',
   component: TagInputComponent,
   tags: ['autodocs'],
   argTypes: {

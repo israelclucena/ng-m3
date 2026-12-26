@@ -1,6 +1,6 @@
 <div [class]="hostClass()" [attr.aria-busy]="ariaBusy()">
   @if (kind() === 'receipt') {
-    <!-- ── Receipt kind (Onda 9b NG-06): settled, printable post-payment receipt.
+    <!-- ── Receipt kind: settled, printable post-payment receipt.
          Folded in from the former <iu-payment-receipt> wrapper. ── -->
     @if (invoice(); as inv) {
       <article class="receipt" [attr.aria-label]="'Recibo ' + inv.invoiceRef">
@@ -118,7 +118,7 @@
     <!-- Announced on init; visually hidden but read by AT. -->
     <p class="iu-payment__status" role="status" aria-live="polite">{{ statusText() }}</p>
   } @else if (kind() === 'confirmation') {
-    <!-- ── Confirmation kind (Onda 9b NG-06): post-payment booking confirmation
+    <!-- ── Confirmation kind: post-payment booking confirmation
          screen. Folded in from the former <iu-booking-confirmation> wrapper. It
          owns its own card chrome (.iu-booking-conf); the shell drops its surface
          via &--kind-confirmation to avoid a double-card. ── -->
@@ -230,7 +230,7 @@
     <!-- Announced on init; visually hidden but read by AT. -->
     <p class="iu-payment__status" role="status" aria-live="polite">{{ statusText() }}</p>
   } @else if (kind() === 'summary') {
-    <!-- ── Summary kind (Onda 9b NG-06): the checkout collection form + booking
+    <!-- ── Summary kind: the checkout collection form + booking
          breakdown, folded in from the former <iu-payment-summary-card> wrapper.
          Unlike receipt/confirmation this kind IS the flow — it drives this
          component's own lifecycle machine (validate → submit) on confirm. The

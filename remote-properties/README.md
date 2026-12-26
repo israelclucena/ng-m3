@@ -2,7 +2,7 @@
 
 This directory hosts the **remote-properties** micro-frontend, exposed to the
 dashboard shell via [Native Federation](https://www.npmjs.com/package/@angular-architects/native-federation).
-The setup originates from Sprint 009 (March 2026).
+The setup dates from March 2026.
 
 **This is an architectural demo, not a production feature.** ng-m3 is a
 portfolio repository — the remote is intentionally not deployed alongside the
@@ -43,7 +43,7 @@ exposes: {
 ```
 
 These routes render the `PropertyCard` + LisboaRent property listing skeleton
-introduced in Sprint 010. Content has not been extended since.
+introduced later. Content has not been extended since.
 
 ## Production status
 

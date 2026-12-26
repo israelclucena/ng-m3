@@ -2,11 +2,11 @@
  * @fileoverview SignalFormsRosterComponent — Angular 22 Signal Forms, dynamic arrays.
  *
  * Third in the Signal Forms migration-PoC line:
- *   1. {@link SignalFormsPocComponent}     (Sprint 056) — the official `form()` on a
+ *   1. {@link SignalFormsPocComponent} — the official `form()` on a
  *      *simple* scalar form (name / email / message).
- *   2. {@link SignalFormsListingComponent} (Sprint 057) — cross-field + custom
+ *   2. {@link SignalFormsListingComponent} — cross-field + custom
  *      validators on a realistic scalar surface.
- *   3. **this one** (Sprint 058) — the surface neither PoC touched: a **dynamic,
+ *   3. **this one** — the surface neither PoC touched: a **dynamic,
  *      repeating array of sub-objects** with add/remove, per-item validation, an
  *      array-level minimum, and a cross-item (tree) rule.
  *
@@ -37,7 +37,7 @@
  *
  * @see libs/core/src/lib/components/signal-forms-listing/signal-forms-listing.component.ts — the cross-field sibling
  *
- * Night Shift 2026-08-20 — Signal Forms PoC #3 (dynamic arrays / applyEach).
+ * Signal Forms PoC #3 (dynamic arrays / applyEach).
  */
 import {
   ChangeDetectionStrategy,

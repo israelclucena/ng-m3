@@ -47,7 +47,7 @@ const SAMPLE_STUDIO: PropertyData = {
 
 // ─── Meta ─────────────────────────────────────────────────────────
 const meta: Meta<PropertyCardComponent> = {
-  title: 'Sprint 010/PropertyCard',
+  title: 'LisboaRent/PropertyCard',
   component: PropertyCardComponent,
   tags: ['autodocs'],
   argTypes: {

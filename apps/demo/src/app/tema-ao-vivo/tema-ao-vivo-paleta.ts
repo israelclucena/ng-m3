@@ -5,8 +5,7 @@
  * acessíveis e para avisar quando a cor escolhida, usada como TEXTO sobre
  * a superfície, não atinge AA — a única situação que este algoritmo não
  * corrige sozinho (texto sobre fundo sólido primary/primary-container
- * sempre escolhe preto ou branco, o que garante ≥4,5:1 — ver prova no
- * eval.sh do card).
+ * sempre escolhe preto ou branco, o que garante ≥4,5:1).
  */
 
 export interface Rgb {

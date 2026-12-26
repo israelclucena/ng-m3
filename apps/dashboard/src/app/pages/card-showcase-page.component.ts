@@ -8,17 +8,16 @@ import { ButtonComponent, CardComponent, DividerComponent } from '@israel-ui/cor
 import type { CardKind, CardVariant } from '@israel-ui/core';
 
 /**
- * Card — Onda 9 showcase (NG-03, milestone proof surface).
+ * Card showcase.
  *
  * A single dedicated page that renders the *one* `<iu-card>` component across
  * its 4 semantic kinds × 3 variants and every real state (loading, error,
- * empty, selectable, media + broken-image fallback, density). This is the
- * "algo que o Israel mostra a outra pessoa": the whole point of the deep-module
- * conversion — one component, four kinds, real behaviour — visible on one screen.
+ * empty, selectable, media + broken-image fallback, density). One
+ * component, four kinds, real behaviour, visible on one screen.
  *
  * Additive and self-contained: a new lazy route (`/card-showcase`) that touches
  * no existing page. Wiring it into the nav + the `CARD_V2` flag flip + the
- * README/portfolio link + screenshots land with the app migration (NG-03 (a)/(c)).
+ * README/portfolio link + screenshots land with the app migration.
  */
 @Component({
   selector: 'app-card-showcase-page',
@@ -31,7 +30,7 @@ import type { CardKind, CardVariant } from '@israel-ui/core';
         <h1>Card — one component, four kinds</h1>
         <p class="subtitle">
           The same <code>&lt;iu-card&gt;</code> covers every kind and variant, and
-          carries real behaviour — no sibling components. Onda 9 deep-module proof.
+          carries real behaviour — no sibling components.
         </p>
       </header>
 

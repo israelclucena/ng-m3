@@ -34,18 +34,18 @@ import { AvailabilityResourceService } from './availability-resource.service';
     <div style="padding:24px;font-family:'Google Sans',sans-serif;max-width:540px">
       <h3 style="margin:0 0 4px">AvailabilityResourceService</h3>
       <p style="color:var(--md-sys-color-on-surface-variant);font-size:13px;margin:0 0 20px">
-        Demonstrates the signal-driven availability service (Sprint 028 — AVAILABILITY_REALTIME).
+        Demonstrates the signal-driven availability service (AVAILABILITY_REALTIME).
         The service wraps <code>createHttpResource()</code> with auto-polling.
       </p>
 
       <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
-        <button (click)="startWatching()" style="padding:8px 16px;border-radius:20px;border:none;background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary);cursor:pointer">
+        <button type="button" (click)="startWatching()" style="padding:8px 16px;border-radius:20px;border:none;background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary);cursor:pointer">
           Watch prop-001
         </button>
-        <button (click)="stopWatching()" style="padding:8px 16px;border-radius:20px;border:1.5px solid var(--md-sys-color-outline);background:none;color:inherit;cursor:pointer">
+        <button type="button" (click)="stopWatching()" style="padding:8px 16px;border-radius:20px;border:1.5px solid var(--md-sys-color-outline);background:none;color:inherit;cursor:pointer">
           Stop
         </button>
-        <button (click)="manualRefresh()" style="padding:8px 16px;border-radius:20px;border:1.5px solid var(--md-sys-color-outline);background:none;color:inherit;cursor:pointer">
+        <button type="button" (click)="manualRefresh()" style="padding:8px 16px;border-radius:20px;border:1.5px solid var(--md-sys-color-outline);background:none;color:inherit;cursor:pointer">
           Manual Refresh
         </button>
       </div>
@@ -105,7 +105,7 @@ class AvailabilityDemoComponent implements OnInit, OnDestroy {
 // ── Meta ──────────────────────────────────────────────────────────────────────
 
 const meta: Meta<AvailabilityDemoComponent> = {
-  title: 'Sprint 028/AvailabilityResourceService',
+  title: 'LisboaRent/AvailabilityResourceService',
   component: AvailabilityDemoComponent,
   decorators: [applicationConfig({ providers: [provideHttpClient()] })],
   tags: ['autodocs'],
@@ -113,7 +113,7 @@ const meta: Meta<AvailabilityDemoComponent> = {
     docs: {
       description: {
         component: `
-**AvailabilityResourceService** wraps \`createHttpResource()\` (Sprint 027)
+**AvailabilityResourceService** wraps \`createHttpResource()\`
 with property-specific polling, derived signals, and an auto-refresh mechanism.
 
 ### Usage

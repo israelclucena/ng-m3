@@ -1,5 +1,5 @@
 /**
- * @fileoverview LeaseSigningFlowComponent — Sprint 036
+ * @fileoverview LeaseSigningFlowComponent
  *
  * `iu-lease-signing-flow` — Orchestrates the dual-signature lease signing flow.
  *

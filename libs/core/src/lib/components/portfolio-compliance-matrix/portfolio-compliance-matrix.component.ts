@@ -1,5 +1,5 @@
 /**
- * @fileoverview PortfolioComplianceMatrixComponent — Sprint 045 (3/3)
+ * @fileoverview PortfolioComplianceMatrixComponent
  *
  * Property × dimension compliance matrix surfacing legal & contractual
  * status per property:
@@ -9,9 +9,9 @@
  *
  * Cells colour-coded ok/warning/expired. Aggregate rows compute %
  * portfolio compliance per dimension and a count of priority actions
- * (renewals/validations) sorted by urgency. Surfaces de Sprint 042
- * (InsuranceTrackerService), Sprint 043 (InsuranceTrackerComponent),
- * Sprint 044 (EnergyCertificateChecker) numa vista matricial.
+ * (renewals/validations) sorted by urgency. Surfaces
+ * (InsuranceTrackerService), InsuranceTrackerComponent,
+ * EnergyCertificateChecker numa vista matricial.
  *
  * Feature flag: PORTFOLIO_COMPLIANCE_MATRIX
  *

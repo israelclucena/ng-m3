@@ -10,7 +10,7 @@ const meta: Meta<LandlordRevenueComponent> = {
     docs: {
       description: {
         component: `
-**LandlordRevenueComponent** — Sprint 030.
+**LandlordRevenueComponent**.
 
 Full landlord revenue dashboard: KPI cards (MRR, ARR, net profit, occupancy),
 12-month bar chart (revenue vs expenses), and top-properties leaderboard.

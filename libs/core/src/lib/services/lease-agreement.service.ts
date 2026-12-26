@@ -1,5 +1,5 @@
 /**
- * @fileoverview LeaseAgreementService — Sprint 035
+ * @fileoverview LeaseAgreementService
  *
  * Mock CRUD service for lease agreements in the LisboaRent platform.
  * Manages the full lifecycle: draft → active → expired / terminated.

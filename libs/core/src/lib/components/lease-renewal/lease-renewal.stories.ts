@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/angular';
 import { LeaseRenewalComponent } from '@israel-ui/core';
 
 const meta: Meta<LeaseRenewalComponent> = {
-  title: 'Sprint 038/LeaseRenewal',
+  title: 'LisboaRent/LeaseRenewal',
   component: LeaseRenewalComponent,
   tags: ['autodocs'],
   parameters: {

@@ -3,7 +3,7 @@
  * micro-frontend is not reachable (i.e. `nx serve remote-properties` is not
  * running on :4201).
  *
- * Sprint 009 originally wired Module Federation between the dashboard shell
+ * The app originally wired Module Federation between the dashboard shell
  * and `remote-properties`. The setup is intentionally dev-only — there is no
  * production host for the remote — so this component exists to give a clear,
  * self-documenting message instead of failing silently.

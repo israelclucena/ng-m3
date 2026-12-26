@@ -8,7 +8,7 @@ import type { RoundupDetailKey } from '@israel-ui/core';
  * `(detail)` emission and navigates to `/features` with a fragment matching the
  * relevant trilogy section so the user lands directly on the detailed view.
  *
- * Sprint 046 — gated by `DASHBOARD_PORTFOLIO_ROUNDUP_WIDGET`.
+ * Gated by `DASHBOARD_PORTFOLIO_ROUNDUP_WIDGET`.
  */
 @Component({
   selector: 'app-portfolio-roundup-widget',

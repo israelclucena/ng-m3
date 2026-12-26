@@ -23,7 +23,7 @@ const OUT_FILE = join(ROOT, 'apps/demo/src/app/lista-exemplo/lista-exemplo-codig
 const CASE_ID = 'dados';
 
 // button/chip/input moraram em pontos de entrada próprios
-// (libs/core/button, libs/core/chip, libs/core/input — ver CLAUDE.md) e
+// (libs/core/button, libs/core/chip, libs/core/input) e
 // saíram de libs/core/src/lib/components; sem isso, qualquer página com
 // iu-button/iu-chip/iu-input quebra a geração ("Seletor 'iu-button' usado
 // na página não tem componente Angular correspondente em libs/core.").

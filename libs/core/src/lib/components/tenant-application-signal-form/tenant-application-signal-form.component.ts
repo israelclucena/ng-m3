@@ -5,8 +5,8 @@
  *
  * This is the *second* migration of a real product form off the bespoke
  * `createSignalForm` util onto the official `form()` API, after
- * {@link AuthRegisterSignalFormComponent} (#060) graduated the pattern from the
- * four synthetic PoCs (#056–059). It is a faithful, additive, side-by-side twin
+ * {@link AuthRegisterSignalFormComponent} graduated the pattern from the
+ * four synthetic PoCs. It is a faithful, additive, side-by-side twin
  * of {@link TenantApplicationFormComponent}: identical 5-step flow, markup,
  * styles, outputs and `TenantApplicationService` wiring — the **only** difference
  * is the form engine.
@@ -31,7 +31,7 @@
  *
  * References stay a plain `signal<TenantReference[]>` in **both** twins — they
  * never lived inside the bespoke `createSignalForm` either (dynamic arrays were
- * de-risked separately in #058 via `applyEach`). Keeping them identical is what
+ * proved separately via `applyEach`). Keeping them identical is what
  * makes the parity assertion meaningful.
  *
  * The bespoke `TenantApplicationFormComponent` remains the shipped default; this
@@ -44,7 +44,7 @@
  * @see libs/core/src/lib/components/auth-register-signal-form/auth-register-signal-form.component.ts — migration #1
  * @see libs/core/src/lib/components/signal-forms-listing/signal-forms-listing.component.ts — number/enum PoC
  *
- * Night Shift 2026-08-22 — Signal Forms migration #2 (real product form).
+ * Signal Forms migration #2 (real product form).
  */
 import {
   ChangeDetectionStrategy,

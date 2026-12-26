@@ -1,5 +1,5 @@
 /**
- * @fileoverview PropertyAvailabilityComponent — Sprint 027
+ * @fileoverview PropertyAvailabilityComponent
  *
  * Real-time booking availability calendar with signal-based state.
  * Shows two months side-by-side, highlights booked date ranges,

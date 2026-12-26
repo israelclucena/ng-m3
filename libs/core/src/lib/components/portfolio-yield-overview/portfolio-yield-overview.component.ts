@@ -1,8 +1,8 @@
 /**
- * @fileoverview PortfolioYieldOverviewComponent — Sprint 045 (1/3)
+ * @fileoverview PortfolioYieldOverviewComponent
  *
  * Dashboard consumer that turns the standalone Yield Calculator
- * (Sprint 040) into a portfolio-wide table view. For each property in
+ * into a portfolio-wide table view. For each property in
  * `PortfolioMockService`, computes gross & net yield using realistic
  * Lisbon/PT cost assumptions: IMI (vpt × concelho rate), maintenance
  * estimate (~0.5%/year), deductible expenses, and IRS Cat.F retention

@@ -1,7 +1,6 @@
 /**
  * GlobalErrorHandler — Angular ErrorHandler override
  *
- * Sprint 023 — Night Shift 2026-03-17
  * Feature flag: HTTP_ERROR_INTERCEPTOR
  *
  * Catches unhandled errors thrown inside the Angular zone.

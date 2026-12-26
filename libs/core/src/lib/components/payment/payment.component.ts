@@ -26,14 +26,14 @@ import type {
  * What the payment surface is *for*. Drives copy/emphasis and (later slices)
  * which fields the flow collects — one component replaces the four sibling
  * payment components (`payment-summary-card`, `payment-gateway-demo`,
- * `payment-receipt`, `booking-confirmation`) as the Onda 9b marco lands.
+ * `payment-receipt`, `booking-confirmation`).
  */
 export type PaymentIntentKind = 'checkout' | 'deposit' | 'refund';
 
 /**
- * Which *presentation* the surface renders — the Onda 9b collapse (NG-06)
+ * Which *presentation* the surface renders
  * absorbs the four sibling components as `kind`s of this one component (the
- * same move the `card` module made in NG-02):
+ * same move the `card` module made):
  *
  *   - `flow`         → the interactive lifecycle machine + slots (the default).
  *   - `receipt`      → a settled, printable post-payment receipt over an
@@ -65,9 +65,7 @@ export type PaymentKind = 'flow' | 'receipt' | 'confirmation' | 'summary';
  * terminal states — `success`, `expired`, `cancelled` — are only left via
  * `reset()`.
  *
- * Slices so far: fatia 1 wired `idle → validating → ready | error`; fatia 2
- * added the terminal `expired`/`cancelled` transitions; fatia 4 wires
- * `ready → processing → success | error` through the {@link IU_PAYMENT_GATEWAY}
+ * `ready → processing → success | error` goes through the {@link IU_PAYMENT_GATEWAY}
  * seam (test-mode stub by default — the real Stripe adapter lands later).
  */
 export type PaymentState =
@@ -124,7 +122,7 @@ export interface PaymentGateway {
  * inert test-mode stub that approves without touching any API — it NEVER moves
  * real money. The real Stripe adapter (test-mode `sk_test_*`, provided over
  * this token) is wired in the Stripe slice. Deliberately NOT re-exported from
- * the package index — the public surface stays ≤5 symbols per the Onda 9b
+ * the package index — the public surface stays ≤5 symbols per the
  * mandate; tests provide a fake by importing this token from the component file.
  */
 export const IU_PAYMENT_GATEWAY = new InjectionToken<PaymentGateway>(
@@ -143,7 +141,7 @@ export const IU_PAYMENT_GATEWAY = new InjectionToken<PaymentGateway>(
 class PaymentTimeoutError extends Error {}
 
 /**
- * IU Payment Component (`<iu-payment>`) — Onda 9b, gated by `PAYMENT_V2`.
+ * IU Payment Component (`<iu-payment>`), gated by `PAYMENT_V2`.
  *
  * Standalone, signal-based, M3-inspired. Deliberately NO money moves here:
  * the component owns the *state machine and validation* of a payment attempt;

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/angular';
 import { YieldCalculatorComponent } from '@israel-ui/core';
 
 const meta: Meta<YieldCalculatorComponent> = {
-  title: 'Sprint 040/YieldCalculator',
+  title: 'LisboaRent/YieldCalculator',
   component: YieldCalculatorComponent,
   tags: ['autodocs'],
   parameters: {

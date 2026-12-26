@@ -1,5 +1,5 @@
 /**
- * Express server for Angular SSR — Sprint 023
+ * Express server for Angular SSR
  *
  * Serves the Angular Universal app with SSR.
  * Static assets are served directly; all other requests go through

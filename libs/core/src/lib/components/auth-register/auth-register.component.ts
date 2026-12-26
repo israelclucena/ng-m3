@@ -29,7 +29,7 @@ import {
  * - Success state after registration
  * - Links back to login
  *
- * Uses `createSignalForm()` for signal-based form state + validation (Sprint 026).
+ * Uses `createSignalForm()` for signal-based form state + validation.
  * Note: `confirmVal` remains a standalone signal to support the cross-field
  * password-match validator, which reads `form.fields.password.value()`.
  *
@@ -539,7 +539,7 @@ export class AuthRegisterComponent {
   /**
    * Core form fields managed by createSignalForm().
    * Replaces 8 manual signal/computed pairs from the old implementation.
-   * Sprint 026 — Signal Forms Migration.
+   * Signal Forms Migration.
    */
   readonly form = createSignalForm({
     name:     { value: '', validators: [required('Nome é obrigatório.'), minLength(2, 'Mínimo 2 caracteres.')] },

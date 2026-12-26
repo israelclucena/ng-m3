@@ -3,11 +3,11 @@ import { Router } from '@angular/router';
 import { CardComponent, AIMICalculatorComponent } from '@israel-ui/core';
 
 /**
- * Dashboard wrapper around `AIMICalculatorComponent` (Sprint 048).
+ * Dashboard wrapper around `AIMICalculatorComponent`.
  * Exposes the Adicional ao IMI calculator on the main dashboard and routes
  * to the full catalog section on click.
  *
- * Sprint 053 — gated by `DASHBOARD_AIMI_WIDGET`.
+ * Gated by `DASHBOARD_AIMI_WIDGET`.
  */
 @Component({
   selector: 'app-aimi-widget',

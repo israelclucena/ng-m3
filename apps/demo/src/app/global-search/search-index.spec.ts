@@ -36,7 +36,7 @@ describe('SEARCH_INDEX', () => {
     }
   });
 
-  it('palavras-chave em pt-BR do exemplo do card batem com a busca sem acento (botão, form, tema)', () => {
+  it('palavras-chave em pt-BR batem com a busca sem acento (botão, form, tema)', () => {
     const porLabel = (label: string) => SEARCH_INDEX.find((item) => item.label === label);
 
     expect(porLabel('Button')?.keywords).toContain('botao');

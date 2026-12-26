@@ -64,7 +64,7 @@ class WrapperTaxaFixa {
 }
 
 const meta: Meta = {
-  title: 'Sprint 044/CreditoHabitacaoSimulator',
+  title: 'LisboaRent/CreditoHabitacaoSimulator',
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',

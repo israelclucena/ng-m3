@@ -1,5 +1,5 @@
 /**
- * Dashboard shell routes — Sprint 022: Route-Level Code Splitting
+ * Dashboard shell routes: Route-Level Code Splitting
  *
  * All page routes use `loadComponent` for lazy loading. Angular esbuild
  * automatically creates separate JS chunks for each lazy route, reducing
@@ -15,7 +15,7 @@
  * Module Federation (remote-properties) retained at /properties.
  *
  * @see app.config.ts  — provideRouter registration
- * @see feature-flags.ts — LAZY_ROUTING flag (Sprint 022)
+ * @see feature-flags.ts — LAZY_ROUTING flag
  */
 import { Routes } from '@angular/router';
 import { loadRemoteModule } from '@angular-architects/native-federation';
@@ -66,7 +66,7 @@ export const appRoutes: Routes = [
     title: 'Features — Israel UI',
   },
 
-  // ── Card showcase (Onda 9 / NG-03 — deep-module proof surface) ───────────────
+  // ── Card showcase ───────────────
   // Additive lazy route; nav link + CARD_V2 flip land with the app migration.
   {
     path: 'card-showcase',
@@ -75,9 +75,9 @@ export const appRoutes: Routes = [
     title: 'Card Showcase — Israel UI',
   },
 
-  // ── Payment showcase (Onda 9b / NG-06 — deep-module proof surface) ───────────
+  // ── Payment showcase ───────────
   // Additive lazy route, gated by PAYMENT_SHOWCASE. Test-mode only: no keys, no
-  // network, no real charge. Nav link + README link land with the marco close.
+  // network, no real charge.
   {
     path: 'payment-showcase',
     loadComponent: () =>
@@ -109,7 +109,7 @@ export const appRoutes: Routes = [
         ),
   },
 
-  // ── Error pages (Sprint 023 — ERROR_PAGES flag) ───────────────────────────
+  // ── Error pages (ERROR_PAGES flag) ───────────────────────────
   {
     path: 'error',
     loadComponent: () =>

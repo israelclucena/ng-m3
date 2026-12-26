@@ -1,5 +1,5 @@
 /**
- * @fileoverview TenantDashboardComponent stories — Sprint 033
+ * @fileoverview TenantDashboardComponent stories
  *
  * CSF3 stories for `iu-tenant-dashboard`.
  * Feature flag: TENANT_DASHBOARD
@@ -10,7 +10,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { TenantDashboardComponent } from '@israel-ui/core';
 
 const meta: Meta<TenantDashboardComponent> = {
-  title: 'Sprint 033/TenantDashboard',
+  title: 'LisboaRent/TenantDashboard',
   component: TenantDashboardComponent,
   tags: ['autodocs'],
   decorators: [

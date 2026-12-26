@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * ng-m3-medir-modulo.mjs — a régua da Onda 9 (MANDATO NG-01)
+ * ng-m3-medir-modulo.mjs — mede o tamanho da interface de um módulo
  *
  * Mede um módulo de `libs/core/src/lib/components/<modulo>/` e imprime JSON
  * determinista com o tamanho da INTERFACE (o que deve encolher) e do
@@ -114,7 +114,7 @@ publicSymbols.sort();
 // `export { A, B } from '<mod>/…'`. Esta métrica ADITIVA conta a superfície
 // pública real: os nomes listados em `export { … } from '<mod>/…'` + a expansão
 // de `export * from '<mod>/…'`. Não altera `publicSymbolCount` (preserva
-// comparabilidade com o baseline NG-01/NG-04 já gravado).
+// comparabilidade com as medidas já gravadas).
 const barrelSymbols = new Set();
 
 // (a) re-exports nomeados: export { A, type B, C as D } from './…/<mod>/…'

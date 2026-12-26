@@ -4,8 +4,8 @@
  *
  * Why this exists: `pnpm audit` hits npm's retired "quick" endpoint
  * (https://registry.npmjs.org/-/npm/v1/security/audits/quick) which now
- * returns HTTP 410, so the Night Shift's "0 vulns" gate became
- * unverifiable (carry-over 2026-07-15). This script restores a verifiable
+ * returns HTTP 410, so the "0 vulns" gate became
+ * unverifiable. This script restores a verifiable
  * gate by talking directly to npm's *bulk advisory* endpoint — the
  * supported replacement — using only the package/version pairs already
  * pinned in pnpm-lock.yaml. No external binary, no new dependency; just

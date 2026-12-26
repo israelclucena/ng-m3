@@ -1,7 +1,6 @@
 /**
  * ErrorPageWrapperComponent — dashboard route wrapper for generic errors
  *
- * Sprint 023 — Night Shift 2026-03-17
  * Feature flag: ERROR_PAGES
  *
  * Reads optional query params `code` and `message` from the route,

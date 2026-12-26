@@ -2,7 +2,6 @@
  * @file i18n.service.ts
  * @description Signal-based i18n service for LisboaRent. Supports PT-PT and EN-GB.
  * No RxJS. Loads locale JSON, interpolates {{key}} placeholders.
- * Sprint 021 — Night Shift 2026-03-15
  */
 import { signal, computed, Service } from '@angular/core';
 

@@ -9,7 +9,7 @@ import {
 } from './payment.component';
 import type { BookingPaymentSummary, PaymentSubmitEvent } from './payment.types';
 
-describe('PaymentComponent (iu-payment) — NG-05 fatia 1', () => {
+describe('PaymentComponent (iu-payment)', () => {
   let fixture: ComponentFixture<PaymentComponent>;
   let component: PaymentComponent;
 
@@ -171,7 +171,7 @@ describe('PaymentComponent (iu-payment) — NG-05 fatia 1', () => {
   });
 });
 
-describe('PaymentComponent (iu-payment) — NG-05 fatia 2: terminal states', () => {
+describe('PaymentComponent (iu-payment) — terminal states', () => {
   let fixture: ComponentFixture<PaymentComponent>;
   let component: PaymentComponent;
 
@@ -309,17 +309,17 @@ describe('PaymentComponent (iu-payment) — NG-05 fatia 2: terminal states', () 
 });
 
 // --------------------------------------------------------------------------
-// NG-05 fatia 3: a11y invariants — the manual stand-in for an axe run.
+// a11y invariants — the manual stand-in for an axe run.
 // `@axe-core/playwright` is Playwright-only and `axe-core` is not a direct
-// dependency, so no new package is installed for this (same call as NG-02,
-// see the card spec / NG-02 report). We drive `<iu-payment>` through each
+// dependency, so no new package is installed for this (same call as before,
+// see the card spec). We drive `<iu-payment>` through each
 // state reachable at rest via the public API and assert its ARIA contract.
 // `validating`/`processing`/`success` do not rest through the public API
 // (validating is synchronous, the other two land with the Stripe slice), so
 // their DOM is covered by the Stripe slice + Playwright e2e; here we assert
 // the busy-state ARIA mapping through the computed that drives the template.
 // --------------------------------------------------------------------------
-describe('PaymentComponent (iu-payment) — NG-05 fatia 3: a11y invariants', () => {
+describe('PaymentComponent (iu-payment) — a11y invariants', () => {
   let fixture: ComponentFixture<PaymentComponent>;
   let component: PaymentComponent;
 
@@ -447,12 +447,12 @@ describe('PaymentComponent (iu-payment) — NG-05 fatia 3: a11y invariants', () 
 });
 
 // --------------------------------------------------------------------------
-// NG-05 fatia 4: the money-move seam (ready → processing → success | error).
+// the money-move seam (ready → processing → success | error).
 // Driven through a *fake* gateway provided over IU_PAYMENT_GATEWAY — no real
 // Stripe, no network, no keys. A deferred fake lets us pin the `processing`
 // resting state (which the public API could not reach before this slice).
 // --------------------------------------------------------------------------
-describe('PaymentComponent (iu-payment) — NG-05 fatia 4: gateway submit', () => {
+describe('PaymentComponent (iu-payment) — gateway submit', () => {
   let fixture: ComponentFixture<PaymentComponent>;
   let component: PaymentComponent;
 
@@ -697,16 +697,15 @@ describe('PaymentComponent (iu-payment) — NG-05 fatia 4: gateway submit', () =
 });
 
 // --------------------------------------------------------------------------
-// NG-05 fatia 5: extend the fatia-3 a11y invariant contract to the two states
+// extend the earlier a11y invariant contract to the two states
 // that could NOT rest through the public API before the gateway seam landed —
 // `processing` (rests while a fake gateway hangs) and `success` (rests after a
-// fake approval). Same manual axe stand-in as fatia 3 (no new deps): the
+// fake approval). Same manual axe stand-in as above (no new deps): the
 // invariants (status region wired + copy == statusText(); boolean aria-busy;
 // error/terminal regions absent) must hold here too, and `success` adds its
-// own polite confirmation + restart affordance. Closes the fatia-3 checkpoint
-// item "estender o it.each da fatia 3 com o gateway falso".
+// own polite confirmation + restart affordance.
 // --------------------------------------------------------------------------
-describe('PaymentComponent (iu-payment) — NG-05 fatia 5: a11y invariants for busy/settled states', () => {
+describe('PaymentComponent (iu-payment) — a11y invariants for busy/settled states', () => {
   let fixture: ComponentFixture<PaymentComponent>;
   let component: PaymentComponent;
 
@@ -748,7 +747,7 @@ describe('PaymentComponent (iu-payment) — NG-05 fatia 5: a11y invariants for b
   };
 
   /**
-   * The same invariants asserted in fatia 3, applicable to every rendered
+   * The same invariants asserted above, applicable to every rendered
    * state: the live status region is always wired and reads back exactly what
    * the machine announces; aria-busy is boolean (present iff busy, never
    * 'false'); the error and terminal regions are absent outside their states.
@@ -812,7 +811,7 @@ describe('PaymentComponent (iu-payment) — NG-05 fatia 5: a11y invariants for b
   });
 });
 
-describe('PaymentComponent (iu-payment) — NG-05 fatia 8: presentational seed', () => {
+describe('PaymentComponent (iu-payment) — presentational seed', () => {
   let fixture: ComponentFixture<PaymentComponent>;
   let component: PaymentComponent;
 
@@ -904,7 +903,7 @@ describe('PaymentComponent (iu-payment) — NG-05 fatia 8: presentational seed',
   });
 });
 
-describe('PaymentComponent (iu-payment) — NG-05 fatia 9: chromeless (bare)', () => {
+describe('PaymentComponent (iu-payment) — chromeless (bare)', () => {
   let fixture: ComponentFixture<PaymentComponent>;
   let component: PaymentComponent;
 
@@ -941,9 +940,9 @@ describe('PaymentComponent (iu-payment) — NG-05 fatia 9: chromeless (bare)', (
   });
 });
 
-// ── Onda 9b NG-06: the `receipt` kind, folded in from the former
+// ── the `receipt` kind, folded in from the former
 //    <iu-payment-receipt> wrapper. Presentational, printable, settled surface. ──
-describe('PaymentComponent (iu-payment) — NG-06 receipt kind', () => {
+describe('PaymentComponent (iu-payment) — receipt kind', () => {
   let fixture: ComponentFixture<PaymentComponent>;
   let component: PaymentComponent;
 
@@ -1074,9 +1073,9 @@ describe('PaymentComponent (iu-payment) — NG-06 receipt kind', () => {
   });
 });
 
-// ── Onda 9b NG-06: the `confirmation` kind, folded in from the former
+// ── the `confirmation` kind, folded in from the former
 //    <iu-booking-confirmation> wrapper. Post-payment booking confirmation. ──
-describe('PaymentComponent (iu-payment) — NG-06 confirmation kind', () => {
+describe('PaymentComponent (iu-payment) — confirmation kind', () => {
   let fixture: ComponentFixture<PaymentComponent>;
   let component: PaymentComponent;
 
@@ -1286,11 +1285,11 @@ describe('PaymentComponent (iu-payment) — NG-06 confirmation kind', () => {
   });
 });
 
-// ── Onda 9b NG-06: the `summary` kind, folded in from the former
+// ── the `summary` kind, folded in from the former
 //    <iu-payment-summary-card> wrapper. Unlike receipt/confirmation this kind
 //    IS the flow — it renders the checkout collection form and drives this
 //    component's own lifecycle machine on confirm. ──
-describe('PaymentComponent (iu-payment) — NG-06 summary kind', () => {
+describe('PaymentComponent (iu-payment) — summary kind', () => {
   let fixture: ComponentFixture<PaymentComponent>;
   let component: PaymentComponent;
 

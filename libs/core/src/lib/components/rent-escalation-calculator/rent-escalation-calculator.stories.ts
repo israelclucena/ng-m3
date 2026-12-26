@@ -56,7 +56,7 @@ class WrapperWithOverride {
 }
 
 const meta: Meta = {
-  title: 'Sprint 043/RentEscalationCalculator',
+  title: 'LisboaRent/RentEscalationCalculator',
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',

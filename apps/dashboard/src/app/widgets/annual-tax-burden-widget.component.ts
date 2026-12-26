@@ -3,13 +3,13 @@ import { Router } from '@angular/router';
 import { CardComponent, AnnualPropertyTaxBurdenComponent } from '@israel-ui/core';
 
 /**
- * Dashboard wrapper around `AnnualPropertyTaxBurdenComponent` (Sprint 053).
+ * Dashboard wrapper around `AnnualPropertyTaxBurdenComponent`.
  * Surfaces the meta-aggregator that crosses IMI + AIMI + IRS Cat. F + Mais-Valias
  * for one fiscal year at portfolio level (with the 31/Mai, 31/Ago, 30/Nov IMI;
  * 30/Set AIMI; Mar–Jun IRS payment calendar) on the main dashboard, and routes
  * to the full catalog section on click.
  *
- * Sprint 054 — gated by `DASHBOARD_ANNUAL_BURDEN_WIDGET`.
+ * Gated by `DASHBOARD_ANNUAL_BURDEN_WIDGET`.
  */
 @Component({
   selector: 'app-annual-tax-burden-widget',

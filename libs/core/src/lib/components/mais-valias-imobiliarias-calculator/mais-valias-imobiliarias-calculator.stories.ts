@@ -67,7 +67,7 @@ class WrapperAquisicaoAntiga {
 }
 
 const meta: Meta = {
-  title: 'Sprint 047/MaisValiasImobiliariasCalculator',
+  title: 'LisboaRent/MaisValiasImobiliariasCalculator',
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',

@@ -53,7 +53,7 @@ class WrapperFullReturn {
 }
 
 const meta: Meta = {
-  title: 'Sprint 041/DepositReturnEstimator',
+  title: 'LisboaRent/DepositReturnEstimator',
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',

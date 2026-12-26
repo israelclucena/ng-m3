@@ -1,7 +1,6 @@
 /**
  * ErrorPageComponent — Storybook Stories
  *
- * Sprint 023 — Night Shift 2026-03-17
  * Feature flag: ERROR_PAGES
  */
 import type { Meta, StoryObj } from '@storybook/angular';
@@ -10,7 +9,7 @@ import { provideRouter } from '@angular/router';
 import { ErrorPageComponent } from './error-page.component';
 
 const meta: Meta<ErrorPageComponent> = {
-  title: 'Sprint 023/ErrorPage',
+  title: 'Components/ErrorPage',
   component: ErrorPageComponent,
   decorators: [
     applicationConfig({

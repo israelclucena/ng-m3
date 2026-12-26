@@ -1,6 +1,6 @@
 /**
  * shot-card-showcase.mjs — capture desktop + mobile screenshots of the
- * Onda 9 card-showcase page (NG-03 proof). Additive tooling, no product code.
+ * card-showcase page. Additive tooling, no product code.
  *
  * Usage: node tools/shot-card-showcase.mjs [baseURL] [outDir]
  *   baseURL default http://localhost:4278

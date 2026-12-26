@@ -1,7 +1,6 @@
 /**
  * HttpErrorInterceptor — Global HTTP error handler
  *
- * Sprint 023 — Night Shift 2026-03-17
  * Feature flag: HTTP_ERROR_INTERCEPTOR
  *
  * Intercepts HTTP errors and emits them to HttpErrorService.

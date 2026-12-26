@@ -62,7 +62,7 @@ class WrapperComplete {
 }
 
 const meta: Meta = {
-  title: 'Sprint 040/MoveInChecklist',
+  title: 'LisboaRent/MoveInChecklist',
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',

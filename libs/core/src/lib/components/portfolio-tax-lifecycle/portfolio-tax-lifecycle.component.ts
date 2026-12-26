@@ -1,13 +1,13 @@
 /**
- * @fileoverview PortfolioTaxLifecycleWidgetComponent — Sprint 049
+ * @fileoverview PortfolioTaxLifecycleWidgetComponent
  *
  * Meta-consumer that aggregates ALL recurring annual tax burden across the
  * portfolio (IMI municipal + AIMI wealth tax + IRS Cat. F retention) and
  * optionally projects lifecycle events (sale → mais-valias / purchase → IMT).
  *
- * Closes the wiring gap left by Sprint 048: 8 PT real-estate calculators
- * exist standalone, but only 4 are dashboard-wired (yield/fiscal/compliance/
- * roundup, Sprint 045). This widget is the second meta-trilogy piece —
+ * 8 PT real-estate calculators exist standalone, but only 4 are
+ * dashboard-wired (yield/fiscal/compliance/
+ * roundup). This widget is the second meta-trilogy piece —
  * fiscal-burden-centred view, complementing PortfolioFiscalSummary's
  * regime-comparison view.
  *

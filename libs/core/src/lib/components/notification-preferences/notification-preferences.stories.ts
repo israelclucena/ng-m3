@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/angular';
 import { NotificationPreferencesComponent } from '@israel-ui/core';
 
 const meta: Meta<NotificationPreferencesComponent> = {
-  title: 'Sprint 039/NotificationPreferences',
+  title: 'LisboaRent/NotificationPreferences',
   component: NotificationPreferencesComponent,
   tags: ['autodocs'],
   parameters: {

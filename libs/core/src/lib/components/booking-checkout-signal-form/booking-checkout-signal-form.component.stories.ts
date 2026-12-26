@@ -37,7 +37,7 @@ const mockShortRange = {
 // ── Meta ─────────────────────────────────────────────────────────────────────
 
 const meta: Meta<BookingCheckoutSignalFormComponent> = {
-  title: 'Sprint 066/BookingCheckoutSignalForm',
+  title: 'LisboaRent/BookingCheckoutSignalForm',
   component: BookingCheckoutSignalFormComponent,
   tags: ['autodocs'],
   argTypes: {

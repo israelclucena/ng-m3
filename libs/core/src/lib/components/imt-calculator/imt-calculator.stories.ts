@@ -59,7 +59,7 @@ class WrapperRuralNaoResidente {
 }
 
 const meta: Meta = {
-  title: 'Sprint 048/IMTCalculator',
+  title: 'LisboaRent/IMTCalculator',
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',

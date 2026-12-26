@@ -27,7 +27,7 @@
  * @see libs/core/src/lib/components/auth-login/auth-login.component.ts — the bespoke twin
  * @see libs/core/src/lib/components/auth-register-signal-form/auth-register-signal-form.component.ts — auth-register twin (#060)
  *
- * Night Shift 2026-08-23 — Signal Forms migration #3 (real product form).
+ * Signal Forms migration #3 (real product form).
  */
 import {
   ChangeDetectionStrategy,

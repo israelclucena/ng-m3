@@ -1,5 +1,5 @@
 /**
- * @fileoverview InvoiceService — Sprint 030
+ * @fileoverview InvoiceService
  *
  * Generates invoice references and mock invoice/receipt data for completed payments.
  * Designed as a companion to PaymentService — call after processPayment() succeeds.

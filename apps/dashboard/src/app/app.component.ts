@@ -58,7 +58,7 @@ export class AppComponent implements OnInit {
 
   /**
    * Current route path — updated on NavigationEnd.
-   * Sprint 022: replaces `activeNav` integer with semantic route names.
+   * Replaces `activeNav` integer with semantic route names.
    */
   currentRoute = signal('dashboard');
 
@@ -293,7 +293,7 @@ export class AppComponent implements OnInit {
       document.documentElement.classList.toggle('dark-theme', this.darkMode());
     }
 
-    // Sprint 022 — sync currentRoute signal with Angular Router navigation events
+    // Sync currentRoute signal with Angular Router navigation events
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
         // Strip leading slash and use first segment as page key
@@ -340,7 +340,7 @@ export class AppComponent implements OnInit {
   onNavigate(event: NavRailNavigationEvent): void {
     this.activeItemId.set(event.item.id);
 
-    // Sprint 022 — use Angular Router for navigation (route-level code splitting)
+    // Use Angular Router for navigation (route-level code splitting)
     const parts = event.route.split('/');
     const page = parts[0] || 'dashboard';
 

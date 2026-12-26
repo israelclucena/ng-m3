@@ -500,7 +500,7 @@ export class FilterBarComponent implements OnInit {
 
   /**
    * Tracks the most recent text input change as a {key, value} pair.
-   * Sprint-022: replaces manual `Map<string, setTimeout>` with signal-based debounce.
+   * replaces manual `Map<string, setTimeout>` with signal-based debounce.
    * Debounced via `debouncedSignal` — only emits after 300 ms of inactivity.
    */
   private readonly _lastTextChange = signal<{ key: string; value: string } | null>(null);

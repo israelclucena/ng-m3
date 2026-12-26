@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/angular';
 import { DatePickerComponent } from '@israel-ui/core';
 
 const meta: Meta<DatePickerComponent> = {
-  title: 'Sprint 007/DatePicker',
+  title: 'Components/DatePicker',
   component: DatePickerComponent,
   tags: ['autodocs'],
   argTypes: {

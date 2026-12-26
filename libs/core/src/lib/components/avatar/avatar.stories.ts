@@ -22,7 +22,7 @@ class AvatarGroupWrapper {
 }
 
 const meta: Meta<AvatarComponent> = {
-  title: 'Sprint 007/Avatar',
+  title: 'Components/Avatar',
   component: AvatarComponent,
   tags: ['autodocs'],
   argTypes: {

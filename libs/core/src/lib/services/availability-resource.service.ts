@@ -1,12 +1,12 @@
 /**
- * @fileoverview AvailabilityResourceService — Sprint 028 / Sprint 031
+ * @fileoverview AvailabilityResourceService
  *
  * Real-time property availability fetching using Angular's resource() API
- * with signal-driven refresh. Wraps `createHttpResource()` from Sprint 027
+ * with signal-driven refresh. Wraps `createHttpResource()`
  * and adds auto-polling, optimistic block-out of freshly-booked ranges,
  * and a compact public surface for template consumption.
  *
- * Sprint 031 additions (RESOURCE_SNAPSHOT flag):
+ * Additions (RESOURCE_SNAPSHOT flag):
  * - Exposes `snapshot` — a `ResourceSnapshot<RawAvailabilityResponse>` signal
  *   that preserves the last known availability data across reloads (no flicker).
  * - Adds `combinedWith()` — compose two AvailabilityResourceService instances
@@ -70,7 +70,7 @@ export interface AvailabilityState {
   readonly hasError: Signal<boolean>;
   /**
    * Snapshot signal — preserves last known data across reloads.
-   * Sprint 031 — RESOURCE_SNAPSHOT.
+   * RESOURCE_SNAPSHOT.
    */
   readonly snapshot: Signal<ResourceSnapshot<AvailabilityRange[]>>;
   /** Manually trigger a refresh */
@@ -158,14 +158,14 @@ export class AvailabilityResourceService {
     }
   });
 
-  // ── Snapshot — Sprint 031 (RESOURCE_SNAPSHOT) ────────────────────────────
+  // ── Snapshot ────────────────────────────
 
   /**
    * Snapshot signal — exposes availability state with `data` preserved
    * across reloads (anti-flicker pattern). Use this in templates instead of
    * `loading()` + `bookedRanges()` separately to avoid layout shifts.
    *
-   * Sprint 031 — RESOURCE_SNAPSHOT.
+   * RESOURCE_SNAPSHOT.
    *
    * @example
    * ```ts
@@ -240,7 +240,7 @@ export class AvailabilityResourceService {
    * Uses `resourceFromSnapshots()` to merge two property availability streams.
    * Useful for comparison views or multi-property overlays.
    *
-   * Sprint 031 — RESOURCE_SNAPSHOT.
+   * RESOURCE_SNAPSHOT.
    *
    * @param other - Another AvailabilityResourceService instance to merge with
    * @returns A derived signal combining both snapshots (loading if either is loading)
@@ -271,7 +271,7 @@ export class AvailabilityResourceService {
 
   /**
    * Returns a unified AvailabilityState for passing to child components.
-   * Now includes the `snapshot` field (Sprint 031).
+   * Now includes the `snapshot` field.
    */
   asState(): AvailabilityState {
     return {

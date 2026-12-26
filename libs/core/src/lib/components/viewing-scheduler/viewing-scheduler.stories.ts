@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/angular';
 import { ViewingSchedulerComponent } from '@israel-ui/core';
 
 const meta: Meta<ViewingSchedulerComponent> = {
-  title: 'Sprint 038/ViewingScheduler',
+  title: 'LisboaRent/ViewingScheduler',
   component: ViewingSchedulerComponent,
   tags: ['autodocs'],
   parameters: {

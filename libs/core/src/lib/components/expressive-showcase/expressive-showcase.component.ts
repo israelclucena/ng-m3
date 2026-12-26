@@ -45,7 +45,7 @@ interface DemoCard {
  * ExpressiveShowcase — a flag-gated demo of the M3 Expressive token set.
  *
  * Renders the three pillars of Material 3 Expressive so they can be reviewed
- * before ratification: the contrasting shape scale, the vibrant palettes and
+ * before adoption: the contrasting shape scale, the vibrant palettes and
  * spring-based motion (hover a shape to feel the emphasized transition).
  *
  * Purely presentational and additive — it consumes {@link EXPRESSIVE_TOKENS}
@@ -163,7 +163,7 @@ export class ExpressiveShowcaseComponent {
   /**
    * Rendering mode. `expressive` (default) applies the full vibrant treatment;
    * `baseline` renders the same surfaces with tame standard M3 shape/motion so
-   * the two can sit side-by-side for A/B ratification.
+   * the two can sit side-by-side for comparison.
    */
   mode = input<ExpressiveMode>('expressive');
 

@@ -3,7 +3,7 @@ import { PaymentGatewayDemoComponent } from './payment-gateway-demo.component';
 import { PaymentComponent } from './payment.component';
 
 /**
- * Post-collapse (NG-05) the demo is a thin `@deprecated` wrapper: it renders the
+ * Post-collapse the demo is a thin `@deprecated` wrapper: it renders the
  * unified `<iu-payment>` and drives it through its own gateway seam. These specs
  * assert the wrapper wiring — the lifecycle itself is covered exhaustively by
  * `payment.component.spec.ts`.

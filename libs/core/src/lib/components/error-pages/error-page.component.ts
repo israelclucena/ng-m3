@@ -1,7 +1,6 @@
 /**
  * ErrorPageComponent — Generic 500 / server error page
  *
- * Sprint 023 — Night Shift 2026-03-17
  * Feature flag: ERROR_PAGES
  *
  * Accepts an optional `errorCode` and `errorMessage` input.

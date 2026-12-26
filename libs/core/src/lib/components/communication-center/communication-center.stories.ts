@@ -80,7 +80,7 @@ class WrapperWithHistory {
 }
 
 const meta: Meta = {
-  title: 'Sprint 042/CommunicationCenter',
+  title: 'LisboaRent/CommunicationCenter',
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',

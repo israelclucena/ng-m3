@@ -1,5 +1,5 @@
 /**
- * @fileoverview Storybook stories for NotificationCenterComponent — Sprint 036
+ * @fileoverview Storybook stories for NotificationCenterComponent
  */
 import type { Meta, StoryObj } from '@storybook/angular';
 import { NotificationCenterComponent } from './notification-center.component';

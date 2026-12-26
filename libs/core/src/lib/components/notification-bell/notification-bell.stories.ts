@@ -5,7 +5,7 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { applicationConfig } from '@storybook/angular';
 
 const meta: Meta<NotificationBellComponent> = {
-  title: 'Sprint 018/NotificationBell',
+  title: 'Components/NotificationBell',
   component: NotificationBellComponent,
   tags: ['autodocs'],
   decorators: [

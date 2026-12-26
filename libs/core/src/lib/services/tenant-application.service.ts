@@ -1,5 +1,5 @@
 /**
- * @fileoverview TenantApplicationService — Sprint 035
+ * @fileoverview TenantApplicationService
  *
  * Mock CRUD service for tenant rental applications in the LisboaRent platform.
  * Closes the flow: Property → Application → Booking → Lease.

@@ -78,7 +78,7 @@ const dateRangeFilters: FilterConfig[] = [
 // ─── Meta ─────────────────────────────────────────────────────────────────────
 
 const meta: Meta<FilterBarComponent> = {
-  title: 'Sprint 009/FilterBar',
+  title: 'Components/FilterBar',
   component: FilterBarComponent,
   parameters: {
     layout: 'fullscreen',

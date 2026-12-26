@@ -38,7 +38,7 @@
  * @see libs/core/src/lib/components/lease-agreement/lease-agreement-form.component.ts — the bespoke twin
  * @see libs/core/src/lib/components/tenant-application-signal-form/tenant-application-signal-form.component.ts — number fields + segmented imperative set
  *
- * Night Shift 2026-08-24 — Signal Forms migration #5 (real product form).
+ * Signal Forms migration #5 (real product form).
  */
 import {
   ChangeDetectionStrategy,

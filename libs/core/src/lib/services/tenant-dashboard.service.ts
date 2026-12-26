@@ -1,5 +1,5 @@
 /**
- * @fileoverview TenantDashboardService — Sprint 033
+ * @fileoverview TenantDashboardService
  *
  * Signal-based analytics service for tenant (renter) dashboard data.
  * Provides computed signals for payment history, upcoming bookings,
@@ -232,7 +232,7 @@ function buildMockSpending(): TenantSpendingPoint[] {
 // ─── Service ──────────────────────────────────────────────────────────────────
 
 /**
- * TenantDashboardService — Sprint 033
+ * TenantDashboardService
  *
  * Signal-based service providing renter analytics and dashboard state.
  * Mirrors the landlord-side RevenueAnalyticsService pattern.

@@ -3,15 +3,15 @@
  *
  * Angular v22 promoted **Signal Forms** (`@angular/forms/signals`) to a stable,
  * production-ready API. This repo has shipped a *bespoke* signal-form abstraction
- * (`libs/core/src/lib/utils/signal-form.ts`, `createSignalForm`) since Sprint 024,
+ * (`libs/core/src/lib/utils/signal-form.ts`, `createSignalForm`),
  * built before the official API existed.
  *
  * This component is an **additive, side-by-side proof-of-concept** that rebuilds a
  * property-inquiry form with the official `form()` / `schema` API — the same shape
  * `PropertyBookingComponent` builds with the in-house `createSignalForm`. It is
  * gated behind the `SIGNAL_FORMS_POC` feature flag and replaces nothing; its
- * purpose is to de-risk a future migration (bespoke → official) and give Israel a
- * concrete A/B artifact to ratify direction.
+ * purpose is to prove a future migration (bespoke → official) and give a
+ * concrete side-by-side comparison.
  *
  * Migration map (bespoke `createSignalForm` → official `form()`):
  * | bespoke                              | official Signal Forms                 |
@@ -29,7 +29,7 @@
  * @see libs/core/src/lib/utils/signal-form.ts — the bespoke abstraction this compares against
  * @see libs/core/src/lib/components/property-booking/property-booking.component.ts — bespoke consumer
  *
- * Night Shift 2026-08-18 — Signal Forms PoC (Angular 22 GA).
+ * Signal Forms PoC (Angular 22 GA).
  */
 import {
   ChangeDetectionStrategy,

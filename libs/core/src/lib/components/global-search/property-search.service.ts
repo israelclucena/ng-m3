@@ -99,7 +99,7 @@ export class PropertySearchService {
    * Derived signals (`results`, `suggestions`) read from this instead of the
    * raw `_filters().query` — prevents excessive re-computation on every keystroke.
    *
-   * Sprint-022: signal debounce utility (@see utils/signal-debounce.ts)
+   * signal debounce utility (@see utils/signal-debounce.ts)
    */
   private readonly _rawQuery = computed(() => this._filters().query);
   readonly debouncedQuery = debouncedSignal(this._rawQuery, 300);

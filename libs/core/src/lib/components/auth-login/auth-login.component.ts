@@ -28,10 +28,10 @@ import {
  * - Error display from AuthService
  * - "Register" and "Forgot password" links
  *
- * Uses `createSignalForm()` for signal-based form state + validation (Sprint 026).
+ * Uses `createSignalForm()` for signal-based form state + validation.
  * Replaces 6 manual signal/computed pairs from the previous implementation.
  *
- * Sprint 031 (TEMPLATE_ARROW_FNS): Refactored event handlers in the template
+ * TEMPLATE_ARROW_FNS: Refactored event handlers in the template
  * to use Angular 21.2's arrow function support. Inline signal mutations are
  * now expressed directly as arrow lambdas, eliminating several one-liner
  * class methods and making intent clearer at the template level.
@@ -373,8 +373,8 @@ export class AuthLoginComponent {
   // ── Signal form ────────────────────────────────────────────────────────────
   /**
    * Signal-based form using createSignalForm().
-   * Replaces 6 manual signal/computed pairs from the Sprint 015 implementation.
-   * Sprint 026 — Signal Forms Migration.
+   * Replaces 6 manual signal/computed pairs from the first implementation.
+   * Signal Forms Migration.
    */
   readonly form = createSignalForm({
     email:    { value: '', validators: [required('Email é obrigatório.'), emailValidator('Email inválido.')] },

@@ -1,5 +1,5 @@
 /**
- * Playwright E2E Configuration — Sprint 024 / Enhanced Sprint 026
+ * Playwright E2E Configuration
  *
  * Smoke tests for the Israel UI dashboard.
  * Targets a locally running dev server on port 4200 by default.

@@ -1,5 +1,5 @@
 /**
- * DashboardPageComponent — Sprint 022
+ * DashboardPageComponent
  *
  * Standalone routed page for the main dashboard view.
  * Extracted from AppComponent to enable route-level code splitting.
@@ -53,9 +53,9 @@ import { InsuranceTrackerWidgetComponent } from '../widgets/insurance-tracker-wi
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <!-- Stat Cards — Onda 9 / CARD_V2: iu-card kind="stat" with the stat
+    <!-- Stat Cards — CARD_V2: iu-card kind="stat" with the stat
          presentation inlined here (the sole consumer). The old iu-stat-card
-         wrapper + card-variants/ were removed in NG-03. -->
+         wrapper + card-variants/ were removed. -->
     @if (flags.CARD_V2) {
       <div class="stat-cards-row">
         @for (stat of stats; track stat.label) {
@@ -121,7 +121,7 @@ import { InsuranceTrackerWidgetComponent } from '../widgets/insurance-tracker-wi
   styles: [`
     :host { display: block; }
 
-    /* Stat presentation inlined from the retired iu-stat-card wrapper (NG-03). */
+    /* Stat presentation inlined from the retired iu-stat-card wrapper. */
     .stat {
       display: flex;
       align-items: flex-start;

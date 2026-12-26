@@ -1,7 +1,7 @@
 /**
  * @fileoverview SignalFormsListingComponent — Angular 22 Signal Forms, complex form.
  *
- * Companion to {@link SignalFormsPocComponent} (Sprint 056). Where that PoC proved
+ * Companion to {@link SignalFormsPocComponent}. Where that PoC proved
  * the official `form()` / `schema` API on a *simple* three-field inquiry, this one
  * stresses the API on a **realistic, cross-validated** surface: a property-listing
  * form modelled on the fields the in-house multi-step `AddPropertyComponent`
@@ -32,7 +32,7 @@
  * @see libs/core/src/lib/components/signal-forms-poc/signal-forms-poc.component.ts — the simple sibling
  * @see libs/core/src/lib/components/add-property/add-property.component.ts — the bespoke multi-step form this mirrors
  *
- * Night Shift 2026-08-19 — Signal Forms PoC #2 (cross-field / complex).
+ * Signal Forms PoC #2 (cross-field / complex).
  */
 import {
   ChangeDetectionStrategy,

@@ -59,7 +59,7 @@ function makeErrorResource<T>(message: string): ResourceRef<T> {
 // ─── Meta ─────────────────────────────────────────────────────────────────────
 
 const meta: Meta<ResourceDataTableComponent<Property>> = {
-  title: 'Sprint 009/ResourceDataTable',
+  title: 'Components/ResourceDataTable',
   component: ResourceDataTableComponent,
   parameters: {
     layout: 'fullscreen',

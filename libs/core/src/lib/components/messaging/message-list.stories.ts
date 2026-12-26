@@ -34,7 +34,7 @@ const THREADS: MessageThread[] = [
 ];
 
 const meta: Meta<MessageListComponent> = {
-  title: 'Sprint 018/MessageList',
+  title: 'LisboaRent/MessageList',
   component: MessageListComponent,
   tags: ['autodocs'],
 };

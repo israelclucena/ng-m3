@@ -1,5 +1,5 @@
 /**
- * @fileoverview NotificationCenterService — Sprint 036
+ * @fileoverview NotificationCenterService
  *
  * Aggregates all in-app notifications from multiple sources:
  *   - NotificationBellService (messages, bookings, property alerts, system)

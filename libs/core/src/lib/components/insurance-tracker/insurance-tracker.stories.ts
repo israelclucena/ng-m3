@@ -122,7 +122,7 @@ class WrapperEmpty {
 }
 
 const meta: Meta = {
-  title: 'Sprint 043/InsuranceTracker',
+  title: 'LisboaRent/InsuranceTracker',
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',

@@ -1,5 +1,5 @@
 /**
- * @fileoverview BookingCheckoutComponent — Sprint 028
+ * @fileoverview BookingCheckoutComponent
  *
  * Multi-step checkout flow for LisboaRent bookings.
  * Orchestrates three steps as a signal-based state machine:
@@ -9,8 +9,8 @@
  *   3. **Confirmation** — renders its own inline confirmation screen (status
  *      header, booking ref, summary, next steps) over BookingConfirmationData
  *
- * Bridges `PropertyAvailabilityComponent` (Sprint 027) → `PaymentSummaryCard`
- * (Sprint 020) → `BookingConfirmation` (Sprint 020) in a single orchestrator.
+ * Bridges `PropertyAvailabilityComponent` → `PaymentSummaryCard`
+ * → `BookingConfirmation` in a single orchestrator.
  *
  * Feature flag: BOOKING_CONFIRMATION_FLOW
  *

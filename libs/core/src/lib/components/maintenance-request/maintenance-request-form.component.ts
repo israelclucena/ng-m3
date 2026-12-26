@@ -1,5 +1,5 @@
 /**
- * @fileoverview MaintenanceRequestFormComponent — Sprint 034
+ * @fileoverview MaintenanceRequestFormComponent
  *
  * `iu-maintenance-request-form` — Tenant-facing form to submit maintenance requests.
  *

@@ -8,7 +8,7 @@ import {
 } from '../../services/portfolio-mock.service';
 
 const meta: Meta<PortfolioTaxLifecycleWidgetComponent> = {
-  title: 'Sprint 049 (Dashboard Consumer)/PortfolioTaxLifecycleWidget',
+  title: 'LisboaRent/PortfolioTaxLifecycleWidget',
   component: PortfolioTaxLifecycleWidgetComponent,
   parameters: {
     layout: 'fullscreen',
@@ -21,7 +21,7 @@ const meta: Meta<PortfolioTaxLifecycleWidgetComponent> = {
           'configured in the mock. Optional projected events: a one-shot sale → ' +
           'mais-valias estimate (residente, 50% tributável, taxa autónoma 28%), and ' +
           'a one-shot purchase → IMT + IS estimate (HPP or outros, tabelas 2026). ' +
-          'Surfaces calculators de Sprints 042-048 numa única vista de carga fiscal.',
+          'Surfaces calculators numa única vista de carga fiscal.',
       },
     },
   },

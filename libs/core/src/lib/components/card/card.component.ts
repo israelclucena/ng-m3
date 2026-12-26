@@ -14,7 +14,7 @@ export type CardVariant = 'elevated' | 'filled' | 'outlined';
 
 /**
  * Semantic shape of a card. Drives layout/emphasis only — the same component
- * covers every kind, replacing the sibling `card-variants/` components (NG-03).
+ * covers every kind, replacing the sibling `card-variants/` components.
  */
 export type CardKind = 'plain' | 'action' | 'profile' | 'stat';
 
@@ -35,7 +35,7 @@ export type CardDensity = 'default' | 'comfortable' | 'compact';
  *   - [slot="empty"]  → rendered instead of the body when `empty` is set
  *   - [slot="error"]  → custom copy inside the error state (with a retry button)
  *
- * States (Onda 9 / CARD_V2), resolved in priority order
+ * States (CARD_V2), resolved in priority order
  * loading → error → empty → content:
  *   - `loading`    → skeleton replaces the content, host is `aria-busy`
  *   - `error`      → the `[slot="error"]` copy + a retry button (`role="alert"`)

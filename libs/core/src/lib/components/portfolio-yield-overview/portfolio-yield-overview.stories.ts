@@ -8,7 +8,7 @@ import {
 } from '../../services/portfolio-mock.service';
 
 const meta: Meta<PortfolioYieldOverviewComponent> = {
-  title: 'Sprint 045 (Dashboard Consumer)/PortfolioYieldOverview',
+  title: 'LisboaRent/PortfolioYieldOverview',
   component: PortfolioYieldOverviewComponent,
   parameters: {
     layout: 'fullscreen',

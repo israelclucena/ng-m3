@@ -30,7 +30,7 @@ const meta: Meta<CardComponent> = {
     kind: {
       control: 'select',
       options: ['plain', 'action', 'profile', 'stat'],
-      description: 'Forma semântica do card (Onda 9 / CARD_V2)',
+      description: 'Forma semântica do card (CARD_V2)',
     },
     loading:    { control: 'boolean', description: 'Skeleton + aria-busy' },
     error:      { control: 'boolean', description: 'Estado de erro (role=alert) + botão retry' },
@@ -201,7 +201,7 @@ export const Playground: Story = {
 };
 
 // ==========================================
-// Onda 9 — CARD_V2: estados reais
+// CARD_V2: estados reais
 // ==========================================
 
 // --- Loading (skeleton) ---

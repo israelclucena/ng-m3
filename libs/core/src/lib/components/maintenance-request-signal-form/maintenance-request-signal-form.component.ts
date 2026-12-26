@@ -33,7 +33,7 @@
  * @see libs/core/src/lib/components/maintenance-request/maintenance-request-form.component.ts — the bespoke twin
  * @see libs/core/src/lib/components/signal-forms-listing/signal-forms-listing.component.ts — enum select via [formField]
  *
- * Night Shift 2026-08-23 — Signal Forms migration #4 (real product form).
+ * Signal Forms migration #4 (real product form).
  */
 import {
   ChangeDetectionStrategy,

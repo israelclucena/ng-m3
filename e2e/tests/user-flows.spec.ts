@@ -1,11 +1,10 @@
 /**
  * User Flow E2E Tests — Israel UI / Dashboard
- * Sprint 025 (2026-03-19) · reconciled Night Shift 2026-07-25
  *
  * SCOPE NOTE (2026-07-25): this suite was originally authored against a full
  * "LisboaRent" property-rental product (auth, property detail, booking). The
- * app is a component-showcase **portfolio**, not that product
- * (see project_ng-m3_purpose) — `app.routes.ts` ships only: '', dashboard,
+ * app is a component-showcase **portfolio**, not that product —
+ * `app.routes.ts` ships only: '', dashboard,
  * components, features, settings, properties (a federation-remote demo) and a
  * 404 catch-all. The auth / property-detail / booking suites below therefore
  * target routes that do not exist and are `describe.skip`-ed with a reason

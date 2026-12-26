@@ -1,5 +1,5 @@
 /**
- * @fileoverview FileValidatorService — Sprint 034
+ * @fileoverview FileValidatorService
  *
  * Pure signal-compatible file validators for DocumentUploadComponent.
  * No RxJS, no classes with state — pure functions.

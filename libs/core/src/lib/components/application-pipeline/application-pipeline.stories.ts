@@ -1,5 +1,5 @@
 /**
- * @fileoverview Storybook stories for ApplicationKanbanComponent — Sprint 036
+ * @fileoverview Storybook stories for ApplicationKanbanComponent
  */
 import type { Meta, StoryObj } from '@storybook/angular';
 import { ApplicationKanbanComponent } from './application-kanban.component';

@@ -60,7 +60,7 @@ export interface AIMIBreakdownLinha {
  * - taxa progressiva por escalões (0.7% / 1.0% / 1.5%) para singulares e casais;
  * - taxa fixa 0.4% para sociedades.
  *
- * Input shape compatível com `PortfolioMockService` (Sprint 045) — pode receber
+ * Input shape compatível com `PortfolioMockService` — pode receber
  * uma lista derivada de propriedades reais via `setPropriedades()`. Estado
  * default usa portfolio fictício de 3 imóveis para demonstração.
  *

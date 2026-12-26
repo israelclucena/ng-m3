@@ -1,5 +1,5 @@
 /**
- * @fileoverview PortfolioFiscalSummaryComponent — Sprint 045 (2/3)
+ * @fileoverview PortfolioFiscalSummaryComponent
  *
  * Dashboard consumer that aggregates per-property IRS Categoria F
  * outputs over the whole portfolio. For each property, computes:
@@ -15,8 +15,8 @@
  * "todas em englobamento" vs "todas em taxa autónoma" — recomendação
  * portfolio-wide.
  *
- * Surfaces calculators de Sprint 042 (TaxStatement), Sprint 043 (IMI),
- * Sprint 044 (IRSCategoriaF) numa única vista agregada.
+ * Surfaces calculators de TaxStatement, IMI,
+ * IRSCategoriaF numa única vista agregada.
  *
  * Feature flag: PORTFOLIO_FISCAL_SUMMARY
  *

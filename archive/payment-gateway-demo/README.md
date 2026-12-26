@@ -1,17 +1,17 @@
 # Archived — `payment-gateway-demo`
 
-**Retired:** 2026-09-15 (Onda 9b, NG-06 fatia B).
+**Retired:** 2026-09-15.
 
 `<iu-payment-gateway-demo>` was a **dev harness** for the mock `PaymentService`
-Stripe seam (Sprint 029). It was never a portfolio surface — it existed to
+Stripe seam. It was never a portfolio surface — it existed to
 exercise the gateway in isolation.
 
 ## Why archived (not folded, not deleted)
 
-The Onda 9b marco converts `payment` into a *deep* module: the four sibling
+The payment work converts `payment` into a *deep* module: the four sibling
 components collapse onto `<iu-payment>` as `kind`s. The gateway demo is **not** a
 presentation of a payment — it is a dev harness — so folding it into a `kind`
-would push dev scaffolding into the deep component (against the marco). It is
+would push dev scaffolding into the deep component. It is
 also **superseded** by the gated `/payment-showcase` proof page, which drives the
 real `<iu-payment>` lifecycle end-to-end.
 

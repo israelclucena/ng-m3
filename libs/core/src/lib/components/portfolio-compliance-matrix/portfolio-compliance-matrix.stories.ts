@@ -9,7 +9,7 @@ import {
 } from '../../services/portfolio-mock.service';
 
 const meta: Meta<PortfolioComplianceMatrixComponent> = {
-  title: 'Sprint 045 (Dashboard Consumer)/PortfolioComplianceMatrix',
+  title: 'LisboaRent/PortfolioComplianceMatrix',
   component: PortfolioComplianceMatrixComponent,
   parameters: {
     layout: 'fullscreen',

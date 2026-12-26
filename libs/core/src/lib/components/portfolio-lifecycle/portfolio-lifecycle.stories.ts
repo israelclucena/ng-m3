@@ -9,7 +9,7 @@ import {
 } from '../../services/portfolio-mock.service';
 
 const meta: Meta<PortfolioLifecycleWidgetComponent> = {
-  title: 'Sprint 051 (Dashboard Consumer)/PortfolioLifecycleWidget',
+  title: 'LisboaRent/PortfolioLifecycleWidget',
   component: PortfolioLifecycleWidgetComponent,
   parameters: {
     layout: 'fullscreen',
@@ -21,7 +21,7 @@ const meta: Meta<PortfolioLifecycleWidgetComponent> = {
           'plus inventory delta count and suggested deduction (caução). Closes the ' +
           'triangle lifecycle × inventory × caução at portfolio scale, surfacing the ' +
           'operational state otherwise scattered across MoveInChecklist, MoveOutChecklist, ' +
-          'PropertyInventory and DepositReturnEstimator (Sprints 040, 050).',
+          'PropertyInventory and DepositReturnEstimator.',
       },
     },
   },

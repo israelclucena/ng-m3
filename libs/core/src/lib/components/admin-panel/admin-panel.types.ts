@@ -1,6 +1,6 @@
 /**
  * @file admin-panel.types.ts
- * @description Types for the iu-admin-panel moderation component (Sprint 021).
+ * @description Types for the iu-admin-panel moderation component.
  */
 
 /** Status of an incoming tenant inquiry */

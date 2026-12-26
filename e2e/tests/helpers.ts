@@ -1,6 +1,5 @@
 /**
  * Shared E2E helpers — Israel UI Dashboard
- * Night Shift 2026-07-25
  *
  * Extracted so smoke.spec.ts and user-flows.spec.ts share one correct
  * definition of "did the app render?" and "is this a real JS error?".

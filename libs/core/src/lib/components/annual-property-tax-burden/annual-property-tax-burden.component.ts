@@ -1,12 +1,12 @@
 /**
- * @fileoverview AnnualPropertyTaxBurdenComponent — Sprint 053
+ * @fileoverview AnnualPropertyTaxBurdenComponent
  *
  * Hybrid KPI + calendar view consumer of
  * {@link AnnualPropertyTaxBurdenService}. Surfaces the four annual PT
  * real-estate taxes (IMI · AIMI · IRS Cat. F · Mais-Valias) for a single
  * fiscal year, plus a dated payment calendar (AT installment schedule).
  *
- * Differs from `PortfolioTaxLifecycleWidgetComponent` (Sprint 049) by
+ * Differs from `PortfolioTaxLifecycleWidgetComponent` by
  * focusing on the **time axis**: KPIs are secondary, the calendar (sorted
  * payment events) is primary.
  *

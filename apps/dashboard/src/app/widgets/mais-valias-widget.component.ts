@@ -3,11 +3,11 @@ import { Router } from '@angular/router';
 import { CardComponent, MaisValiasImobiliariasCalculatorComponent } from '@israel-ui/core';
 
 /**
- * Dashboard wrapper around `MaisValiasImobiliariasCalculatorComponent` (Sprint 047).
+ * Dashboard wrapper around `MaisValiasImobiliariasCalculatorComponent`.
  * Exposes the IRS Cat. G capital-gains calculator on the main dashboard and routes
  * to the full catalog section on click.
  *
- * Sprint 053 — gated by `DASHBOARD_MAIS_VALIAS_WIDGET`.
+ * Gated by `DASHBOARD_MAIS_VALIAS_WIDGET`.
  */
 @Component({
   selector: 'app-mais-valias-widget',

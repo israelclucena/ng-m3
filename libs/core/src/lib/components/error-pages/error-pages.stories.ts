@@ -1,7 +1,6 @@
 /**
  * NotFoundPageComponent — Storybook Stories
  *
- * Sprint 023 — Night Shift 2026-03-17
  * Feature flag: ERROR_PAGES
  */
 import type { Meta, StoryObj } from '@storybook/angular';
@@ -10,7 +9,7 @@ import { provideRouter } from '@angular/router';
 import { NotFoundPageComponent } from './not-found-page.component';
 
 const meta: Meta<NotFoundPageComponent> = {
-  title: 'Sprint 023/NotFoundPage',
+  title: 'Components/NotFoundPage',
   component: NotFoundPageComponent,
   decorators: [
     applicationConfig({

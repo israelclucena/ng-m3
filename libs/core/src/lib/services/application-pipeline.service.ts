@@ -1,5 +1,5 @@
 /**
- * @fileoverview ApplicationPipelineService — Sprint 036
+ * @fileoverview ApplicationPipelineService
  *
  * Signal-based Kanban state manager for tenant application pipelines.
  * Wraps TenantApplicationService and groups applications into 4 Kanban columns:

@@ -1,5 +1,5 @@
 /**
- * @fileoverview MaintenanceRequestListComponent — Sprint 034
+ * @fileoverview MaintenanceRequestListComponent
  *
  * `iu-maintenance-request-list` — Landlord-facing list of all maintenance requests
  * with status management (pending → in-progress → resolved/rejected).

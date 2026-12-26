@@ -1,5 +1,5 @@
 /**
- * Server-side application configuration — Sprint 023
+ * Server-side application configuration
  *
  * Merges the browser appConfig with server-specific providers.
  * provideServerRendering(withRoutes()) enables Angular Universal SSR

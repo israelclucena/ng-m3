@@ -1,5 +1,5 @@
 /**
- * @fileoverview LandlordRevenueComponent — Sprint 030
+ * @fileoverview LandlordRevenueComponent
  *
  * Full-featured landlord revenue dashboard widget.
  * Shows KPIs (MRR, ARR, net profit, occupancy), a 12-month bar chart,

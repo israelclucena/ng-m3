@@ -1,5 +1,5 @@
 /**
- * @fileoverview DocumentUploadComponent stories — Sprint 034
+ * @fileoverview DocumentUploadComponent stories
  *
  * CSF3 stories: Default + WithValidationError + MultipleFiles.
  * Feature flag: DOCUMENT_UPLOAD
@@ -10,7 +10,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { DocumentUploadComponent } from './document-upload.component';
 
 const meta: Meta<DocumentUploadComponent> = {
-  title: 'Sprint 034/DocumentUpload',
+  title: 'Components/DocumentUpload',
   component: DocumentUploadComponent,
   tags: ['autodocs'],
   decorators: [

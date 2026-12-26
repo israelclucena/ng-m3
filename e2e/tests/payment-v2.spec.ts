@@ -1,5 +1,5 @@
 /**
- * PAYMENT_V2 — Onda 9b lifecycle & intents (Night Shift 2026-09-07, NG-05 fatia 7)
+ * PAYMENT_V2 — lifecycle & intents
  *
  * Proves the deep-module `<iu-payment>` state machine on the dashboard Components
  * catalog, behind the `PAYMENT_V2` feature flag: the three intents (checkout |
@@ -8,9 +8,9 @@
  * the terminal drops (cancelled / expired) and the invalid-amount error + retry.
  *
  * The showcase only renders when `PAYMENT_V2` is ON (flips when the Stripe
- * test-mode adapter + the interface collapse land, NG-06). Until then each test
+ * test-mode adapter + the interface collapse land). Until then each test
  * skips itself if the gated block is absent — so the suite stays green while the
- * e2e scaffolding is already in place (same shape as card-v2.spec.ts / NG-02).
+ * e2e scaffolding is already in place (same shape as card-v2.spec.ts).
  *
  * Feature flag: PAYMENT_V2
  * Run: npx playwright test --config=e2e/playwright.config.ts payment-v2
@@ -30,7 +30,7 @@ async function openShowcase(page: Page): Promise<boolean> {
 test.describe('PAYMENT_V2 — intents', () => {
   for (const intent of ['checkout', 'deposit', 'refund'] as const) {
     test(`renders the ${intent} intent surface`, async ({ page }) => {
-      test.skip(!(await openShowcase(page)), 'PAYMENT_V2 flag is OFF (flips in NG-06)');
+      test.skip(!(await openShowcase(page)), 'PAYMENT_V2 flag is OFF');
       const host = page.locator(`iu-payment[data-testid="payment-intent-${intent}"] .iu-payment`);
       await expect(host).toBeVisible();
       await expect(host).toHaveClass(new RegExp(`iu-payment--${intent}`));
@@ -42,7 +42,7 @@ test.describe('PAYMENT_V2 — intents', () => {
 
 test.describe('PAYMENT_V2 — happy path', () => {
   test('validate moves idle → ready and announces via the status region', async ({ page }) => {
-    test.skip(!(await openShowcase(page)), 'PAYMENT_V2 flag is OFF (flips in NG-06)');
+    test.skip(!(await openShowcase(page)), 'PAYMENT_V2 flag is OFF');
     const flow = page.locator('iu-payment[data-testid="payment-flow"]');
     await expect(page.locator('[data-testid="payment-state"]')).toHaveText('idle');
 
@@ -54,7 +54,7 @@ test.describe('PAYMENT_V2 — happy path', () => {
   });
 
   test('submit takes ready → success through the test-mode stub', async ({ page }) => {
-    test.skip(!(await openShowcase(page)), 'PAYMENT_V2 flag is OFF (flips in NG-06)');
+    test.skip(!(await openShowcase(page)), 'PAYMENT_V2 flag is OFF');
     const flow = page.locator('iu-payment[data-testid="payment-flow"]');
     await page.locator('[data-testid="pay-validate"]').click();
     await page.locator('[data-testid="pay-submit"]').click();
@@ -68,7 +68,7 @@ test.describe('PAYMENT_V2 — happy path', () => {
   });
 
   test('reset returns success → idle', async ({ page }) => {
-    test.skip(!(await openShowcase(page)), 'PAYMENT_V2 flag is OFF (flips in NG-06)');
+    test.skip(!(await openShowcase(page)), 'PAYMENT_V2 flag is OFF');
     await page.locator('[data-testid="pay-validate"]').click();
     await page.locator('[data-testid="pay-submit"]').click();
     await expect(page.locator('[data-testid="payment-state"]')).toHaveText('success');
@@ -80,7 +80,7 @@ test.describe('PAYMENT_V2 — happy path', () => {
 
 test.describe('PAYMENT_V2 — terminal states', () => {
   test('cancel drops into the cancelled terminal (polite status + restart)', async ({ page }) => {
-    test.skip(!(await openShowcase(page)), 'PAYMENT_V2 flag is OFF (flips in NG-06)');
+    test.skip(!(await openShowcase(page)), 'PAYMENT_V2 flag is OFF');
     const flow = page.locator('iu-payment[data-testid="payment-flow"]');
     await page.locator('[data-testid="pay-cancel"]').click();
 
@@ -92,7 +92,7 @@ test.describe('PAYMENT_V2 — terminal states', () => {
   });
 
   test('expire drops into the expired terminal and announces via role=alert', async ({ page }) => {
-    test.skip(!(await openShowcase(page)), 'PAYMENT_V2 flag is OFF (flips in NG-06)');
+    test.skip(!(await openShowcase(page)), 'PAYMENT_V2 flag is OFF');
     const flow = page.locator('iu-payment[data-testid="payment-flow"]');
     await page.locator('[data-testid="pay-expire"]').click();
 
@@ -106,7 +106,7 @@ test.describe('PAYMENT_V2 — terminal states', () => {
 
 test.describe('PAYMENT_V2 — validation error', () => {
   test('an invalid amount surfaces role=alert with a retry affordance', async ({ page }) => {
-    test.skip(!(await openShowcase(page)), 'PAYMENT_V2 flag is OFF (flips in NG-06)');
+    test.skip(!(await openShowcase(page)), 'PAYMENT_V2 flag is OFF');
     const bad = page.locator('iu-payment[data-testid="payment-invalid"]');
     await bad.locator('[data-testid="pay-bad-validate"]').click();
 

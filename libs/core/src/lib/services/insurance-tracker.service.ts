@@ -41,7 +41,7 @@ const todayIso = (): string => new Date().toISOString().slice(0, 10);
  *
  * Tracks active policies, flags those expiring within 30 days, and groups
  * by property so the landlord can see at-a-glance coverage gaps. Service-only
- * for now — UI surface (`InsuranceTrackerComponent`) lands in a future sprint.
+ * for now — UI surface (`InsuranceTrackerComponent`) comes later.
  *
  * Pure signals — no RxJS.
  */

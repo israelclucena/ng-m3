@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/angular';
 import { PaymentGatewayDemoComponent } from './payment-gateway-demo.component';
 
 const meta: Meta<PaymentGatewayDemoComponent> = {
-  title: 'Sprint 029/PaymentGatewayDemo',
+  title: 'LisboaRent/PaymentGatewayDemo',
   component: PaymentGatewayDemoComponent,
   tags: ['autodocs'],
 };

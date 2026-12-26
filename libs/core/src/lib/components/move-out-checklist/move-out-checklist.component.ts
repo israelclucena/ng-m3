@@ -22,7 +22,7 @@ const CATEGORY_ORDER: ReadonlyArray<CategoryMeta> = [
 /**
  * MoveOutChecklistComponent — tenant move-out checklist for Portuguese rentals.
  *
- * Symmetric counterpart to {@link MoveInChecklistComponent} (Sprint 040).
+ * Symmetric counterpart to {@link MoveInChecklistComponent}.
  * Shows progress meter, per-category breakdown, and toggleable task items
  * organised around exit obligations: contract termination, utility
  * cancellation, walk-through, deposit reclaim.

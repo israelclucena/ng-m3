@@ -87,7 +87,7 @@ class WrapperWithDeductions {
 }
 
 const meta: Meta = {
-  title: 'Sprint 042/TaxStatementGenerator',
+  title: 'LisboaRent/TaxStatementGenerator',
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',

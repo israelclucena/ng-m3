@@ -39,7 +39,7 @@
  * @see libs/core/src/lib/components/property-booking/property-booking.component.ts — the bespoke twin
  * @see libs/core/src/lib/components/lease-agreement-signal-form/lease-agreement-signal-form.component.ts — date/number [formField]
  *
- * Night Shift 2026-08-24 — Signal Forms migration #6 (real product form).
+ * Signal Forms migration #6 (real product form).
  */
 import {
   ChangeDetectionStrategy,

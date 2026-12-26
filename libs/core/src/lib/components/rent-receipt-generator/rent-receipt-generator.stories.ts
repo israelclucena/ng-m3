@@ -57,7 +57,7 @@ class WrapperGenerated {
 }
 
 const meta: Meta = {
-  title: 'Sprint 041/RentReceiptGenerator',
+  title: 'LisboaRent/RentReceiptGenerator',
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',

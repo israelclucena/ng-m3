@@ -49,7 +49,7 @@ const EMPTY_THREAD: MessageThread = {
 };
 
 const meta: Meta<MessageThreadComponent> = {
-  title: 'Sprint 018/MessageThread',
+  title: 'LisboaRent/MessageThread',
   component: MessageThreadComponent,
   tags: ['autodocs'],
   argTypes: {

@@ -1,5 +1,5 @@
 /**
- * Main entry point for Angular SSR server bundle — Sprint 023
+ * Main entry point for Angular SSR server bundle
  *
  * This file is the entry for the server-side render build.
  * It bootstraps the AppComponent with the merged server config.

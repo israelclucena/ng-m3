@@ -4,8 +4,8 @@
  *
  * This is the first migration of a *real product form* off the bespoke
  * `createSignalForm` util onto the official `form()` API — the graduation step
- * after four synthetic PoCs de-risked every surface (scalars #056, cross-field
- * #057, dynamic arrays #058, async #059). It is a faithful, additive, side-by-side
+ * after four synthetic PoCs proved every surface (scalars, cross-field,
+ * dynamic arrays, async). It is a faithful, additive, side-by-side
  * twin of {@link AuthRegisterComponent}: identical markup, styles, outputs and
  * `AuthService` wiring — the **only** difference is the form engine.
  *
@@ -31,7 +31,7 @@
  * @see libs/core/src/lib/components/signal-forms-poc/signal-forms-poc.component.ts — scalar PoC
  * @see libs/core/src/lib/components/signal-forms-listing/signal-forms-listing.component.ts — cross-field PoC
  *
- * Night Shift 2026-08-21 — Signal Forms migration #1 (real product form).
+ * Signal Forms migration #1 (real product form).
  */
 import {
   ChangeDetectionStrategy,

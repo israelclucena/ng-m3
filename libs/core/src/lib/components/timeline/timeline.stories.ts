@@ -40,7 +40,7 @@ const RELEASE_ITEMS: TimelineItem[] = [
 ];
 
 const meta: Meta<TimelineComponent> = {
-  title: 'Sprint 007/Timeline',
+  title: 'Components/Timeline',
   component: TimelineComponent,
   tags: ['autodocs'],
   argTypes: {

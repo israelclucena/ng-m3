@@ -1,5 +1,5 @@
 /**
- * @fileoverview TenantApplicationFormComponent — Sprint 035
+ * @fileoverview TenantApplicationFormComponent
  *
  * `iu-tenant-application-form` — Multi-section form for tenants to apply for a rental property.
  *

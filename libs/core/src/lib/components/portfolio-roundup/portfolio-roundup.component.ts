@@ -1,8 +1,8 @@
 /**
- * @fileoverview PortfolioRoundupComponent — Sprint 045 (extra)
+ * @fileoverview PortfolioRoundupComponent
  *
- * Compact dashboard widget summarizing the three Sprint 045 trilogy
- * outputs in a single row of 3 cards:
+ * Compact dashboard widget summarizing the three portfolio
+ * widgets in a single row of 3 cards:
  *   - Yield: weighted gross/net yield + best/worst performer
  *   - Fiscal: IRS estimado total + taxa efectiva + recommended regime
  *   - Compliance: % global compliant + #pending priority actions
@@ -56,7 +56,7 @@ interface YieldEntry {
         <div>
           <h2 class="pru-title">Portfolio Roundup</h2>
           <p class="pru-subtitle">
-            Sprint 045 trilogy summary · {{ count() }} {{ count() === 1 ? 'propriedade' : 'propriedades' }}
+            Portfolio trilogy summary · {{ count() }} {{ count() === 1 ? 'propriedade' : 'propriedades' }}
           </p>
         </div>
       </header>

@@ -1,5 +1,5 @@
 /**
- * @fileoverview ApplicationKanbanComponent — Sprint 036
+ * @fileoverview ApplicationKanbanComponent
  *
  * `iu-application-kanban` — Kanban board for the application pipeline.
  *

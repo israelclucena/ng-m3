@@ -1,7 +1,7 @@
 /**
- * @fileoverview PortfolioLifecycleWidgetComponent — Sprint 051
+ * @fileoverview PortfolioLifecycleWidgetComponent
  *
- * Operational counterpart to PortfolioTaxLifecycleWidget (Sprint 049):
+ * Operational counterpart to PortfolioTaxLifecycleWidget:
  * aggregates the *operational* lifecycle of the 8-property portfolio across
  * MoveIn / MoveOut / Inventory / Inspection dimensions. Closes the triangle
  * lifecycle × inventory × caução at portfolio scale.

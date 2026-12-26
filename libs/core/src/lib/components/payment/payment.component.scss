@@ -152,7 +152,7 @@
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
-   Receipt kind (Onda 9b NG-06) — folded in from the former
+   Receipt kind — folded in from the former
    <iu-payment-receipt> wrapper. Presentational, printable post-payment
    receipt. Class names keep the `.receipt*` prefix (no collision with the
    flow's `.iu-payment*` classes).
@@ -373,7 +373,7 @@
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
-   Confirmation kind (Onda 9b NG-06) — folded in from the former
+   Confirmation kind — folded in from the former
    <iu-booking-confirmation> wrapper. Post-payment booking confirmation card.
    Class names keep the `.iu-booking-conf*` prefix (no collision with the
    shell's `.iu-payment*`), so app selectors and the migrated specs stay valid.
@@ -535,7 +535,7 @@
   color: var(--md-sys-color-on-surface-variant);
 }
 
-/* ── Summary kind (Onda 9b NG-06): checkout collection form, folded in from the
+/* ── Summary kind: checkout collection form, folded in from the
       former <iu-payment-summary-card>. The card owns all visual chrome. ── */
 .iu-payment-card {
   display: flex;

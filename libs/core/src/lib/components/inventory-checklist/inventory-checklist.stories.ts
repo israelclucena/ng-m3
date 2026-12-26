@@ -57,7 +57,7 @@ class WrapperMoveOutClean {
 }
 
 const meta: Meta = {
-  title: 'Sprint 050/InventoryChecklist',
+  title: 'LisboaRent/InventoryChecklist',
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',

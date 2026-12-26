@@ -8,14 +8,14 @@ import {
 } from '../../services/portfolio-mock.service';
 
 const meta: Meta<PortfolioRoundupComponent> = {
-  title: 'Sprint 045 (Dashboard Consumer)/PortfolioRoundup',
+  title: 'LisboaRent/PortfolioRoundup',
   component: PortfolioRoundupComponent,
   parameters: {
     layout: 'centered',
     docs: {
       description: {
         component:
-          'Compact 3-card widget that summarizes Sprint 045 trilogy outputs ' +
+          'Compact 3-card widget that summarizes Portfolio trilogy outputs ' +
           '(yield / fiscal / compliance) for the dashboard. Each card emits a ' +
           '`detail` event with its key so the host can navigate to the full-screen ' +
           'trilogy component on CTA click.',

@@ -1,7 +1,6 @@
 /**
  * NotFoundPageComponent — 404 error page
  *
- * Sprint 023 — Night Shift 2026-03-17
  * Feature flag: ERROR_PAGES
  *
  * M3-styled not-found page with navigation back to home.

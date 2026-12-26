@@ -4,11 +4,11 @@ import { CardComponent, PortfolioLifecycleWidgetComponent } from '@israel-ui/cor
 
 /**
  * Dashboard wrapper around the shared `PortfolioLifecycleWidgetComponent`
- * (Sprint 051) — operational counterpart to the tax-lifecycle widget. Shows
+ * — operational counterpart to the tax-lifecycle widget. Shows
  * move-in / steady / move-out stages, inventory delta and suggested caução
  * retention across the 8-property portfolio. Click routes to the catalog.
  *
- * Sprint 052 — gated by `DASHBOARD_LIFECYCLE_WIDGET`.
+ * Gated by `DASHBOARD_LIFECYCLE_WIDGET`.
  */
 @Component({
   selector: 'app-portfolio-lifecycle-widget',

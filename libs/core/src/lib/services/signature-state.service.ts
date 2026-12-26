@@ -1,5 +1,5 @@
 /**
- * @fileoverview SignatureStateService — Sprint 036
+ * @fileoverview SignatureStateService
  *
  * Tracks the e-signature state for a lease agreement signing flow.
  * Stores the captured signature data URLs for both landlord and tenant,

@@ -1,5 +1,5 @@
 /**
- * @fileoverview NotificationCenterComponent — Sprint 036
+ * @fileoverview NotificationCenterComponent
  *
  * `iu-notification-center` — Full notification center drawer with filtering.
  *

@@ -10,7 +10,7 @@
  * - Touched state is manually controlled (set on blur)
  * - `submit()` marks all fields as touched for error visibility
  *
- * Sprint 030 — Generic Union Types support:
+ * Generic Union Types support:
  * - `oneOf<T>()` validator: enforces membership in a fixed string union
  * - `SignalUnionFieldConfig<T>` for select/radio fields with typed options
  * - `createSelectField()` helper for union-typed select fields
@@ -38,8 +38,8 @@
  * }
  * ```
  *
- * Sprint 024 — Signal Forms — Night Shift 2026-03-18
- * Sprint 026 — Type inference fix for TypeScript 5.9.x stricter generic inference
+ * Signal Forms
+ * Type inference fix for TypeScript 5.9.x stricter generic inference
  */
 import {
   Signal,
@@ -319,7 +319,7 @@ export function createSignalForm<C extends SignalFormConfig>(
   };
 }
 
-// ─── Union Type support — Sprint 030 ─────────────────────────────────────────
+// ─── Union Type support ─────────────────────────────────────────
 
 /**
  * Validates that a value is one of the allowed union members.
@@ -474,7 +474,7 @@ export function createSelectField<T extends string>(
   };
 }
 
-// ─── Signal Form V2 — Sprint 034 ─────────────────────────────────────────────
+// ─── Signal Form V2 ─────────────────────────────────────────────
 // Additions: getError(), debouncedSignalField(), reloadValidation()
 
 /**
@@ -483,7 +483,7 @@ export function createSelectField<T extends string>(
  * Companion to `firstError()` — lets you target a specific validator's message
  * without relying on insertion order.
  *
- * Sprint 034 — SIGNAL_FORM_V2
+ * SIGNAL_FORM_V2
  *
  * @param field - A SignalField to inspect
  * @param key - Substring to match in the error message
@@ -504,7 +504,7 @@ export function getError<T>(field: SignalField<T>, key: string): string | null {
  * after `delayMs` of inactivity. Useful for async validation triggers
  * and search-as-you-type fields.
  *
- * Sprint 034 — SIGNAL_FORM_V2
+ * SIGNAL_FORM_V2
  *
  * @param source - A readable signal to debounce
  * @param delayMs - Debounce delay in milliseconds (default 300)
@@ -555,7 +555,7 @@ export function debouncedSignal<T>(source: Signal<T>, delayMs = 300): Signal<T> 
  * Forces all fields to re-compute errors by touching them, without
  * changing their values.
  *
- * Sprint 034 — SIGNAL_FORM_V2
+ * SIGNAL_FORM_V2
  *
  * @param form - The SignalForm to re-validate
  * @returns True if the form is valid after re-validation, false otherwise
@@ -586,7 +586,7 @@ export function reloadValidation<T extends Record<string, unknown>>(
  * Wraps a standard signal field and adds a debounced value signal —
  * ideal for async search or validation scenarios.
  *
- * Sprint 034 — SIGNAL_FORM_V2
+ * SIGNAL_FORM_V2
  *
  * @param config - Standard field config
  * @param debounceMs - Debounce delay in ms (default 300)

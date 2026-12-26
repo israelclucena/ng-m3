@@ -1,5 +1,5 @@
 /**
- * @fileoverview LeaseAgreementViewerComponent — Sprint 035
+ * @fileoverview LeaseAgreementViewerComponent
  *
  * `iu-lease-agreement-viewer` — View a lease agreement in full with signing support.
  *

@@ -1,6 +1,5 @@
 /**
  * Smoke Tests — Israel UI Dashboard
- * Sprint 024 — Night Shift 2026-03-18
  *
  * Critical paths verified:
  *   1. Dashboard loads — title, nav, widget grid visible

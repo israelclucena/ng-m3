@@ -2,10 +2,10 @@
  * @fileoverview SignalFormsAsyncComponent — Angular 22 Signal Forms, async validation.
  *
  * Fourth in the Signal Forms migration-PoC line:
- *   1. {@link SignalFormsPocComponent}     (Sprint 056) — official `form()`, simple.
- *   2. {@link SignalFormsListingComponent} (Sprint 057) — cross-field + custom rules.
- *   3. {@link SignalFormsRosterComponent}  (Sprint 058) — dynamic arrays (`applyEach`).
- *   4. **this one** (Sprint 059) — the last unproven surface: **asynchronous
+ *   1. {@link SignalFormsPocComponent} — official `form()`, simple.
+ *   2. {@link SignalFormsListingComponent} — cross-field + custom rules.
+ *   3. {@link SignalFormsRosterComponent} — dynamic arrays (`applyEach`).
+ *   4. **this one** — the last unproven surface: **asynchronous
  *      validation** — a server-side uniqueness check with a pending state, debounce,
  *      and a late-arriving error.
  *
@@ -40,7 +40,7 @@
  *
  * @see libs/core/src/lib/components/signal-forms-roster/signal-forms-roster.component.ts — the dynamic-array sibling
  *
- * Night Shift 2026-08-20 — Signal Forms PoC #4 (async validation / validateAsync).
+ * Signal Forms PoC #4 (async validation / validateAsync).
  */
 import {
   ChangeDetectionStrategy,

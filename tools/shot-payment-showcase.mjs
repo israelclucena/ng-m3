@@ -1,6 +1,6 @@
 /**
  * shot-payment-showcase.mjs — capture desktop + mobile screenshots of the
- * Onda 9b payment-showcase page (NG-06 proof). Additive tooling, no product code.
+ * payment-showcase page. Additive tooling, no product code.
  *
  * Test-mode only: the page renders the deep-module `<iu-payment>` driven by the
  * inert root gateway stub — no keys, no network, no money.
@@ -28,7 +28,7 @@ const browser = await chromium.launch({ args: ['--no-sandbox', '--disable-gpu'] 
 // the scroll chain into document flow (height:auto / overflow:visible) puts every
 // section in the document, so `fullPage` grows to the real height AND paints it.
 // The fixed chrome (nav-rail / top-app-bar) is hidden so the artifact is just the
-// showcase. See memory reference_ng_m3_showcase_screenshot_fullpage_blank.
+// showcase.
 const FLATTEN_SHELL_CSS = `
   html, body, app-root, .app-shell, .main, .page-wrapper, .page-content {
     height: auto !important;

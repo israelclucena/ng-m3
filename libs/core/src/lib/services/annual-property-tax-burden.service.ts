@@ -1,5 +1,5 @@
 /**
- * @fileoverview AnnualPropertyTaxBurdenService — Sprint 053
+ * @fileoverview AnnualPropertyTaxBurdenService
  *
  * Service meta-consumer cruzando, para um único ano fiscal e ao nível
  * portfolio, os quatro impostos prediais portugueses:
@@ -9,7 +9,7 @@
  *  - IRS Cat. F (anual recorrente · renda líquida; regime per-property)
  *  - Mais-Valias Imobiliárias (event-driven · só se houve disposição no ano)
  *
- * Complementa `PortfolioTaxLifecycleWidgetComponent` (Sprint 049) com duas
+ * Complementa `PortfolioTaxLifecycleWidgetComponent` com duas
  * coisas que o widget não dá:
  *
  *   1. Output service-shaped (não componente) — consumível por qualquer

@@ -59,7 +59,7 @@ class WrapperIsencaoJovem {
 }
 
 const meta: Meta = {
-  title: 'Sprint 043/IMICalculator',
+  title: 'LisboaRent/IMICalculator',
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',

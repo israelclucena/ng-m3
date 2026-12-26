@@ -1,7 +1,7 @@
 /**
- * Application configuration — Sprint 023 / Sprint 031
+ * Application configuration
  *
- * Sprint 031 changes (ZONELESS_MODE):
+ * Changes (ZONELESS_MODE):
  * - Added `provideExperimentalZonelessChangeDetection()` — eliminates Zone.js entirely.
  *   The project polyfills already contain no zone.js (only es-module-shims), so this
  *   is the only change needed to activate fully zoneless rendering.
@@ -9,12 +9,12 @@
  *   All components already use OnPush + Signals — fully compatible.
  *   Note: "Experimental" API in Angular 21; will be promoted in Angular 22 (OnPush default).
  *
- * Sprint 023 changes:
+ * Changes:
  * - Added `provideClientHydration()` (HYDRATION_MODULE flag) — enables Angular
  *   hydration so SSR-rendered HTML is "adopted" by the client without a full re-render.
  * - Added `provideHttpClient(withFetch(), withInterceptors([httpErrorInterceptor]))`.
  * - Added `GlobalErrorHandler` as the Angular ErrorHandler override (ERROR_PAGES flag).
- * - PWA service worker retained from Sprint 020.
+ * - PWA service worker retained.
  */
 import {
   ApplicationConfig,
@@ -48,14 +48,14 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
 
-    // Sprint 031 — Zoneless Change Detection (ZONELESS_MODE)
+    // Zoneless Change Detection (ZONELESS_MODE)
     // Eliminates Zone.js patching entirely. All components use OnPush + Signals.
     // No zone.js in polyfills (apps/dashboard/project.json uses only es-module-shims).
     ...(FeatureFlags.ZONELESS_MODE
       ? [provideZonelessChangeDetection()]
       : []),
 
-    // Sprint 022 — Angular Router with lazy route code splitting
+    // Angular Router with lazy route code splitting
     provideRouter(
       appRoutes,
       withComponentInputBinding(),
@@ -63,22 +63,22 @@ export const appConfig: ApplicationConfig = {
       withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
     ),
 
-    // Sprint 023 — SSR Hydration (HYDRATION_MODULE)
+    // SSR Hydration (HYDRATION_MODULE)
     ...(FeatureFlags.HYDRATION_MODULE
       ? [provideClientHydration(withIncrementalHydration())]
       : []),
 
-    // Sprint 023 — HTTP client with Fetch backend + error interceptor
+    // HTTP client with Fetch backend + error interceptor
     ...(FeatureFlags.HTTP_ERROR_INTERCEPTOR
       ? [provideHttpClient(withFetch(), withInterceptors([httpErrorInterceptor]))]
       : [provideHttpClient(withFetch())]),
 
-    // Sprint 023 — Global Angular ErrorHandler override (ERROR_PAGES)
+    // Global Angular ErrorHandler override (ERROR_PAGES)
     ...(FeatureFlags.ERROR_PAGES
       ? [{ provide: ErrorHandler, useClass: GlobalErrorHandler }]
       : []),
 
-    // Sprint 020 — PWA / Service Worker
+    // PWA / Service Worker
     ...(FeatureFlags.PWA_MODULE
       ? [
           provideServiceWorker('ngsw-worker.js', {

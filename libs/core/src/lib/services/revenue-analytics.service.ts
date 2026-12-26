@@ -1,5 +1,5 @@
 /**
- * @fileoverview RevenueAnalyticsService — Sprint 030
+ * @fileoverview RevenueAnalyticsService
  *
  * Signal-based analytics service for landlord revenue data.
  * Provides computed signals for MRR, total bookings, occupancy rate, and top properties.

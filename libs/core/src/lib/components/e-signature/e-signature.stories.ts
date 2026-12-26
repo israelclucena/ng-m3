@@ -1,5 +1,5 @@
 /**
- * @fileoverview Storybook stories for E-Signature components — Sprint 036
+ * @fileoverview Storybook stories for E-Signature components
  *
  * Stories:
  *   - SignaturePadDefault — plain drawing pad

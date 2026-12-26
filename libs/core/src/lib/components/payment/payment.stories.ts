@@ -60,8 +60,8 @@ const meta: Meta = {
 **Payment/Checkout Flow** — Closes the booking loop for LisboaRent.
 
 One deep component, several kinds:
-- \`PaymentComponent\` (\`<iu-payment kind="summary">\`) — checkout form with line-item breakdown and payment method selector (card, MBWay, bank transfer, PayPal). Folded in from the former \`iu-payment-summary-card\` (Onda 9b NG-06).
-- \`PaymentComponent\` (\`<iu-payment kind="confirmation">\`) — post-payment confirmation with status (confirmed/pending/failed/cancelled), booking ref, and next steps. Folded in from the former \`iu-booking-confirmation\` (Onda 9b NG-06).
+- \`PaymentComponent\` (\`<iu-payment kind="summary">\`) — checkout form with line-item breakdown and payment method selector (card, MBWay, bank transfer, PayPal). Folded in from the former \`iu-payment-summary-card\`.
+- \`PaymentComponent\` (\`<iu-payment kind="confirmation">\`) — post-payment confirmation with status (confirmed/pending/failed/cancelled), booking ref, and next steps. Folded in from the former \`iu-booking-confirmation\`.
 
 Feature flag: \`PAYMENT_MODULE\`
         `.trim(),

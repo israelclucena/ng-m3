@@ -1,7 +1,6 @@
 /**
  * HttpErrorService — Centralised HTTP error handler
  *
- * Sprint 023 — Night Shift 2026-03-17
  * Feature flag: HTTP_ERROR_INTERCEPTOR
  *
  * Exposes a signal-based error stream. Components can read

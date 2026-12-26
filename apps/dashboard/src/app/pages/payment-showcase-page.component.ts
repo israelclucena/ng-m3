@@ -8,14 +8,13 @@ import type { BookingPaymentSummary, PaymentIntentKind, PaymentState } from '@is
 import { FeatureFlags } from '../feature-flags';
 
 /**
- * Payment — Onda 9b showcase (NG-06, milestone proof surface).
+ * Payment showcase.
  *
  * A single dedicated page that renders the *one* `<iu-payment>` component across
  * its three intents (checkout | deposit | refund) and every state of its
  * lifecycle machine (idle → validating → ready → processing → success, plus
- * error+retry and the terminal cancelled/expired). This is the "algo que o
- * Israel mostra a outra pessoa": one component, one interface, the whole
- * payment behaviour — visible on one screen.
+ * error+retry and the terminal cancelled/expired). One component, one
+ * interface, the whole payment behaviour, visible on one screen.
  *
  * **Never moves real money.** The component's money-move seam
  * (`IU_PAYMENT_GATEWAY`) defaults to an inert test-mode stub — no keys, no
@@ -25,8 +24,7 @@ import { FeatureFlags } from '../feature-flags';
  * and the in-app adoption stay behind the separate `PAYMENT_V2` flag.
  *
  * Additive and self-contained: a new lazy route (`/payment-showcase`) gated by
- * `PAYMENT_SHOWCASE`, touching no existing page. The nav link + README/portfolio
- * link + screenshots land with the marco close.
+ * `PAYMENT_SHOWCASE`, touching no existing page.
  */
 @Component({
   selector: 'app-payment-showcase-page',
@@ -41,7 +39,7 @@ import { FeatureFlags } from '../feature-flags';
           <p class="subtitle">
             The same <code>&lt;iu-payment&gt;</code> covers every intent and drives
             the whole lifecycle as an explicit state machine — no sibling
-            components. Onda 9b deep-module proof.
+            components.
           </p>
           <p class="safety" role="note" data-testid="safety-note">
             🔒 Test-mode only — the money-move seam is an inert stub. No keys, no
@@ -197,7 +195,7 @@ import { FeatureFlags } from '../feature-flags';
           <h2 id="sc-kinds">Kinds — one component, four presentations</h2>
           <p class="subtitle">
             The same <code>&lt;iu-payment&gt;</code> renders four
-            <code>kind</code>s. Onda 9b (NG-06) folded the former sibling
+            <code>kind</code>s. It folded the former sibling
             components in: <code>summary</code> is the checkout collection form
             (was <code>iu-payment-summary-card</code>) and, unlike the
             presentational kinds, it drives the real lifecycle machine on

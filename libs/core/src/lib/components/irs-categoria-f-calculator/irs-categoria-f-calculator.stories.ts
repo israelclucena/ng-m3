@@ -58,7 +58,7 @@ class WrapperEnglobamentoFavoravel {
 }
 
 const meta: Meta = {
-  title: 'Sprint 044/IRSCategoriaFCalculator',
+  title: 'LisboaRent/IRSCategoriaFCalculator',
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',
