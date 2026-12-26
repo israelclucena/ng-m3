@@ -31,8 +31,8 @@ describe('ShowcaseComponent', () => {
     expect(SHOWCASE_ITEMS.length).toBe(11);
   });
 
-  describe('código copiável dos 5 componentes mais usados (fonte única)', () => {
-    const IDS_COM_CODIGO_GERADO = ['button', 'input', 'select', 'chip', 'list'];
+  describe('código copiável dos 11 componentes (fonte única)', () => {
+    const IDS_COM_CODIGO_GERADO = SHOWCASE_ITEMS.map((item) => item.id);
     const htmlReal = readFileSync(SHOWCASE_HTML_PATH, 'utf-8');
 
     it.each(IDS_COM_CODIGO_GERADO)(
@@ -49,7 +49,7 @@ describe('ShowcaseComponent', () => {
         const item = SHOWCASE_ITEMS.find((i) => i.id === id);
         expect(item?.code).toBe(SHOWCASE_CODIGO[id].code);
         expect(item?.code).toContain(SHOWCASE_CODIGO[id].importLine);
-        expect(item?.code).toContain(SHOWCASE_CODIGO[id].template);
+        expect(item?.code).toContain(SHOWCASE_CODIGO[id].template.replace(/^(?=.)/gm, '    '));
       },
     );
   });

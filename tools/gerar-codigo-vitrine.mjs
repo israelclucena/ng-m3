@@ -11,6 +11,9 @@
 //   - importLine: `import { X, Y } from 'ng-m3';` — nomes de classe
 //                 resolvidos a partir do `selector:` real de cada
 //                 componente em libs/core (não é lista digitada à mão).
+//   - code:       o componente inteiro, pronto para colar num arquivo .ts:
+//                 imports, `schemas` quando há tag md-* e o estado que o
+//                 template usa. scripts/check-vitrine-exemplos.mjs compila.
 //
 // Uso:
 //   node tools/gerar-codigo-vitrine.mjs
@@ -24,13 +27,15 @@ const COMPONENTS_DIR = join(ROOT, 'libs/core/src/lib/components');
 const SHOWCASE_HTML = join(ROOT, 'apps/demo/src/app/showcase/showcase.html');
 const OUT_FILE = join(ROOT, 'apps/demo/src/app/showcase/showcase-codigo.generated.ts');
 
-// Os 5 componentes mais usados do portfólio: botão, campo de
-// texto, select, chip e lista. Os outros itens da vitrine continuam com
-// `code` escrito à mão em showcase.ts (ainda não gerado por este script).
-export const SHOWCASE_CODIGO_IDS = ['button', 'input', 'select', 'chip', 'list'];
+export const SHOWCASE_CODIGO_IDS = [
+  'button', 'icon-button', 'card', 'checkbox', 'switch', 'input', 'select', 'tabs', 'chip', 'list', 'dialog',
+];
+
+/** Estado que o template do bloco usa e que o componente copiado precisa ter. */
+const CORPO = { dialog: 'readonly showDialog = signal(false);' };
 
 // button/chip/input moraram em pontos de entrada próprios
-// (libs/core/button, libs/core/chip, libs/core/input — ver CLAUDE.md) e
+// (libs/core/button, libs/core/chip, libs/core/input) e
 // saíram de libs/core/src/lib/components; sem isso, qualquer página com
 // iu-button/iu-chip/iu-input quebra a geração ("Seletor 'iu-button' usado
 // na página não tem componente Angular correspondente em libs/core.").
@@ -76,6 +81,28 @@ function construirImportLine(snippet, mapaSeletorParaClasse) {
   return `import { ${classes.join(', ')} } from 'ng-m3';`;
 }
 
+function construirComponente(id, template, importLine) {
+  const temMd = extrairSeletores(template).some((tag) => tag.startsWith('md-'));
+  const corpo = CORPO[id];
+  const doCore = [...(temMd ? ['CUSTOM_ELEMENTS_SCHEMA'] : []), 'Component', ...(corpo ? ['signal'] : [])];
+  const classes = importLine.match(/\{ (.*) \}/)[1];
+  const nome = id.split('-').map((p) => p[0].toUpperCase() + p.slice(1)).join('');
+  return [
+    `import { ${doCore.join(', ')} } from '@angular/core';`,
+    importLine,
+    '',
+    '@Component({',
+    `  selector: 'app-exemplo-${id}',`,
+    `  imports: [${classes}],`,
+    ...(temMd ? ['  schemas: [CUSTOM_ELEMENTS_SCHEMA], // por causa das tags md-*'] : []),
+    '  template: `',
+    ...template.split('\n').map((l) => (l ? `    ${l}` : l)),
+    '  `,',
+    '})',
+    corpo ? `export class Exemplo${nome}Component {\n  ${corpo}\n}` : `export class Exemplo${nome}Component {}`,
+  ].join('\n');
+}
+
 function main() {
   const html = readFileSync(SHOWCASE_HTML, 'utf-8');
   const mapaSeletorParaClasse = construirMapaSeletorParaClasse();
@@ -83,7 +110,7 @@ function main() {
   const entradas = SHOWCASE_CODIGO_IDS.map((id) => {
     const template = extrairBlocoCase(html, id);
     const importLine = construirImportLine(template, mapaSeletorParaClasse);
-    const code = importLine ? `${importLine}\n\n${template}` : template;
+    const code = construirComponente(id, template, importLine);
     return { id, template, importLine, code };
   });
 

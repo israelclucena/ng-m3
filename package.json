@@ -6,6 +6,7 @@
     "audit:lockfile": "node scripts/audit-lockfile.mjs",
     "check:readme": "node --test scripts/readme.test.mjs",
     "check:readme-examples": "node scripts/check-readme-examples.mjs",
+    "check:vitrine-exemplos": "node scripts/check-vitrine-exemplos.mjs",
     "check:readme-componentes": "node tools/gerar-tabela-componentes-readme.mjs --check"
   },
   "private": true,

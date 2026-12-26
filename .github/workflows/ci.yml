@@ -36,6 +36,9 @@ jobs:
       - name: README (exemplos compilam)
         run: node scripts/check-readme-examples.mjs
 
+      - name: Vitrine (código copiado compila)
+        run: node scripts/check-vitrine-exemplos.mjs
+
       # Baseline herdado (585 avisos pré-existentes, nenhum erro); bloqueante
       # para novos erros e para regressão acima da baseline.
       - name: Lint core lib

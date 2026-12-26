@@ -26,6 +26,7 @@ import {
   ListItemComponent,
   DialogComponent,
   ChipSetComponent,
+  ThemeService,
 } from 'ng-m3';
 import { SHOWCASE_SELOS, type SeloComponente } from './showcase-selos.generated';
 import { SHOWCASE_CODIGO } from './showcase-codigo.generated';
@@ -53,33 +54,25 @@ export const SHOWCASE_ITEMS: readonly ShowcaseItem[] = [
     id: 'icon-button',
     title: 'Icon Button',
     description: 'Botão de ícone standalone com variantes filled/tonal/outlined.',
-    code: `<iu-icon-button icon="favorite" variant="filled" ariaLabel="Favoritar"></iu-icon-button>
-<iu-icon-button icon="favorite" variant="tonal" ariaLabel="Favoritar"></iu-icon-button>
-<iu-icon-button icon="delete" variant="standard" ariaLabel="Excluir" [disabled]="true"></iu-icon-button>`,
+    code: SHOWCASE_CODIGO['icon-button'].code,
   },
   {
     id: 'card',
     title: 'Card',
     description: 'Elevated/filled/outlined, com avatar e estado clicável.',
-    code: `<iu-card variant="elevated" title="Elevated Card" subtitle="Default elevation">
-  <p>Card content goes here.</p>
-</iu-card>`,
+    code: SHOWCASE_CODIGO['card'].code,
   },
   {
     id: 'checkbox',
     title: 'Checkbox',
     description: 'Checked, indeterminate e disabled.',
-    code: `<iu-checkbox label="Default"></iu-checkbox>
-<iu-checkbox label="Checked" [checked]="true"></iu-checkbox>
-<iu-checkbox label="Indeterminate" [indeterminate]="true"></iu-checkbox>`,
+    code: SHOWCASE_CODIGO['checkbox'].code,
   },
   {
     id: 'switch',
     title: 'Switch',
     description: 'On/off com ícones opcionais.',
-    code: `<iu-switch label="Off"></iu-switch>
-<iu-switch label="On" [selected]="true"></iu-switch>
-<iu-switch label="With Icons" [icons]="true"></iu-switch>`,
+    code: SHOWCASE_CODIGO['switch'].code,
   },
   {
     id: 'input',
@@ -97,11 +90,7 @@ export const SHOWCASE_ITEMS: readonly ShowcaseItem[] = [
     id: 'tabs',
     title: 'Tabs',
     description: 'Primary e secondary tabs.',
-    code: `<iu-tabs variant="primary">
-  <md-primary-tab>Home</md-primary-tab>
-  <md-primary-tab>Explore</md-primary-tab>
-  <md-primary-tab>Library</md-primary-tab>
-</iu-tabs>`,
+    code: SHOWCASE_CODIGO['tabs'].code,
   },
   {
     id: 'chip',
@@ -119,10 +108,7 @@ export const SHOWCASE_ITEMS: readonly ShowcaseItem[] = [
     id: 'dialog',
     title: 'Dialog',
     description: 'Modal M3 aberto/fechado por estado do host.',
-    code: `<iu-button variant="outlined" label="Open Dialog" (clicked)="showDialog = true"></iu-button>
-<iu-dialog [open]="showDialog" headline="Example Dialog" (closed)="showDialog = false">
-  <p>This is a dialog with some content.</p>
-</iu-dialog>`,
+    code: SHOWCASE_CODIGO['dialog'].code,
   },
 ] as const;
 
@@ -152,6 +138,10 @@ export const SHOWCASE_ITEMS: readonly ShowcaseItem[] = [
 export class ShowcaseComponent {
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly theme = inject(ThemeService);
+
+  /** Segue o sistema até a pessoa escolher no botão. */
+  readonly isDark = this.theme.isDark;
 
   @ViewChild('searchInput', { read: ElementRef })
   private readonly searchInputRef?: ElementRef<HTMLElement>;
@@ -253,6 +243,10 @@ export class ShowcaseComponent {
       event.preventDefault();
       this.limparBuscaEFiltros();
     }
+  }
+
+  toggleTheme(): void {
+    this.theme.setMode(this.isDark() ? 'light' : 'dark');
   }
 
   focusSearch(): void {

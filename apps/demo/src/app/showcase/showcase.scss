@@ -11,9 +11,34 @@
   padding: 24px;
 }
 
-.back-link {
-  display: inline-block;
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin-bottom: 16px;
+}
+
+.theme-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--md-sys-color-outline, #79747e);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--md-sys-color-on-surface, #1d1b20);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--md-sys-color-surface-container, #f3edf7);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary, #6750a4);
+    outline-offset: 2px;
+  }
+}
+
+.back-link {
   color: var(--md-sys-color-primary, #6750a4);
   text-decoration: none;
   font-size: 0.875rem;
