@@ -243,4 +243,22 @@ describe('DatePickerComponent', () => {
       expect(document.activeElement).toBe(field());
     });
   });
+
+  it('initialDate é a data escolhida ao nascer e pode mudar depois', () => {
+    fixture.componentRef.setInput('initialDate', new Date(2026, 2, 5));
+    expect(component.displayValue()).toBe('Mar 5, 2026');
+    component.onDayClick(new Date(2026, 2, 9));
+    expect(component.displayValue()).toBe('Mar 9, 2026');
+    fixture.componentRef.setInput('initialDate', new Date(2026, 9, 20));
+    expect(component.displayValue()).toBe('Oct 20, 2026');
+  });
+
+  it('clique fora fecha; clique dentro, não', async () => {
+    field().click();
+    await fixture.whenStable();
+    overlay()?.dispatchEvent(new Event('pointerdown', { bubbles: true, composed: true }));
+    expect(component.open()).toBe(true);
+    document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    expect(component.open()).toBe(false);
+  });
 });

@@ -6,8 +6,10 @@ import {
   ViewEncapsulation,
   afterNextRender,
   computed,
+  effect,
   inject,
   input,
+  linkedSignal,
   output,
   signal,
 } from '@angular/core';
@@ -517,7 +519,7 @@ export class DatePickerComponent {
   label = input<string>('Date');
   /** Single or range mode */
   mode = input<DatePickerMode>('single');
-  /** Initial value (single) */
+  /** Date chosen at first (single mode). Changing it later replaces the current choice. */
   initialDate = input<Date | null>(null);
   /** Min selectable date */
   minDate = input<Date | null>(null);
@@ -546,7 +548,7 @@ export class DatePickerComponent {
   readonly viewYear = signal(this._now.getFullYear());
 
   // Selected values
-  readonly selectedDate = signal<Date | null>(null);
+  readonly selectedDate = linkedSignal<Date | null>(() => this.initialDate());
   readonly rangeStart = signal<Date | null>(null);
   readonly rangeEnd = signal<Date | null>(null);
   readonly hoverDate = signal<Date | null>(null);
@@ -606,6 +608,19 @@ export class DatePickerComponent {
     const cells = this.calendarCells();
     return Array.from({ length: cells.length / 7 }, (_, i) => cells.slice(i * 7, i * 7 + 7));
   });
+
+  constructor() {
+    // Clique ou toque fora fecha, sem tirar o foco de onde a pessoa foi.
+    effect((onCleanup) => {
+      if (!this.open()) return;
+      const doc = this.host.nativeElement.ownerDocument;
+      const onPointerDown = (e: Event) => {
+        if (!e.composedPath().includes(this.host.nativeElement)) this.open.set(false);
+      };
+      doc.addEventListener('pointerdown', onPointerDown, true);
+      onCleanup(() => doc.removeEventListener('pointerdown', onPointerDown, true));
+    });
+  }
 
   // ── Handlers ──
 
