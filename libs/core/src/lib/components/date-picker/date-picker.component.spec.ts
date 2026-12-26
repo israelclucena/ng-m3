@@ -261,4 +261,11 @@ describe('DatePickerComponent', () => {
     document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }));
     expect(component.open()).toBe(false);
   });
+
+  it('initialDate recriada no mesmo dia não desfaz a escolha', () => {
+    fixture.componentRef.setInput('initialDate', new Date(2026, 2, 5));
+    component.onDayClick(new Date(2026, 2, 9));
+    fixture.componentRef.setInput('initialDate', new Date(2026, 2, 5, 8));
+    expect(component.displayValue()).toBe('Mar 9, 2026');
+  });
 });

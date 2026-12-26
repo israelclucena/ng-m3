@@ -519,7 +519,7 @@ export class DatePickerComponent {
   label = input<string>('Date');
   /** Single or range mode */
   mode = input<DatePickerMode>('single');
-  /** Date chosen at first (single mode). Changing it later replaces the current choice. */
+  /** Date chosen at first (single mode). Changing it to another day later replaces the current choice. */
   initialDate = input<Date | null>(null);
   /** Min selectable date */
   minDate = input<Date | null>(null);
@@ -548,7 +548,12 @@ export class DatePickerComponent {
   readonly viewYear = signal(this._now.getFullYear());
 
   // Selected values
-  readonly selectedDate = linkedSignal<Date | null>(() => this.initialDate());
+  // Compara o dia, não o objeto: quem recria a mesma data a cada atualização
+  // (um getter, por exemplo) desfaria a escolha da pessoa.
+  private readonly initialDay = computed(() => this.initialDate(), {
+    equal: (a, b) => a?.toDateString() === b?.toDateString(),
+  });
+  readonly selectedDate = linkedSignal<Date | null>(() => this.initialDay());
   readonly rangeStart = signal<Date | null>(null);
   readonly rangeEnd = signal<Date | null>(null);
   readonly hoverDate = signal<Date | null>(null);
