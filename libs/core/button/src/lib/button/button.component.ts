@@ -29,6 +29,9 @@ export type ButtonVariant =
 
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
+/** Values of `aria-haspopup` */
+export type ButtonPopup = 'menu' | 'dialog' | 'listbox' | 'tree' | 'grid';
+
 /**
  * IU Button — Angular wrapper over @material/web buttons.
  *
@@ -90,6 +93,12 @@ export class ButtonComponent {
 
   /** aria-label for screen readers */
   ariaLabel = input<string>('');
+
+  /** What the button opens, for screen readers: `menu`, `dialog`, `listbox`… */
+  ariaHasPopup = input<ButtonPopup | ''>('');
+
+  /** Whether what it opens is open now; leave `null` if it opens nothing */
+  ariaExpanded = input<boolean | null>(null);
 
   /** button type attr */
   type = input<'button' | 'submit' | 'reset'>('button');

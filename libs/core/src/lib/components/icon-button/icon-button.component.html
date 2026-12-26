@@ -8,6 +8,8 @@
       [toggle]="toggle()"
       [selected]="selected()"
       [attr.aria-label]="a11yLabel()"
+      [attr.aria-haspopup]="ariaHasPopup() || null"
+      [attr.aria-expanded]="ariaExpanded()"
       (click)="onClick($event)"
     >
       <md-icon>{{ icon() }}</md-icon>
@@ -22,6 +24,8 @@
       [toggle]="toggle()"
       [selected]="selected()"
       [attr.aria-label]="a11yLabel()"
+      [attr.aria-haspopup]="ariaHasPopup() || null"
+      [attr.aria-expanded]="ariaExpanded()"
       (click)="onClick($event)"
     >
       <md-icon>{{ icon() }}</md-icon>
@@ -36,6 +40,8 @@
       [toggle]="toggle()"
       [selected]="selected()"
       [attr.aria-label]="a11yLabel()"
+      [attr.aria-haspopup]="ariaHasPopup() || null"
+      [attr.aria-expanded]="ariaExpanded()"
       (click)="onClick($event)"
     >
       <md-icon>{{ icon() }}</md-icon>
@@ -51,6 +57,8 @@
       [toggle]="toggle()"
       [selected]="selected()"
       [attr.aria-label]="a11yLabel()"
+      [attr.aria-haspopup]="ariaHasPopup() || null"
+      [attr.aria-expanded]="ariaExpanded()"
       (click)="onClick($event)"
     >
       <md-icon>{{ icon() }}</md-icon>

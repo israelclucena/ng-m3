@@ -18,7 +18,8 @@ export type MenuPositioning = 'absolute' | 'fixed' | 'popover';
  *
  * Usage:
  *   <div style="position: relative;">
- *     <iu-button id="anchor" label="Open Menu" (clicked)="menuOpen = !menuOpen"></iu-button>
+ *     <iu-button id="anchor" label="Open Menu" ariaHasPopup="menu" [ariaExpanded]="menuOpen"
+ *       (clicked)="menuOpen = !menuOpen"></iu-button>
  *     <iu-menu [open]="menuOpen" anchor="anchor" (closed)="menuOpen = false">
  *       <md-menu-item><div slot="headline">Item 1</div></md-menu-item>
  *       <md-menu-item><div slot="headline">Item 2</div></md-menu-item>

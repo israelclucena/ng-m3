@@ -146,4 +146,17 @@ describe('IconButtonComponent', () => {
     const iconEl = fixture.nativeElement.querySelector('md-icon-button md-icon');
     expect(iconEl?.textContent?.trim()).toBe('delete');
   });
+
+  it.each(['standard', 'filled', 'tonal', 'outlined'] as const)(
+    '%s: ariaHasPopup e ariaExpanded chegam ao botão',
+    (variant) => {
+      fixture.componentRef.setInput('variant', variant);
+      fixture.componentRef.setInput('ariaHasPopup', 'menu');
+      fixture.componentRef.setInput('ariaExpanded', true);
+      fixture.detectChanges();
+      const md = fixture.nativeElement.firstElementChild;
+      expect(md.getAttribute('aria-haspopup')).toBe('menu');
+      expect(md.getAttribute('aria-expanded')).toBe('true');
+    },
+  );
 });

@@ -12,6 +12,7 @@ import {
   input,
   output,
 } from '@angular/core';
+import type { ButtonPopup } from 'ng-m3/button';
 
 export type IconButtonVariant = 'standard' | 'filled' | 'tonal' | 'outlined';
 
@@ -56,6 +57,12 @@ export class IconButtonComponent {
 
   /** Accessible label */
   ariaLabel = input<string>('');
+
+  /** What the button opens, for screen readers: `menu`, `dialog`, `listbox`… */
+  ariaHasPopup = input<ButtonPopup | ''>('');
+
+  /** Whether what it opens is open now; leave `null` if it opens nothing */
+  ariaExpanded = input<boolean | null>(null);
 
   // --- Outputs ---
   clicked = output<MouseEvent>();

@@ -225,4 +225,20 @@ describe('ButtonComponent — projected content (ng-content)', () => {
     mdButton.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     expect(spy).toHaveBeenCalledTimes(1);
   });
+
+  it.each(['primary', 'secondary', 'outlined', 'elevated', 'text', 'danger', 'selected', 'ghost'] as const)(
+    '%s: ariaHasPopup e ariaExpanded chegam ao botão',
+    (variant) => {
+      const fixture = TestBed.createComponent(ButtonComponent);
+      fixture.componentRef.setInput('variant', variant);
+      fixture.detectChanges();
+      const md = fixture.nativeElement.firstElementChild;
+      const lido = () => [md.getAttribute('aria-haspopup'), md.getAttribute('aria-expanded')];
+      expect(lido()).toEqual([null, null]);
+      fixture.componentRef.setInput('ariaHasPopup', 'menu');
+      fixture.componentRef.setInput('ariaExpanded', false);
+      fixture.detectChanges();
+      expect(lido()).toEqual(['menu', 'false']);
+    },
+  );
 });

@@ -43,7 +43,7 @@ export const Basic: Story = {
     template: `
       <div style="position: relative;">
         <iu-button id="basic-anchor" variant="outlined" label="Abrir Menu"
-          (clicked)="open = !open"></iu-button>
+          ariaHasPopup="menu" [ariaExpanded]="open" (clicked)="open = !open"></iu-button>
         <iu-menu [open]="open" anchor="basic-anchor" (closed)="open = false">
           <md-menu-item><div slot="headline">Editar</div></md-menu-item>
           <md-menu-item><div slot="headline">Duplicar</div></md-menu-item>
@@ -61,7 +61,7 @@ export const WithIcons: Story = {
     template: `
       <div style="position: relative;">
         <iu-button id="icons-anchor" variant="outlined" label="Menu com Ícones"
-          (clicked)="open = !open"></iu-button>
+          ariaHasPopup="menu" [ariaExpanded]="open" (clicked)="open = !open"></iu-button>
         <iu-menu [open]="open" anchor="icons-anchor" (closed)="open = false">
           <md-menu-item>
             <md-icon slot="start">edit</md-icon>
@@ -88,7 +88,7 @@ export const WithDividers: Story = {
     template: `
       <div style="position: relative;">
         <iu-button id="dividers-anchor" variant="outlined" label="Menu com Divisores"
-          (clicked)="open = !open"></iu-button>
+          ariaHasPopup="menu" [ariaExpanded]="open" (clicked)="open = !open"></iu-button>
         <iu-menu [open]="open" anchor="dividers-anchor" (closed)="open = false">
           <md-menu-item>
             <md-icon slot="start">edit</md-icon>
@@ -116,7 +116,7 @@ export const SubMenu: Story = {
     template: `
       <div style="position: relative;">
         <iu-button id="sub-anchor" variant="outlined" label="Menu com SubMenu"
-          (clicked)="open = !open"></iu-button>
+          ariaHasPopup="menu" [ariaExpanded]="open" (clicked)="open = !open"></iu-button>
         <iu-menu [open]="open" anchor="sub-anchor" (closed)="open = false">
           <md-menu-item><div slot="headline">Ficheiro</div></md-menu-item>
           <md-sub-menu>
@@ -143,7 +143,7 @@ export const Positioning: Story = {
       <div style="display: flex; gap: 24px;">
         <div style="position: relative;">
           <iu-button id="abs-anchor" variant="outlined" label="Absolute"
-            (clicked)="openAbs = !openAbs"></iu-button>
+            ariaHasPopup="menu" [ariaExpanded]="openAbs" (clicked)="openAbs = !openAbs"></iu-button>
           <iu-menu [open]="openAbs" anchor="abs-anchor" positioning="absolute" (closed)="openAbs = false">
             <md-menu-item><div slot="headline">Item A</div></md-menu-item>
             <md-menu-item><div slot="headline">Item B</div></md-menu-item>
@@ -151,7 +151,7 @@ export const Positioning: Story = {
         </div>
         <div style="position: relative;">
           <iu-button id="fixed-anchor" variant="outlined" label="Fixed"
-            (clicked)="openFixed = !openFixed"></iu-button>
+            ariaHasPopup="menu" [ariaExpanded]="openFixed" (clicked)="openFixed = !openFixed"></iu-button>
           <iu-menu [open]="openFixed" anchor="fixed-anchor" positioning="fixed" (closed)="openFixed = false">
             <md-menu-item><div slot="headline">Item A</div></md-menu-item>
             <md-menu-item><div slot="headline">Item B</div></md-menu-item>

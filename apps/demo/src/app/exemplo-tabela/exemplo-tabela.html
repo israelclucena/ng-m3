@@ -85,6 +85,8 @@
             [id]="'menu-anchor-' + pedido.id"
             icon="more_vert"
             [ariaLabel]="'Mais ações do pedido ' + pedido.id"
+            ariaHasPopup="menu"
+            [ariaExpanded]="menuAbertoId() === pedido.id"
             (clicked)="toggleMenu(pedido.id)"
           ></iu-icon-button>
           <iu-menu
