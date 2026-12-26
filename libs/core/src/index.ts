@@ -1,5 +1,3 @@
-export * from './lib/core/core';
-
 // Register every Material Web custom element used by the library. This must be
 // a real import (not just per-component bare imports): the production esbuild
 // optimizer tree-shakes @material/web's decorator-based `customElements.define`
