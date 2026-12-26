@@ -6,7 +6,7 @@ The setup dates from March 2026.
 
 **This is an architectural demo, not a production feature.** ng-m3 is a
 portfolio repository — the remote is intentionally not deployed alongside the
-shell. The wiring exists to demonstrate Native Federation with Angular 21 +
+shell. The wiring exists to demonstrate Native Federation with Angular 22 +
 SSR, not to serve real micro-frontend traffic.
 
 ## Running the demo locally

@@ -38,7 +38,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
         </div>
 
         <p class="mf-fallback-note">
-          ng-m3 is a portfolio repository — this demo showcases Angular 21 +
+          ng-m3 is a portfolio repository — this demo showcases Angular 22 +
           Native Federation + SSR wiring. The remote is intentionally not
           deployed alongside the shell.
         </p>

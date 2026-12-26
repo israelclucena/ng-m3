@@ -80,6 +80,14 @@ que também os exporta.
   Reactive Forms. Antes a opção antiga continuava visível e escolhê-la de novo
   não emitia nada.
 - **select:** `variant="filled"` mostra as opções; a lista abria vazia.
+- **select, tabs, slider, form-builder:** o valor que chega antes dos dados (opções
+  carregadas do servidor, por exemplo) aparece quando eles chegam. Antes o select
+  ficava vazio, as abas sem nenhuma ativa e o slider preso no limite antigo.
+- **paginator, calculadoras:** a lista mostra a opção que está valendo; mostrava a
+  primeira.
+- **form-builder:** enviar emite `(submitted)`; antes a página recarregava.
+- **search:** não diz mais "No results found" antes de procurar.
+- **date-picker:** clicar fora fecha, e `initialDate` passa a funcionar.
 - **dialog:** o `icon` aparece.
 - **date-picker:** o teclado funciona como a documentação dizia: setas, Home/End,
   PageUp/PageDown (com Shift, o ano), Enter e Esc. O dia de `minDate` pode ser
