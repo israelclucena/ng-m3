@@ -73,6 +73,10 @@ export class InputComponent {
   prefixIcon = input<string>('');
   suffixIcon = input<string>('');
   autocomplete = input<string>('');
+  /** Accessible name of the button that reveals the password (`type="password"`). */
+  showPasswordLabel = input<string>('Show password');
+  /** Its name while the password is visible. */
+  hidePasswordLabel = input<string>('Hide password');
 
   // --- FormValueControl contract ---
   value = model<string>('');

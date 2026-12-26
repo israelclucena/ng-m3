@@ -142,4 +142,21 @@ describe('InputComponent', () => {
     component.onBlur(ev);
     expect(spy).toHaveBeenCalledWith(ev);
   });
+
+  it('o botão de mostrar a senha tem nome padrão e configurável', () => {
+    fixture.componentRef.setInput('type', 'password');
+    fixture.detectChanges();
+    const nome = () => {
+      const botao = fixture.nativeElement.querySelector('md-icon-button');
+      return botao.getAttribute('aria-label') ?? botao.dataset.ariaLabel;
+    };
+    expect(nome()).toBe('Show password');
+    fixture.componentRef.setInput('showPasswordLabel', 'Mostrar senha');
+    fixture.componentRef.setInput('hidePasswordLabel', 'Ocultar senha');
+    fixture.detectChanges();
+    expect(nome()).toBe('Mostrar senha');
+    component.togglePassword();
+    fixture.detectChanges();
+    expect(nome()).toBe('Ocultar senha');
+  });
 });
