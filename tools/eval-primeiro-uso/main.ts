@@ -93,6 +93,8 @@ import { appRoutes } from '../../apps/demo/src/app/app.routes';
       </form>
       <iu-date-picker id="inicial" label="Com valor inicial" [initialDate]="inicial()" />
       <button type="button" id="mudar-inicial" (click)="inicial.set(novaInicial)">Mudar</button>
+      <iu-date-picker id="recriada" label="Data recriada" [initialDate]="dataRecriada" />
+      <button type="button" id="atualizar" (click)="atualizacoes.set(atualizacoes() + 1)">{{ atualizacoes() }}</button>
       <p id="fora">Texto fora do calendário</p>
       <output id="envios">{{ envios() }}</output>
       <output id="escolhida">{{ escolhida() }}</output>
@@ -110,6 +112,13 @@ class CasosComponent {
   protected readonly escolhida = signal('');
   protected readonly periodo = signal('');
   protected readonly inicial = signal<Date | null>(new Date(2026, 2, 5));
+  protected readonly atualizacoes = signal(0);
+
+  /** Um objeto novo, com outra hora, a cada atualização da página. */
+  protected get dataRecriada(): Date {
+    return new Date(2026, 2, 5, 0, 0, this.atualizacoes());
+  }
+
   protected readonly novaInicial = new Date(2026, 9, 20);
   protected readonly minimo = new Date(2026, 4, 10);
 
@@ -130,6 +139,14 @@ const PAISES: readonly Opcao[] = [
   { id: 'br', nome: 'Brasil' },
   { id: 'pt', nome: 'Portugal' },
 ];
+
+const CIDADES = {
+  pt: [{ id: 'lx', nome: 'Lisboa' }, { id: 'po', nome: 'Porto' }],
+  br: [{ id: 'sp', nome: 'São Paulo' }, { id: 'rj', nome: 'Rio de Janeiro' }],
+};
+const CAMPO_NOME: CampoDoFormulario = {
+  key: 'nome', type: 'text', label: 'Nome', defaultValue: 'Ana', validation: { required: true },
+};
 
 /** O valor chega primeiro; as opções, só no clique em "Carregar", como de um servidor. */
 @Component({
@@ -166,6 +183,19 @@ const PAISES: readonly Opcao[] = [
           <md-select-option [value]="p.id"><div slot="headline">{{ p.nome }}</div></md-select-option>
         }
       </iu-select>
+      <iu-select id="c-sf" label="Cidade" [formField]="f.cidade" (change)="mudancas.push('cidade')">
+        @for (c of cidades(); track c.id) {
+          <md-select-option [value]="c.id"><div slot="headline">{{ c.nome }}</div></md-select-option>
+        }
+      </iu-select>
+      <iu-select id="c-rf" variant="filled" label="Cidade" [formControl]="cidade" (change)="mudancas.push('cidade')">
+        @for (c of cidades(); track c.id) {
+          <md-select-option [value]="c.id"><div slot="headline">{{ c.nome }}</div></md-select-option>
+        }
+      </iu-select>
+      <button type="button" id="junto" (click)="listar('br'); limparCidade()">Trocar a lista e limpar</button>
+      <button type="button" id="so-lista" (click)="listar('pt')">Trocar a lista</button>
+      <button type="button" id="so-limpar" (click)="limparCidade()">Limpar</button>
       <iu-radio-group id="d-radio" ariaLabel="País" [formField]="f.radio">
         @for (p of paises(); track p) { <iu-radio [value]="p.id" [label]="p.nome" /> }
       </iu-radio-group>
@@ -179,6 +209,7 @@ const PAISES: readonly Opcao[] = [
     </section>
     <section>
       <iu-form-builder id="fb" [fields]="campos()" submitLabel="Enviar" (submitted)="enviado.set($event)" />
+      <button type="button" id="alternar" (click)="alternarNome()">Tirar ou devolver o nome</button>
       <output id="fb-enviado">{{ json(enviado()) }}</output>
     </section>
     <iu-energy-certificate-checker id="energia" />
@@ -193,17 +224,34 @@ class DadosDepoisComponent {
   protected readonly achados = signal<SearchResult[]>([]);
   protected readonly campos = signal<CampoDoFormulario[]>([]);
   protected readonly enviado = signal<unknown>(null);
-  protected readonly f = form(signal({ pais: 'pt', radio: 'pt' }));
+  protected readonly f = form(signal({ pais: 'pt', radio: 'pt', cidade: 'lx' }));
   protected readonly controle = new FormControl('pt');
+  protected readonly cidades = signal<readonly Opcao[]>(CIDADES.pt);
+  protected readonly cidade = new FormControl('lx');
   protected readonly mudancas: string[] = [];
   protected readonly buscas: string[] = [];
 
   constructor() {
-    Object.assign(window, { mudancas: this.mudancas, modelo: () => [this.f.pais().value(), this.controle.value] });
+    Object.assign(window, { mudancas: this.mudancas, modelo: () => [this.f.pais().value(), this.controle.value], cidades: () => [this.f.cidade().value(), this.cidade.value] });
   }
 
   protected json(v: unknown): string {
     return JSON.stringify(v);
+  }
+
+  protected listar(pais: 'pt' | 'br'): void {
+    this.cidades.set(CIDADES[pais]);
+  }
+
+  protected limparCidade(): void {
+    this.f.cidade().value.set('');
+    this.cidade.setValue('');
+  }
+
+  /** O campo "nome" sai da lista ou volta. */
+  protected alternarNome(): void {
+    const campos = this.campos();
+    this.campos.set(campos.some((c) => c.key === 'nome') ? campos.filter((c) => c.key !== 'nome') : [CAMPO_NOME, ...campos]);
   }
 
   protected carregar(): void {
@@ -213,7 +261,7 @@ class DadosDepoisComponent {
     this.maximo.set(200);
     this.tamanhos.set([6, 12, 24]);
     this.campos.set([
-      { key: 'nome', type: 'text', label: 'Nome', defaultValue: 'Ana', validation: { required: true } },
+      CAMPO_NOME,
       { key: 'cidade', type: 'select', label: 'Cidade', defaultValue: 'lx',
         options: [{ value: 'po', label: 'Porto' }, { value: 'lx', label: 'Lisboa' }] },
     ]);

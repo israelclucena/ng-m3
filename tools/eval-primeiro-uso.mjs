@@ -293,6 +293,15 @@ async function main() {
       await page.locator('#mudar-inicial').click();
       await page.waitForTimeout(150);
       conferir('date-picker: initialDate que muda depois também', await valor(), 'Oct 20, 2026');
+      await page.locator('#recriada [role=button]').first().click();
+      await page.locator('#recriada [aria-label="Monday, March 9, 2026"]').click();
+      for (let i = 0; i < 2; i++) await page.locator('#atualizar').click();
+      await page.waitForTimeout(200);
+      conferir(
+        'date-picker: initialDate recriada a cada atualização não desfaz a escolha',
+        await page.locator('#recriada .iu-date-picker__value').textContent(),
+        'Mar 9, 2026',
+      );
       const campo = page.locator('#data [role=button]').first();
       await campo.click();
       await page.waitForTimeout(150);
@@ -355,6 +364,40 @@ async function main() {
       conferir('search: depois de procurar, diz', await page.locator('#d-busca .iu-search__no-results').count(), 1);
     });
 
+    // ── listas em cascata: mudar o país zera a cidade ───────────────────
+    await bloco('cascata', async () => {
+      const page = await abrir('/dados-depois');
+      const telas = () =>
+        Promise.all(['c-sf', 'c-rf'].map((id) => page.locator(`#${id} [role=combobox] #label`).innerText().then((t) => t.trim())));
+      const modelo = () => page.evaluate(() => window.cidades());
+      const clicar = async (...ids) => {
+        for (const id of ids) {
+          await page.locator(`#${id}`).click();
+          await page.waitForTimeout(400);
+        }
+      };
+      const escolher = async (nome) => {
+        for (const id of ['c-sf', 'c-rf']) {
+          await page.locator(`#${id} [role=combobox]`).click();
+          await page.waitForTimeout(400);
+          await page.locator(`#${id} md-select-option`, { hasText: nome }).click();
+          await page.waitForTimeout(400);
+        }
+      };
+      conferir('cascata: começa com a cidade', await telas(), ['Lisboa', 'Lisboa']);
+      await clicar('junto');
+      conferir('cascata: lista trocada e valor limpo no mesmo clique', [await telas(), await modelo()], [['', ''], ['', '']]);
+      await escolher('São Paulo');
+      conferir('cascata: escolher na lista nova', [await telas(), await modelo()], [['São Paulo', 'São Paulo'], ['sp', 'sp']]);
+      await clicar('so-lista', 'so-limpar');
+      conferir('cascata: lista trocada antes, valor limpo depois', [await telas(), await modelo()], [['', ''], ['', '']]);
+      await escolher('Lisboa');
+      conferir('cascata: e a escolha seguinte emite', [await telas(), await modelo()], [['Lisboa', 'Lisboa'], ['lx', 'lx']]);
+      await clicar('so-limpar');
+      conferir('cascata: limpar com a mesma lista', [await telas(), await modelo()], [['', ''], ['', '']]);
+      conferir('cascata: só as escolhas da pessoa emitem change', await page.evaluate(() => window.mudancas.length), 4);
+    });
+
     await bloco('form-builder', async () => {
       const page = await abrir('/dados-depois');
       await page.locator('#carregar').click();
@@ -374,6 +417,12 @@ async function main() {
         await page.locator('#fb #nome').press('Enter');
         await page.waitForTimeout(400);
         conferir('form-builder: Enter também', [await lido(), navegou], [esperado.replace('Ana', 'Bia'), false]);
+        await page.locator('#alternar').click();
+        await page.waitForTimeout(200);
+        const sumiu = await page.locator('#fb #nome').count();
+        await page.locator('#alternar').click();
+        await page.waitForTimeout(200);
+        conferir('form-builder: campo que sai e volta guarda o digitado', [sumiu, await page.locator('#fb #nome').inputValue()], [0, 'Bia']);
       }
     });
 
