@@ -285,6 +285,114 @@ async function main() {
       conferir('date-picker: nenhum botão enviou o formulário', await page.locator('#envios').textContent(), '0');
     });
 
+    await bloco('date-picker: valor inicial e clique fora', async () => {
+      const page = await abrir('/casos');
+      const valor = () => page.locator('#inicial .iu-date-picker__value').textContent();
+      const aberto = (id) => page.locator(`#${id} [role=dialog]`).count();
+      conferir('date-picker: initialDate aparece', await valor(), 'Mar 5, 2026');
+      await page.locator('#mudar-inicial').click();
+      await page.waitForTimeout(150);
+      conferir('date-picker: initialDate que muda depois também', await valor(), 'Oct 20, 2026');
+      const campo = page.locator('#data [role=button]').first();
+      await campo.click();
+      await page.waitForTimeout(150);
+      await page.locator('#data [aria-label="Next month"]').click();
+      conferir('date-picker: clique dentro não fecha', await aberto('data'), 1);
+      await page.locator('#senha input').click();
+      await page.waitForTimeout(150);
+      conferir('date-picker: clique fora fecha e o foco fica onde a pessoa clicou', [
+        await aberto('data'), await page.evaluate(() => document.activeElement.closest('iu-input')?.id),
+      ], [0, 'senha']);
+      await campo.click();
+      await page.waitForTimeout(150);
+      await page.locator('#inicial [role=button]').first().dispatchEvent('pointerdown');
+      await page.waitForTimeout(150);
+      conferir('date-picker: tocar noutro calendário fecha este', await aberto('data'), 0);
+    });
+
+    // ── o valor chega antes dos dados ───────────────────────────────────
+    await bloco('dados depois do valor', async () => {
+      const page = await abrir('/dados-depois');
+      const texto = (id) => page.locator(`#${id} [role=combobox] #label`).innerText().then((t) => t.trim());
+      const marcada = (id) => page.locator(`#${id} md-select-option`).evaluateAll((os) => os.filter((o) => o.selected).map((o) => o.value));
+      const carregar = async (id) => {
+        await page.locator(`#${id}`).click();
+        await page.waitForTimeout(500);
+      };
+      const abas = () => page.locator('#d-abas md-primary-tab').evaluateAll((ts) => ts.filter((t) => t.active).map((t) => t.textContent.trim()));
+      const pagina = () => page.locator('#d-paginas select').evaluate((s) => s.value);
+
+      await carregar('carregar');
+      for (const id of ['d-sf', 'd-rf']) {
+        conferir(`${id}: opções depois do valor, a tela mostra o valor`, [await texto(id), await marcada(id)], ['Portugal', ['pt']]);
+      }
+      conferir('radio-group: opção certa marcada', await page.locator('#d-radio md-radio').evaluateAll((rs) => rs.filter((r) => r.checked).map((r) => r.value)), ['pt']);
+      conferir('tabs: aba pedida ativa', await abas(), ['Três']);
+      conferir('chips: chip marcado', await page.locator('#d-chips md-filter-chip').evaluate((c) => c.selected), true);
+      conferir('slider: máximo depois do valor', await page.locator('#d-slider md-slider input').evaluate((i) => i.valueAsNumber), 150);
+      conferir('paginator: tamanho da página', await pagina(), '12');
+      conferir('certificado energético: classe C', await page.locator('#energia select').first().evaluate((s) => s.value), 'C');
+      conferir('dados novos não emitem change nem mexem no modelo', await page.evaluate(() => [window.mudancas, window.modelo()]), [[], ['pt', 'pt']]);
+
+      await carregar('recarregar');
+      for (const id of ['d-sf', 'd-rf']) {
+        conferir(`${id}: opções recriadas, o valor continua`, [await texto(id), await marcada(id)], ['Portugal', ['pt']]);
+      }
+      conferir('tabs: aba nova não muda a ativa', await abas(), ['Três']);
+      await page.locator('#d-abas md-primary-tab').first().click();
+      await page.waitForTimeout(200);
+      await carregar('recarregar');
+      conferir('tabs: a escolha da pessoa vale mais que a inicial', [await abas(), await page.evaluate(() => window.mudancas)], [['Um'], ['abas:0']]);
+      await carregar('trocar');
+      conferir('select: trocar pelo código', await texto('d-sf'), 'Brasil');
+
+      // busca: não dizer "nada encontrado" antes de procurar
+      await page.locator('#d-busca input').click();
+      await page.keyboard.type('lis');
+      await page.waitForTimeout(100);
+      conferir('search: antes de procurar, não diz que não achou', await page.locator('#d-busca .iu-search__no-results').count(), 0);
+      await page.waitForTimeout(500);
+      conferir('search: depois de procurar, diz', await page.locator('#d-busca .iu-search__no-results').count(), 1);
+    });
+
+    await bloco('form-builder', async () => {
+      const page = await abrir('/dados-depois');
+      await page.locator('#carregar').click();
+      await page.waitForTimeout(400);
+      conferir('form-builder: campos que chegam depois trazem o valor', [
+        await page.locator('#fb #nome').inputValue(), await page.locator('#fb #cidade').inputValue(),
+      ], ['Ana', 'lx']);
+      let navegou = false;
+      page.on('framenavigated', () => (navegou = true));
+      const esperado = JSON.stringify({ values: { nome: 'Ana', cidade: 'lx' }, isValid: true });
+      const lido = () => page.locator('#fb-enviado').textContent({ timeout: 1500 }).catch(() => 'sem página');
+      await page.locator('#fb button[type=submit]').click();
+      await page.waitForTimeout(800);
+      conferir('form-builder: enviar emite (submitted) e a página não recarrega', [await lido(), navegou], [esperado, false]);
+      if (!navegou) {
+        await page.locator('#fb #nome').fill('Bia');
+        await page.locator('#fb #nome').press('Enter');
+        await page.waitForTimeout(400);
+        conferir('form-builder: Enter também', [await lido(), navegou], [esperado.replace('Ana', 'Bia'), false]);
+      }
+    });
+
+    // ── antes do JavaScript da página ───────────────────────────────────
+    await bloco('sem piscar', async () => {
+      for (const [colorScheme, salvo, esperado] of [
+        ['dark', null, 'escuro'], ['light', null, 'claro'], ['dark', 'light', 'claro'], ['light', 'dark', 'escuro'], ['dark', 'system', 'escuro'],
+      ]) {
+        const contexto = await browser.newContext({ colorScheme });
+        const page = await contexto.newPage();
+        if (salvo) await page.addInitScript((m) => localStorage.setItem('m3-theme', m), salvo);
+        await page.route('**/*.js', (r) => r.abort());
+        await page.goto(`http://127.0.0.1:${PORT}/`);
+        const [r, g, b] = await page.evaluate(() => getComputedStyle(document.body).backgroundColor.match(/\d+/g).map(Number));
+        conferir(`sistema ${colorScheme}, escolha ${salvo ?? 'nenhuma'}: já nasce ${esperado}`, r + g + b < 200 ? 'escuro' : 'claro', esperado);
+        await contexto.close();
+      }
+    });
+
     // ── tema do sistema ─────────────────────────────────────────────────
     const luminancia = (page) =>
       page.evaluate(() => {

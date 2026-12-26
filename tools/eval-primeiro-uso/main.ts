@@ -1,7 +1,7 @@
 // Página usada só por tools/eval-primeiro-uso.mjs — não faz parte da demo.
 //
-// A demo inteira, com as rotas dela, mais a rota /casos: componentes ligados
-// como um consumidor ligaria, sem chamar handler à mão.
+// A demo inteira, com as rotas dela, mais /casos e /dados-depois: componentes
+// ligados como um consumidor ligaria, sem chamar handler à mão.
 import { CUSTOM_ELEMENTS_SCHEMA, Component, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { FormField, form } from '@angular/forms/signals';
@@ -9,11 +9,23 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import {
   ButtonComponent,
+  ChipSetComponent,
   DatePickerComponent,
   DialogComponent,
+  EnergyCertificateCheckerComponent,
+  FormBuilderComponent,
   InputComponent,
   MenuComponent,
+  PaginatorComponent,
+  RadioComponent,
+  RadioGroupComponent,
+  SearchComponent,
   SelectComponent,
+  SliderComponent,
+  TabsComponent,
+  type ChipSetItem,
+  type FormField as CampoDoFormulario,
+  type SearchResult,
 } from 'ng-m3';
 /* eslint-disable @nx/enforce-module-boundaries -- a demo é um app, sem ponto de entrada; aqui o alvo são as páginas reais dela */
 import { App } from '../../apps/demo/src/app/app';
@@ -79,6 +91,9 @@ import { appRoutes } from '../../apps/demo/src/app/app.routes';
         <iu-date-picker id="data" label="Entrada" [minDate]="minimo" (dateChange)="escolhida.set(iso($event))" />
         <iu-date-picker id="periodo" mode="range" label="Período" (rangeChange)="periodo.set(iso($event.start) + ' ' + iso($event.end))" />
       </form>
+      <iu-date-picker id="inicial" label="Com valor inicial" [initialDate]="inicial()" />
+      <button type="button" id="mudar-inicial" (click)="inicial.set(novaInicial)">Mudar</button>
+      <p id="fora">Texto fora do calendário</p>
       <output id="envios">{{ envios() }}</output>
       <output id="escolhida">{{ escolhida() }}</output>
       <output id="intervalo">{{ periodo() }}</output>
@@ -94,6 +109,8 @@ class CasosComponent {
   protected readonly envios = signal(0);
   protected readonly escolhida = signal('');
   protected readonly periodo = signal('');
+  protected readonly inicial = signal<Date | null>(new Date(2026, 2, 5));
+  protected readonly novaInicial = new Date(2026, 9, 20);
   protected readonly minimo = new Date(2026, 4, 10);
 
   constructor() {
@@ -105,6 +122,110 @@ class CasosComponent {
   }
 }
 
+interface Opcao {
+  readonly id: string;
+  readonly nome: string;
+}
+const PAISES: readonly Opcao[] = [
+  { id: 'br', nome: 'Brasil' },
+  { id: 'pt', nome: 'Portugal' },
+];
+
+/** O valor chega primeiro; as opções, só no clique em "Carregar", como de um servidor. */
+@Component({
+  selector: 'app-dados-depois',
+  imports: [
+    ChipSetComponent,
+    EnergyCertificateCheckerComponent,
+    FormBuilderComponent,
+    FormField,
+    PaginatorComponent,
+    RadioComponent,
+    RadioGroupComponent,
+    ReactiveFormsModule,
+    SearchComponent,
+    SelectComponent,
+    SliderComponent,
+    TabsComponent,
+  ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  styles: `section { padding: 12px; max-width: 480px; }`,
+  template: `
+    <h1>Dados depois do valor</h1>
+    <button type="button" id="carregar" (click)="carregar()">Carregar</button>
+    <button type="button" id="recarregar" (click)="recarregar()">Recarregar</button>
+    <button type="button" id="trocar" (click)="f.pais().value.set('br')">Trocar o valor</button>
+    <section>
+      <iu-select id="d-sf" label="País" [formField]="f.pais" (change)="mudancas.push('select')">
+        @for (p of paises(); track p) {
+          <md-select-option [value]="p.id"><div slot="headline">{{ p.nome }}</div></md-select-option>
+        }
+      </iu-select>
+      <iu-select id="d-rf" variant="filled" label="País" [formControl]="controle">
+        @for (p of paises(); track p) {
+          <md-select-option [value]="p.id"><div slot="headline">{{ p.nome }}</div></md-select-option>
+        }
+      </iu-select>
+      <iu-radio-group id="d-radio" ariaLabel="País" [formField]="f.radio">
+        @for (p of paises(); track p) { <iu-radio [value]="p.id" [label]="p.nome" /> }
+      </iu-radio-group>
+      <iu-tabs id="d-abas" [activeTabIndex]="2" (change)="mudancas.push('abas:' + $event)">
+        @for (a of abas(); track a) { <md-primary-tab>{{ a }}</md-primary-tab> }
+      </iu-tabs>
+      <iu-chip-set id="d-chips" ariaLabel="Filtros" [items]="chips()" />
+      <iu-slider id="d-slider" ariaLabel="Preço" [value]="150" [max]="maximo()" [step]="1" />
+      <iu-paginator id="d-paginas" [length]="100" [pageSize]="12" [pageSizeOptions]="tamanhos()" />
+      <iu-search id="d-busca" [results]="achados()" (search)="buscas.push($event)" />
+    </section>
+    <section>
+      <iu-form-builder id="fb" [fields]="campos()" submitLabel="Enviar" (submitted)="enviado.set($event)" />
+      <output id="fb-enviado">{{ json(enviado()) }}</output>
+    </section>
+    <iu-energy-certificate-checker id="energia" />
+  `,
+})
+class DadosDepoisComponent {
+  protected readonly paises = signal<readonly Opcao[]>([]);
+  protected readonly abas = signal<readonly string[]>([]);
+  protected readonly chips = signal<ChipSetItem[]>([]);
+  protected readonly maximo = signal(100);
+  protected readonly tamanhos = signal<number[]>([6, 9]);
+  protected readonly achados = signal<SearchResult[]>([]);
+  protected readonly campos = signal<CampoDoFormulario[]>([]);
+  protected readonly enviado = signal<unknown>(null);
+  protected readonly f = form(signal({ pais: 'pt', radio: 'pt' }));
+  protected readonly controle = new FormControl('pt');
+  protected readonly mudancas: string[] = [];
+  protected readonly buscas: string[] = [];
+
+  constructor() {
+    Object.assign(window, { mudancas: this.mudancas, modelo: () => [this.f.pais().value(), this.controle.value] });
+  }
+
+  protected json(v: unknown): string {
+    return JSON.stringify(v);
+  }
+
+  protected carregar(): void {
+    this.paises.set(PAISES);
+    this.abas.set(['Um', 'Dois', 'Três']);
+    this.chips.set([{ variant: 'filter', label: 'Vegano', selected: true }]);
+    this.maximo.set(200);
+    this.tamanhos.set([6, 12, 24]);
+    this.campos.set([
+      { key: 'nome', type: 'text', label: 'Nome', defaultValue: 'Ana', validation: { required: true } },
+      { key: 'cidade', type: 'select', label: 'Cidade', defaultValue: 'lx',
+        options: [{ value: 'po', label: 'Porto' }, { value: 'lx', label: 'Lisboa' }] },
+    ]);
+  }
+
+  /** Mesmos dados, objetos novos: os elementos são recriados. */
+  protected recarregar(): void {
+    this.paises.set(PAISES.map((p) => ({ ...p })));
+    this.abas.update((a) => [...a, 'Quatro']);
+  }
+}
+
 bootstrapApplication(App, {
-  providers: [provideRouter([{ path: 'casos', component: CasosComponent }, ...appRoutes])],
+  providers: [provideRouter([{ path: 'casos', component: CasosComponent }, { path: 'dados-depois', component: DadosDepoisComponent }, ...appRoutes])],
 }).catch((err) => console.error(err));
