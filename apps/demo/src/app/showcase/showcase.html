@@ -168,7 +168,7 @@
         <button type="button" class="copy-btn" (click)="copy(item)">
           {{ copiedId() === item.id ? ('Copiado: ' + item.title + '!') : ('Copiar código: ' + item.title) }}
         </button>
-        <pre tabindex="0" role="region" aria-label="Código do exemplo, role com scroll horizontal"><code>{{ item.code }}</code></pre>
+        <pre tabindex="0" role="region" [attr.aria-label]="'Código do exemplo de ' + item.title + ', role com scroll horizontal'"><code>{{ item.code }}</code></pre>
       </div>
     </section>
   }

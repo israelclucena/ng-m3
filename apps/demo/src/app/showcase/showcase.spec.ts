@@ -263,6 +263,21 @@ describe('ShowcaseComponent', () => {
     });
   });
 
+  it('cada bloco de código é uma região com nome próprio, que cita o componente', async () => {
+    const fixture = TestBed.createComponent(ShowcaseComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const regioes = [
+      ...(fixture.nativeElement as HTMLElement).querySelectorAll('.showcase-item pre[role="region"]'),
+    ].map((r) => r.getAttribute('aria-label'));
+
+    expect(regioes).toEqual(
+      SHOWCASE_ITEMS.map((i) => `Código do exemplo de ${i.title}, role com scroll horizontal`),
+    );
+    expect(new Set(regioes).size).toBe(SHOWCASE_ITEMS.length);
+  });
+
   describe('âncora/link direto por componente', () => {
     const originalHash = window.location.hash;
 
