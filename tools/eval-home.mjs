@@ -57,6 +57,9 @@ function matarServidor(child) {
 const IMPACTO_GRAVE = new Set(['serious', 'critical']);
 
 async function rodarAxe(page, tema) {
+  // A página segue o sistema; a classe à mão só cobre o que não segue.
+  await page.emulateMedia({ colorScheme: tema });
+  await page.waitForTimeout(50);
   if (tema === 'dark') {
     await page.evaluate(() => document.documentElement.classList.add('dark-theme'));
   } else {

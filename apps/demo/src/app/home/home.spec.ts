@@ -64,4 +64,10 @@ describe('HomeComponent', () => {
     expect(writeText).toHaveBeenCalledWith('npm install ng-m3 @material/web');
     expect(component['copiarAnuncio']()).toContain('copiado');
   });
+
+  it('diz a verdade sobre o que está no npm', () => {
+    expect(host.textContent).toContain('0.1.1');
+    expect(host.textContent).toMatch(/0\.2\.0, que não foi publicada/);
+    expect(host.textContent).not.toMatch(/pronta pra produção/);
+  });
 });

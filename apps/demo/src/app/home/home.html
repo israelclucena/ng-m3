@@ -1,9 +1,14 @@
 <div class="home">
+  <div class="home__topo">
+    <button type="button" class="theme-btn" (click)="toggleTheme()">
+      {{ isDark() ? '☀ Tema claro' : '🌙 Tema escuro' }}
+    </button>
+  </div>
   <header class="home__hero">
     <h1>ng-m3</h1>
     <p class="home__tagline">
       Biblioteca de componentes Angular sobre o <strong>Material Design 3</strong>
-      — Signals, pronta pra produção, acessível e com tema claro/escuro.
+      — Signals, formulários, acessibilidade e tema claro/escuro. Em 0.x: a API ainda pode mudar.
     </p>
 
     <div class="home__install">
@@ -16,6 +21,9 @@
       ></iu-button>
     </div>
     <p class="visually-hidden" aria-live="polite">{{ copiarAnuncio() }}</p>
+    <p class="home__versao">
+      Para Angular 22. O npm ainda entrega a 0.1.1; esta página mostra a 0.2.0, que não foi publicada.
+    </p>
 
     <ul class="home__badges">
       <li class="home__badge">♿ Acessível — 0 violações axe graves, claro e escuro</li>

@@ -2,7 +2,7 @@ import {
   Component,
   ChangeDetectionStrategy,
   CUSTOM_ELEMENTS_SCHEMA,
-  signal,
+  inject,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
@@ -13,6 +13,7 @@ import {
   ListComponent,
   ListItemComponent,
   SelectComponent,
+  ThemeService,
 } from 'ng-m3';
 
 export interface ReadmeShowcaseItem {
@@ -84,10 +85,12 @@ export const README_SHOWCASE_ITEMS: readonly ReadmeShowcaseItem[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ReadmeShowcaseComponent {
+  private readonly theme = inject(ThemeService);
+
   readonly items = README_SHOWCASE_ITEMS;
-  readonly dark = signal(false);
+  readonly dark = this.theme.isDark;
 
   toggleTheme(): void {
-    this.dark.set(!this.dark());
+    this.theme.setMode(this.dark() ? 'light' : 'dark');
   }
 }

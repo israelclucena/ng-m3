@@ -1,7 +1,32 @@
 .home {
   max-width: 960px;
   margin: 0 auto;
-  padding: 48px 24px 64px;
+  padding: 16px 24px 64px;
+}
+
+.home__topo {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.theme-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--md-sys-color-outline, #79747e);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--md-sys-color-on-surface, #1d1b20);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--md-sys-color-surface-container, #f3edf7);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary, #6750a4);
+    outline-offset: 2px;
+  }
 }
 
 .home__hero {
@@ -30,7 +55,13 @@ h1 {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  margin: 0 auto 24px;
+  margin: 0 auto 12px;
+}
+
+.home__versao {
+  margin: 0 0 24px;
+  color: var(--md-sys-color-on-surface-variant, #49454f);
+  font-size: 0.875rem;
 }
 
 .home__install-code {
@@ -75,7 +106,7 @@ h2 {
 
 .home__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 16px;
 }
 

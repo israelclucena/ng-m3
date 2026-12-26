@@ -1,12 +1,17 @@
-/* You can add global styles to this file, and also import other style files */
+// Sem isto o navegador deixa uma moldura branca de 8px em volta do tema escuro.
+body {
+  margin: 0;
+  background: var(--md-sys-color-surface, #fef7ff);
+}
 
 // Tokens M3 do tema escuro (baseline "Deep Purple" M3), aplicados em
 // :root quando o ThemeService liga a classe `dark-theme` em <html>
 // (apps/demo/src/app/theme-guide/). Mesmos valores já auditados com
 // axe-core + verificação manual de contraste em /readme-demo
-// (coding/ng-m3-audits/axe-readme-demo, AA confirmado nos dois temas) —
+// (AA confirmado nos dois temas) —
 // reaproveitados aqui em vez de reinventar uma paleta nova.
 :root.dark-theme {
+  color-scheme: dark;
   --md-sys-color-surface: #141218;
   --md-sys-color-on-surface: #e6e0e9;
   --md-sys-color-on-surface-variant: #cac4d0;

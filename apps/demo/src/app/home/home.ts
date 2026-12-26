@@ -2,10 +2,11 @@ import {
   Component,
   ChangeDetectionStrategy,
   CUSTOM_ELEMENTS_SCHEMA,
+  inject,
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ButtonComponent, CardComponent } from 'ng-m3';
+import { ButtonComponent, CardComponent, ThemeService } from 'ng-m3';
 
 interface ExemploCard {
   readonly route: string;
@@ -99,10 +100,18 @@ const INSTALL_COMMAND = 'npm install ng-m3 @material/web';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent {
+  private readonly theme = inject(ThemeService);
+
+  /** Segue o sistema até a pessoa escolher no botão. */
+  protected readonly isDark = this.theme.isDark;
   protected readonly exemplos = EXEMPLOS;
   protected readonly installCommand = INSTALL_COMMAND;
   protected readonly copiado = signal(false);
   protected readonly copiarAnuncio = signal('');
+
+  toggleTheme(): void {
+    this.theme.setMode(this.isDark() ? 'light' : 'dark');
+  }
 
   async copiarInstalacao(): Promise<void> {
     await navigator.clipboard.writeText(INSTALL_COMMAND);

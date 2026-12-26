@@ -16,6 +16,15 @@ customElements.define = function define(name: string, _ctor: any, options?: any)
   originalDefine(name, class extends HTMLElement {}, options);
 };
 
+// jsdom não implementa matchMedia, que o ThemeService usa: responde "sistema claro".
+if (!window.matchMedia) {
+  Object.defineProperty(window, 'matchMedia', {
+    configurable: true,
+    writable: true,
+    value: () => ({ matches: false, addEventListener: () => undefined, removeEventListener: () => undefined }),
+  });
+}
+
 setupZonelessTestEnv({
   errorOnUnknownElements: true,
   errorOnUnknownProperties: true,
