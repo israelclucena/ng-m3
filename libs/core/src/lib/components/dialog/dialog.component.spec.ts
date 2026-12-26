@@ -52,11 +52,26 @@ describe('DialogComponent', () => {
     expect(el?.textContent?.trim()).toBe('Confirm action');
   });
 
-  it('renders md-icon prefix when icon set', () => {
+  it('o ícone cai num lugar que o md-dialog mostra', async () => {
     fixture.componentRef.setInput('icon', 'warning');
     fixture.detectChanges();
-    const el = fixture.nativeElement.querySelector('md-icon[slot="headline-prefix"]');
-    expect(el?.textContent?.trim()).toBe('warning');
+    const dialog = fixture.nativeElement.querySelector('md-dialog');
+    await dialog.updateComplete;
+    const icon = fixture.nativeElement.querySelector('md-icon');
+    expect(icon.textContent.trim()).toBe('warning');
+    // Sem um <slot> com esse nome, o elemento existe no DOM mas não aparece.
+    expect(icon.assignedSlot?.closest('.icon')).toBeTruthy();
+  });
+
+  it.each([
+    ['alert', true],
+    ['simple', false],
+  ])('%s: Esc ou clique fora é barrado? %s', (type, barrado) => {
+    fixture.componentRef.setInput('type', type);
+    fixture.detectChanges();
+    const cancel = new Event('cancel', { cancelable: true });
+    fixture.nativeElement.querySelector('md-dialog').dispatchEvent(cancel);
+    expect(cancel.defaultPrevented).toBe(barrado);
   });
 
   it('renders supporting text paragraph when supportingText set', () => {

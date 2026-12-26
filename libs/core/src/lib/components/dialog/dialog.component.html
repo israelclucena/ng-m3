@@ -1,12 +1,14 @@
 <md-dialog
+  #dialog
   [class]="hostClass()"
   [open]="open()"
   [type]="type()"
+  (cancel)="onCancel($event)"
   (opened)="onOpened()"
   (closed)="onClosed($event)"
 >
   @if (hasIcon()) {
-    <md-icon slot="headline-prefix">{{ icon() }}</md-icon>
+    <md-icon slot="icon">{{ icon() }}</md-icon>
   }
 
   @if (hasHeadline()) {

@@ -266,7 +266,7 @@ import { FeatureFlags } from '../feature-flags';
         </div>
 
         @if (flags.CARD_V2) {
-          <!-- Onda 9 / CARD_V2 — one component, four semantic kinds + real states. -->
+          <!-- one component, four semantic kinds + real states. -->
           <div class="group" data-testid="card-v2-showcase">
             <h3>CARD_V2 — kinds &amp; states</h3>
             <div class="row">
@@ -306,12 +306,12 @@ import { FeatureFlags } from '../feature-flags';
         }
 
         @if (flags.PAYMENT_V2) {
-          <!-- Onda 9b / PAYMENT_V2 — one <iu-payment> drives the whole lifecycle
+          <!-- one <iu-payment> drives the whole lifecycle
                (idle→validating→ready→processing→success, error+retry, terminal
                cancelled/expired). The default (root) gateway seam is an inert
                test-mode stub that approves instantly: NO keys, NO network, NO
                money moves. Gated OFF until the Stripe test-mode adapter + the
-               interface collapse land (NG-06). -->
+               interface collapse land. -->
           <div class="group" data-testid="payment-v2-showcase">
             <h3>PAYMENT_V2 — máquina de estados &amp; intents</h3>
 
@@ -433,7 +433,10 @@ import { FeatureFlags } from '../feature-flags';
           <div class="row">
             <iu-button variant="outlined" label="Open Dialog" (clicked)="showDialog = true"></iu-button>
             <iu-dialog [open]="showDialog" headline="Example Dialog" (closed)="showDialog = false">
-              <p>This is a dialog with some content. You can put anything here.</p>
+              <p slot="content">This is a dialog with some content. You can put anything here.</p>
+              <div slot="actions">
+                <iu-button variant="text" label="Close" (clicked)="showDialog = false"></iu-button>
+              </div>
             </iu-dialog>
           </div>
         </div>
@@ -545,6 +548,6 @@ import { FeatureFlags } from '../feature-flags';
 })
 export class ComponentsPageComponent {
   showDialog = false;
-  /** Exposed for the CARD_V2 showcase gate (Onda 9). */
+  /** Exposed for the CARD_V2 showcase gate. */
   protected readonly flags = FeatureFlags;
 }
