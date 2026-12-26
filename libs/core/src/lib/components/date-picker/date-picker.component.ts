@@ -2,12 +2,14 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  Injector,
   ViewEncapsulation,
+  afterNextRender,
   computed,
+  inject,
   input,
   output,
   signal,
-  viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -19,15 +21,32 @@ export interface DateRange {
 export type DatePickerMode = 'single' | 'range';
 
 const DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
+/** Same day `months` ahead, or the last day of that month when it is shorter. */
+function addMonths(date: Date, months: number): Date {
+  const lastDay = new Date(date.getFullYear(), date.getMonth() + months + 1, 0).getDate();
+  return new Date(date.getFullYear(), date.getMonth() + months, Math.min(date.getDate(), lastDay));
+}
+
+function startOfDay(date: Date): Date {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
 /**
  * DatePicker — M3-spec date picker with calendar overlay and optional range selection.
  *
- * Supports single date and date range modes. Full keyboard navigation.
+ * Supports single date and date range modes.
+ *
+ * Keyboard, as in the ARIA date picker dialog: Enter or Space opens the calendar with the focus on
+ * the chosen day (or today). In the grid, arrows move by day and week, Home/End go to the ends of
+ * the week, PageUp/PageDown change the month and, with Shift, the year. Enter or Space chooses;
+ * Esc closes and gives the focus back to the field.
+ *
  * Pure Angular Signals; no external date library required.
  *
  * @example
@@ -62,68 +81,89 @@ const MONTHS = [
         [attr.tabindex]="disabled() ? -1 : 0"
         [attr.aria-haspopup]="'dialog'"
         [attr.aria-expanded]="open()"
+        [attr.aria-disabled]="disabled() || null"
         (click)="toggle()"
-        (keydown.enter)="toggle()"
+        (keydown.enter)="toggle(); $event.preventDefault()"
         (keydown.space)="toggle(); $event.preventDefault()"
       >
-        <span class="material-symbols-outlined iu-date-picker__calendar-icon">calendar_month</span>
+        <span class="material-symbols-outlined iu-date-picker__calendar-icon" aria-hidden="true">calendar_month</span>
         <div class="iu-date-picker__text">
           <span class="iu-date-picker__label">{{ label() }}</span>
           <span class="iu-date-picker__value">{{ displayValue() }}</span>
         </div>
-        @if (hasValue()) {
-          <button type="button" class="iu-date-picker__clear" (click)="clear($event)" [attr.aria-label]="'Clear date'">
-            <span class="material-symbols-outlined">close</span>
-          </button>
-        }
       </div>
+      <!-- Fora do campo: um botão dentro de outro some para o leitor de tela -->
+      @if (hasValue()) {
+        <button type="button" class="iu-date-picker__clear" [disabled]="disabled()" (click)="clear($event)" aria-label="Clear date">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      }
 
       <!-- Calendar overlay -->
       @if (open()) {
-        <div class="iu-date-picker__overlay" role="dialog" [attr.aria-label]="label()">
+        <div
+          class="iu-date-picker__overlay"
+          role="dialog"
+          aria-modal="true"
+          [attr.aria-label]="label()"
+          (keydown.escape)="onEscape($event)"
+          (keydown)="onOverlayTab($event)"
+        >
           <!-- Header: month/year nav -->
           <div class="iu-date-picker__header">
             <button type="button" class="iu-date-picker__nav" (click)="prevMonth()" aria-label="Previous month">
-              <span class="material-symbols-outlined">chevron_left</span>
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
             </button>
-            <button type="button" class="iu-date-picker__month-btn" (click)="toggleYearView()">
-              {{ MONTHS[viewMonth()] }} {{ viewYear() }}
-              <span class="material-symbols-outlined">arrow_drop_down</span>
+            <button type="button" class="iu-date-picker__month-btn" [attr.aria-expanded]="yearView()" (click)="toggleYearView()">
+              <span aria-live="polite">{{ MONTHS[viewMonth()] }} {{ viewYear() }}</span>
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_drop_down</span>
             </button>
             <button type="button" class="iu-date-picker__nav" (click)="nextMonth()" aria-label="Next month">
-              <span class="material-symbols-outlined">chevron_right</span>
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
             </button>
           </div>
 
           @if (!yearView()) {
-            <!-- Day headers -->
-            <div class="iu-date-picker__days-header">
-              @for (day of DAYS; track day) {
-                <span>{{ day }}</span>
-              }
-            </div>
+            <div role="grid" tabindex="-1" [attr.aria-label]="MONTHS[viewMonth()] + ' ' + viewYear()" (keydown)="onGridKeydown($event)">
+              <!-- Day headers -->
+              <div class="iu-date-picker__days-header" role="row">
+                @for (day of DAYS; track day; let i = $index) {
+                  <span role="columnheader" [attr.aria-label]="DAY_NAMES[i]">{{ day }}</span>
+                }
+              </div>
 
-            <!-- Calendar grid -->
-            <div class="iu-date-picker__grid">
-              @for (cell of calendarCells(); track $index) {
-                <button type="button"
-                  class="iu-date-picker__cell"
-                  [class.iu-date-picker__cell--empty]="!cell"
-                  [class.iu-date-picker__cell--today]="cell && isToday(cell)"
-                  [class.iu-date-picker__cell--selected]="cell && isSelected(cell)"
-                  [class.iu-date-picker__cell--range-start]="cell && isRangeStart(cell)"
-                  [class.iu-date-picker__cell--range-end]="cell && isRangeEnd(cell)"
-                  [class.iu-date-picker__cell--in-range]="cell && isInRange(cell)"
-                  [class.iu-date-picker__cell--disabled]="cell && isDisabled(cell)"
-                  [disabled]="!cell || isDisabled(cell)"
-                  (click)="onDayClick(cell!)"
-                  (mouseenter)="onDayHover(cell)"
-                  [attr.aria-label]="cell ? formatAriaDate(cell) : null"
-                  [attr.aria-pressed]="cell && isSelected(cell)"
-                >
-                  {{ cell?.getDate() }}
-                </button>
-              }
+              <!-- Calendar grid -->
+              <div class="iu-date-picker__grid" role="rowgroup">
+                @for (week of calendarWeeks(); track $index) {
+                  <div class="iu-date-picker__week" role="row">
+                    @for (cell of week; track $index) {
+                      @if (cell) {
+                        <button
+                          type="button"
+                          role="gridcell"
+                          class="iu-date-picker__cell"
+                          [class.iu-date-picker__cell--today]="isToday(cell)"
+                          [class.iu-date-picker__cell--selected]="isSelected(cell)"
+                          [class.iu-date-picker__cell--range-start]="isRangeStart(cell)"
+                          [class.iu-date-picker__cell--range-end]="isRangeEnd(cell)"
+                          [class.iu-date-picker__cell--in-range]="isInRange(cell)"
+                          [class.iu-date-picker__cell--disabled]="isDisabled(cell)"
+                          [tabindex]="sameDay(cell, tabbableDate()) ? 0 : -1"
+                          (click)="onDayClick(cell)"
+                          (focus)="onDayFocus(cell)"
+                          (mouseenter)="onDayHover(cell)"
+                          [attr.aria-label]="formatAriaDate(cell)"
+                          [attr.aria-current]="isToday(cell) ? 'date' : null"
+                          [attr.aria-disabled]="isDisabled(cell) || null"
+                          [attr.aria-selected]="isSelected(cell)"
+                        >{{ cell.getDate() }}</button>
+                      } @else {
+                        <span class="iu-date-picker__cell iu-date-picker__cell--empty" role="gridcell"></span>
+                      }
+                    }
+                  </div>
+                }
+              </div>
             </div>
 
             <!-- Range mode footer -->
@@ -136,20 +176,23 @@ const MONTHS = [
             <!-- Year/month selector -->
             <div class="iu-date-picker__year-grid">
               @for (month of MONTHS; track month; let i = $index) {
-                <button type="button"
+                <button
+                  type="button"
                   class="iu-date-picker__month-cell"
                   [class.iu-date-picker__month-cell--active]="i === viewMonth()"
+                  [attr.aria-label]="month"
+                  [attr.aria-pressed]="i === viewMonth()"
                   (click)="selectMonth(i)"
                 >{{ month.slice(0, 3) }}</button>
               }
             </div>
             <div class="iu-date-picker__year-nav">
-              <button type="button" class="iu-date-picker__nav" (click)="prevYear()">
-                <span class="material-symbols-outlined">chevron_left</span>
+              <button type="button" class="iu-date-picker__nav" (click)="prevYear()" aria-label="Previous year">
+                <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
               </button>
               <span>{{ viewYear() }}</span>
-              <button type="button" class="iu-date-picker__nav" (click)="nextYear()">
-                <span class="material-symbols-outlined">chevron_right</span>
+              <button type="button" class="iu-date-picker__nav" (click)="nextYear()" aria-label="Next year">
+                <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
               </button>
             </div>
           }
@@ -160,7 +203,7 @@ const MONTHS = [
     <!-- Helper / Error -->
     @if (errorMessage()) {
       <p class="iu-date-picker__error">
-        <span class="material-symbols-outlined">error</span>
+        <span class="material-symbols-outlined" aria-hidden="true">error</span>
         {{ errorMessage() }}
       </p>
     } @else if (helperText()) {
@@ -181,7 +224,7 @@ const MONTHS = [
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 12px 16px;
+      padding: 12px 48px 12px 16px; /* 48px: lugar do botão de limpar */
       border-radius: 4px 4px 0 0;
       background: var(--md-sys-color-surface-container-highest, #e6e0e9);
       border-bottom: 1px solid var(--md-sys-color-on-surface-variant, #49454f);
@@ -228,6 +271,9 @@ const MONTHS = [
     }
 
     .iu-date-picker__clear {
+      position: absolute;
+      top: 16px;
+      right: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -239,9 +285,9 @@ const MONTHS = [
       border-radius: 50%;
       color: var(--md-sys-color-on-surface-variant, #49454f);
       padding: 0;
-      flex-shrink: 0;
 
-      &:hover { background: rgba(0,0,0,0.08); }
+      &:hover:not(:disabled) { background: rgba(0,0,0,0.08); }
+      &:disabled { opacity: 0.38; cursor: not-allowed; }
       .material-symbols-outlined { font-size: 18px; }
     }
 
@@ -327,6 +373,14 @@ const MONTHS = [
       gap: 2px;
     }
 
+    .iu-date-picker__week { display: contents; }
+
+    .iu-date-picker__field:focus-visible,
+    .iu-date-picker__overlay button:focus-visible {
+      outline: 2px solid var(--md-sys-color-primary, #6750a4);
+      outline-offset: 2px;
+    }
+
     .iu-date-picker__cell {
       width: 40px;
       height: 40px;
@@ -338,7 +392,7 @@ const MONTHS = [
       color: var(--md-sys-color-on-surface, #1c1b1f);
       transition: background 0.15s, color 0.15s;
 
-      &:hover:not(:disabled) {
+      &:hover:not(.iu-date-picker__cell--disabled) {
         background: var(--md-sys-color-surface-container-high, #ece6f0);
       }
 
@@ -453,6 +507,10 @@ export class DatePickerComponent {
   // expose constants to template
   readonly MONTHS = MONTHS;
   readonly DAYS = DAYS;
+  readonly DAY_NAMES = DAY_NAMES;
+
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
 
   // ── Inputs ──
   /** Field label */
@@ -492,6 +550,16 @@ export class DatePickerComponent {
   readonly rangeStart = signal<Date | null>(null);
   readonly rangeEnd = signal<Date | null>(null);
   readonly hoverDate = signal<Date | null>(null);
+
+  /** Day the keyboard is on */
+  private readonly focusedDate = signal(startOfDay(this._now));
+
+  /** The one day Tab reaches: the keyboard's, or the same day in the month on screen. */
+  readonly tabbableDate = computed(() => {
+    const date = this.focusedDate();
+    const months = (this.viewYear() - date.getFullYear()) * 12 + this.viewMonth() - date.getMonth();
+    return months === 0 ? date : addMonths(date, months);
+  });
 
   // Computed display
   readonly hasValue = computed(() =>
@@ -533,15 +601,90 @@ export class DatePickerComponent {
     return cells;
   });
 
+  /** The same cells, one row per week */
+  readonly calendarWeeks = computed(() => {
+    const cells = this.calendarCells();
+    return Array.from({ length: cells.length / 7 }, (_, i) => cells.slice(i * 7, i * 7 + 7));
+  });
+
   // ── Handlers ──
 
   toggle(): void {
     if (this.disabled()) return;
-    this.open.update(v => !v);
+    if (this.open()) {
+      this.close();
+      return;
+    }
+    this.yearView.set(false);
+    this.open.set(true);
+    this.focusDay(this.selectedDate() ?? this.rangeStart() ?? this.closestAllowed(this._now));
+  }
+
+  private close(): void {
+    this.open.set(false);
+    this.host.nativeElement.querySelector<HTMLElement>('.iu-date-picker__field')?.focus();
+  }
+
+  /** Shows the month of `date` and moves the focus to it. */
+  private focusDay(date: Date): void {
+    this.focusedDate.set(startOfDay(date));
+    this.viewMonth.set(date.getMonth());
+    this.viewYear.set(date.getFullYear());
+    afterNextRender(
+      () => this.host.nativeElement.querySelector<HTMLElement>('[role="gridcell"][tabindex="0"]')?.focus(),
+      { injector: this.injector },
+    );
+  }
+
+  private closestAllowed(date: Date): Date {
+    const min = this.minDate();
+    const max = this.maxDate();
+    if (min && date < min) return min;
+    if (max && date > max) return max;
+    return date;
+  }
+
+  onGridKeydown(e: KeyboardEvent): void {
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    const from = this.tabbableDate();
+    const days = (n: number) => new Date(from.getFullYear(), from.getMonth(), from.getDate() + n);
+    let to: Date;
+    switch (e.key) {
+      case 'ArrowLeft': to = days(-1); break;
+      case 'ArrowRight': to = days(1); break;
+      case 'ArrowUp': to = days(-7); break;
+      case 'ArrowDown': to = days(7); break;
+      case 'Home': to = days(-from.getDay()); break;
+      case 'End': to = days(6 - from.getDay()); break;
+      case 'PageUp': to = addMonths(from, e.shiftKey ? -12 : -1); break;
+      case 'PageDown': to = addMonths(from, e.shiftKey ? 12 : 1); break;
+      default: return;
+    }
+    e.preventDefault();
+    this.focusDay(to);
+  }
+
+  onEscape(e: Event): void {
+    // Só o calendário fecha, não um diálogo em volta dele.
+    e.preventDefault();
+    e.stopPropagation();
+    this.close();
+  }
+
+  /** Keeps Tab inside the open calendar. */
+  onOverlayTab(e: KeyboardEvent): void {
+    if (e.key !== 'Tab') return;
+    const overlay = e.currentTarget as HTMLElement;
+    const stops = overlay.querySelectorAll<HTMLElement>('button:not([tabindex="-1"])');
+    const [edge, target] = e.shiftKey ? [stops[0], stops[stops.length - 1]] : [stops[stops.length - 1], stops[0]];
+    if (e.target !== edge) return;
+    e.preventDefault();
+    target.focus();
   }
 
   clear(e: MouseEvent): void {
     e.stopPropagation();
+    this.host.nativeElement.querySelector<HTMLElement>('.iu-date-picker__field')?.focus(); // o botão some
     this.selectedDate.set(null);
     this.rangeStart.set(null);
     this.rangeEnd.set(null);
@@ -573,8 +716,8 @@ export class DatePickerComponent {
   toggleYearView(): void { this.yearView.update(v => !v); }
 
   selectMonth(i: number): void {
-    this.viewMonth.set(i);
     this.yearView.set(false);
+    this.focusDay(addMonths(this.tabbableDate(), i - this.viewMonth()));
   }
 
   onDayClick(date: Date): void {
@@ -582,7 +725,7 @@ export class DatePickerComponent {
     if (this.mode() === 'single') {
       this.selectedDate.set(date);
       this.dateChange.emit(date);
-      this.open.set(false);
+      this.close();
     } else {
       // Range selection: click 1 = start, click 2 = end
       const start = this.rangeStart();
@@ -597,9 +740,14 @@ export class DatePickerComponent {
       } else {
         this.rangeEnd.set(date);
         this.rangeChange.emit({ start: this.rangeStart(), end: date });
-        this.open.set(false);
+        this.close();
       }
     }
+  }
+
+  onDayFocus(date: Date): void {
+    this.focusedDate.set(date);
+    this.hoverDate.set(date);
   }
 
   onDayHover(date: Date | null): void {
@@ -642,7 +790,8 @@ export class DatePickerComponent {
   isDisabled(date: Date): boolean {
     const min = this.minDate();
     const max = this.maxDate();
-    if (min && date < min) return true;
+    // O dia do limite vale inteiro, mesmo que `minDate` traga hora (`new Date()`).
+    if (min && date < startOfDay(min)) return true;
     if (max && date > max) return true;
     return false;
   }
@@ -651,7 +800,7 @@ export class DatePickerComponent {
     return date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
   }
 
-  private sameDay(a: Date, b: Date | null): boolean {
+  sameDay(a: Date, b: Date | null): boolean {
     if (!b) return false;
     return a.getFullYear() === b.getFullYear() &&
            a.getMonth() === b.getMonth() &&

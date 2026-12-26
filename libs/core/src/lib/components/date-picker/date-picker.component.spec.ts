@@ -192,4 +192,55 @@ describe('DatePickerComponent', () => {
     expect(component.selectedDate()).toBeNull();
     expect(spy).not.toHaveBeenCalled();
   });
+
+  it('o dia de minDate vale inteiro, mesmo com hora', () => {
+    fixture.componentRef.setInput('minDate', new Date(2026, 5, 10, 15, 30));
+    fixture.detectChanges();
+    expect(component.isDisabled(new Date(2026, 5, 10))).toBe(false);
+    expect(component.isDisabled(new Date(2026, 5, 9))).toBe(true);
+  });
+
+  // ── Teclado ──────────────────────────────────────────────────────────────────
+
+  describe('teclado', () => {
+    const tecla = async (key: string, init: KeyboardEventInit = {}) => {
+      const alvo = document.activeElement ?? document.body;
+      alvo.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...init }));
+      await fixture.whenStable();
+      return document.activeElement?.getAttribute('aria-label');
+    };
+
+    beforeEach(async () => {
+      document.body.appendChild(fixture.nativeElement);
+      component.selectedDate.set(new Date(2026, 0, 31)); // sábado
+      field().focus();
+      await tecla('Enter');
+    });
+    afterEach(() => fixture.nativeElement.remove());
+
+    it('abre com o foco no dia escolhido', () => {
+      expect(document.activeElement?.getAttribute('aria-label')).toBe('Saturday, January 31, 2026');
+    });
+
+    it.each([
+      ['ArrowLeft', {}, 'Friday, January 30, 2026'],
+      ['ArrowRight', {}, 'Sunday, February 1, 2026'],
+      ['ArrowUp', {}, 'Saturday, January 24, 2026'],
+      ['ArrowDown', {}, 'Saturday, February 7, 2026'],
+      ['Home', {}, 'Sunday, January 25, 2026'],
+      ['End', {}, 'Saturday, January 31, 2026'],
+      ['PageDown', {}, 'Saturday, February 28, 2026'],
+      ['PageUp', {}, 'Wednesday, December 31, 2025'],
+      ['PageDown', { shiftKey: true }, 'Sunday, January 31, 2027'],
+    ])('%s %j', async (key, init, dia) => {
+      expect(await tecla(key, init)).toBe(dia);
+      expect(fixture.nativeElement.querySelectorAll('[role=gridcell][tabindex="0"]').length).toBe(1);
+    });
+
+    it('Esc fecha e devolve o foco ao campo', async () => {
+      await tecla('Escape');
+      expect(overlay()).toBeNull();
+      expect(document.activeElement).toBe(field());
+    });
+  });
 });
