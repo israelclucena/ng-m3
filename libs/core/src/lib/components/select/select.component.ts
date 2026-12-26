@@ -26,6 +26,7 @@ type MdSelect = HTMLElement & {
   readonly options?: readonly { value: string; updateComplete?: Promise<unknown> }[];
   readonly selectedOptions?: readonly { value: string; selected: boolean }[];
   select?(value: string): void;
+  reset?(): void;
 };
 
 /**
@@ -138,7 +139,10 @@ export class SelectComponent {
     const value = this.value() ?? '';
     if (select.options.some((option) => option.value === value)) {
       if (!select.selectedOptions?.some((option) => option.value === value)) select.select?.(value);
-    } else {
+    } else if (select.value !== value) {
+      // A opção que está na tela pode já ter saído da lista: aí não há o que
+      // desmarcar, e só o `reset` apaga o texto dela.
+      select.reset?.();
       for (const option of select.selectedOptions ?? []) option.selected = false;
     }
   }
