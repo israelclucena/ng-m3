@@ -222,4 +222,15 @@ describe('FormBuilderComponent', () => {
     ]);
     expect([component.getValue('name'), component.getValue('city')]).toEqual(['Bia', 'Lisboa']);
   });
+
+  it('campo que sai da lista e volta guarda o que foi preenchido', () => {
+    const name: FormField = { key: 'name', type: 'text', label: 'Nome', defaultValue: 'Ana', validation: { required: true } };
+    setup([name]);
+    component.setValue('name', '');
+    expect(component.isValid()).toBe(false);
+    setup([]);
+    expect(component.isValid()).toBe(true);
+    setup([name]);
+    expect(component.getValue('name')).toBe('');
+  });
 });

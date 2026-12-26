@@ -507,15 +507,16 @@ export class FormBuilderComponent {
   private _seed(): void {
     const defaults = this._defaultsOf(this.fields());
     const current = this._values();
-    this._values.set(
-      Object.fromEntries(
+    this._values.set({
+      ...current, // o que foi preenchido num campo que saiu volta com ele
+      ...Object.fromEntries(
         Object.entries(defaults).map(([key, value]) => {
           const filled = key in current && current[key] !== this._defaults[key];
           return [key, filled ? current[key] : value];
         }),
       ),
-    );
-    this._defaults = defaults;
+    });
+    this._defaults = { ...this._defaults, ...defaults };
     this._errors.set({});
     this._validateAll();
   }
