@@ -1,9 +1,8 @@
 # Changelog — `ng-m3`
 
-Publicadas no npm: `0.1.0` e `0.1.1`. O que está acima delas só existe no
-repositório.
+Publicadas no npm: `0.1.0`, `0.1.1` e `0.2.0`.
 
-## 0.2.0 — ainda não publicada no npm
+## 0.2.0 — 2026-12-29
 
 ### ⚠️ Instalação
 

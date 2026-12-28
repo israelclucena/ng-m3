@@ -36,8 +36,7 @@ Open it live: [/readme-demo](https://israelclucena.github.io/ng-m3/readme-demo/)
 npm install ng-m3 @material/web
 ```
 
-> Use it with Angular 22. Version 0.1.1, the one on npm today, still installs on any version
-> from 17 up, but only builds on 22. From 0.2.0 (not published yet) npm rejects other versions.
+> Use it with Angular 22. npm rejects the install on any other version.
 >
 > `@material/web` is an optional peer dependency in `package.json` (so projects that only need
 > the TypeScript types aren't forced to install it), but it is **required at build time** for
