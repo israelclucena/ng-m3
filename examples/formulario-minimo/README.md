@@ -34,7 +34,7 @@ Saída esperada: `Application bundle generation complete.`, sem erro, em
   `[(value)]`), `iu-checkbox` (estado via `signal` + `(change)`) e `iu-button`
   (`type="submit"`, `[disabled]` ligado ao estado do checkbox).
 - `package.json`: dependência `ng-m3` por **versão do registro npm**
-  (`"ng-m3": "^0.1.0"`), não por caminho local nem tarball — o `npm install`
+  (`"ng-m3": "^0.2.0"`), não por caminho local nem tarball — o `npm install`
   busca o pacote publicado em `registry.npmjs.org`, igual a qualquer app novo
   que rode `npm i ng-m3`.
 - `@angular/forms` e `@angular/router` **não** aparecem nas dependências
