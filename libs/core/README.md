@@ -127,7 +127,7 @@ Without it you will see the icon name as text (`home`, `check_circle`). Add it t
 
 The six controls implement the Signal Forms contract. Bind `[formField]` and the first error
 message shows up once the field is touched and invalid. The message is linked to the inner
-control for screen readers, and `focusBoundControl()` moves focus to it. Not on npm yet.
+control for screen readers, and `focusBoundControl()` moves focus to it.
 Each control live, with its code and the common mistakes (in Portuguese):
 [forms guide](https://israelclucena.github.io/ng-m3/guia-formularios/).
 
