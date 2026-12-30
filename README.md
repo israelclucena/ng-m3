@@ -39,7 +39,8 @@ Telas completas feitas com a biblioteca:
 [painel](https://israelclucena.github.io/ng-m3/exemplo-painel/) ·
 [configurações](https://israelclucena.github.io/ng-m3/exemplo-configuracoes/) ·
 [formulário em etapas](https://israelclucena.github.io/ng-m3/exemplo-formulario-etapas/) ·
-[tema ao vivo](https://israelclucena.github.io/ng-m3/tema-ao-vivo/)
+[tema ao vivo](https://israelclucena.github.io/ng-m3/tema-ao-vivo/) ·
+[entrar na conta](https://israelclucena.github.io/ng-m3/exemplo-entrar/)
 
 ## Três decisões de arquitetura
 
