@@ -126,9 +126,6 @@ npm install leaflet
 ponto de entrada próprio (`ng-m3/button`, `ng-m3/chip`, `ng-m3/input`): cada um
 registra só os elementos `@material/web` que usa, não os 41 da biblioteca.
 
-> Ainda não está na versão do npm (`0.1.1`). Até a próxima publicação, use o
-> import principal do Passo 3.
-
 ```typescript
 import { ButtonComponent } from 'ng-m3/button';
 ```

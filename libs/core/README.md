@@ -70,7 +70,7 @@ Without it you will see the icon name as text (`home`, `check_circle`). Add it t
 | Component | Description |
 |-----------|-------------|
 | ☑️ `CheckboxComponent` | M3 checkbox with indeterminate state |
-| 🔵 `RadioComponent` + `RadioGroupComponent` | Radio options and the group that holds their value (group: not on npm yet) |
+| 🔵 `RadioComponent` + `RadioGroupComponent` | Radio options and the group that holds their value |
 | 🔄 `SwitchComponent` | Toggle switch |
 | 🔲 `IconButtonComponent` | Icon-only button (standard, filled, outlined, tonal) |
 | ⭕ `FabComponent` | Floating action button (small, regular, large, extended) |
@@ -277,8 +277,7 @@ export class UsersComponent {
 
 Sorting, pagination and selection run over the rows you pass in `data`; there is no server-side
 mode. The bulk action lives in your page and reads `selected`. The entry point `ng-m3/data-table`
-registers only the checkbox from `@material/web`; importing from `ng-m3` still works. Selection,
-loading, `labels`, templates and the entry point are not on npm yet.
+registers only the checkbox from `@material/web`; importing from `ng-m3` still works.
 
 <!-- readme-example:id=data-table-selection -->
 ```typescript
@@ -349,8 +348,7 @@ export class OrdersComponent {
 You declare the steps and project the content of the current one. A linear stepper (the default)
 doesn't leave an invalid step going forward: it marks its fields as touched, announces the refusal
 and focuses the first invalid one. The entry point `ng-m3/stepper` registers only the buttons from
-`@material/web`; importing from `ng-m3` still works. `fields`, `invalid`, `[(activeStep)]`, `labels`
-and the entry point are not on npm yet.
+`@material/web`; importing from `ng-m3` still works.
 
 <!-- readme-example:id=stepper-form -->
 ```typescript
