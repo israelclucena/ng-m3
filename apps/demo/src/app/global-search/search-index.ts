@@ -48,6 +48,11 @@ const ROTA_INFO: Readonly<Record<string, { readonly label: string; readonly keyw
     label: 'Exemplo: entrar na conta',
     keywords: 'login entrar senha password recuperar esqueci a senha bloqueio autenticacao',
   },
+  'exemplo-tabela': {
+    label: 'Exemplo: tabela',
+    keywords:
+      'tabela pedidos busca filtro chips caixa de selecao selecao em lote menu de linha paginacao ordenacao coluna aria-sort',
+  },
 };
 
 /** Sinônimos em pt-BR por componente da vitrine (ids vêm de SHOWCASE_ITEMS). */
